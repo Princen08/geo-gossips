@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {alignScript, key} from '../src/core/align.ts';
+import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
+import {cameraAt} from '../src/core/motion.ts';
+import {distanceKm, offset, relocate, slice} from '../src/core/geo.ts';
+import {videos} from '../src/videos/index.ts';
+import {SOUNDS} from '../src/core/soundCatalog.ts';
+import {ROLES, pickSound} from '../src/core/soundRoles.ts';
+
+const heard = (s: string) => s.split(' ').map((text, i) => ({text, startMs: i * 400, endMs: i * 400 + 300}));
+
+test('emphasis, pauses and trailing punctuation are parsed', () => {
+  const t = parseSay('It is **very big**. [pause 0.3s] Yes');
+  assert.deepEqual(t.map((x) => [x.text, x.emph, x.pauseAfter]), [['It', false, 0], ['is', false, 0], ['very', true, 0], ['big.', true, 0.3], ['Yes', false, 0]]);
+});
+
+test('script spelling wins, timing comes from the voice', () => {
+  const {words, matched} = alignScript('Lonar crater is in Maharashtra.'.split(' '), heard('Loner crater is in Maharashtra'));
+  assert.equal(matched, 5);
+  assert.deepEqual(words.map((w) => w.text), ['Lonar', 'crater', 'is', 'in', 'Maharashtra.']);
+  assert.equal(words[4].startMs, 1600);
+});
+
+test('missed and extra words do not shift the rest', () => {
+  const {words} = alignScript('the lake is both salty and alkaline'.split(' '), heard('um the lake both salty and alkaline'));
+  assert.equal(words[6].startMs, 2400);
+  assert.ok(words.every((w, i) => i === 0 || w.startMs >= words[i - 1].startMs));
+});
+
+test('Roman Hinglish matches Devanagari', () => {
+  assert.equal(key('भारत').replace(/a/g, ''), key('Bharat').replace(/a/g, ''));
+  const {matched} = alignScript('yeh jheel bharat mein hai'.split(' '), heard('यह झील भारत में है'));
+  assert.ok(matched >= 4, `matched ${matched}`);
+});
+
+test('the voiceover drives beats and cues', () => {
+  const v = videos[0], words = scriptWords(v).map((text, i) => ({text, startMs: 200 + i * 500, endMs: 600 + i * 500}));
+  const t = buildTimeline(v, {audio: 'a.wav', durationMs: words.at(-1)!.endMs, words});
+  assert.equal(t.beats[1].words[0].from, t.beats[1].from + 7);
+  const flag = t.elements.find((e) => e.el.type === 'flag')!;
+  assert.ok(t.beats[2].words.some((w) => w.from === flag.from));
+});
+
+test('camera path has no jumps', () => {
+  const v = videos[0], t = buildTimeline(v, null);
+  for (let f = 1; f < t.frames; f++) {
+    const [a, b] = [cameraAt(f - 1, v, t), cameraAt(f, v, t)];
+    assert.ok(Math.abs(a.zoom - b.zoom) < 0.35 && Math.abs(a.pitch - b.pitch) < 2 && Math.abs(a.bearing - b.bearing) < 3, `jump at frame ${f}`);
+  }
+});
+
+test('geodesy: distances and relocated shapes keep their true size', () => {
+  assert.ok(Math.abs(distanceKm([72.8777, 19.076], [77.209, 28.6139]) - 1150) < 15);
+  assert.ok(Math.abs(distanceKm([0, 0], offset([0, 0], 500, 1)) - 500) < 0.01);
+  const box = {type: 'MultiPolygon' as const, coordinates: [[[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]]]};
+  const moved = relocate(box, [1, 1], [60, 55]).coordinates[0][0];
+  assert.ok(Math.abs(distanceKm(moved[0], [60, 55]) - distanceKm([0, 0], [1, 1])) < 0.01);
+  const half = slice([[0, 0], [2, 0]], 0, 0.5);
+  assert.ok(Math.abs(half.at(-1)![0] - 1) < 1e-6);
+});
+
+test('every sound exists and lands on its cue', () => {
+  for (const v of videos) {
+    const t = buildTimeline(v, null);
+    for (const s of t.sfx) assert.ok(s.at >= 0 && s.skip >= 0 && s.length > 0 && s.volume <= 1, `${v.id}: ${s.name}`);
+  }
+  for (const [name, r] of Object.entries(ROLES)) for (const f of r.use) assert.ok(SOUNDS[f], `${name}: ${f} is not in the library`);
+  assert.throws(() => pickSound('no-such-sound', 0));
+});
+
+test('breaths: a fast voice is split only in silence, no word is lost, labels get their time', () => {
+  const v = videos[0], ms = 230;
+  const words = scriptWords(v).map((text, i) => ({text, startMs: 100 + i * ms, endMs: 100 + i * ms + 190}));
+  const t = buildTimeline(v, {audio: 'a.wav', durationMs: words.at(-1)!.endMs + 300, words});
+  assert.ok(t.held > 3 && t.voice.length > 3);
+  t.voice.slice(1).forEach((b, i) => {
+    const a = t.voice[i];
+    assert.equal(a.skip + a.length, b.skip); // nothing dropped, nothing repeated
+    assert.ok(b.at >= a.at + a.length);
+  });
+  t.beats.flatMap((b) => b.words).forEach((w, i) => {
+    const take = t.voice.find((x) => w.from >= x.at && w.to <= x.at + x.length);
+    assert.ok(take, `"${w.text}" is cut`);
+    assert.ok(Math.abs(w.from - take.at + take.skip - (words[i].startMs / 1000) * t.fps) <= 1, `"${w.text}" is out of sync`);
+  });
+});

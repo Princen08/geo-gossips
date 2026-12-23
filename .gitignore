@@ -1,0 +1,11 @@
+node_modules
+.cache
+out
+whisper.cpp
+public/basemap
+public/geo
+public/flags
+.DS_Store
+# made by npm run setup from sounds/ and music/
+public/sfx/library
+public/music

@@ -1,0 +1,36 @@
+import type {VideoConfig} from '../core/types.ts';
+
+/** Reference sheet: every element that the Lonar sample does not use. All data here is made up for the demo. */
+export const gallery: VideoConfig = {
+  id: 'gallery',
+  title: 'Technique gallery (demo data)',
+  language: 'en',
+  worldview: 'ind',
+  music: false,
+  start: {center: [40, 20], zoom: 3, pitch: 20, bearing: 0},
+  areas: {egypt: {country: 'EGY'}, sudan: {country: 'SDN'}, birTawil: {country: 'BRT'}, chile: {country: 'CHL'}, india: {country: 'IND'}, japan: {country: 'JPN'}, australia: {country: 'AUS'}},
+  facts: ['Demo only: percentages and heat points are placeholders, not data'],
+  beats: [
+    {say: 'Desert colours, blended so every ridge stays.', hero: 'multiply fills', camera: [{center: [31, 21.8], zoom: 4.6, pitch: 15, duration: 2}],
+      elements: [{type: 'fill', area: 'egypt', color: '#FF6B00', blend: 'multiply'}, {type: 'fill', area: 'sudan', color: '#1E6BFF', blend: 'multiply'}, {type: 'fill', area: 'birTawil', color: '#FFD60A', hatch: true, opacity: 0.45}]},
+    {say: 'Swarm of threats around one place.', hero: 'swarm', camera: [{center: [79, 21], zoom: 3.6, duration: 2}],
+      elements: [{type: 'fill', area: 'india', color: '#E62E2D'}, {type: 'swarm', center: [79, 21]}]},
+    {say: 'A sticker becomes a **country** here.', hero: 'swap', camera: [{center: [-71, -37], zoom: 3.3, pitch: 5, duration: 2.2}],
+      elements: [{type: 'fill', area: 'chile', color: '#E62E2D', at: 1.7, opacity: 0.45}, {type: 'swap', src: 'chili-demo.png', at: 0.8, center: [-71, -36], width: 330, before: 'Chili', after: 'Chile', sfx: 'pop'}]},
+    {say: 'A laser joins two nations now.', hero: 'laser', camera: [{center: [108, 28], zoom: 2.9, duration: 1.6}],
+      elements: [{type: 'flag', area: 'india', iso2: 'in'}, {type: 'flag', area: 'japan', iso2: 'jp'}, {type: 'laser', from: [79, 22], to: [138, 36.5], at: 1}]},
+    {say: 'Split a country into two shares.', hero: 'split', camera: [{center: [134, -26], zoom: 3.5, pitch: 10, duration: 1.8}],
+      elements: [{type: 'split', area: 'australia', lng: 140, percents: [20, 80], labels: ['WEST', 'EAST'], at: 0.8}]},
+    {say: 'Glowing heat over dimmed satellite land.', hero: 'heatmap', grade: 'data', camera: [{center: [79, 22], zoom: 3.8, duration: 1.8}],
+      elements: [{type: 'heatmap', points: [[77.2, 28.6, 1], [72.9, 19.1, 1], [88.4, 22.6, 0.9], [80.3, 13.1, 0.7], [77.6, 13, 0.7], [78.5, 17.4, 0.6], [72.6, 23, 0.5], [80.9, 26.8, 0.5]]}]},
+    {say: 'Wind, storm and cracked dry soil.', hero: 'weather',
+      elements: [{type: 'fill', area: 'india', texture: 'cracked'}, {type: 'weather', kind: 'wind', path: [[60, 6], [68, 12], [77, 18]]}, {type: 'weather', kind: 'storm', center: [90, 14], radius: 110}]},
+    {say: 'Hazards and one very angry flag.', hero: 'flag skit',
+      elements: [{type: 'spotlight', area: 'india'}, {type: 'icons', icon: 'hazard', points: [[73, 19], [77, 28], [88, 22]]}, {type: 'flagBuddy', iso2: 'in', mood: 'angry', x: 500, y: 1080}]},
+    {say: 'Ice, snow and a framed photo.', hero: 'footage',
+      elements: [{type: 'fill', area: 'india', texture: 'ice'}, {type: 'weather', kind: 'snow'}, {type: 'footage', src: 'demo.jpg', y: 1000, width: 460}]},
+    {say: 'Lift a country, compare the true size.', hero: 'lift', camera: [{center: [106, 0], zoom: 2.7, duration: 1.5}],
+      elements: [{type: 'lift', area: 'india', to: [134, -25], color: '#FF6B00'}, {type: 'border', area: 'australia', at: 1}]},
+    {say: 'Then cut to the real world.', hero: 'full footage', elements: [{type: 'footage', src: 'demo.jpg', shape: 'full', at: 0.5}]},
+  ],
+};

@@ -1,0 +1,89 @@
+# Style, measured
+
+Four GeoGlobeTales Shorts were analysed frame by frame (camera tracking, colour sampling, voice/music separation, word timing).
+Numbers are medians or ranges over all four. The analysis measured the sound; nobody listened to it, so words like "calm" are inferred from pitch and level.
+
+Contents: Camera, Colour, Territories, Lettering, Captions, Sound, What was not copied
+
+## Camera
+
+| | Reference | In the engine |
+|---|---|---|
+| Travels | 3.1-3.6 per 10 s, 28-37% of the time | one `camera` move per beat, two at most: this user wants more time to look (about 2-3 per 10 s) |
+| Duration | half are 0.6-1.3 s | `duration: 1.1` to `1.4`, then at least 1 s of rest |
+| Zoom change | half are 0.4-2.2 levels | |
+| Big dive (world to city) | 9-12 levels in 2.4-2.6 s, fastest at 30% | `ease: 'dive'`, `duration: 2.5` |
+| Pull-back | 4-6 levels in 1.5-2.3 s | |
+| Speed curve | smooth, fastest at 42% of the move | `ease: 'glide'` (default) |
+| Between moves | turns 2.6-3.8 degrees a second, creeps in or out | automatic, `sway: 1` |
+| Hard cuts | 0-3 per video | none; use `footage` with `shape: 'full'` for one flash cut |
+
+Move on the word before the place name, so the camera arrives as the name is spoken. Change direction from move to move.
+Tilt is slight (0-20 degrees); tilt more only at mountains and craters. Before a precise size comparison use pitch 0 and `sway: 0.3`.
+
+## Colour
+
+| Role | Value |
+|---|---|
+| Deep ocean / shelf | `#033c4e`-`#0a3e4e` / `#296c78`-`#2e798a` |
+| Forest / tan / sand | `#3e4c24` / `#92825b`-`#a38a66` / `#d1b28b`-`#eed0ab` |
+| Snow | `#f9f8f7` |
+| Table under the sheet | `#1a4d86` with faint grid |
+| Subject country | red `#D2362A` (or orange `#FF6B00`), terrain visible |
+| Second country | blue `#1E6BFF` |
+| Subject water | `#068aea`-`#2aaeea` with a glow |
+| Emphasis lettering | yellow `#FFF200` |
+| Danger | `#d20606` |
+
+Pictures are fairly dark (mean brightness 77-118 of 255 per video) so that white and yellow lettering glows. Do not brighten the map to "improve" it.
+The user's colour meanings: danger `#E62E2D`, subject `#FF6B00`, water or distance `#00E5FF`, nature `#32D74B`, rival `#1E6BFF`, key figure `#FFD60A`.
+Neighbours pair warm with cool. On bright desert use `blend: 'multiply'` with opacity 0.35-0.48. Disputed or buffer land gets `hatch: true`.
+Everything not in the story stays plain satellite, dimmed with `spotlight` if needed, never grey.
+
+## Territories
+
+White flash for about 0.2 s, then the colour soaks in over about 0.7 s, with a thin white edge. The camera is usually pulling out while it happens.
+`fill` does this by itself. A first mention of a country can use its real flag (`flag`), which is this user's signature. One area at a time: name, light up, move on.
+
+## Lettering
+
+- Heavy upright sans, white, soft shadow, no outline. First letters capital, not all capitals. One key word or number in yellow, about 15% bigger: `'**LARGEST** country'`.
+- Letters grow from nothing, left to right, about 35 ms apart, each about 0.2 s.
+- Fixed to the map: it tilts and scales with the camera. A name revealed in a pull-back starts huge and shrinks into place.
+- Water names may have a blue `glow`. Italic only for things of the past (an ancient sea, an empire). Serif (`year`) for dates.
+- Variants: solid name `plate` in the country's colour; red strike-through that swaps a word (`swap`); thick curved arrow (`callout`).
+- No rounded badges anywhere. Numbers are lettering too, yellow with white units:
+  - a length is a thick white double arrow on the map, `1200 km` in yellow running along one side and `745 mi` along the other (`measure`);
+  - a depth or height is `3,363 ft` with `(1,025 m)` smaller below it, beside a white line (`counter` with `caption: '(1,025 m)'`);
+  - a share is `**20%** of Earth's` with a smaller second line; a crowd is a yellow number over a ring of white figures.
+  - One of the four videos uses small dark icon tags for casualty figures. That is the only box.
+- Every name stays long enough to read after its letters land (`readingTime` in `core/timeline.ts`), and starts when the camera has nearly stopped. This user found faster drafts too rushed.
+- One name at a time, gone when the camera leaves.
+
+## Captions
+
+White, about 41-49 px at 1080 wide (engine: 46), 1-5 words, at 71% of the height, fade in 2-3 frames, no box, no bounce.
+Three of the four videos keep every word white; one turns the spoken word yellow. `captionHighlight`: `'emphasis'` (default, asked for by the user's brief), `'spoken'` or `'none'`.
+The user's written brief says 52-60 px. 46 was chosen from the measurement; change it in `src/components/Captions.tsx` if they want the brief.
+
+## Sound
+
+| | Reference | In the engine |
+|---|---|---|
+| Whole mix | -14.3 to -14.7 LUFS | -14 LUFS, peak -1 dBTP |
+| Music and effects under the voice | about 22 dB lower | bed -19 dB, 3 dB further down under speech |
+| Music | sustained, low (most energy under 120 Hz), A minor, almost no beat | `music/where-maps-end.wav` (the user's track, equalised towards the reference); add others with `npm run music` |
+| Effects | about one a second, almost all dry clicks | automatic, one family of sounds |
+| Whoosh | mostly under 150 Hz, about 19 dB under the voice, peak at top camera speed | `whoosh`, aligned by the timeline |
+| Name, flag, colour, icon | dry click, 0.025 s, 0.35-6 kHz, 13 dB under the voice; runs of 2-4 for longer names | `tap` |
+| Big hit | deep rumble, one or two per video, at the disaster or reveal | `shake` or `sfx: 'thud'` |
+
+The engine picks real recordings per event from `sounds/` (roles in `src/core/soundRoles.ts`). Add files with `npm run sounds -- <folder>`.
+Leave the sounds to the engine. A deliberate `sfx:` from `src/core/soundCatalog.ts` is for one special moment, if the user wants it.
+
+Weather and water scenes have a soft wind or water bed. The user's first brief asked for a 110-125 BPM marimba groove; later they chose dark ambient tracks to match the reference, so follow that.
+Music prompt that worked: instrumental dark ambient documentary underscore, sustained sub-bass drone in A minor, warm low pads, airy shimmer, beatless, steady energy, room in the midrange for a narrator.
+
+## What was not copied
+
+Their recordings, music, drawings and scripts. Old paper maps and plain-colour maps (this user rules them out). Runtimes over 60 s.

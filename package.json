@@ -1,0 +1,50 @@
+{
+  "name": "geo-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/install-whisper-cpp": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "geotiff": "3.0.5",
+    "maplibre-gl": "5.24.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "19.2",
+    "typescript": "5.9"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "new": "tsx scripts/new.ts",
+    "setup": "tsx scripts/sfx.ts && tsx scripts/sounds.ts && tsx scripts/music.ts && tsx scripts/basemap.ts",
+    "setup-video": "tsx scripts/setup-video.ts",
+    "basemap": "tsx scripts/basemap.ts",
+    "geo": "tsx scripts/geo.ts",
+    "sounds": "tsx scripts/sounds.ts",
+    "music": "tsx scripts/music.ts",
+    "sfx": "tsx scripts/sfx.ts",
+    "transcribe": "tsx scripts/transcribe.ts",
+    "check": "tsx scripts/check.ts",
+    "storyboard": "tsx scripts/storyboard.ts",
+    "stills": "tsx scripts/render.ts",
+    "render": "tsx scripts/render.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc",
+    "skill": "bash scripts/build-skill.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

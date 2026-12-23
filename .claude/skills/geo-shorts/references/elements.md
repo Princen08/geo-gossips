@@ -1,0 +1,57 @@
+# From sentence to picture
+
+`src/core/types.ts` lists every option. `src/videos/style-demo.ts` shows the reference look in 12 seconds, `gallery.ts` every technique, `lonar.ts` a full story.
+
+| The sentence says | Show |
+|---|---|
+| "This is X" | `fill` (or `flag`) on the word, `label` on the word, camera already moving in |
+| "X and Y" | two `fill`s, red and blue, two `label`s with `plate` |
+| "right here", a small place | `callout` or `pin`, `radar` |
+| "X is not a Y but a Z" | `label` with `swap: {word: 'Y', to: 'Z', after: 1.2}` |
+| "N km apart", "N km wide" | `measure`: white double arrow with the real distance in yellow, km on one side, mi on the other |
+| "as big as Z" | `lift`: a true-size copy flies there |
+| "N deep", "N high" | `counter` with a white unit, second unit in `caption` |
+| "N percent" | `split`, or `counter` with `suffix: '%'` |
+| "they travelled", "trade" | `route` (`dashed` for sea or planned), camera follows |
+| "the border moved" | `border` with `erase: true`, then a new `border` |
+| "blocked", "impossible" | `x` on the route, `shake` |
+| "thousands of...", density | `heatmap` or `swarm`, `grade: 'data'` |
+| "underground", "how deep" | `card` with a component from `src/components/custom.tsx` |
+| "in 1917" | `year` |
+| the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
+| wind, storm, dry, frozen | `weather`, or `fill` with `texture` |
+| two countries quarrel | `flagBuddy`, two to three seconds, once |
+
+## Copyable beats
+
+Name a country while pulling out:
+
+```ts
+{say: 'But it is also the **largest** country here.', hero: 'the name rushes in',
+ camera: [{at: 'also', center: [82, 19], zoom: 3, duration: 1.4}],
+ elements: [{type: 'callout', text: '**LARGEST** country', sub: 'in South Asia', center: [79, 23], at: 'largest', dx: 60, dy: -430, size: 78}]}
+```
+
+Correct a word:
+
+```ts
+{type: 'label', text: 'Caspian Sea', center: [51, 42], glow: '#1E9BFF', swap: {word: 'Sea', to: 'Lake', after: 1.2}}
+```
+
+Two far places without a cut: pull out, then dive.
+
+```ts
+camera: [{at: 0, center: [20, 30], zoom: 2.2, duration: 1.1}, {at: 'Island', center: [-63.05, 18.07], zoom: 10.5, duration: 2.5, ease: 'dive'}]
+```
+
+## Things that go wrong
+
+- A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
+- Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.
+- `until` defaults to the end of the beat. A fill that should stay needs `until: 'video'`.
+- `center` is [longitude, latitude]. Swapped values land in the sea.
+- A close-up needs a `regions` entry (free Sentinel-2, 10 m) or `imagery: 'esri'` (sharper). World imagery alone blurs above zoom 6.
+- `size` is the size where the camera comes to rest; during the move the name is bigger or smaller.
+- A move that ends after the video ends never shows its payoff. The last pull-back takes about 2 s: start it that much before the last word, or raise `tail`.
+- Labels stay to the end of their beat. If the camera zooms on inside the beat, end them with `until`, or they get cut by the frame.
+- At zoom 1-1.5 most of the frame is blue table. Use it for a second, for scale, not as a resting place.
