@@ -78,6 +78,8 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   if (dem) sources.dem = {type: 'raster-dem', tiles: tiles(`basemap/regions/${dem.id}/dem`, 'png'), tileSize: 256, encoding: 'terrarium', minzoom: dem.minZoom, maxzoom: dem.demMaxZoom, bounds: dem.demBounds};
   layers.push({id: 'borders', type: 'line', source: 'borders', paint: {'line-color': '#fff', 'line-width': 1.4, 'line-opacity': 0}});
 
+  // The map redraws after every batch of tiles, and one 4K redraw takes seconds without a GPU: fetch all tiles of a frame in one batch, not 16 at a time.
+  maplibregl.setMaxParallelImageRequests(1024);
   const map = new maplibregl.Map({
     container, interactive: false, attributionControl: false, fadeDuration: 0, pixelRatio, maxPitch: 80,
     canvasContextAttributes: {preserveDrawingBuffer: true, antialias: false},
@@ -175,7 +177,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       const managers = (map.style as unknown as {tileManagers: Record<string, {loaded(): boolean; clearTiles(): void}>}).tileManagers;
       const stuck = Object.entries(managers).filter(([, tiles]) => !tiles.loaded());
       console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
-      if (waited > 40) for (const [, tiles] of stuck) tiles.clearTiles();
+      if (waited >= 120) for (const [, tiles] of stuck) tiles.clearTiles();
       map.triggerRepaint();
     }, 40000);
     return () => { clearInterval(watchdog); map.off('idle', onIdle); continueRender(handle); };
