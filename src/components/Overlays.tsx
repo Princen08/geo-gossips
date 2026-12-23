@@ -7,12 +7,13 @@ import {C, FONT, MAP_FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
+import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
 /** Map lettering: white and heavy. A tight shadow keeps the edge crisp; a wide one alone makes letters look blurred. No outline. */
 const mapText = (size: number): React.CSSProperties => ({
-  font: `800 ${size}px/1.08 ${MAP_FONT}`, letterSpacing: '-0.025em', color: '#fff', whiteSpace: 'nowrap',
+  font: `800 ${size}px/1.08 ${MAP_FONT}`, letterSpacing: '-0.025em', wordSpacing: '0.09em', color: '#fff', whiteSpace: 'nowrap',
   textShadow: '0.02em 0.035em 0.03em rgba(0,0,0,.75), 0 0 0.3em rgba(0,0,0,.3)',
 });
 /** Letters pop up one after the other from the left; **word** is yellow and a little bigger. */
@@ -32,7 +33,7 @@ const Svg: React.FC<{children: React.ReactNode; opacity?: number}> = ({children,
   <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
 
-const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {el, from, to, page}, accent, video, timeline}) => {
+const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {id, el, from, to, page, cues, full}, accent, video, timeline}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const project = useProject();
@@ -58,6 +59,15 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
+    case 'crowd': return <>
+      <Crowd el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} cues={cues!} />
+      {el.text ? <div style={abs(SAFE.cx, (el.y ?? 480) - 110, {...mapText(76), transform: 'translate(-50%,-50%) rotate(-3deg)', opacity: out * (1 - ramp(frame, cues!.fly, 12 * s, 'linear'))})}><Letters text={el.text} frame={frame} from={from + 10 * s} s={s} /></div> : null}
+    </>;
+    case 'stack': return <Stack el={el} c={c} label={<>
+      <div style={{...mapText(84), color: C.yellowHot}}><Letters text={el.text} frame={frame} from={from + 22 * s} s={s} /></div>
+      {el.sub ? <div style={mapText(48)}><Letters text={el.sub} frame={frame} from={from + 40 * s} s={s} /></div> : null}
+    </>} />;
+    case 'smoke': return <Smoke el={el} c={c} full={full!} />;
     case 'page': return <Page el={el} c={c} cues={page!} />;
     case 'board': return <Board c={c} />;
     case 'bubble': return <Bubble el={el} c={c} />;
@@ -164,8 +174,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 760, visible: true};
       if (!q.visible) return null;
       const line = [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
-      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width,
-        transform: `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
+      const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
+      const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
+      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
+        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
     }
     case 'counter': {
       const start = el.from ?? 0;
@@ -232,7 +244,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
 };
 
 export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => (
-  <>{elements.map((t) => <One key={t.id} t={t} {...rest} />)}</>
+  <>{[...elements].sort((a, b) => Number(a.el.type === 'smoke') - Number(b.el.type === 'smoke')).map((t) => <One key={t.id} t={t} {...rest} />)}</>
 );
 
 /** Damped impact shake, as an offset for the whole picture. */

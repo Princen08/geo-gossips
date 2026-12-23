@@ -7,6 +7,10 @@ const ON_MAP = ['fill', 'border', 'flag', 'spotlight', 'route', 'circle', 'lift'
 /** Technique tags of the brief, detected from what the video really uses. */
 const TECH: [string, (v: VideoConfig, el: Element[]) => boolean][] = [
   ['SWARM_HOOK', (_, e) => e.some((x) => x.type === 'swarm')],
+  ['CROWD_TO_COUNTRY', (_, e) => e.some((x) => x.type === 'crowd')],
+  ['HEIGHT_IN_OBJECTS', (_, e) => e.some((x) => x.type === 'stack')],
+  ['SMOKE_CHANGE', (_, e) => e.some((x) => x.type === 'smoke')],
+  ['PAST_THE_LENS', (_, e) => e.some((x) => (x.type === 'crowd' || x.type === 'sticker') && x.enter === 'past')],
   ['PUN_SWAP', (_, e) => e.some((x) => x.type === 'swap')],
   ['LASER_STARBURST', (_, e) => e.some((x) => x.type === 'laser')],
   ['ROUTE_SLAM_X', (_, e) => e.some((x) => x.type === 'route') && e.some((x) => x.type === 'x')],
@@ -51,7 +55,7 @@ export const blueprint = (v: VideoConfig, t: Timeline) => {
     if (mine.some((e) => e.el.type === 'counter')) sfx.push(`tick loop over ${Math.round((COUNT_FRAMES_60 * t.fps) / 60)} frames`);
     return `| ${sec(beat.from)}-${sec(beat.to)}s (${beat.from}-${beat.to}f) | ${b.say.replaceAll('|', '/')} | ${cell(cams)} | grade ${beat.grade}<br>${cell(mine.filter((e) => ON_MAP.includes(e.el.type)).map(line))} | ${cell(mine.filter((e) => !ON_MAP.includes(e.el.type)).map(line))} | ${cell(sfx)} |`;
   });
-  const media = [...new Set(all.flatMap((e) => ('src' in e ? [`${e.type === 'footage' || e.type === 'page' ? 'public/footage' : 'public/stickers'}/${e.src}`] : [])))];
+  const media = [...new Set(all.flatMap((e) => (e.type === 'crowd' ? (e.srcs ?? []).map((x) => `public/stickers/${x}`) : 'src' in e && e.src ? [`${e.type === 'footage' || e.type === 'page' ? 'public/footage' : 'public/stickers'}/${e.src}`] : [])))];
   const used = [...new Set(t.sfx.map((s) => s.name))];
   return `# ${v.title}: production blueprint
 

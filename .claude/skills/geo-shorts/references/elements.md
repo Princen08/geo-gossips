@@ -18,6 +18,10 @@
 | "thousands of...", density | `heatmap` or `swarm`, `grade: 'data'` |
 | "underground", "how deep" | `card` with a component from `src/components/custom.tsx` |
 | "in 1917" | `year` |
+| "25 of the...", "most of them live here" | `crowd`: one disc each, `marked` turn red on the word in `mark`, land in `area` on the word in `fly`. `enter: 'past'` sends them past the lens first |
+| "as tall as N of these" | `board`, then `stack`: copies beside a measuring line, `count` may be 1.9. Without `src` it draws people |
+| a new chapter, disaster, "it all went up in smoke" | `smoke` in the beat that starts the new scene; once per video |
+| a face, an animal, "have you heard of" | `sticker` with `enter: 'rise'`, or `'past'` for something thrown at the viewer |
 | "according to a study", an official number | `page`: the real report, `views` to travel over it, `marks` swiped on the spoken word. Real pages only, never a made-up report |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
 | wind, storm, dry, frozen | `weather`, or `fill` with `texture` |
@@ -32,6 +36,17 @@
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
 ## Copyable beats
+
+Count, mark, send home (real numbers only, with their source in `facts`):
+
+```ts
+{type: 'crowd', count: 25, text: '**25** most venomous snakes', srcs: ['snake-1.png', 'snake-2.png'], enter: 'past',
+ marked: 20, mark: 'twenty', fly: 'live', area: 'australia', until: 'video'}
+```
+
+Leave at least a second between `mark` and `fly`, and another after `fly`, so each step is seen. Landing spots are spread at random inside the country: they show how many, not where.
+Say so in `facts`, and use `icons` with real coordinates when the place matters. Ask the user for the cut-outs (`npm run images`); two to five different ones are enough, they repeat.
+For `stack` the cut-out must be cropped tight, or the heights are wrong. Check the sum: count x height of one = the number shown.
 
 Name a country while pulling out:
 

@@ -14,6 +14,27 @@ Measured from the transcripts of four reference videos (62-81 s, 205-273 words).
 
 There is a turn word ("but", "so", "which means", "and that is why") every 6-10 seconds. That is what keeps the viewer, not faster editing.
 
+## Second shape: belief, proof, twist
+
+Seen in the Australia video, whose ending overturns its own first half. Use it when most viewers already believe something about the place and an official source says otherwise.
+
+| Part | Share | Job | Picture |
+|---|---|---|---|
+| Belief | 0-5% | Say what everyone thinks, as a question or a dare | dark map, one word with a red glow |
+| Proof for the belief | to 45% | Make it look true, thing after thing, faster and faster | `crowd` that turns red and flies to the country |
+| Peak | about 48% | The belief at its most exaggerated, half a joke | `smoke` |
+| "But..." | about 50% | The fact that does not fit | clean, calm map |
+| Evidence | to 90% | The real report, two to four numbers, quieter | `page` with the marker |
+| Twist | last 10% | The belief turned round in one sentence, with its reason | hold the picture |
+
+- The twist needs a source as strong as the surprise: an official report, not an article about it. Without one, use the first shape.
+- The first half must be true as well, only incomplete. Never state something false to knock it down later.
+- If the real numbers do not surprise, there is no twist. Do not bend them.
+- Name the period and place a figure covers ("2001 to 2017"), and compare like with like.
+- Shape in one line: "Everyone thinks X. And look at all this. But the official count says Y. Because Z."
+
+Choose the first shape for "why is it like that", the second for "is it really like that".
+
 ## Sentences
 
 - One idea, 5-14 words. The key word goes last or gets its own pause: the picture lands on it.

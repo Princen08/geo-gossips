@@ -95,7 +95,17 @@ export type ScreenElement =
   | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
-  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number})
+  /** enter: pop (default), rise = comes up from below into a close-up, past = starts in front of the lens and shrinks into place. */
+  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'})
+  /**
+   * An amount shown one by one: `count` discs in a grid. On `mark`, `marked` of them turn red; on `fly` those land inside `area` and the others leave.
+   * srcs: cut-outs from public/stickers, used in turn; or a built-in icon. enter 'past': the crowd flies past the lens first. landed: final size in pixels.
+   */
+  | (Base & {type: 'crowd'; count: number; text?: string; icon?: IconName; srcs?: string[]; enter?: 'pop' | 'past'; marked?: number; mark?: Cue; fly?: Cue; area?: string; cols?: number; y?: number; landed?: number})
+  /** A height told in known objects, on a `board`. count may be a fraction (1.9). src must be cut tight to the object; without src a person is drawn. y: the ground line. text: the height. */
+  | (Base & {type: 'stack'; count: number; text: string; sub?: string; src?: string; height?: number; x?: number; y?: number})
+  /** Scene change: the picture is completely hidden at `at` (default: start of the beat) and clears over the new scene. Put it in the beat that begins the new scene. */
+  | (Base & {type: 'smoke'; color?: string})
   | (Base & {type: 'counter'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: string; caption?: string; color?: string; x?: number; y?: number; /** Pins the number to the map; dx, dy in pixels. */ center?: LngLat; dx?: number; dy?: number})
   | (Base & {type: 'hook'; text: string; accent?: string; y?: number})
   | (Base & {type: 'year'; text: string; y?: number})

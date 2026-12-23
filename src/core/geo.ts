@@ -1,4 +1,5 @@
 import type {MultiPolygon, Position} from 'geojson';
+import {random} from 'remotion';
 import type {Element, LngLat} from './types.ts';
 
 const R = 6371.0088;
@@ -108,3 +109,32 @@ export const splitAnchors = (el: Split, g: MultiPolygon): LngLat[] => splitParts
   const big = p.coordinates.map((x) => x[0]).sort((a, b) => size(boxOf([b])) - size(boxOf([a])))[0];
   return centroid(big);
 });
+
+const inRing = ([x, y]: Position, ring: Position[]) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [a, b] = [ring[i], ring[j]];
+    if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside;
+};
+/** `n` well-spread points on the main landmass of an area (never in a hole or the sea). The same seed gives the same points. */
+export const pointsInside = (g: MultiPolygon, n: number, seed: string): LngLat[] => {
+  const parts = groupParts(g)[0], [w, s, e, t] = boxOf(parts.map((p) => p[0])), out: LngLat[] = [];
+  const land = (p: Position) => parts.some(([outer, ...holes]) => inRing(p, outer) && !holes.some((h) => inRing(p, h)));
+  const squeeze = Math.cos((((s + t) / 2) * Math.PI) / 180);
+  let k = 0;
+  while (out.length < n) {
+    let best: LngLat | null = null, far = -1;
+    for (let tries = 0; tries < 12 && k < 200000; k++) {
+      const p: LngLat = [w + (e - w) * random(`${seed}x${k}`), s + (t - s) * random(`${seed}y${k}`)];
+      if (!land(p)) continue;
+      tries++;
+      const d = Math.min(Infinity, ...out.map((q) => Math.hypot((q[0] - p[0]) * squeeze, q[1] - p[1])));
+      if (d > far) { far = d; best = p; }
+    }
+    if (!best) throw new Error('No point found inside the area');
+    out.push(best);
+  }
+  return out;
+};

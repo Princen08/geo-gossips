@@ -3,7 +3,7 @@ import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ramp} from '../core/motion.ts';
 
 /** Fractal value noise. Seeded, so every render worker draws the same sky. */
-const noiseTexture = (size: number, seed: string, paint: (n: number) => [number, number, number, number], octaves: number, base: number) => {
+export const noiseTexture = (size: number, seed: string, paint: (n: number) => [number, number, number, number], octaves: number, base: number) => {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d')!;

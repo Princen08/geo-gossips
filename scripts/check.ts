@@ -20,7 +20,12 @@ need('basemap/world/0/0/0.jpg', 'npm run basemap');
 need(`geo/${v.id}/areas.json`, `npm run geo -- ${v.id}`);
 for (const r of v.regions ?? []) need(`basemap/regions/${r.id}/meta.json`, `npm run basemap -- ${v.id}`);
 for (const {el, from} of t.elements) {
-  if ('area' in el && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
+  if (el.type === 'crowd') {
+    if (el.fly !== undefined && !el.area) errors.push('crowd: `fly` needs an `area` to land in');
+    if ((el.marked ?? 0) > el.count) errors.push(`crowd: ${el.marked} marked of only ${el.count}`);
+    if (!el.srcs?.length && !el.icon) warnings.push('crowd: no `srcs` or `icon`, people are drawn');
+  }
+  if ('area' in el && el.area && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
   if (el.type === 'flag') need(`flags/${el.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
   if (v.opening === 'clouds' && el.type === 'border' && !el.erase && sec(from) < 2.5) warnings.push(`border "${el.area}" starts at ${sec(from).toFixed(1)}s, inside the borderless opening (2.5 s)`);
   if ('x' in el && el.x !== undefined && (el.x < 64 || el.x > 930)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (64-930)`);
@@ -45,10 +50,10 @@ v.beats.forEach((b, i) => {
 });
 
 // Something has to change on screen at least every 2.5 s.
-const events = [...new Set([0, ...t.elements.map((e) => e.from), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
+const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter(Number.isFinite)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > 2.5) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
-  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
   if (active.length > 4) { warnings.push(`${active.length} overlays at ${sec(f).toFixed(1)}s, keep to 2-3 focal elements`); break; }
 }
 t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${m.pitch} is above 45 degrees`); });

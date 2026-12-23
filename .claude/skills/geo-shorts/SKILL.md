@@ -54,7 +54,7 @@ Stop for the user's approval at each gate. A wrong fact or a dull hook costs a m
 The user wants to be asked for every photo, object or clip a video needs, instead of finding a gap or a weak substitute in the result.
 
 1. While writing the beats, look for lines a real picture would make stronger: an animal, a person, a tool, a building, the place itself. Two to four per video; a map that already proves the line needs none.
-2. Use them as `sticker`, `swap`, `footage` or `page` with a clear file name, and describe each in `images` of the video file: `what` in plain words, `prompt` for an image generator, `real: true` when it shows a real person, event or place as proof.
+2. Use them as `sticker`, `swap`, `crowd`, `stack`, `footage` or `page` with a clear file name, and describe each in `images` of the video file: `what` in plain words, `prompt` for an image generator, `real: true` when it shows a real person, event or place as proof.
 3. `npm run images -- <id>` writes `out/<id>/images-needed.md` and puts marked placeholders in, so the storyboard already shows where each picture goes.
 4. Send the request in the chat, in the user's language, numbered: what it shows, which scene, format, and the prompt if AI is fine. Say which are essential and what you will do without the others. For real places, first offer a free licensed photo from Wikimedia Commons (`cinematic-film/scripts/fetch_commons.py`), with its credit.
 5. When files arrive, look at each one, then `npm run images -- <id> name.png=/path/to/file`. It checks transparency and size. If something is wrong, say what and ask again.

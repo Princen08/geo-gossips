@@ -7,7 +7,7 @@ import {fingerprint, imagesOf, markerOf} from '../scripts/lib/images.ts';
 import {alignScript, key} from '../src/core/align.ts';
 import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
 import {cameraAt} from '../src/core/motion.ts';
-import {distanceKm, offset, relocate, slice} from '../src/core/geo.ts';
+import {distanceKm, offset, pointsInside, relocate, slice} from '../src/core/geo.ts';
 import {videos} from '../src/videos/index.ts';
 import {SOUNDS} from '../src/core/soundCatalog.ts';
 import {ROLES, pickSound} from '../src/core/soundRoles.ts';
@@ -102,4 +102,21 @@ test('breaths: a fast voice is split only in silence, no word is lost, labels ge
     assert.ok(take, `"${w.text}" is cut`);
     assert.ok(Math.abs(w.from - take.at + take.skip - (words[i].startMs / 1000) * t.fps) <= 1, `"${w.text}" is out of sync`);
   });
+});
+
+test('a crowd lands on land, spread out, the same way every time', () => {
+  const square = (x: number, y: number, r: number) => [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r], [x - r, y - r]];
+  const g = {type: 'MultiPolygon' as const, coordinates: [[square(0, 0, 10), square(0, 0, 4)], [square(40, 0, 1)]]};
+  const p = pointsInside(g, 30, 'a');
+  assert.equal(p.length, 30);
+  for (const [x, y] of p) assert.ok(Math.max(Math.abs(x), Math.abs(y)) <= 10 && Math.max(Math.abs(x), Math.abs(y)) >= 4, `${x},${y}`);
+  assert.deepEqual(p, pointsInside(g, 30, 'a'));
+});
+
+test('smoke covers exactly at the scene change, a crowd turns on its words', () => {
+  const v = {...videos[0], beats: [{say: 'one two three four five six.', hero: 'a', elements: [{type: 'crowd' as const, count: 9, marked: 3, mark: 'three', fly: 'five', area: 'x'}]}, {say: 'seven eight nine.', hero: 'b', elements: [{type: 'smoke' as const}]}]};
+  const t = buildTimeline(v, null), [crowd, smoke] = t.elements, [one, two] = t.beats;
+  assert.deepEqual(crowd.cues, {mark: one.words[2].from, fly: one.words[4].from});
+  assert.equal(smoke.full, two.from);
+  assert.ok(smoke.from < two.from && smoke.to > two.from);
 });

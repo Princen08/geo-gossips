@@ -121,7 +121,7 @@ Before a threat the whole map darkens and one word gets a red halo (`grade: 'dat
 | Satellite map | most of A, first 52 s of B | default |
 | Real footage, full screen | A 38-56 s, a new shot about every 1.9 s | `footage`, `shape: 'full'` |
 | Cut-out object over the blurred map | B, 27-31 s | `sticker` |
-| Flat side-view diagram, two known objects stacked for scale | A 56-63 s | `board` with `sticker`s and `counter` |
+| Flat side-view diagram, two known objects stacked for scale | A 56-63 s | `board` with `stack` |
 | Source document, tilted, words marked in yellow-orange as they are spoken | B from 52 s to the end | `page` |
 
 **Frame.** Lettering in the upper third (y 15-40%), subject in the middle (35-65%), caption at 71%, nothing below it. No hook banner: the hook is lettering on the map in the first second. Wide shot for context, close-up for the object, pull-back for the total.
@@ -137,9 +137,9 @@ Before a threat the whole map darkens and one word gets a red halo (`grade: 'dat
 | Typical travel, fastest point | 0.9 s, 42% | 0.6 s, 43% |
 So average shot length says little: B is almost one shot. What counts is a new thing every 2-3 s: a name, a fill, a ring, a travel, an icon crowd, a change of stage.
 
-**Transitions.** Map to map: travel, never a cut. Stage to stage: the next picture slides over from the side while the camera keeps moving, or objects fly past the lens and shrink into a grid (B 9 s), or a close-up rises from below (B 27 s), or smoke covers the frame (B 40 s). Cuts only between real shots.
+**Transitions.** Map to map: travel, never a cut. Stage to stage: the next picture slides over from the side while the camera keeps moving, or objects fly past the lens and shrink into a grid (B 9 s: `crowd`, `enter: 'past'`), or a close-up rises from below (B 27 s: `sticker`, `enter: 'rise'`), or smoke covers the frame (B 40 s: `smoke`). Cuts only between real shots.
 
-**Crowds.** Amount is shown by repeating an icon (25 snakes, 30 spiders, 90 dots); the ones that matter turn red, then all fly to the country. One icon shape per kind.
+**Crowds.** Amount is shown by repeating an icon (25 snakes, 30 spiders, 90 dots); the ones that matter turn red, then all fly to the country (`crowd`). One icon shape per kind.
 
 **Sound (B only, voice removed by software, nobody listened).** Music: drone, 64% of the energy under 120 Hz, no measurable beat, about 19 dB under the voice, quieter in the document part. 48 effects, 5.8 per 10 s, median 18 dB under the voice.
 | When | What was measured |

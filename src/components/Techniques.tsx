@@ -4,7 +4,7 @@ import {pop, ramp} from '../core/motion.ts';
 import {C, FONT, H, MAP_FONT, SAFE, W, textShadow} from '../core/theme.ts';
 import type {Element, LngLat} from '../core/types.ts';
 
-type Ctx = {frame: number; fps: number; from: number; to: number; at: (c: LngLat) => {x: number; y: number; visible: boolean}};
+export type Ctx = {frame: number; fps: number; from: number; to: number; at: (c: LngLat) => {x: number; y: number; visible: boolean}};
 type Of<T extends Element['type']> = Extract<Element, {type: T}>;
 
 const Layer: React.FC<{opacity?: number; children: React.ReactNode}> = ({opacity, children}) => (

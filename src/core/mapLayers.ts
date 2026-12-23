@@ -81,7 +81,7 @@ const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
   const letters = [...text];
   const font = `${italic ? 'italic 700' : '800'} ${px}px ${MAP_FONT}`;
   ctx.font = font;
-  const widths = letters.map((l) => ctx.measureText(l).width + gap);
+  const widths = letters.map((l) => ctx.measureText(l).width + gap + (l === ' ' ? px * 0.07 : 0));
   const length = widths.reduce((x, y) => x + y, 0) - gap;
   const bend = (curve * Math.PI) / 180;
   const radius = bend ? length / Math.abs(bend) : 0;
