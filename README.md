@@ -42,7 +42,7 @@ If you change `say`, transcribe again.
 
 On the map (`groundLabel` has land, water and mountain lettering, and can curve): `fill` `border` (also `erase`) `flag` `spotlight` `route` `circle` `lift` (true-size comparison) `groundLabel` `split` `heatmap`.
 On screen: `hook` `label` `pin` `callout` `radar` `measure` `sticker` `counter` `year` `x` `shake` `card` `swarm` `icons`
-`laser` `crowd` `stack` `smoke` `blur` `profile` `footage` `page` `flagBuddy` `weather` `swap`. See them all in the `gallery` video.
+`laser` `crowd` `stack` `smoke` `blur` `profile` `light` `reach` `travel` `gather` `network` `flows` `quake` `bridge` `spec` `sum` `depth` `scene` `film` `footage` `page` `flagBuddy` `weather` `swap`. See them all in the `gallery` and `techniques` videos.
 Each one brings its own sound; `sfx: false` mutes it, `sfx: 'glass-shatter'` plays any role or library file. Stickers are transparent PNGs in `public/stickers`.
 
 Map names: `label` and `callout`. `**word**` turns yellow, `swap` strikes a word out and replaces it, `plate` makes a name tag.

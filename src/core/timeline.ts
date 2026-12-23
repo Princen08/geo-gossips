@@ -4,7 +4,7 @@ import {peakOf} from './motion.ts';
 import {pickSound} from './soundRoles.ts';
 
 export type TWord = {text: string; from: number; to: number; emph: boolean};
-export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of a crowd's turns, or of a smoke's full cover. */ cues?: {mark: number; fly: number}; full?: number};
+export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
 export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
@@ -42,6 +42,8 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
+  reach: ['whoosh', AIR], quake: ['whoosh', AIR], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
+  network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
 /** Seconds between the clicks of a run. */
@@ -52,6 +54,9 @@ const clicks = (el: Element): number => {
   if (el.type === 'crowd') return Math.min(5, el.count);
   if (el.type === 'stack') return Math.min(5, Math.ceil(el.count));
   if (el.type === 'swarm') return Math.min(6, el.count ?? 6);
+  if (el.type === 'gather') return Math.min(5, el.count);
+  if (el.type === 'network') return Math.min(5, el.names.length);
+  if (el.type === 'sum') return el.icons.length + 1;
   if (el.type === 'counter') return 5;
   if (el.type === 'x' || el.type === 'year') return 2;
   const text = 'text' in el && typeof el.text === 'string' ? el.text.replace(/\*\*/g, '') : '';
@@ -59,11 +64,22 @@ const clicks = (el: Element): number => {
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach']);
+/** Everything an element writes on screen, without markup. */
+const lettering = (el: Element) => {
+  if (el.type === 'network') return {main: el.names.join(' '), sub: ''};
+  if (el.type === 'sum') return {main: el.result, sub: ''};
+  if (el.type === 'spec') return {main: `${el.text} ${el.value}`, sub: el.sub ?? ''};
+  if (el.type === 'reach') return {main: el.text ?? 'km', sub: ''};
+  const e = el as {text?: string; caption?: string; sub?: string};
+  return {main: (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub: e.sub ?? ''};
+};
 /** Seconds until all of an element's lettering is on screen. */
 export const appearTime = (el: Element): number => {
-  const e = el as {text?: string; caption?: string; sub?: string};
-  const main = (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub = e.sub ?? '';
+  const e = lettering(el), main = e.main, sub = e.sub;
+  if (el.type === 'network') return el.names.length * 0.07 + 0.4;
+  if (el.type === 'sum') return el.icons.length * 0.2 + 0.4;
+  if (el.type === 'gather') return el.count * 0.1 + 0.4;
   return el.type === 'hook' ? 0.2 : el.type === 'counter' ? COUNT_FRAMES_60 / 60 : Math.max(main.length, sub ? 6 + sub.length : 0) * 0.035 + 0.15;
 };
 /** A value for cues that never come. */
@@ -72,8 +88,7 @@ const NEVER = 1e9;
 export const readingTime = (el: Element): number => {
   if (el.type === 'card') return 2.6;
   if (el.type === 'flag') return 1.6;
-  const e = el as {text?: string; caption?: string; sub?: string};
-  const main = (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub = e.sub ?? '';
+  const {main, sub} = lettering(el);
   const words = `${main} ${sub}`.split(/[\s/]+/).filter(Boolean).length + (el.type === 'counter' ? 1 : 0);
   return appearTime(el) + Math.max(1.1, 0.45 + 0.3 * words);
 };
@@ -170,16 +185,34 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
     });
     b.elements?.forEach((el, n) => {
       const on = cue(el.at, k, beats[k].from);
-      if (el.type === 'smoke') {
-        elements.push({id: `b${k}e${n}`, el, from: Math.max(0, on - f(0.7)), to: Math.min(frames, on + f(0.9)), full: on});
+      if (el.type === 'smoke' || el.type === 'film') {
+        elements.push({id: `b${k}e${n}`, el, from: Math.max(0, on - f(0.7)), to: Math.min(frames, on + f(el.type === 'film' ? 1.7 : 0.9)), full: on});
         if (el.sfx !== false) sfx.push({on, name: el.sfx ?? 'dive', volume: el.sfx ? 0.5 : AIR * 1.3});
+        if (el.sfx !== false && el.type === 'film') for (const d of [-0.3, 0.14, 0.4]) sfx.push({on: Math.max(0, on + f(d)), name: 'tap', volume: CLICK * 0.8});
         return;
       }
       const from = on;
       const to = el.until === 'video' ? frames : cue(el.until, k, beats[k].to);
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
       const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
-      elements.push({id: `b${k}e${n}`, el, from, to, page, cues: el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)} : undefined});
+      const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
+        : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
+        : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
+        : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
+        : el.type === 'scene' ? Object.fromEntries([
+          ...el.actors.map((a, i) => [`actor${i}`, cue(a.at, k, from)]), ...(el.lines ?? []).map((l, i) => [`line${i}`, cue(l.at, k, from)]), ...(el.views ?? []).map((x, i) => [`view${i}`, cue(x.at, k, from)])])
+        : undefined;
+      elements.push({id: `b${k}e${n}`, el, from, to, page, cues});
+      if (cues && el.sfx !== false) {
+        const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
+        if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
+        if (el.type === 'depth') {
+          if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});
+          play('currents', 'whoosh', AIR); play('drill', 'whoosh', AIR * 1.3); play('compare', 'whoosh', AIR); play('compare', 'tap', CLICK, 0.5);
+        }
+        if (el.type === 'scene') for (const key of Object.keys(cues)) play(key, key.startsWith('view') ? 'whoosh' : 'tap', key.startsWith('view') ? AIR : CLICK, key.startsWith('view') ? 0.3 : 0);
+      }
       if (el.type === 'crowd' && el.sfx !== false) {
         if (el.mark !== undefined) for (let i = 0; i < 3; i++) sfx.push({on: cue(el.mark, k, 0) + f(i * RUN), name: 'tap', volume: CLICK * (i ? 0.8 : 1)});
         if (el.fly !== undefined) sfx.push({on: cue(el.fly, k, 0) + f(0.4), name: 'whoosh', volume: AIR});
@@ -212,6 +245,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
     const move = moves.find((m) => from >= m.from && from < m.to), start = move ? Math.max(from, Math.round(m80(move))) : from;
     want(('text' in el && el.text ? `"${el.text.replace(/\*\*/g, '').replace(/\n/g, ' ')}"` : el.type), start, to, readingTime(el));
   }
+  for (const {el, to, cues} of elements) if (el.type === 'scene') el.lines?.forEach((l, i) =>
+    want(`"${l.text.replace(/\n/g, ' ')}"`, cues![`line${i}`], cues![`line${i + 1}`] ?? to, readingTime({type: 'label', text: l.text, center: [0, 0]})));
   moves.forEach((m, n) => want('the view after a camera move', m.to, moves[n + 1]?.from ?? frames, REST));
   return {wanted, voice: takes, fps, frames, draft: !voice, audio: voice?.audio ?? null, beats, elements, moves, sfx: placeSounds(sfx, fps, frames)};
 };

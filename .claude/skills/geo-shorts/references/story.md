@@ -62,3 +62,23 @@ Record in a quiet room in one take; mistakes can be repeated, but the final file
 
 Follow the cinematic guide's research rules. For maps also check: which boundary view (`worldview`), whether a border is disputed (hatch it and say so),
 whether a size is land or total area, and whether a distance is by air. Put each in `facts` as `claim: source`.
+
+## Third shape: why is there no ...?
+
+Taken from the Gibraltar video. For anything that looks easy and does not exist.
+1. The question, with the missing thing drawn on the map and a "?" (`bridge`), in the first 2.5 s.
+2. It looks easy: the small number (`measure`), then one or two places that managed more (`spec`, `route` with `glow`).
+3. "So why not?" The look changes (`grade: 'data'`, `flows`).
+4. Three reasons, one stage each, the strongest first, each with one number (`depth`, `quake`).
+5. The reasons add up (`sum`), the verdict in one or two words, and the camera returns to the opening view.
+
+## Fourth shape: how did people end up here?
+
+Taken from the remote island video. For places nobody expects to be lived in.
+1. Find it: the whole world, dark, one circle of light, then the dive.
+2. How alone it is: distance, empty disc, a known country for scale (`reach`, `lift`). Then the question.
+3. A name everybody knows opens the past (`sticker`, `film`), told on the map in two or three steps.
+4. The people: one acted scene with a problem and a small joke (`scene`).
+5. How it was solved, on the map again (`travel`, `gather`).
+6. Today: one number that comes from that story (`network`), and a last line that makes people smile.
+Legends are called legends, as the original does.

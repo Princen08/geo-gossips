@@ -1,0 +1,36 @@
+import type {VideoConfig} from '../core/types.ts';
+
+/** Reference sheet, part 2: distance, water, people and time. Depths and distances are drawn from the numbers given; names and reasons are demo text. */
+export const techniques: VideoConfig = {
+  id: 'techniques',
+  title: 'Technique gallery 2 (demo data)',
+  language: 'en',
+  worldview: 'ind',
+  music: false,
+  imagery: 'esri',
+  start: {center: [-15, -20], zoom: 3.1, pitch: 5, bearing: 0},
+  areas: {spain: {country: 'ESP'}, morocco: {country: 'MAR'}},
+  facts: ['Demo only: names, crowd figures, epicentres and dialogue are placeholders, not data'],
+  beats: [
+    {say: 'Only a small circle of light remains here.', hero: 'light', elements: [{type: 'light', center: [-12.3, -37.1], radius: 260}, {type: 'callout', text: '**Middle** of nowhere', center: [-12.3, -37.1], size: 76}]},
+    {say: 'The nearest neighbour is far away, and the disc around it is empty.', hero: 'reach', camera: [{center: [-10, -27], zoom: 3.45, duration: 1.2}],
+      elements: [{type: 'reach', center: [-12.3, -37.1], to: [-5.7, -15.95], at: 'nearest'}]},
+    {say: 'A ship sails there and leaves a trail behind.', hero: 'travel', elements: [{type: 'travel', points: [[-12.3, -37.1], [-13.5, -26], [-5.7, -15.95]], icon: 'ship', duration: 2.2}]},
+    {say: 'People land one by one, and the number counts up.', hero: 'gather', elements: [{type: 'gather', center: [-12.3, -33], count: 9, total: 235, sub: 'demo people'}]},
+    {say: 'Seven names surround the place, until glowing lines connect them all.', hero: 'network', grade: 'data',
+      elements: [{type: 'network', center: [-10, -28], names: ['Alpha', 'Bravo', 'Carla', 'Delta', 'Elena', 'Fargo', 'Gamma'], link: 'connect'}]},
+    {say: 'Back in 1815 the picture runs through old film.', hero: 'film', elements: [{type: 'film', text: '1815', at: '1815'}, {type: 'footage', src: 'demo.jpg', shape: 'pin', center: [-5.7, -15.95], at: 'runs'}]},
+    {say: 'Two people meet on the shore. One asks, the other one answers quickly.', hero: 'scene',
+      elements: [{type: 'scene', slide: 'right', actors: [{x: 330, name: 'Anna', from: 'left'}, {x: 690, from: 'right', at: 'meet'}],
+        lines: [{actor: 0, text: 'Is this a demo?', at: 'One'}, {actor: 1, text: 'Yes, only\na **demo**.', at: 'other'}], views: [{at: 'other', x: 0.5, y: 0.54, zoom: 1.35}]}]},
+    {say: 'Why is there no bridge across this strait? The ground shakes, and it would fall.', hero: 'bridge and quake', camera: [{center: [-5.55, 35.95], zoom: 9.2, pitch: 5, duration: 2, ease: 'dive'}],
+      elements: [{type: 'bridge', from: [-5.61, 36.01], to: [-5.49, 35.83], question: true, collapse: 'fall'}, {type: 'quake', points: [[-5.2, 36.05], [-5.95, 35.7]], km: 32, at: 'ground'}]},
+    {say: 'The strait glows, and a thin line carries its numbers.', hero: 'neon label and spec', camera: [{center: [-5.68, 35.92], zoom: 8.6, bearing: -14, duration: 1.2}],
+      elements: [{type: 'groundLabel', text: 'Strait of Gibraltar', center: [-5.98, 35.86], widthKm: 74, rotate: -16, curve: 14, kind: 'water', glow: '#00c9b1'}, {type: 'route', points: [[-5.61, 36.01], [-5.48, 35.84]], glow: true, color: '#FFD60A', at: 'thin'}, {type: 'spec', center: [-5.48, 35.84], text: 'Narrowest part', value: '14 km', sub: '(8.7 mi)', at: 'thin'}]},
+    {say: 'Deep water, with strong currents inside. Below it a drill meets hard rock. Compare that to a shallow sea with a tunnel.', hero: 'depth',
+      elements: [{type: 'depth', slide: 'right', metres: 900, text: '900 m', sub: '(2,953 ft)', shores: ['Europe', 'Africa'], bridge: true, currents: 'currents', drill: 'drill', compare: {metres: 75, text: '75 m', sub: '(246 ft)', at: 'Compare', tunnel: true}}]},
+    {say: 'Many streams run through one narrow place.', hero: 'flows', grade: 'data', camera: [{center: [2, 34], zoom: 3, bearing: 0, duration: 1.4}],
+      elements: [{type: 'flows', via: [-5.6, 35.95], points: [[-9, 53], [2, 49], [13, 52], [12, 42], [18, 59], [-8, 12], [3, 6], [20, 10], [31, 30], [18, -4]]}]},
+    {say: 'Depth, wind and quakes add up to one big price.', hero: 'sum', elements: [{type: 'sum', icons: ['depth', 'wind', 'quake'], result: '$', y: 720}]},
+  ],
+};

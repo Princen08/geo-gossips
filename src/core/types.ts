@@ -38,7 +38,7 @@ export type AreaRef =
   | {disputed: string} // Natural Earth disputed area by name, e.g. "Bir Tawil", "Halayib Triangle"
   | {file: string}; // GeoJSON polygon feature inside /public
 
-export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person' | 'question' | 'stop' | 'cross';
+export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person' | 'question' | 'stop' | 'cross' | 'depth' | 'wind' | 'quake' | 'money' | 'swords' | 'house';
 
 type Base = {
   at?: Cue;
@@ -62,7 +62,8 @@ export type MapElement =
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
   | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})
   | (Base & {type: 'spotlight'; area: string; strength?: number})
-  | (Base & {type: 'route'; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
+  /** glow: a road, tunnel or cable that shines like neon. */
+  | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
   | (Base & {type: 'circle'; center: LngLat; km: number; color?: string; draw?: number})
   /** Glowing density of real points: [lng, lat, weight 0-1]. Best with grade 'data'. */
   | (Base & {type: 'heatmap'; points: [number, number, number][]; radius?: number})
@@ -75,7 +76,7 @@ export type MapElement =
    * Written as typed, in white bold. water: paler. italic: only for names of the past (ancient seas, empires). mountain: meant to follow a range with rotate and curve.
    * curve: degrees the baseline bends (positive arches upwards). quiet: context label, dimmer and silent.
    */
-  | (Base & {type: 'groundLabel'; text: string; center: LngLat; widthKm: number; rotate?: number; color?: string; kind?: 'land' | 'water' | 'mountain'; curve?: number; quiet?: boolean; italic?: boolean});
+  | (Base & {type: 'groundLabel'; text: string; center: LngLat; widthKm: number; rotate?: number; color?: string; kind?: 'land' | 'water' | 'mountain'; curve?: number; /** Neon halo in this colour, for a strait, river or sea the story is about. */ glow?: string; quiet?: boolean; italic?: boolean});
 
 export type ScreenElement =
   /**
@@ -121,7 +122,7 @@ export type ScreenElement =
   | (Base & {type: 'icons'; icon: IconName; points: LngLat[]; size?: number})
   | (Base & {type: 'laser'; from: LngLat; to: LngLat; color?: string})
   /** Photo or video from public/footage: hexagon, card, or full screen with a flash cut. */
-  | (Base & {type: 'footage'; src: string; shape?: 'hex' | 'card' | 'full'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
+  | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
   | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
@@ -129,9 +130,47 @@ export type ScreenElement =
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
   | (Base & {type: 'shake'; strength?: number})
+  /**
+   * How far away or alone a place is: a hatched disc sweeps round `center`. Give `to` (the nearest neighbour, the real distance is drawn and written first) or `km`.
+   */
+  | (Base & {type: 'reach'; center: LngLat; to?: LngLat; km?: number; text?: string; color?: string})
+  /** Red shock rings that keep spreading from real epicentres. km: how far they spread. */
+  | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
+  /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */
+  | (Base & {type: 'flows'; via: LngLat; points: LngLat[]; color?: string})
+  /** Darkens everything except a soft circle around a place. radius in pixels where the camera rests. */
+  | (Base & {type: 'light'; center: LngLat; radius?: number; strength?: number})
+  /** A cut-out (or built-in icon) travels along a great circle and leaves a dashed trail. duration in seconds. flip: mirror a cut-out that faces the wrong way. */
+  | (Base & {type: 'travel'; points: LngLat[]; src?: string; icon?: IconName; width?: number; flip?: boolean; duration?: number; color?: string})
+  /** Names fly out of a place and stand around it; on `link` glowing lines join them. 3 to 8 short names. radius in pixels. */
+  | (Base & {type: 'network'; center: LngLat; names: string[]; radius?: number; link?: Cue; color?: string})
+  /** Things fall onto a place one by one and pile up. count: how many are drawn (up to 12). total: the real number, counted up below them. */
+  | (Base & {type: 'gather'; center: LngLat; count: number; src?: string; icon?: IconName; total?: number; sub?: string; size?: number})
+  /** The reasons in a row, then what they add up to: icon + icon + icon = result. */
+  | (Base & {type: 'sum'; icons: IconName[]; result: string; color?: string; center?: LngLat; y?: number})
+  /** Technical label: thin bent line, name on the line, value in yellow below. For tunnels, roads, dams, buildings. */
+  | (Base & {type: 'spec'; center: LngLat; text: string; value: string; sub?: string; side?: 'left' | 'right'; color?: string})
+  /** An imagined bridge between two places. question: "why not?" above it. On `collapse` it breaks and falls into the sea. */
+  | (Base & {type: 'bridge'; from: LngLat; to: LngLat; question?: boolean; collapse?: Cue})
+  /**
+   * People act on a stage. src: a photo of the place (public/footage), without it a drawn shore. actors: cut-outs, or drawn dolls without `src`.
+   * x: 0-1080 across the picture, y: feet (default 1180), height in pixels. lines: short spoken text over a head; each stays until the next one.
+   * views: the camera on this stage, x and y 0-1 of the picture. Never put real quotes in a mouth that did not say them: mark jokes as jokes.
+   */
+  | (Base & {type: 'scene'; src?: string; actors: SceneActor[]; lines?: SceneLine[]; views?: PageView[]; slide?: Slide})
+  /**
+   * Cut through water: two shores, the real depth to scale. bridge: piers grow from the bottom. currents, drill, compare.at: words on which currents run,
+   * the camera sinks into the rock to a drill, and a second water of `metres` slides in at the same scale (tunnel: a tube at that depth).
+   */
+  | (Base & {type: 'depth'; metres: number; text: string; sub?: string; shores?: [string, string]; bridge?: boolean; currents?: Cue; drill?: Cue;
+      compare?: {metres: number; text: string; sub?: string; at: Cue; tunnel?: boolean}; slide?: Slide})
+  /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
+  | (Base & {type: 'film'; text?: string; color?: string})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number});
 
+export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
+export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};
 /** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */
 export type Slide = 'left' | 'right';
 /** x and y: the point of the page to centre, 0-1 of its width and height. Zoom 1 = page as wide as the picture. */

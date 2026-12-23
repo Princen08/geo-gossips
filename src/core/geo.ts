@@ -8,7 +8,7 @@ export const distanceKm = (a: Position, b: Position) => {
   const h = Math.sin(((b[1] - a[1]) * rad) / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(((b[0] - a[0]) * rad) / 2) ** 2;
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 };
-const bearing = (a: Position, b: Position) => {
+export const bearing = (a: Position, b: Position) => {
   const dl = (b[0] - a[0]) * rad;
   return Math.atan2(Math.sin(dl) * Math.cos(b[1] * rad), Math.cos(a[1] * rad) * Math.sin(b[1] * rad) - Math.sin(a[1] * rad) * Math.cos(b[1] * rad) * Math.cos(dl));
 };

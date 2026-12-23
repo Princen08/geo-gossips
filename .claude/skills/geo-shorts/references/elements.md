@@ -1,6 +1,6 @@
 # From sentence to picture
 
-`src/core/types.ts` lists every option. `src/videos/style-demo.ts` shows the reference look in 12 seconds, `gallery.ts` every technique, `lonar.ts` a full story.
+`src/core/types.ts` lists every option. `src/videos/style-demo.ts` shows the reference look in 12 seconds, `gallery.ts` and `techniques.ts` every technique, `lonar.ts` a full story.
 
 | The sentence says | Show |
 |---|---|
@@ -26,6 +26,21 @@
 | "so high above", a valley, canyon, dam, bridge | `profile`: real `heights` in metres, `deck` for a bridge. `check` prints the drawn height, compare it with the text. Never invent the heights; say in `facts` where they come from |
 | "but first", "now look at this", a change of stage | `slide: 'right'` on `board`, `page`, `profile` or full `footage`: it pushes in while the map keeps moving. Two in a row push each other |
 | the hook | `label` in three short lines: `'World\'s\n**Highest**\nBridge'` with `glow: '#ff1030'`: lines step to the right, only the key word glows. On the dark map (`grade: 'data'`) for a threat |
+| "in the middle of nowhere", one place in the dark | `light` on the place, with a `callout` |
+| "the nearest neighbour is N km away", "alone in an area of" | `reach` with `to`: writes the real distance, then the empty disc sweeps round. Then `lift` a known country into it |
+| "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
+| "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |
+| "seven families", "all connected" | `network`, lines on the word in `link` |
+| "in 1815", a jump into the past or back | `film` with the year, at the start of the new time. The map stays satellite |
+| a portrait or old painting of a place | `footage`, `shape: 'pin'`, `center` |
+| people decide, argue, meet | `scene`: photo of the place, cut-outs or drawn dolls, `lines` over the heads, `views` for close-ups. 10-20 s, once |
+| "why is there no bridge" | `bridge` with `question`, later the same with `collapse` |
+| "N m deep", "currents", "hard rock", "compared with" | `depth`: depth to scale, `currents`, `drill`, `compare` on their words |
+| "earthquakes" | `quake` on real epicentres |
+| a tunnel, road, pipeline with a length | `route` with `glow`, `spec` beside it |
+| a strait, sea or river is the hero | `groundLabel` with `curve` and `glow` |
+| "everything passes through here" | `flows`, `grade: 'data'` |
+| "all this makes it too expensive" | `sum` |
 | a face, an animal, "have you heard of" | `sticker` with `enter: 'rise'`, or `'past'` for something thrown at the viewer |
 | "according to a study", an official number | `page`: the real report, `views` to travel over it, `marks` swiped on the spoken word. Real pages only, never a made-up report |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
@@ -72,6 +87,17 @@ Two far places without a cut: pull out, then dive.
 ```ts
 camera: [{at: 0, center: [20, 30], zoom: 2.2, duration: 1.1}, {at: 'Island', center: [-63.05, 18.07], zoom: 10.5, duration: 2.5, ease: 'dive'}]
 ```
+
+Reasons one by one, then the bill:
+
+```ts
+{type: 'depth', slide: 'right', metres: 900, text: '900 m', sub: '(2,953 ft)', shores: ['Europe', 'Africa'], bridge: true,
+ currents: 'currents', drill: 'rock', compare: {metres: 75, text: '75 m', sub: '(246 ft)', at: 'Compare', tunnel: true}}
+```
+
+Leave 1.5 s or more between its cues. `metres` and `text` must say the same; `check` compares them.
+In a `scene` the dialogue is a joke unless a source has it: no invented quotes for real people, and say so in `facts`. A spoken line shown as text stays silent, or the user records it; never generate a voice.
+`network` needs about 330 px on each side, so rest the camera with its place near the middle of the picture.
 
 ## Things that go wrong
 

@@ -51,8 +51,8 @@ Stop for the user's approval at each gate. A wrong fact or a dull hook costs a m
 
 ## More than the map
 
-The two videos in "Blueprint of two full videos" (`references/style.md`) leave the map three to five times. Plan at least one other kind of scene per video
-(`footage`, `page`, `profile`, `board`, or `blur` with a `sticker`), each for a reason, then come back to the map: it is home.
+The two videos in "Blueprint of two full videos" (`references/style.md`) leave the map three to five times; C and D there spend a third of their time on one strong stage. Plan at least one other kind of scene per video
+(`footage`, `page`, `profile`, `depth`, `scene`, `board`, or `blur` with a `sticker`), each for a reason, then come back to the map: it is home.
 `check` warns when there is none, and when no lettering is complete by about 1 s. Do not add a scene only to silence the warning.
 
 ## Pictures from the user

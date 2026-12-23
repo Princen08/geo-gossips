@@ -120,3 +120,16 @@ test('smoke covers exactly at the scene change, a crowd turns on its words', () 
   assert.equal(smoke.full, two.from);
   assert.ok(smoke.from < two.from && smoke.to > two.from);
 });
+
+test('new stages: cues turn into frames, film hides the cut on its word, every picture is asked for', () => {
+  const v = videos.find((x) => x.id === 'techniques')!, t = buildTimeline(v, null);
+  const get = (type: string) => t.elements.find((e) => e.el.type === type)!;
+  const depth = get('depth').cues!, film = get('film'), scene = get('scene').cues!;
+  assert.ok(depth.currents < depth.drill && depth.drill < depth.compare && depth.compare < get('depth').to);
+  assert.ok(film.from < film.full! && film.full! < film.to);
+  assert.ok(scene.line0 < scene.line1 && scene.actor1 > scene.actor0);
+  assert.ok(get('network').cues!.link < t.frames && get('bridge').cues!.collapse < t.frames);
+  const asked = imagesOf({...v, beats: [{say: 'x', hero: 'x', elements: [
+    {type: 'scene', src: 'shore.jpg', actors: [{src: 'anna.png', x: 1}, {x: 2}]}, {type: 'travel', points: [[0, 0], [1, 1]], src: 'boat.png'}, {type: 'gather', center: [0, 0], count: 2, src: 'sack.png'}]}]}).map((x) => `${x.name}:${x.cutout}`);
+  assert.deepEqual(asked, ['shore.jpg:false', 'anna.png:true', 'boat.png:true', 'sack.png:true']);
+});

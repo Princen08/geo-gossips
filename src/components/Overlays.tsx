@@ -9,33 +9,12 @@ import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Profile} from './Profile.tsx';
+import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
+import {Letters, halo, mapText} from './Lettering.tsx';
+import {Depth, Film, Scene} from './Stages.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
-/** Map lettering: white and heavy. A tight shadow keeps the edge crisp; a wide one alone makes letters look blurred. No outline. */
-const mapText = (size: number): React.CSSProperties => ({
-  font: `800 ${size}px/1.08 ${MAP_FONT}`, letterSpacing: '-0.025em', wordSpacing: '0.09em', color: '#fff', whiteSpace: 'nowrap',
-  textShadow: '0.02em 0.035em 0.03em rgba(0,0,0,.75), 0 0 0.3em rgba(0,0,0,.3)',
-});
-/**
- * Letters pop up one after the other from the left; **word** is yellow and a little bigger, or white with a halo if `glow` is set.
- * Before `to` they shrink away in the same order. Each new line steps to the right.
- */
-const Letters: React.FC<{text: string; frame: number; from: number; s: number; to?: number; glow?: string}> = ({text, frame, from, s, to, glow}) => {
-  let n = 0;
-  const total = text.replace(/\*\*|\n/g, '').length, lines = text.split('\n');
-  const body = lines.map((line, row) => {
-    const letters = line.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: glow ? '#fff' : C.yellowHot, fontSize: '1.16em', ...(glow ? {textShadow: halo(glow)} : {})} : undefined}>
-      {[...part].map((l, k) => {
-        const at = n++, p = ramp(frame - from - at * 2.1 * s, 0, 13 * s), gone = to === undefined ? 0 : ramp(frame, to - (18 - (at / total) * 8) * s, 9 * s, 'linear');
-        return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: p < 1 || gone ? `translateY(${(1 - p) * 0.28}em) scale(${p * (1 - gone)})` : undefined, transformOrigin: '50% 90%'}}>{l}</span>;
-      })}
-    </span>);
-    return lines.length > 1 ? <div key={row} style={{textAlign: 'left', marginLeft: `${row * 0.75}em`}}>{letters}</div> : <React.Fragment key={row}>{letters}</React.Fragment>;
-  });
-  return <>{body}</>;
-};
-const halo = (color: string) => `0.02em 0.035em 0.03em rgba(0,0,0,.6), 0 0 0.3em ${color}, 0 0 0.7em ${color}, 0 0 1.1em ${color}`;
 /** Keeps anything readable out of the Shorts interface. */
 const clampX = (x: number, half = 0) => Math.min(SAFE.right - half, Math.max(SAFE.left + half, x));
 const clampY = (y: number) => Math.min(SAFE.bottom, Math.max(SAFE.top, y));
@@ -67,12 +46,25 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'swarm': return <Swarm el={el} c={c} />;
     case 'icons': return <Icons el={el} c={c} />;
     case 'laser': return <Laser el={el} c={c} />;
-    case 'footage': return <Footage el={el} c={c} />;
+    case 'footage': return el.shape === 'pin' ? <PhotoPin el={el} c={c} /> : <Footage el={el} c={c} />;
+    case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
+    case 'quake': return <Quake el={el} c={c} />;
+    case 'flows': return <Flows el={el} c={c} />;
+    case 'light': return <Light el={el} c={c} {...onMap()} />;
+    case 'travel': return <Travel el={el} c={c} {...onMap()} />;
+    case 'network': return <Network el={el} c={c} {...onMap()} link={cues!.link} />;
+    case 'gather': return <Gather el={el} c={c} {...onMap()} end={end} />;
+    case 'sum': return <Sum el={el} c={c} {...onMap()} />;
+    case 'spec': return <Spec el={el} c={c} end={end} />;
+    case 'bridge': return <Bridge el={el} c={c} fall={cues!.collapse} />;
+    case 'scene': return <Scene el={el} c={c} cues={cues!} />;
+    case 'depth': return <Depth el={el} c={c} cues={cues!} />;
+    case 'film': return <Film el={el} c={c} full={full!} />;
     case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>
-      <Crowd el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} cues={cues!} />
+      <Crowd el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} cues={{mark: cues!.mark, fly: cues!.fly}} />
       {el.text ? <div style={abs(SAFE.cx, (el.y ?? 480) - 110, {...mapText(76), transform: 'translate(-50%,-50%) rotate(-3deg)'})}><Letters text={el.text} frame={frame} from={from + 10 * s} s={s} to={cues!.fly < to ? cues!.fly + 18 * s : end} /></div> : null}
     </>;
     case 'stack': return <Stack el={el} c={c} label={<>
@@ -260,8 +252,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
 };
 
 /** Full-screen stages can slide. Whatever stands on one moves with it. */
-export const STAGES = ['board', 'page', 'profile', 'footage'];
+export const STAGES = ['board', 'page', 'profile', 'depth', 'scene', 'footage'];
 const isStage = ({el}: TElement) => STAGES.includes(el.type) && (el.type !== 'footage' || el.shape === 'full');
+/** Scene changes lie above everything. */
+const covers = ({el}: TElement) => el.type === 'smoke' || el.type === 'film';
 const slideOf = (t: TElement) => ('slide' in t.el ? t.el.slide : undefined);
 const SLIDE = 28; // frames at 60 fps
 /** Sideways offset of a sliding stage and the last frame it is needed. */
@@ -278,9 +272,9 @@ export const blurAt = (frame: number, elements: TElement[], fps: number) => Math
 export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), s = fps / 60, frames = rest.timeline.frames;
   const stages = elements.filter((t) => isStage(t) && slideOf(t)), soft = blurAt(frame, elements, fps), sharpFrom = Math.max(-1, ...elements.filter((t) => t.el.type === 'blur' && t.from <= frame && frame < t.to).map((t) => t.from));
-  const order = [...elements].sort((a, b) => Number(a.el.type === 'smoke') - Number(b.el.type === 'smoke'));
+  const order = [...elements].sort((a, b) => Number(covers(a)) - Number(covers(b)));
   return <>{order.map((t) => {
-    const stage = stages.find((x) => x === t) ?? stages.find((x) => t.from >= x.from && t.to <= x.to && elements.indexOf(t) > elements.indexOf(x) && !isStage(t) && t.el.type !== 'smoke');
+    const stage = stages.find((x) => x === t) ?? stages.find((x) => t.from >= x.from && t.to <= x.to && elements.indexOf(t) > elements.indexOf(x) && !isStage(t) && !covers(t));
     let el = <One key={t.id} t={t} {...rest} />;
     if (stage) {
       const {x, until} = slideAt(stage, elements, frame, s, frames);
@@ -289,7 +283,7 @@ export const Overlays: React.FC<{elements: TElement[]; accent: string; video: Vi
       const shown: TElement = {...t, from: t === stage ? t.from - fps : t.from, to: t.to === stage.to ? t.to + 2 * fps : t.to};
       el = <div key={t.id} style={{position: 'absolute', inset: 0, transform: x ? `translateX(${x}px)` : undefined, boxShadow: t === stage && x ? '0 0 0 8px #fff, 0 0 60px rgba(0,0,0,.6)' : undefined}}><One t={shown} {...rest} /></div>;
     }
-    return soft > 0.3 && t.from < sharpFrom && t.el.type !== 'smoke' ? <div key={t.id} style={{position: 'absolute', inset: 0, filter: `blur(${soft}px)`}}>{el}</div> : el;
+    return soft > 0.3 && t.from < sharpFrom && !covers(t) ? <div key={t.id} style={{position: 'absolute', inset: 0, filter: `blur(${soft}px)`}}>{el}</div> : el;
   })}</>;
 };
 

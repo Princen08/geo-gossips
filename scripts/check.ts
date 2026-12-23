@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {PUBLIC, ROOT, getVideo} from './lib/util.ts';
-import {boxOf, groupParts} from '../src/core/geo.ts';
+import {boxOf, groupParts, distanceKm} from '../src/core/geo.ts';
 import {loadTimeline} from './lib/load.ts';
 import {appearTime} from '../src/core/timeline.ts';
 import {blueprint} from './lib/blueprint.ts';
@@ -51,10 +51,12 @@ v.beats.forEach((b, i) => {
 });
 
 // Something has to change on screen at least every 2.5 s.
-const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
+/** Seconds for which an element keeps changing by itself. */
+const busy = ({el}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
+const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, Math.min(t.frames, e.from + Math.round(busy(e) * t.fps)), ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > 2.5) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
-  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'blur', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'blur', 'light', 'film', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
   if (active.length > 4) { warnings.push(`${active.length} overlays at ${sec(f).toFixed(1)}s, keep to 2-3 focal elements`); break; }
 }
 t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${m.pitch} is above 45 degrees`); });
@@ -62,12 +64,23 @@ t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${
 const texts = t.elements.filter((e) => ['label', 'hook', 'callout', 'pin', 'counter', 'crowd', 'measure', 'groundLabel'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
 const ready = Math.min(...texts.map((e) => sec(e.from) + appearTime(e.el)));
 if (ready > 1.2) warnings.push(`the first lettering is complete at ${Number.isFinite(ready) ? `${ready.toFixed(1)}s` : 'no time'}, a hook should be readable by about 1 s`);
-const stage = t.elements.some(({el}) => ['board', 'page', 'profile', 'card', 'blur'].includes(el.type) || (el.type === 'footage' && el.shape === 'full'));
+const stage = t.elements.some(({el}) => ['board', 'page', 'profile', 'depth', 'scene', 'card', 'blur'].includes(el.type) || (el.type === 'footage' && el.shape === 'full'));
 if (length > 30 && !stage) warnings.push('the whole video stays on the map: change the kind of scene at least once (footage, page, profile, board, blur with a sticker)');
 for (const {el} of t.elements) if (el.type === 'profile') {
   if (el.heights.length < 3) errors.push('profile: give at least 3 heights');
   const drawn = (el.deck ?? Math.max(...el.heights)) - (el.measureAt === undefined ? Math.min(...el.heights) : el.heights[el.measureAt]);
   console.log(`profile "${el.text}": the yellow line spans ${drawn} m. Compare with the text and its source.`);
+}
+for (const {el} of t.elements) {
+  if (el.type === 'reach' && el.to && el.text) console.log(`reach "${el.text}": the real distance is ${Math.round(distanceKm(el.center, el.to)).toLocaleString('en-US')} km.`);
+  if (el.type === 'depth') for (const d of [el, ...(el.compare ? [el.compare] : [])]) if (parseFloat(d.text.replace(/,/g, '')) !== d.metres) warnings.push(`depth: "${d.text}" is drawn as ${d.metres} m, make both the same`);
+  if (el.type === 'network' && (el.names.length < 3 || el.names.length > 8)) errors.push('network: 3 to 8 names');
+  if (el.type === 'gather' && (el.count > 12 || el.count < 1)) errors.push('gather: draw 1 to 12 things and put the real number in total');
+  if (el.type === 'reach' && !el.to && !el.km) errors.push('reach: give to or km');
+  if (el.type === 'scene') {
+    for (const l of el.lines ?? []) if (!el.actors[l.actor]) errors.push(`scene: line "${l.text}" has no actor ${l.actor}`);
+    if (el.lines?.length) warnings.push('scene: spoken lines are invented unless a source has them. Say so in `facts`, and keep real people out of made-up quotes');
+  }
 }
 // Neighbours need clearly different hues: warm against cool.
 const hue = (hex: string) => {

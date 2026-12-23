@@ -3,7 +3,7 @@
 Four GeoGlobeTales Shorts were analysed frame by frame (camera tracking, colour sampling, voice/music separation, word timing).
 Numbers are medians or ranges over all four. The analysis measured the sound; nobody listened to it, so words like "calm" are inferred from pitch and level.
 
-Contents: Camera, Colour, Territories, Lettering, Captions, Sound, Ten more videos, Blueprint of two full videos, What was not copied
+Contents: Camera, Colour, Territories, Lettering, Captions, Sound, Ten more videos, Blueprint of two full videos, Blueprint of two more (C, D), What was not copied
 
 ## Camera
 
@@ -153,6 +153,60 @@ So average shot length says little: B is almost one shot. What counts is a new t
 No long riser was found.
 
 **Not for this user:** the plain white street map (A 9-15 s), yellow boxes behind words (A 29 s), lengths over 60 s, facts taken from these videos without checking.
+
+## Blueprint of two more (C, D)
+
+C: the most remote island (85 s). D: no bridge between Europe and Africa (60 s). Both 30 fps with sound. Cuts, camera, brightness and sound measured; the rest read from frames. The user's rules win where they differ.
+
+**Look.** Same dark satellite and white lettering as A and B. Mean brightness 81 (C), 86 (D). C goes very dark (25-47) around the island, so the green island is the only bright thing. D changes light on purpose: night-dark map, then a pale diagram, then satellite again. Mood: C curious, warm, funny; D engineer's puzzle.
+Country fills are strong and light (orange beside sky blue), with the name in a darker tone of the same colour. Halo colours carry the topic: teal for the strait, red for the verdict.
+
+**Stages.**
+| Stage | Where | Engine |
+|---|---|---|
+| World, dark except one circle | C 1-2.5 s | `light` |
+| Distance to the neighbour, then the empty disc sweeps round | C 8-13 s | `reach` |
+| Real outline laid into the disc for scale | C 13-15 s | `lift` |
+| Film strip with the year | C 19.7-21 s | `film` |
+| Photo in a map pin, dashed course, ship | C 24-34 s, 61-67 s | `footage` `shape: 'pin'`, `travel` |
+| Characters on a photo of the place, close-ups of single faces, short dialogue | C 35-60 s, 30% of the video | `scene` |
+| Things and people falling onto the island, number counting up | C 5.5-7 s, 68-75 s | `gather` |
+| Names around the island, joined by glowing lines | C 77-83 s | `network` |
+| Imagined bridge with "?", later it crumbles | D 2-5 s, 50-53 s | `bridge` |
+| Name in the water along its shape, neon halo | D 8-10 s | `groundLabel` with `curve`, `glow` |
+| Tunnel or road as a neon line, thin bent line with name and length | D 14-22 s | `route` with `glow`, `spec` |
+| Streams through one point on a black map | D 24-27 s | `flows`, `grade: 'data'` |
+| Cut through the strait: depth, piers, currents, drill, then split screen with the other tunnel at the same scale | D 27-46 s, 32% of the video | `depth` |
+| Shock rings | D 47-50 s | `quake` |
+| Reasons in discs = $ | D 55-58 s | `sum` |
+| Verdict in huge lettering shrinking into place, camera pulls out to the opening view | D 58-60 s | `label` with `glow` |
+
+**Frame.** Subject at 40-55% of the height, lettering above it, caption at 71%. In the acted scene heads stand at 45-50%, speech right above the head with a short stem, no bubble. Split screen: vertical yellow line in the middle, both halves at one scale.
+
+**Type.** Names bold white; C uses a brush script for names of the past and places: this user keeps the Franklin. Captions: C 1-5 words, D up to 6; white, one line, whole phrase, fade of 3-5 frames, no highlight.
+
+**Pace.**
+| | C | D |
+|---|---|---|
+| Hard cuts | 2, plus the film strip | 3 |
+| Average shot | about 21-28 s | 15 s |
+| Camera travels per 10 s | 3.6 | 2.5 |
+| Typical travel, fastest point | 0.6 s, 43% | 1.8 s, 44% |
+| Time travelling | 31% | 43% |
+D shows that long, slow travels work too, which suits this user. Something new still comes every 1.5-3 s. Pattern interrupts: hand reaching in (C 2.4 s), cartoon punch (C 23.5 s), animal flying past the lens (C 83.7 s), whole look changing (D 24, 27, 46 s).
+
+**Sound (voice removed by software, nobody listened).** Music: low drone, 79% (C) and 90% (D) of the energy under 120 Hz, no clear beat, 13-14 dB under the voice including effects.
+| | C | D |
+|---|---|---|
+| Effects per 10 s | 10.5 | 11.3 |
+| Median level under the voice | 17 dB | 19 dB |
+| Typical effect | 25 ms rise, 80 ms fall | 15 ms rise, 55 ms fall |
+| Runs of clicks | names flying out (77.8-78.6 s), figures (70.5-71.3 s) | piers rising (28.3-30.3 s, low knocks) |
+| Loud moments | film strip (bright rattle, 7-10 dB under the voice), punch (23.5 s), sacks landing (68.4 s, four low thuds, the loudest) | bridge deck in the current (33.9 s), quake and collapse (50.3, 51.3 s) |
+| Quiet | acted scene: soft pops and air only | comparison (41-46 s) |
+No long riser was found in either.
+
+**Not for this user:** the flat vintage map of C (21-34 s; tell the past on satellite after a `film` jump), yellow box behind the number, brush script, 85 s.
 
 ## What was not copied
 

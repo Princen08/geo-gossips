@@ -23,6 +23,12 @@ export const ICONS: Record<string, React.ReactNode> = {
   stop: <><path d="M-18-44H18L44-18V18L18 44H-18L-44 18V-18Z" fill={C.danger} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
     <path d="M-15-12V8M-5-22V4M5-22V4M15-14V8" stroke="#fff" strokeWidth={8} strokeLinecap="round" /><path d="M-19 4H19V10Q17 28 0 28Q-12 28-24 10Z" fill="#fff" /></>,
   cross: <><circle r={42} fill={C.danger} stroke="#fff" strokeWidth={5} /><path d="M-16-16L16 16M16-16L-16 16" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></>,
+  depth: <><path d="M-44-22Q-33-32-22-22T0-22T22-22T44-22" fill="none" stroke="#7fd4ff" strokeWidth={8} strokeLinecap="round" /><path d="M0-6V34M-15 20L0 37L15 20" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /></>,
+  wind: <path d="M-42-14H14A13 13 0 1 0 2-28M-42 4H30A14 14 0 1 1 17 20M-42 22H-4A11 11 0 1 1-14 34" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" />,
+  quake: <path d="M-46 0H-28L-18-20L-6 34L6-38L16 18L24 0H46" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />,
+  money: <text y={36} textAnchor="middle" style={{font: `900 104px ${MAP_FONT}`}} fill="#fff">$</text>,
+  swords: <>{[1, -1].map((d) => <g key={d} transform={`scale(${d} 1) rotate(45)`}><path d="M-6 18V-40L0-50L6-40V18Z" fill="#fff" stroke="#0A0E14" strokeWidth={3} /><path d="M-18 18H18" stroke="#d9dee3" strokeWidth={8} strokeLinecap="round" /><path d="M0 22V40" stroke="#8a6a48" strokeWidth={9} strokeLinecap="round" /></g>)}</>,
+  house: <path d="M0-42L44-4H32V38H9V12H-9V38H-32V-4H-44Z" fill="#fff" stroke="#0A0E14" strokeWidth={3} strokeLinejoin="round" />,
   person: <><circle cy={-26} r={15} fill="#fff" /><path d="M-24 40V10A24 20 0 0 1 24 10V40Z" fill="#fff" /></>,
 };
 

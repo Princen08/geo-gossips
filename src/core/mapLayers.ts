@@ -17,18 +17,18 @@ const rings = (g: MultiPolygon) => g.coordinates.flat();
 const RANK: Record<string, number> = {spotlight: 0, fill: 1, split: 1, heatmap: 2, flag: 2, lift: 3, border: 4, circle: 5, route: 6, groundLabel: 7};
 export const isMapElement = (t: TElement) => t.el.type in RANK;
 
-const addLine = (map: GLMap, id: string, color: string, o: {dashed?: boolean; width?: number} = {}) => {
+const addLine = (map: GLMap, id: string, color: string, o: {dashed?: boolean; width?: number; /** White-hot core with a coloured halo. */ neon?: boolean} = {}) => {
   const width = o.width ?? 3.5;
   map.addSource(id, {type: 'geojson', data: EMPTY, tolerance: 0.2});
   // A 30 px blur cannot show coastline detail, but would be redrawn over itself at every wiggle.
   map.addSource(`${id}-soft`, {type: 'geojson', data: EMPTY, tolerance: 4});
-  const layers: [string, number, number, number][] = [['glow2', width + 26, 22, 0.3], ['glow1', width + 10, 8, 0.65], ['core', width, 0.4, 0.95]];
+  const layers: [string, number, number, number][] = [['glow2', width + (o.neon ? 46 : 26), o.neon ? 38 : 22, o.neon ? 0.6 : 0.3], ['glow1', width + (o.neon ? 18 : 10), o.neon ? 14 : 8, o.neon ? 0.95 : 0.65], ['core', width, 0.4, 0.95]];
   for (const [n, w, blur] of layers)
     map.addLayer({
       id: `${id}-${n}`, type: 'line', source: n === 'core' ? id : `${id}-soft`,
       layout: {'line-cap': o.dashed ? 'butt' : 'round', 'line-join': 'round'},
       paint: {
-        'line-color': color, 'line-width': w, 'line-blur': blur, 'line-opacity': 0,
+        'line-color': o.neon && n === 'core' ? mix(color, 0.75) : color, 'line-width': w, 'line-blur': blur, 'line-opacity': 0,
         ...(o.dashed && n === 'core' ? {'line-dasharray': [16 / width, 12 / width]} : {}),
       },
     });
@@ -72,9 +72,9 @@ const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasE
   return [canvas, [[w, n], [e, n], [e, s], [w, s]]];
 };
 
-type LabelLook = {color: string; water: boolean; curve: number; italic?: boolean};
+type LabelLook = {glow?: string; color: string; water: boolean; curve: number; italic?: boolean};
 /** Bold, letter by letter so that the baseline can bend. */
-const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
+const textCanvas = (text: string, {color, water, curve, italic, glow}: LabelLook) => {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
   const px = 190, gap = px * (water ? 0.12 : -0.02);
@@ -86,7 +86,7 @@ const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
   const bend = (curve * Math.PI) / 180;
   const radius = bend ? length / Math.abs(bend) : 0;
   const rise = bend ? radius * (1 - Math.cos(bend / 2)) : 0;
-  const pad = 60;
+  const pad = glow ? 130 : 60;
   canvas.width = Math.ceil(length + pad * 2);
   canvas.height = Math.ceil(px * 1.3 + Math.abs(rise) + pad * 2);
   ctx.font = font;
@@ -105,6 +105,11 @@ const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
       at += widths[i];
     });
   };
+  if (glow) {
+    ctx.fillStyle = glow;
+    ctx.shadowColor = glow;
+    for (const blur of [110, 60, 30]) { ctx.shadowBlur = blur; each((l) => ctx.fillText(l, 0, 0)); }
+  }
   // Soft shadow only, no outline. Drawn for the whole word first, so no letter darkens its neighbour.
   ctx.fillStyle = color;
   ctx.shadowColor = `rgba(0,0,0,${water ? 0.45 : 0.7})`;
@@ -268,7 +273,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
 
     if (el.type === 'route' || el.type === 'circle') {
       const line = el.type === 'route' ? greatCircle(el.points) : circle(el.center, el.km);
-      const draw = addLine(map, id, el.color ?? (el.type === 'route' ? C.yellow : C.cyan), {dashed: el.type === 'route' && el.dashed, width: el.type === 'route' ? 6 : 4});
+      const draw = addLine(map, id, el.color ?? (el.type === 'route' ? C.yellow : C.cyan), {neon: el.type === 'route' && el.glow, dashed: el.type === 'route' && el.dashed, width: el.type === 'route' ? 6 : 4});
       updaters.push((f) => draw([line], 0, ramp(f, from, (el.draw ?? 0.6) * fps), fade(f, 3)));
     }
 
@@ -322,7 +327,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
 
     if (el.type === 'groundLabel') {
       const water = el.kind === 'water';
-      const canvas = textCanvas(el.text, {color: el.color ?? (water ? '#cfeaf5' : C.white), water, curve: el.curve ?? 0, italic: el.italic});
+      const canvas = textCanvas(el.text, {color: el.color ?? (water ? '#cfeaf5' : C.white), water, curve: el.curve ?? 0, italic: el.italic, glow: el.glow});
       const w = el.widthKm / 2, h = (w * canvas.height) / canvas.width, turn = ((el.rotate ?? 0) * Math.PI) / 180;
       const corner = (x: number, y: number) => offset(el.center, Math.hypot(x, y), Math.atan2(x, y) + turn);
       addImage(map, id, canvas, [corner(-w, h), corner(w, h), corner(w, -h), corner(-w, -h)]);
