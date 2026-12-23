@@ -74,3 +74,51 @@ export const split = async ({data, width, height}: Raw): Promise<Piece[]> => {
     return {png, width: info.width, height: info.height};
   }));
 };
+
+/**
+ * Takes a white sticker border off, up to the drawn outline. White areas shut in by the outline stay, because they may be a coat or a sail.
+ * Where they are gaps (between ropes, spokes, an arm and the body) pass `gaps`: areas at least that bright go too. The border is 253, painted white mostly 243-249.
+ */
+export const unborder = async (png: Buffer, gaps?: number): Promise<Piece & {bordered: boolean}> => {
+  const {data, info: {width: w, height: h}} = await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject: true}), n = w * h, RIM = 5;
+  const min = (p: number) => Math.min(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]), max = (p: number) => Math.max(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]);
+  const beside = (p: number) => { const x = p % w; return [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p >= w ? p - w : -1, p < n - w ? p + w : -1]; };
+  // Distance to the see-through outside, up to a few pixels.
+  const far = new Uint8Array(n).fill(255); let ring: number[] = [];
+  for (let p = 0; p < n; p++) { const x = p % w, y = Math.floor(p / w); if (data[p * 4 + 3] < 128) { far[p] = 0; ring.push(p); } else if (!x || !y || x === w - 1 || y === h - 1) { far[p] = 1; ring.push(p); } }
+  for (let d = 1; d <= RIM + 2; d++) { const next: number[] = []; for (const p of ring) for (const q of beside(p)) if (q >= 0 && far[q] === 255) { far[q] = d; next.push(q); } ring = next; }
+  let white = 0, all = 0;
+  for (let p = 0; p < n; p++) if (far[p] === RIM + 1) { all++; if (min(p) > 235) white++; }
+  if (!all || white / all < 0.9) return {png, width: w, height: h, bordered: false};
+  const pale = (p: number) => min(p) > 236 && max(p) - min(p) < 12, gone = new Uint8Array(n);
+  const flood = (from: number[]) => { const stack = from; while (stack.length) for (const q of beside(stack.pop()!)) if (q >= 0 && !gone[q] && pale(q)) { gone[q] = 1; stack.push(q); } };
+  const start: number[] = [];
+  for (let p = 0; p < n; p++) if (far[p] <= RIM) { gone[p] = 1; start.push(p); }
+  flood(start);
+  const areas = (inside: (p: number) => boolean) => {
+    const seen = new Uint8Array(n), found: number[][] = [];
+    for (let s = 0; s < n; s++) if (!seen[s] && inside(s)) {
+      const list = [s]; seen[s] = 1;
+      for (let i = 0; i < list.length; i++) for (const q of beside(list[i])) if (q >= 0 && !seen[q] && inside(q)) { seen[q] = 1; list.push(q); }
+      found.push(list);
+    }
+    return found;
+  };
+  if (gaps !== undefined) for (const list of areas((p) => !gone[p] && pale(p))) if (list.length >= 12 && list.reduce((a, p) => a + min(p), 0) / list.length >= gaps - 1) for (const p of list) gone[p] = 1;
+  // Crumbs left in the border.
+  for (const list of areas((p) => !gone[p])) if (list.length < 90) for (const p of list) gone[p] = 1;
+  // The outline's soft edge is ink mixed with white: take the white out and keep the ink, so no pale line is left.
+  const out = Buffer.from(data), reach = 3;
+  for (let p = 0; p < n; p++) {
+    if (gone[p]) { out[p * 4 + 3] = 0; continue; }
+    const x = p % w, y = Math.floor(p / w); let edge = false, ink = p;
+    for (let j = Math.max(0, y - reach); j <= Math.min(h - 1, y + reach); j++) for (let i = Math.max(0, x - reach); i <= Math.min(w - 1, x + reach); i++) {
+      const q = j * w + i; if (gone[q]) { if (Math.hypot(i - x, j - y) <= 2.3) edge = true; } else if (max(q) < max(ink)) ink = q;
+    }
+    if (!edge) continue;
+    const light = (q: number) => data[q * 4] * 0.3 + data[q * 4 + 1] * 0.59 + data[q * 4 + 2] * 0.11, k = Math.max(0, Math.min(1, (252 - light(p)) / Math.max(30, 252 - light(ink))));
+    if (k < 0.97) { for (let c = 0; c < 3; c++) out[p * 4 + c] = data[ink * 4 + c]; out[p * 4 + 3] = Math.round(255 * k); }
+  }
+  const {data: cut, info} = await sharp(out, {raw: {width: w, height: h, channels: 4}}).trim({threshold: 1}).png().toBuffer({resolveWithObject: true});
+  return {png: cut, width: info.width, height: info.height, bordered: true};
+};

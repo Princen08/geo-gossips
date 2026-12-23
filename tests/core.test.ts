@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import {GROUPS, allNames, single} from '../scripts/lib/libraryItems.ts';
-import {keyed, split} from '../scripts/lib/sheet.ts';
+import {keyed, split, unborder} from '../scripts/lib/sheet.ts';
 import {fingerprint, imagesOf, markerOf} from '../scripts/lib/images.ts';
 import {alignScript, key} from '../src/core/align.ts';
 import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
@@ -180,4 +180,14 @@ test('library list: unique names, six to a sheet, plants never on green', () => 
     assert.equal(Object.keys(g.items).length, 6, g.title);
     for (const [name, what] of Object.entries(g.items)) { assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/); assert.ok(g.pink || !/green|leaf|palm/.test(what), `${name} would lose its green`); assert.ok(single(g, name).includes(what)); }
   }
+});
+
+test('a white sticker border comes off, white inside the outline stays', async () => {
+  const svg = (border: boolean) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">${border ? '<circle cx="100" cy="100" r="80" fill="#fdfdfd"/>' : ''}<circle cx="100" cy="100" r="60" fill="#f6f6f6" stroke="#4a2c1a" stroke-width="8"/></svg>`);
+  const png = async (b: boolean) => sharp(svg(b)).png().toBuffer();
+  const done = await unborder(await png(true));
+  assert.ok(done.bordered && Math.abs(done.width - 128) <= 3, `cut to the outline, got ${done.width}`);
+  const {data, info} = await sharp(done.png).raw().toBuffer({resolveWithObject: true});
+  assert.equal(data[(Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)) * info.channels + 3], 255, 'the white body stays');
+  assert.equal((await unborder(await png(false))).bordered, false, 'a picture without a border is left alone');
 });

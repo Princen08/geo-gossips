@@ -12,5 +12,8 @@ In a video: `src: 'library/sailing-ship.png'` in `sticker`, `travel`, `gather`, 
 
 Something new: add it to a group in `libraryItems.ts` (green things in a `pink` group), then send its prompt. Real people, real products and famous landmarks are never drawn: use a photo.
 
-Look of the set: chibi, dark-brown outline, white sticker border. Figures from a sheet are about 550 px on their longer side, so show them at most that large in a 1080p video, half that in `--4k`. For a close-up ask for the single prompt of that figure and use `--replace`.
+Look of the set: chibi, dark-brown outline, **no white border** (user's rule). Figures from a sheet are about 550 px on their longer side, so show them at most that large in a 1080p video, half that in `--4k`. For a close-up ask for the single prompt of that figure and use `--replace`.
 The six `man-*` pictures are one person: change the picture on a word to show a feeling.
+
+If a new sheet still has a white border, `npm run library` takes it off by itself. White gaps shut in by ropes, spokes or an arm stay white until named: `--gaps=raft,warship:248` (the number is the brightness from which a white area counts as a gap; the default 250 spares white paint, 247-249 takes more). Look at every cut figure on a strong colour before committing: coats, sails and hulls must still be whole.
+The user attaches `out/library/style-reference.png` (made by `--prompts`) so new pictures match.

@@ -28,7 +28,7 @@ export const GROUPS: Group[] = [
   {title: 'Danger and science', kind: 'front', items: {bomb: 'round black cartoon bomb with fuse, not burning', skull: 'simple white skull', cage: 'empty iron cage', chain: 'heavy iron chain, a short piece', satellite: 'space satellite with blue solar panels', thermometer: 'large thermometer with red liquid, no numbers'}},
 ];
 
-const STYLE = 'cute chibi cartoon, soft hand-painted 2D illustration, clean dark-brown outline of even thickness, gentle cel shading with light from the top left, warm muted natural colours, simple readable shapes that work at small size, high detail, sharp edges, an even white sticker border of medium width around the whole figure';
+const STYLE = 'cute chibi cartoon, soft hand-painted 2D illustration, clean dark-brown outline of even thickness, gentle cel shading with light from the top left, warm muted natural colours, simple readable shapes that work at small size, high detail, sharp edges';
 const KIND: Record<Kind, string> = {
   people: 'big round head, small body (about 2.5 heads tall), small black oval eyes, tiny nose, simple mouth. Full body with feet visible, standing, turned slightly to the right.',
   side: 'exact side view, front pointing to the RIGHT, slightly rounded toy-like proportions. No water, waves, ground, smoke or people.',
@@ -36,20 +36,23 @@ const KIND: Record<Kind, string> = {
   front: 'seen from the front, slightly rounded toy-like proportions, whole object visible. No ground around it.',
 };
 const back = (g: Group) => (g.pink ? 'pure magenta background (#FF00FF)' : 'pure green background (#00FF00)');
-const no = (g: Group, many: boolean) => `DO NOT ADD: text, letters, numbers, logos, flags, frames, shadows or glow on the background, extra objects, a checkerboard, or any ${g.pink ? 'pink or magenta' : 'green'} in the ${many ? 'stickers' : 'picture'}.${g.kind === 'people' ? ' Invented people only, nobody real or famous.' : ''}`;
-export const single = (g: Group, name: string) => `Create one cartoon sticker: ${g.items[name]}.
+const edge = (g: Group) => `the dark-brown outline is the outermost line and touches the ${g.pink ? 'pink' : 'green'} background directly. NO white border, NO white outline, NO sticker or die-cut edge, no glow. Gaps inside a figure (between legs, under arms, between ropes or wheel spokes) also show the plain ${g.pink ? 'pink' : 'green'} background, never white.`;
+const no = (g: Group, many: boolean) => `DO NOT ADD: a white border, text, letters, numbers, logos, flags, frames, shadows or glow on the background, extra objects, a checkerboard, or any ${g.pink ? 'pink or magenta' : 'green'} in the ${many ? 'figures' : 'picture'}.${g.kind === 'people' ? ' Invented people only, nobody real or famous.' : ''}`;
+export const single = (g: Group, name: string) => `Create one cartoon figure: ${g.items[name]}.
 
 STYLE: ${STYLE}.
 VIEW: ${KIND[g.kind]}${g.note ? ` ${g.note}` : ''}
 PICTURE: square, 1024 x 1024 or larger, one figure in the middle, fills about 80% of the height or width, nothing cut off, on a plain solid ${back(g)}.
+EDGE: ${edge(g)}
 ${no(g, false)}`;
-export const sheet = (g: Group) => { const names = Object.keys(g.items); return `Create ONE picture: a sheet with exactly ${names.length} separate cartoon stickers, 3 columns and 2 rows, landscape format, highest resolution, on a plain solid ${back(g)}. Wide gaps between them: nothing touches or overlaps, nothing is cut off, all about the same size.
+export const sheet = (g: Group) => { const names = Object.keys(g.items); return `Create ONE picture: a sheet with exactly ${names.length} separate cartoon figures, 3 columns and 2 rows, landscape format, highest resolution, on a plain solid ${back(g)}. Wide gaps between them: nothing touches or overlaps, nothing is cut off, all about the same size.
 
-STYLE, the same for every sticker: ${STYLE}.
+STYLE, the same for every figure: ${STYLE}.
 VIEW: ${KIND[g.kind]}${g.note ? ` ${g.note}` : ''}
 
-THE ${names.length} STICKERS, left to right, top row first:
+THE ${names.length} FIGURES, left to right, top row first:
 ${names.map((n, i) => `${i + 1}. ${g.items[n]}`).join('\n')}
 
+EDGE: ${edge(g)}
 ${no(g, true)}`; };
 export const allNames = GROUPS.flatMap((g) => Object.keys(g.items));
