@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import sharp from 'sharp';
+import {GROUPS, allNames, single} from '../scripts/lib/libraryItems.ts';
+import {keyed, split} from '../scripts/lib/sheet.ts';
 import {fingerprint, imagesOf, markerOf} from '../scripts/lib/images.ts';
 import {alignScript, key} from '../src/core/align.ts';
 import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
-import {cameraAt} from '../src/core/motion.ts';
+import {EASE, cameraAt} from '../src/core/motion.ts';
 import {distanceKm, offset, pointsInside, relocate, slice} from '../src/core/geo.ts';
 import {videos} from '../src/videos/index.ts';
 import {SOUNDS} from '../src/core/soundCatalog.ts';
@@ -132,4 +135,49 @@ test('new stages: cues turn into frames, film hides the cut on its word, every p
   const asked = imagesOf({...v, beats: [{say: 'x', hero: 'x', elements: [
     {type: 'scene', src: 'shore.jpg', actors: [{src: 'anna.png', x: 1}, {x: 2}]}, {type: 'travel', points: [[0, 0], [1, 1]], src: 'boat.png'}, {type: 'gather', center: [0, 0], count: 2, src: 'sack.png'}]}]}).map((x) => `${x.name}:${x.cutout}`);
   assert.deepEqual(asked, ['shore.jpg:false', 'anna.png:true', 'boat.png:true', 'sack.png:true']);
+});
+
+test('movement is smooth: no jolt in any camera path, also when a move starts before the last one ends', () => {
+  const jolt = (v: (typeof videos)[number], t: ReturnType<typeof buildTimeline>) => {
+    let worst = 0, last: number[] | null = null;
+    for (let f = 1; f < t.frames; f++) {
+      const a = cameraAt(f - 1, v, t), b = cameraAt(f, v, t), k = (512 * 2 ** b.zoom) / 360, turn = (Math.PI / 180) * 960;
+      const speed = [(b.center[0] - a.center[0]) * k, ((b.center[1] - a.center[1]) * k) / Math.cos((b.center[1] * Math.PI) / 180), (b.zoom - a.zoom) * Math.LN2 * 960, (b.bearing - a.bearing) * turn, (b.pitch - a.pitch) * turn];
+      if (last) worst = Math.max(worst, Math.hypot(...speed.map((x, i) => x - last![i])));
+      last = speed;
+    }
+    return worst; // pixels per frame, gained or lost from one frame to the next
+  };
+  for (const v of videos) assert.ok(jolt(v, buildTimeline(v, null)) < 6, `${v.id}: the camera jolts`);
+  const v = videos.find((x) => x.id === 'lonar')!, t = buildTimeline(v, null);
+  const early = {...t, frames: 200, moves: [{from: 0, to: 120, center: [80, 20] as [number, number], zoom: 5, ease: 'glide'}, {from: 55, to: 175, center: [78, 22] as [number, number], zoom: 6, ease: 'glide'}]};
+  assert.ok(jolt({...v, start: {center: [70, 15], zoom: 4, pitch: 0, bearing: 0}}, early) < 3);
+  for (const name of ['glide', 'snap', 'dive', 'soft']) { assert.ok(EASE[name](0.01) < 0.004 && EASE[name](0.99) > 0.996, name); assert.equal(EASE[name](1), 1); }
+});
+
+test('a sheet is cut into its figures in reading order, on green as well as transparent', async () => {
+  const shapes = '<g stroke="#432" stroke-width="6"><circle cx="150" cy="150" r="80" fill="#c33"/><rect x="380" y="60" width="150" height="190" fill="#36c"/><ellipse cx="160" cy="450" rx="110" ry="60" fill="#eee"/><path d="M460 360L560 540H360Z" fill="#fb0"/></g><circle cx="150" cy="50" r="9" fill="#432"/>';
+  for (const back of ['<rect width="620" height="600" fill="#00ff00"/>', '<rect width="620" height="600" fill="#ff00ff"/>', '']) {
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-')), 'a.png');
+    await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="600">${back}${shapes}</svg>`)).png().toFile(file);
+    const pieces = await split(await keyed(file)), near = (a: number, b: number) => Math.abs(a - b) <= 5;
+    assert.equal(pieces.length, 4);
+    assert.ok(near(pieces[0].width, 166) && near(pieces[0].height, 192), 'the loose dot belongs to the circle');
+    assert.ok(near(pieces[1].width, 156) && near(pieces[2].width, 226), `${pieces.map((p) => p.width)}`);
+    const {data, info} = await sharp(pieces[2].png).raw().toBuffer({resolveWithObject: true}), mid = (Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)) * 4;
+    assert.deepEqual([...data.subarray(mid, mid + 4)], [238, 238, 238, 255]);
+    assert.equal(data[3], 0);
+    for (let i = 0; i < data.length; i += 4) { const [r, g, b, alpha] = data.subarray(i, i + 4); assert.ok(alpha < 128 || Math.max(g - Math.max(r, b), Math.min(r, b) - g) < 60, 'no coloured fringe'); }
+  }
+  const white = path.join(os.tmpdir(), 'white-sheet.png');
+  await sharp({create: {width: 90, height: 90, channels: 3, background: '#fff'}}).png().toFile(white);
+  await assert.rejects(keyed(white), /neither transparent/);
+});
+
+test('library list: unique names, six to a sheet, plants never on green', () => {
+  assert.equal(new Set(allNames).size, allNames.length);
+  for (const g of GROUPS) {
+    assert.equal(Object.keys(g.items).length, 6, g.title);
+    for (const [name, what] of Object.entries(g.items)) { assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/); assert.ok(g.pink || !/green|leaf|palm/.test(what), `${name} would lose its green`); assert.ok(single(g, name).includes(what)); }
+  }
 });

@@ -76,3 +76,8 @@ The user found drafts too fast: labels vanished before they could be read and sc
 ## Voice
 - Offer to rewrite a weak script: comparison with something Indian viewers know in the first line, one clear mystery, answer near the end, last line worth repeating.
 - After transcribing, read the word times. A warning about words timed impossibly fast means Whisper lost its place.
+
+## Movement and pictures (latest)
+
+- Every animation and transition is very smooth: nothing starts, stops, appears or disappears with a jolt. Use the eases in `motion.ts` (`glide`, `snap`, `dive` for the camera, `soft` for fades, `leaving` for exits); never `linear` for something visible that comes or goes, no white flash into footage. `npm test` fails when a camera path jolts.
+- Characters, boats, trees and objects are chibi cut-outs from the shared library, made by the user from our prompts, stored in the repo and reused in every video.

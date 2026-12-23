@@ -17,7 +17,7 @@ export const Letters: React.FC<{text: string; frame: number; from: number; s: nu
   const body = lines.map((line, row) => {
     const letters = line.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: glow ? '#fff' : C.yellowHot, fontSize: '1.16em', ...(glow ? {textShadow: halo(glow)} : {})} : undefined}>
       {[...part].map((l, k) => {
-        const at = n++, p = ramp(frame - from - at * 2.1 * s, 0, 13 * s), gone = to === undefined ? 0 : ramp(frame, to - (18 - (at / total) * 8) * s, 9 * s, 'linear');
+        const at = n++, p = ramp(frame - from - at * 2.1 * s, 0, 13 * s), gone = to === undefined ? 0 : ramp(frame, to - (18 - (at / total) * 8) * s, 9 * s, 'soft');
         return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: p < 1 || gone ? `translateY(${(1 - p) * 0.28}em) scale(${p * (1 - gone)})` : undefined, transformOrigin: '50% 90%'}}>{l}</span>;
       })}
     </span>);

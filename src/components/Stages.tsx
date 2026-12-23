@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {Img, random, staticFile} from 'remotion';
-import {ramp} from '../core/motion.ts';
+import {leaving, ramp} from '../core/motion.ts';
 import {C, H, MAP_FONT, W} from '../core/theme.ts';
 import type {Element} from '../core/types.ts';
 import {Letters, mapText} from './Lettering.tsx';
@@ -9,7 +9,7 @@ import type {Ctx} from './Techniques.tsx';
 type Of<T extends Element['type']> = Extract<Element, {type: T}>;
 type Cues = Record<string, number>;
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-const show = (c: Ctx) => ramp(c.frame, c.from, c.fps / 6) * (1 - ramp(c.frame, c.to - c.fps / 6, c.fps / 6, 'linear'));
+const show = (c: Ctx) => ramp(c.frame, c.from, c.fps / 3, 'soft') * leaving(c.frame, c.to, c.fps);
 
 /** A drawn stand-in, so a scene works before the user's cut-outs arrive. */
 const Doll: React.FC<{color: string; look: number; blink: boolean; talk: boolean}> = ({color, look, blink, talk}) => (
@@ -57,11 +57,11 @@ export const Scene: React.FC<{el: Of<'scene'>; c: Ctx; cues: Cues}> = ({el, c, c
           {a.src ? <Img src={staticFile(`stickers/${a.src}`)} style={{height: '100%', transform: a.flip ? 'scaleX(-1)' : undefined}} /> : <Doll color={a.color ?? COATS[i % COATS.length]} look={look} blink={(t + i * 0.7) % 3.1 < 0.12} talk={talk && age < 70 * s && Math.floor(age / (7 * s)) % 2 === 0} />}
         </div>;
       })}
-      {el.actors.map((a, i) => { const {x, y, h} = place(i), k = ramp(c.frame, cues[`actor${i}`] + 22 * s, 16 * s); return a.name && k && says?.actor !== i ? <div key={i} style={{position: 'absolute', left: x, top: y - h - 34, transform: `translate(-50%,-100%)`, textAlign: 'center'}}>
+      {el.actors.map((a, i) => { const {x, y, h} = place(i), k = ramp(c.frame, cues[`actor${i}`] + 22 * s, 16 * s); const quiet = 1 - (el.lines ?? []).reduce((m, l, j) => { const on = cues[`line${j}`], off = cues[`line${j + 1}`] ?? c.to + c.fps; return l.actor === i ? Math.max(m, ramp(c.frame, on - 12 * s, 12 * s, 'soft') * (1 - ramp(c.frame, off, 18 * s, 'soft'))) : m; }, 0); return a.name && k && quiet ? <div key={i} style={{opacity: quiet, position: 'absolute', left: x, top: y - h - 34, transform: `translate(-50%,-100%)`, textAlign: 'center'}}>
         <div style={mapText(50)}><Letters text={a.name} frame={c.frame} from={cues[`actor${i}`] + 22 * s} s={s} /></div><svg width={30} height={34} style={{opacity: k, overflow: 'visible'}}><path d="M15 2V30M6 20L15 31L24 20" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></svg></div> : null; })}
-      {says ? (() => { const {x, y, h} = place(says.actor), from = cues[`line${line}`], half = Math.min(400, says.text.split('\n').reduce((m, l) => Math.max(m, l.length), 0) * 15), left = Math.max(80 + half, Math.min(914 - half, x));
-        return <div key={line}><svg width={W} height={H} style={{position: 'absolute', inset: 0}}><line x1={mix(x, left, 0.35)} y1={y - h - 64} x2={x} y2={y - h - 16} stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={ramp(c.frame, from, 8 * s)} /></svg>
-          <div style={{position: 'absolute', left, top: y - h - 78, ...mapText(60), whiteSpace: 'pre', textAlign: 'center', transform: `translate(-50%,-100%) scale(${0.85 + 0.15 * ramp(c.frame, from, 12 * s)})`}}>{says.text.split('\n').map((l, i) => <div key={i}><Letters text={l} frame={c.frame} from={from + i * 10 * s} s={s} /></div>)}</div></div>; })() : null}
+      {says ? (() => { const {x, y, h} = place(says.actor), from = cues[`line${line}`], until = cues[`line${line + 1}`] ?? c.to, half = Math.min(400, says.text.split('\n').reduce((m, l) => Math.max(m, l.length), 0) * 15), left = Math.max(80 + half, Math.min(914 - half, x));
+        return <div key={line}><svg width={W} height={H} style={{position: 'absolute', inset: 0}}><line x1={mix(x, left, 0.35)} y1={y - h - 64} x2={x} y2={y - h - 16} stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={ramp(c.frame, from, 8 * s) * leaving(c.frame, until, c.fps, 0.2)} /></svg>
+          <div style={{position: 'absolute', left, top: y - h - 78, ...mapText(60), whiteSpace: 'pre', textAlign: 'center', transform: `translate(-50%,-100%) scale(${0.85 + 0.15 * ramp(c.frame, from, 12 * s)})`}}>{says.text.split('\n').map((l, i) => <div key={i}><Letters text={l} frame={c.frame} from={from + i * 10 * s} s={s} to={until} /></div>)}</div></div>; })() : null}
     </div>
   </div>;
 };
@@ -133,7 +133,7 @@ export const Depth: React.FC<{el: Of<'depth'>; c: Ctx; cues: Cues}> = ({el, c, c
 /** An old film strip runs past; what is behind it is the live picture, so no still is needed. The flash is opaque exactly on the cue. */
 export const Film: React.FC<{el: Of<'film'>; c: Ctx; full: number}> = ({el, c, full}) => {
   const s = c.fps / 60, inn = ramp(c.frame, c.from, 24 * s, 'glide'), out = ramp(c.frame, c.to - 30 * s, 30 * s, 'glide'), open = Math.max(1 - inn, out), t = (c.frame - c.from) / c.fps, color = el.color ?? '#b0307c';
-  const flash = c.frame <= full ? ramp(c.frame, full - 9 * s, 9 * s, 'linear') : 1 - ramp(c.frame, full + 2 * s, 20 * s);
+  const flash = c.frame <= full ? ramp(c.frame, full - 14 * s, 14 * s, 'soft') : 1 - ramp(c.frame, full + 2 * s, 30 * s, 'soft');
   // Open: the frame is larger than the screen. Closed: strip with two rows of holes. It runs fastest at the cut.
   const step = 1500, run = ramp(c.frame, c.from + 8 * s, full - c.from + 26 * s, 'glide') * step * 3, jitter = (random(`j${Math.floor(c.frame / (3 * s))}`) - 0.5) * 9 * (1 - open);
   const tint = 0.34 * (1 - open), k = ramp(c.frame, full + 6 * s, 10 * s);
@@ -145,7 +145,7 @@ export const Film: React.FC<{el: Of<'film'>; c: Ctx; full: number}> = ({el, c, f
         {Array.from({length: 18}, (_, i) => [34, W - 106].map((x) => <rect key={`${i}${x}`} x={x} y={i * 375 - 2360} width={72} height={190} rx={16} fill="url(#hole)" />))}</g>
     </svg>
     {[0, 1, 2].map((i) => { const x = random(`scr${i}${Math.floor(c.frame / (5 * s))}`) * W; return <div key={i} style={{position: 'absolute', left: x, top: 0, width: 2, height: H, background: '#fff', opacity: 0.22 * (1 - open)}} />; })}
-    {el.text && k ? <div style={{position: 'absolute', left: 497, top: 620, transform: `translate(-50%,-50%) scale(${1.15 - 0.15 * k + t * 0.01})`, font: `900 210px/1 ${MAP_FONT}`, letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 30px rgba(255,190,220,.7), 0 5px 10px rgba(0,0,0,.6)', opacity: k * (1 - ramp(c.frame, c.to - 14 * s, 14 * s, 'linear')), whiteSpace: 'nowrap'}}>{el.text}</div> : null}
+    {el.text && k ? <div style={{position: 'absolute', left: 497, top: 620, transform: `translate(-50%,-50%) scale(${1.15 - 0.15 * k + t * 0.01})`, font: `900 210px/1 ${MAP_FONT}`, letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 30px rgba(255,190,220,.7), 0 5px 10px rgba(0,0,0,.6)', opacity: k * (1 - ramp(c.frame, c.to - 18 * s, 18 * s, 'soft')), whiteSpace: 'nowrap'}}>{el.text}</div> : null}
     <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 45%, #fff6fa, ${color} 130%)`, opacity: flash}} />
   </div>;
 };

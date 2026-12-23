@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Img, random, staticFile} from 'remotion';
 import {pointsInside} from '../core/geo.ts';
-import {pop, ramp} from '../core/motion.ts';
+import {leaving, pop, ramp} from '../core/motion.ts';
 import {C, H, SAFE, W} from '../core/theme.ts';
 import type {MultiPolygon} from 'geojson';
 import type {Element} from '../core/types.ts';
@@ -23,7 +23,7 @@ export const Crowd: React.FC<{el: Of<'crowd'>; c: Ctx; id: string; area?: MultiP
   const homes = useMemo(() => (area ? pointsInside(area, marked, id) : []), [area, marked, id]);
   // 'past': the whole crowd starts in front of the lens and shrinks into its grid.
   const near = el.enter === 'past' ? 1 - ramp(c.frame, c.from, 42 * s, 'out') : 0;
-  const all = 1 + near * 7, gone = 1 - ramp(c.frame, c.to - 10 * s, 10 * s, 'linear');
+  const all = 1 + near * 7, gone = leaving(c.frame, c.to, c.fps);
   return <div style={{position: 'absolute', inset: 0, opacity: gone * (el.enter === 'past' ? ramp(c.frame, c.from, 5 * s, 'linear') : 1), transform: near ? `scale(${all})` : undefined, transformOrigin: `${SAFE.cx + cell * 0.5}px ${top + cell * rows * 0.45}px`, filter: near > 0.04 ? `blur(${near * 5}px)` : undefined}}>
     {Array.from({length: n}, (_, i) => {
       const k = rank[i], hit = k < marked, row = Math.floor(i / cols), inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;
@@ -48,7 +48,7 @@ export const Crowd: React.FC<{el: Of<'crowd'>; c: Ctx; id: string; area?: MultiP
 /** A height told in known objects: copies stacked beside a measuring line. A part of a copy is cut off, so 1.9 looks like 1.9. */
 export const Stack: React.FC<{el: Of<'stack'>; c: Ctx; label: React.ReactNode}> = ({el, c, label}) => {
   const s = c.fps / 60, base = el.y ?? 1240, full = Math.min(el.height ?? 800, base - SAFE.top), x = el.x ?? 380, one = full / el.count, n = Math.ceil(el.count - 1e-6);
-  const line = ramp(c.frame, c.from, 26 * s), gone = 1 - ramp(c.frame, c.to - 10 * s, 10 * s, 'linear'), step = Math.min(14, 60 / n);
+  const line = ramp(c.frame, c.from, 26 * s), gone = leaving(c.frame, c.to, c.fps), step = Math.min(14, 60 / n);
   return <div style={{position: 'absolute', inset: 0, opacity: gone}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}} stroke="#fff" strokeWidth={6} fill="#fff">
       <line x1={x + 190} x2={x + 190} y1={base} y2={base - full * line} /><circle cx={x + 190} cy={base} r={8} /><circle cx={x + 190} cy={base - full * line} r={8} />
@@ -69,7 +69,7 @@ let billows: string[] | null = null;
 /** Smoke climbs from below, hides the picture completely on the cue, and thins out over the new scene. */
 export const Smoke: React.FC<{el: Of<'smoke'>; c: Ctx; full: number}> = ({el, c, full}) => {
   billows ??= ['p', 'q'].map((seed, i) => noiseTexture(256, seed, (v) => { const g = Math.min(1, Math.max(0, (v - 0.25) / 0.6)); return i ? [226, 196, 168, g * g * g * 170] : [0, 0, 0, (1 - g) * 190]; }, 5, 4));
-  const rise = ramp(c.frame, c.from, full - c.from, 'glide'), thin = ramp(c.frame, full + c.fps * 0.05, c.to - full - c.fps * 0.05, 'linear'), t = (c.frame - c.from) / c.fps;
+  const rise = ramp(c.frame, c.from, full - c.from, 'glide'), thin = ramp(c.frame, full + c.fps * 0.05, c.to - full - c.fps * 0.05, 'soft'), t = (c.frame - c.from) / c.fps;
   // The upper edge is a row of soft puffs. Fully risen, it lies far above the picture.
   const edge = H * 1.1 - rise * (H * 1.1 + 620), color = el.color ?? '#4a433f';
   return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: 1 - thin}}>

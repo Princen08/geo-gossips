@@ -1,5 +1,5 @@
 import React from 'react';
-import {ramp} from '../core/motion.ts';
+import {leaving, ramp} from '../core/motion.ts';
 import {C, H, SAFE, W} from '../core/theme.ts';
 import type {Element} from '../core/types.ts';
 import type {Ctx} from './Techniques.tsx';
@@ -18,7 +18,7 @@ export const Profile: React.FC<{el: Extract<Element, {type: 'profile'}>; c: Ctx;
   const land = ramp(c.frame, c.from, 34 * s), deck = ramp(c.frame, c.from + 18 * s, 34 * s, 'glide'), drop = ramp(c.frame, c.from + 42 * s, 30 * s, 'glide');
   const ends = el.deck === undefined ? null : [hs.findIndex((h) => h < el.deck!), hs.length - 1 - [...hs].reverse().findIndex((h) => h < el.deck!)];
   const [a, b] = ends ? [px(Math.max(0, ends[0] - 1)), px(Math.min(hs.length - 1, ends[1] + 1))] : [0, 0], sag = (u: number) => top - 150 * (2 * u - 1) ** 2 - 14;
-  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: 'linear-gradient(#0b2a45,#1c5b80 55%,#7fb0bd)', opacity: ramp(c.frame, c.from, 10 * s) * (1 - ramp(c.frame, c.to - 10 * s, 10 * s, 'linear'))}}>
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: 'linear-gradient(#0b2a45,#1c5b80 55%,#7fb0bd)', opacity: ramp(c.frame, c.from, 20 * s, 'soft') * leaving(c.frame, c.to, c.fps)}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0, transform: `scale(${1 + t * 0.008})`}}>
       <g transform={`translate(0 ${(1 - land) * 900})`}>
         <path d={`M${line}L${W} ${H}L0 ${H}Z`} fill="#6c5a45" /><path d={`M${line}L${W} ${H}L0 ${H}Z`} fill="#4b3f33" transform="translate(0 46)" /><path d={`M${line}L${W} ${H}L0 ${H}Z`} fill="#33302c" transform="translate(0 130)" />

@@ -8,7 +8,7 @@ export type LngLat = [number, number];
  */
 export type Cue = number | string;
 
-export type EaseName = 'glide' | 'snap' | 'dive' | 'out' | 'linear';
+export type EaseName = 'glide' | 'snap' | 'dive';
 
 export type CameraMove = {
   at?: Cue;

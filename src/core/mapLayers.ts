@@ -2,7 +2,7 @@ import type {GeoJSONSource, Map as GLMap} from 'maplibre-gl';
 import type {MultiPolygon, Position} from 'geojson';
 import {random} from 'remotion';
 import {boxOf, centreOf, centroid, circle, greatCircle, groupParts, mercY, offset, relocate, slice, splitParts} from './geo.ts';
-import {ramp} from './motion.ts';
+import {leaving, ramp} from './motion.ts';
 import {C, MAP_FONT} from './theme.ts';
 import type {TElement} from './timeline.ts';
 import type {LngLat} from './types.ts';
@@ -179,7 +179,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
     const {el, id, from, to} = t;
     const fade = (frame: number, len = 22) =>
-      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * (1 - ramp(frame, to - 14 * s, 14 * s, 'linear'));
+      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * leaving(frame, to, fps, 0.35);
 
     if (el.type === 'spotlight') {
       // Everything but the area is dimmed to about 70%. The cut-out is a blurred mask, so the light falls off softly.

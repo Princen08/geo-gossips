@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, OffthreadVideo, random, staticFile} from 'remotion';
-import {pop, ramp} from '../core/motion.ts';
+import {leaving, pop, ramp} from '../core/motion.ts';
 import {C, FONT, H, MAP_FONT, SAFE, W, textShadow} from '../core/theme.ts';
 import type {Element, LngLat} from '../core/types.ts';
 
@@ -10,7 +10,7 @@ type Of<T extends Element['type']> = Extract<Element, {type: T}>;
 const Layer: React.FC<{opacity?: number; children: React.ReactNode}> = ({opacity, children}) => (
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
-const leave = ({frame, fps, to}: Ctx) => 1 - ramp(frame, to - fps / 6, fps / 6, 'linear');
+const leave = ({frame, fps, to}: Ctx) => leaving(frame, to, fps);
 
 /** Vector icons, 100x100, centred on 0,0. */
 export const ICONS: Record<string, React.ReactNode> = {
@@ -80,10 +80,9 @@ export const Footage: React.FC<{el: Of<'footage'>; c: Ctx}> = ({el, c}) => {
   const fill: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover'};
   const media = video ? <OffthreadVideo muted src={src} style={fill} /> : <Img src={src} style={fill} />;
   if (el.shape === 'full') {
-    const inn = ramp(c.frame, c.from, c.fps / 7), flash = 1 - ramp(c.frame, c.from, c.fps / 4);
+    const inn = ramp(c.frame, c.from, c.fps * 0.35, 'soft');
     return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: inn * leave(c)}}>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${1.25 - 0.17 * ramp(c.frame, c.from, c.fps * 0.6) + ((c.frame - c.from) / c.fps) * 0.012})`}}>{media}</div>
-      <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: flash * 0.8}} />
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1.16 - 0.08 * ramp(c.frame, c.from, c.fps * 0.9) + ((c.frame - c.from) / c.fps) * 0.012})`}}>{media}</div>
     </div>;
   }
   const p = pop(c.frame, c.from, c.to, c.fps), w = el.width ?? 560, hex = el.shape !== 'card', h = hex ? w * 0.92 : w * 0.75;
@@ -107,7 +106,7 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
     x += (v.x - x) * k; y += (v.y - y) * k; zoom *= (v.zoom / zoom) ** k;
   });
   const inn = ramp(c.frame, c.from, 30 * s), t = (c.frame - c.from) / c.fps;
-  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a4d86', opacity: ramp(c.frame, c.from, 10 * s) * leave(c), perspective: 2600}}>
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a4d86', opacity: ramp(c.frame, c.from, 20 * s, 'soft') * leave(c), perspective: 2600}}>
     <div style={{position: 'absolute', left: SAFE.cx, top: 760 + (1 - inn) * 1300, width: 1080, transformOrigin: `${x * 100}% ${y * 100}%`,
       transform: `translate(${-x * 100}%,${-y * 100}%) rotateX(16deg) rotateZ(${-3 + t * 0.35}deg) scale(${zoom * (1 + t * 0.008)})`, boxShadow: '0 30px 70px rgba(0,0,0,.5)'}}>
       <Img src={staticFile(`footage/${el.src}`)} style={{width: '100%', display: 'block'}} />
@@ -154,7 +153,7 @@ export const Ring: React.FC<{el: Of<'ring'>; c: Ctx; k: number; tilt: number}> =
 export const Board: React.FC<{c: Ctx}> = ({c}) => {
   const t = (c.frame - c.from) / c.fps, zoom = 1.06 + t * 0.012;
   const line = (gap: number, w: number, a: number) => `repeating-linear-gradient(0deg,rgba(255,255,255,${a}) 0 ${w}px,transparent ${w}px ${gap}px),repeating-linear-gradient(90deg,rgba(255,255,255,${a}) 0 ${w}px,transparent ${w}px ${gap}px)`;
-  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: ramp(c.frame, c.from, c.fps / 5) * leave(c)}}>
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: ramp(c.frame, c.from, c.fps / 3, 'soft') * leave(c)}}>
     <div style={{position: 'absolute', inset: -80, transform: `scale(${zoom}) rotate(${-1.5 + t * 0.4}deg)`, background: `${line(176, 3, 0.16)},${line(44, 1, 0.07)},radial-gradient(circle at 46% 42%,#1f6fb4,#0f5492 45%,#0b3563)`}} />
   </div>;
 };

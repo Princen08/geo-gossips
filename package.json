@@ -34,6 +34,7 @@
     "basemap": "tsx scripts/basemap.ts",
     "geo": "tsx scripts/geo.ts",
     "images": "tsx scripts/images.ts",
+    "library": "tsx scripts/library.ts",
     "sounds": "tsx scripts/sounds.ts",
     "music": "tsx scripts/music.ts",
     "sfx": "tsx scripts/sfx.ts",

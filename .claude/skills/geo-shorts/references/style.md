@@ -154,6 +154,8 @@ No long riser was found.
 
 **Not for this user:** the plain white street map (A 9-15 s), yellow boxes behind words (A 29 s), lengths over 60 s, facts taken from these videos without checking.
 
+The user asked for smoother movement than the references: least-jerk curves, softer exits (0.27 s), slides of 0.67 s, no flash cuts.
+
 ## Blueprint of two more (C, D)
 
 C: the most remote island (85 s). D: no bridge between Europe and Africa (60 s). Both 30 fps with sound. Cuts, camera, brightness and sound measured; the rest read from frames. The user's rules win where they differ.

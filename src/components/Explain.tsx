@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Img, random, staticFile} from 'remotion';
 import {bearing, distanceKm, greatCircle, offset, slice} from '../core/geo.ts';
-import {pop, ramp} from '../core/motion.ts';
+import {leaving, pop, ramp} from '../core/motion.ts';
 import {C, H, MAP_FONT, SAFE, W} from '../core/theme.ts';
 import type {Element, LngLat} from '../core/types.ts';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -14,7 +14,7 @@ type OnMap = {k: number; tilt: number};
 const Layer: React.FC<{opacity?: number; children: React.ReactNode}> = ({opacity, children}) => (
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
-const leave = ({frame, fps, to}: Ctx) => 1 - ramp(frame, to - fps / 6, fps / 6, 'linear');
+const leave = ({frame, fps, to}: Ctx) => leaving(frame, to, fps);
 const path = (pts: {x: number; y: number}[]) => `M${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`;
 const Art: React.FC<{src?: string; icon?: keyof typeof ICONS; flip?: boolean}> = ({src, icon, flip}) => src
   ? <Img src={staticFile(`stickers/${src}`)} style={{width: '100%', height: '100%', objectFit: 'contain', transform: flip ? 'scaleX(-1)' : undefined}} />

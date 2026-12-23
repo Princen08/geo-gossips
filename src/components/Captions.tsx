@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {ramp} from '../core/motion.ts';
+import {leaving, ramp} from '../core/motion.ts';
 import {FONT, SAFE, textShadow} from '../core/theme.ts';
 import type {TWord, Timeline} from '../core/timeline.ts';
 
@@ -25,10 +25,10 @@ export const Captions: React.FC<{timeline: Timeline; accent: string; mode?: 'emp
   const i = pages.findLastIndex((p) => p[0].from <= frame);
   const page = pages[i];
   if (!page || frame > page.at(-1)!.to + 0.45 * fps) return null;
-  const s = fps / 60;
+  const s = fps / 60, inn = ramp(frame, page[0].from - 2, 9 * s, 'soft'), end = Math.min(pages[i + 1]?.[0].from ?? Infinity, page.at(-1)!.to + 0.45 * fps);
   return (
     <div style={{
-      position: 'absolute', left: 40, right: 40, top: SAFE.captionY, transform: 'translateY(-50%)', opacity: ramp(frame, page[0].from - 1, 7 * s, 'linear'),
+      position: 'absolute', left: 40, right: 40, top: SAFE.captionY, transform: `translateY(calc(-50% + ${(1 - inn) * 10}px))`, opacity: inn * leaving(frame, end, fps, 0.1),
       display: 'flex', justifyContent: 'center', gap: 13, whiteSpace: 'nowrap',
       font: `600 46px/1.15 ${FONT}`, letterSpacing: -0.5, color: '#fff', textShadow,
     }}>

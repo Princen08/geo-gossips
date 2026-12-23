@@ -2,11 +2,18 @@ import {Easing, interpolate, spring} from 'remotion';
 import type {Timeline} from './timeline.ts';
 import type {VideoConfig} from './types.ts';
 
+/** Least-jerk curve: speed and force both start and end at zero, so nothing begins or stops with a jolt. `early` < 1 moves the fastest point forward. */
+const smooth = (early: number) => (t: number) => { const x = t ** early; return x * x * x * (x * (x * 6 - 15) + 10); };
+
 export const EASE: Record<string, (t: number) => number> = {
-  /** Default. Fastest at about 40% of the move, like the reference channel. */
-  glide: Easing.bezier(0.55, 0, 0.25, 1),
-  snap: Easing.bezier(0.25, 0.85, 0.25, 1),
-  dive: Easing.bezier(0.6, 0, 0.1, 1),
+  /** Default. Fastest at about 43% of the move, like the reference channel. */
+  glide: smooth(0.82),
+  /** Quicker off the mark, long soft landing. */
+  snap: smooth(0.66),
+  dive: smooth(0.76),
+  /** Fades and exits. */
+  soft: (t) => t * t * (3 - 2 * t),
+  /** For things that appear: fast at once, soft landing. Not for the camera. */
   out: Easing.bezier(0.22, 1, 0.36, 1),
   linear: (t) => t,
 };
@@ -14,17 +21,19 @@ const clampOpts = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const
 export const ramp = (frame: number, from: number, len: number, ease: keyof typeof EASE = 'out') =>
   interpolate(frame, [from, from + Math.max(1, len)], [0, 1], {...clampOpts, easing: EASE[ease]});
 
-/** 0 -> 112% -> 97% -> 100% sticker pop, with a short exit. `s` converts 60 fps frame counts to the real fps. */
+/** Opacity of something about to leave: a soft quarter second. */
+export const leaving = (frame: number, to: number, fps: number, seconds = 0.27) => 1 - ramp(frame, to - seconds * fps, seconds * fps, 'soft');
+
+/** 0 -> 105% -> 100% sticker pop, with a soft exit. */
 export const pop = (frame: number, from: number, to: number, fps: number) => {
-  const s = fps / 60;
-  const scale = spring({frame: frame - from, fps, config: {stiffness: 280, damping: 18, mass: 0.8}});
-  const exit = 1 - ramp(frame, to - 9 * s, 9 * s, 'linear');
+  const scale = spring({frame: frame - from, fps, config: {stiffness: 280, damping: 22, mass: 0.8}});
+  const exit = leaving(frame, to, fps);
   return {scale: scale * (0.8 + 0.2 * exit), opacity: Math.min(1, scale * 2) * exit};
 };
 
 export type Pose = {center: [number, number]; zoom: number; pitch: number; bearing: number};
 
-/** One continuous camera: every move starts exactly where the previous one is at that moment. */
+/** One continuous camera. A move that starts early takes over gently: the one before keeps running underneath, so the camera never freezes in between. */
 export const cameraAt = (frame: number, v: VideoConfig, t: Timeline): Pose => {
   let pose: Pose = {...v.start};
   const poseAt = (from: Pose, m: Timeline['moves'][number], at: number): Pose => {
@@ -45,8 +54,7 @@ export const cameraAt = (frame: number, v: VideoConfig, t: Timeline): Pose => {
     };
   };
   for (let i = 0; i < t.moves.length && t.moves[i].from <= frame; i++) {
-    const next = t.moves[i + 1];
-    pose = poseAt(pose, t.moves[i], next ? Math.min(frame, next.from) : frame);
+    pose = poseAt(pose, t.moves[i], frame);
   }
   // The picture never rests: the map keeps swaying left and right (about 3 degrees a second) and breathing.
   const s = frame / t.fps, sway = v.sway ?? 1;

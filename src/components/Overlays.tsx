@@ -2,7 +2,7 @@ import React from 'react';
 import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAreas, useProject} from '../core/MapStage.tsx';
 import {distanceKm, greatCircle, slice, splitAnchors} from '../core/geo.ts';
-import {cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
+import {leaving, cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
 import {C, FONT, MAP_FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
 import type {LngLat, VideoConfig} from '../core/types.ts';
@@ -33,7 +33,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
   const end = to >= timeline.frames ? undefined : to;
-  const out = end === undefined ? 1 : 1 - ramp(frame, to - 10 * s, 10 * s, 'linear');
+  const out = end === undefined ? 1 : leaving(frame, to, fps);
   const at = (c: LngLat) => project(c);
 
   /** Lettering belongs to the map: it grows, shrinks and tilts with the camera. */
@@ -257,7 +257,7 @@ const isStage = ({el}: TElement) => STAGES.includes(el.type) && (el.type !== 'fo
 /** Scene changes lie above everything. */
 const covers = ({el}: TElement) => el.type === 'smoke' || el.type === 'film';
 const slideOf = (t: TElement) => ('slide' in t.el ? t.el.slide : undefined);
-const SLIDE = 28; // frames at 60 fps
+const SLIDE = 40; // frames at 60 fps
 /** Sideways offset of a sliding stage and the last frame it is needed. */
 const slideAt = (stage: TElement, all: TElement[], frame: number, s: number, frames: number) => {
   const dir = slideOf(stage) === 'left' ? -1 : 1, next = all.find((t) => t !== stage && isStage(t) && slideOf(t) && Math.abs(t.from - stage.to) <= 3);
@@ -267,7 +267,7 @@ const slideAt = (stage: TElement, all: TElement[], frame: number, s: number, fra
 };
 /** How far out of focus the map is, in pixels. */
 export const blurAt = (frame: number, elements: TElement[], fps: number) => Math.max(0, ...elements.map(({el, from, to}) =>
-  (el.type === 'blur' ? (el.strength ?? 14) * ramp(frame, from, fps * 0.4) * (1 - ramp(frame, to - fps * 0.3, fps * 0.3, 'linear')) : 0)));
+  (el.type === 'blur' ? (el.strength ?? 14) * ramp(frame, from, fps * 0.5, 'soft') * leaving(frame, to, fps, 0.45) : 0)));
 
 export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), s = fps / 60, frames = rest.timeline.frames;

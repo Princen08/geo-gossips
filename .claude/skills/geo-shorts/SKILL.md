@@ -57,6 +57,8 @@ The two videos in "Blueprint of two full videos" (`references/style.md`) leave t
 
 ## Pictures from the user
 
+First look in the library: `npm run library` (`references/library.md`). Ask only for what is not there.
+
 The user wants to be asked for every photo, object or clip a video needs, instead of finding a gap or a weak substitute in the result.
 
 1. While writing the beats, look for lines a real picture would make stronger: an animal, a person, a tool, a building, the place itself. Two to four per video; a map that already proves the line needs none.

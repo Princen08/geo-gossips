@@ -135,7 +135,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     const s = timeline.fps / 60;
     const index = Math.max(0, timeline.beats.findIndex((b) => frame < b.to));
     const level = (i: number) => (timeline.beats[i]?.grade === 'data' ? 1 : 0);
-    const mixIn = ramp(frame, timeline.beats[index].from, 22 * s, 'glide');
+    const mixIn = ramp(frame, timeline.beats[index].from, 40 * s, 'soft');
     const d = level(index - 1) + (level(index) - level(index - 1)) * mixIn;
     for (const id of rasters) {
       map.setPaintProperty(id, 'raster-brightness-max', (video.brightness ?? 1) * (1 - 0.42 * d));
