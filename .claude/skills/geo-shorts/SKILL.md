@@ -49,6 +49,12 @@ Stop for the user's approval at each gate. A wrong fact or a dull hook costs a m
 7. **Draft.** `npm run render -- <id> --draft`. Measure it: `python3 <this skill>/scripts/measure.py out/<id>/<id>-draft.mp4` compares camera, pace and loudness with the reference. **Gate:** the user watches it. Changed only sounds or music? Add `--sound-only`: it keeps the picture and takes seconds.
 8. **Final.** `npm run render -- <id> --4k` gives 2160x3840, 60 fps, the sharpest file (measured about 1.8 s per frame with `--shards=2`: a 55 s video takes over an hour). Without `--4k`: 1080x1920. Both -14 LUFS. Ask which one the user wants. Hand over `out/<id>/credits.txt` and remind the user to paste it into the description.
 
+## More than the map
+
+The two videos in "Blueprint of two full videos" (`references/style.md`) leave the map three to five times. Plan at least one other kind of scene per video
+(`footage`, `page`, `profile`, `board`, or `blur` with a `sticker`), each for a reason, then come back to the map: it is home.
+`check` warns when there is none, and when no lettering is complete by about 1 s. Do not add a scene only to silence the warning.
+
 ## Pictures from the user
 
 The user wants to be asked for every photo, object or clip a video needs, instead of finding a gap or a weak substitute in the result.

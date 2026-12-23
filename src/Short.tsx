@@ -5,7 +5,7 @@ import {C} from './core/theme.ts';
 import type {Timeline} from './core/timeline.ts';
 import {Clouds, Finish} from './components/Atmosphere.tsx';
 import {Captions} from './components/Captions.tsx';
-import {Overlays, shakeAt} from './components/Overlays.tsx';
+import {Overlays, blurAt, shakeAt} from './components/Overlays.tsx';
 import {Sound} from './components/Sound.tsx';
 import {videos} from './videos/index.ts';
 
@@ -21,7 +21,7 @@ export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 
   return (
     <AbsoluteFill style={{background: '#040a12'}}>
       <AbsoluteFill style={{transform: x || y ? `translate(${x}px,${y}px) scale(1.02)` : undefined}}>
-        <MapStage video={video} timeline={timeline} esriTiles={esriTiles ?? undefined} pixelRatio={density}>
+        <MapStage soft={blurAt(frame, timeline.elements, timeline.fps)} video={video} timeline={timeline} esriTiles={esriTiles ?? undefined} pixelRatio={density}>
           {video.opening === 'clouds' ? <Clouds /> : null}
           <Overlays video={video} timeline={timeline} elements={timeline.elements} accent={video.accent ?? C.focus} />
         </MapStage>

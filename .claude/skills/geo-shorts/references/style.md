@@ -120,13 +120,13 @@ Before a threat the whole map darkens and one word gets a red halo (`grade: 'dat
 |---|---|---|
 | Satellite map | most of A, first 52 s of B | default |
 | Real footage, full screen | A 38-56 s, a new shot about every 1.9 s | `footage`, `shape: 'full'` |
-| Cut-out object over the blurred map | B, 27-31 s | `sticker` |
-| Flat side-view diagram, two known objects stacked for scale | A 56-63 s | `board` with `stack` |
+| Cut-out object over the blurred map | B, 27-31 s | `blur` and `sticker` |
+| Flat side-view diagram, two known objects stacked for scale | A 56-63 s | `profile`, or `board` with `stack` |
 | Source document, tilted, words marked in yellow-orange as they are spoken | B from 52 s to the end | `page` |
 
 **Frame.** Lettering in the upper third (y 15-40%), subject in the middle (35-65%), caption at 71%, nothing below it. No hook banner: the hook is lettering on the map in the first second. Wide shot for context, close-up for the object, pull-back for the total.
 
-**Type.** Three staggered lines, tilted with the map, key word bigger or haloed; hook complete at about 0.8 s. Captions: white Roboto, 1-5 words, one line, fade in 4-5 frames, whole phrase at once, no karaoke, no highlight. A label leaves the way it came, letters shrinking.
+**Type.** Three staggered lines, tilted with the map, key word bigger or haloed; hook complete at about 0.8 s. Captions: white Roboto, 1-5 words, one line, fade in 4-5 frames, whole phrase at once, no karaoke, no highlight. A label leaves the way it came, letters shrinking (automatic).
 
 **Pace.**
 | | A | B |
@@ -137,7 +137,7 @@ Before a threat the whole map darkens and one word gets a red halo (`grade: 'dat
 | Typical travel, fastest point | 0.9 s, 42% | 0.6 s, 43% |
 So average shot length says little: B is almost one shot. What counts is a new thing every 2-3 s: a name, a fill, a ring, a travel, an icon crowd, a change of stage.
 
-**Transitions.** Map to map: travel, never a cut. Stage to stage: the next picture slides over from the side while the camera keeps moving, or objects fly past the lens and shrink into a grid (B 9 s: `crowd`, `enter: 'past'`), or a close-up rises from below (B 27 s: `sticker`, `enter: 'rise'`), or smoke covers the frame (B 40 s: `smoke`). Cuts only between real shots.
+**Transitions.** Map to map: travel, never a cut. Stage to stage: the next picture slides over from the side while the camera keeps moving (`slide`), or objects fly past the lens and shrink into a grid (B 9 s: `crowd`, `enter: 'past'`), or a close-up rises from below (B 27 s: `sticker`, `enter: 'rise'`), or smoke covers the frame (B 40 s: `smoke`). Cuts only between real shots.
 
 **Crowds.** Amount is shown by repeating an icon (25 snakes, 30 spiders, 90 dots); the ones that matter turn red, then all fly to the country (`crowd`). One icon shape per kind.
 

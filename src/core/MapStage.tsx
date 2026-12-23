@@ -90,7 +90,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   return {map, update, areas, rasters: ['world', ...(esri ? ['esri'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
-export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({video, timeline, esriTiles, pixelRatio, children}) => {
+export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
   const frame = useCurrentFrame();
   const box = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<Awaited<ReturnType<typeof load>> | null>(null);
@@ -198,7 +198,7 @@ export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTil
     <AbsoluteFill style={{overflow: 'hidden', background: video.projection === 'globe' ? 'radial-gradient(120% 70% at 50% 35%, #0a1c30 0%, #040a12 70%)' : '#1d4c86'}}>
       {table}
       <svg width={0} height={0} style={{position: 'absolute'}}><filter id="whip" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation={`${blur[0]} ${blur[1]}`} edgeMode="duplicate" /></filter></svg>
-      <div style={{width: W, height: H, position: 'absolute', filter: blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined}}>
+      <div style={{width: W, height: H, position: 'absolute', filter: soft > 0.3 ? `blur(${soft}px) brightness(${1 - soft * 0.012})` : blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined, transform: soft > 0.3 ? `scale(${1 + soft * 0.004})` : undefined}}>
         <div ref={box} style={{width: W, height: H, position: 'absolute'}} />
       </div>
       {stage ? <AreasContext.Provider value={stage.areas}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></AreasContext.Provider> : null}

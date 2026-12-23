@@ -21,6 +21,11 @@
 | "25 of the...", "most of them live here" | `crowd`: one disc each, `marked` turn red on the word in `mark`, land in `area` on the word in `fly`. `enter: 'past'` sends them past the lens first |
 | "as tall as N of these" | `board`, then `stack`: copies beside a measuring line, `count` may be 1.9. Without `src` it draws people |
 | a new chapter, disaster, "it all went up in smoke" | `smoke` in the beat that starts the new scene; once per video |
+| the object matters, not the map | `blur`, then the `sticker` in the same beat. Everything that starts with or after the blur is sharp |
+| a photo of an exact place | `footage`, `shape: 'card'`, `center` on the place, `dx`/`dy` for the picture: a white line joins them |
+| "so high above", a valley, canyon, dam, bridge | `profile`: real `heights` in metres, `deck` for a bridge. `check` prints the drawn height, compare it with the text. Never invent the heights; say in `facts` where they come from |
+| "but first", "now look at this", a change of stage | `slide: 'right'` on `board`, `page`, `profile` or full `footage`: it pushes in while the map keeps moving. Two in a row push each other |
+| the hook | `label` in three short lines: `'World\'s\n**Highest**\nBridge'` with `glow: '#ff1030'`: lines step to the right, only the key word glows. On the dark map (`grade: 'data'`) for a threat |
 | a face, an animal, "have you heard of" | `sticker` with `enter: 'rise'`, or `'past'` for something thrown at the viewer |
 | "according to a study", an official number | `page`: the real report, `views` to travel over it, `marks` swiped on the spoken word. Real pages only, never a made-up report |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |

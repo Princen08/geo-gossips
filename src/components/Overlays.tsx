@@ -8,6 +8,7 @@ import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
+import {Profile} from './Profile.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
@@ -16,16 +17,25 @@ const mapText = (size: number): React.CSSProperties => ({
   font: `800 ${size}px/1.08 ${MAP_FONT}`, letterSpacing: '-0.025em', wordSpacing: '0.09em', color: '#fff', whiteSpace: 'nowrap',
   textShadow: '0.02em 0.035em 0.03em rgba(0,0,0,.75), 0 0 0.3em rgba(0,0,0,.3)',
 });
-/** Letters pop up one after the other from the left; **word** is yellow and a little bigger. */
-const Letters: React.FC<{text: string; frame: number; from: number; s: number}> = ({text, frame, from, s}) => {
+/**
+ * Letters pop up one after the other from the left; **word** is yellow and a little bigger, or white with a halo if `glow` is set.
+ * Before `to` they shrink away in the same order. Each new line steps to the right.
+ */
+const Letters: React.FC<{text: string; frame: number; from: number; s: number; to?: number; glow?: string}> = ({text, frame, from, s, to, glow}) => {
   let n = 0;
-  return <>{text.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: C.yellowHot, fontSize: '1.16em'} : undefined}>
-    {[...part].map((l, k) => {
-      const t = frame - from - n++ * 2.1 * s, p = ramp(t, 0, 13 * s);
-      return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: p < 1 ? `translateY(${(1 - p) * 0.28}em) scale(${p})` : undefined, transformOrigin: '50% 90%'}}>{l}</span>;
-    })}
-  </span>)}</>;
+  const total = text.replace(/\*\*|\n/g, '').length, lines = text.split('\n');
+  const body = lines.map((line, row) => {
+    const letters = line.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: glow ? '#fff' : C.yellowHot, fontSize: '1.16em', ...(glow ? {textShadow: halo(glow)} : {})} : undefined}>
+      {[...part].map((l, k) => {
+        const at = n++, p = ramp(frame - from - at * 2.1 * s, 0, 13 * s), gone = to === undefined ? 0 : ramp(frame, to - (18 - (at / total) * 8) * s, 9 * s, 'linear');
+        return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: p < 1 || gone ? `translateY(${(1 - p) * 0.28}em) scale(${p * (1 - gone)})` : undefined, transformOrigin: '50% 90%'}}>{l}</span>;
+      })}
+    </span>);
+    return lines.length > 1 ? <div key={row} style={{textAlign: 'left', marginLeft: `${row * 0.75}em`}}>{letters}</div> : <React.Fragment key={row}>{letters}</React.Fragment>;
+  });
+  return <>{body}</>;
 };
+const halo = (color: string) => `0.02em 0.035em 0.03em rgba(0,0,0,.6), 0 0 0.3em ${color}, 0 0 0.7em ${color}, 0 0 1.1em ${color}`;
 /** Keeps anything readable out of the Shorts interface. */
 const clampX = (x: number, half = 0) => Math.min(SAFE.right - half, Math.max(SAFE.left + half, x));
 const clampY = (y: number) => Math.min(SAFE.bottom, Math.max(SAFE.top, y));
@@ -42,7 +52,9 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const s = fps / 60;
   const p = pop(frame, from, to, fps);
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
-  const out = 1 - ramp(frame, to - 10 * s, 10 * s, 'linear');
+  // What stays to the last frame of the video stays whole, so the ending is a clean picture.
+  const end = to >= timeline.frames ? undefined : to;
+  const out = end === undefined ? 1 : 1 - ramp(frame, to - 10 * s, 10 * s, 'linear');
   const at = (c: LngLat) => project(c);
 
   /** Lettering belongs to the map: it grows, shrinks and tilts with the camera. */
@@ -61,11 +73,15 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>
       <Crowd el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} cues={cues!} />
-      {el.text ? <div style={abs(SAFE.cx, (el.y ?? 480) - 110, {...mapText(76), transform: 'translate(-50%,-50%) rotate(-3deg)', opacity: out * (1 - ramp(frame, cues!.fly, 12 * s, 'linear'))})}><Letters text={el.text} frame={frame} from={from + 10 * s} s={s} /></div> : null}
+      {el.text ? <div style={abs(SAFE.cx, (el.y ?? 480) - 110, {...mapText(76), transform: 'translate(-50%,-50%) rotate(-3deg)'})}><Letters text={el.text} frame={frame} from={from + 10 * s} s={s} to={cues!.fly < to ? cues!.fly + 18 * s : end} /></div> : null}
     </>;
     case 'stack': return <Stack el={el} c={c} label={<>
       <div style={{...mapText(84), color: C.yellowHot}}><Letters text={el.text} frame={frame} from={from + 22 * s} s={s} /></div>
       {el.sub ? <div style={mapText(48)}><Letters text={el.sub} frame={frame} from={from + 40 * s} s={s} /></div> : null}
+    </>} />;
+    case 'profile': return <Profile el={el} c={c} label={<>
+      <div style={{...mapText(92), color: C.yellowHot}}><Letters text={el.text} frame={frame} from={from + 56 * s} s={s} /></div>
+      {el.sub ? <div style={mapText(50)}><Letters text={el.sub} frame={frame} from={from + 72 * s} s={s} /></div> : null}
     </>} />;
     case 'smoke': return <Smoke el={el} c={c} full={full!} />;
     case 'page': return <Page el={el} c={c} cues={page!} />;
@@ -85,15 +101,15 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const {k, tilt} = onMap(), size = el.size ?? 76, swapAt = from + (el.swap?.after ?? 0) * fps;
       const strike = el.swap ? ramp(frame, swapAt, 14 * s) : 0, swapped = el.swap && frame > swapAt + 34 * s;
       const [head, tail] = el.swap ? el.text.split(el.swap.word) : [el.text, ''];
-      return <div style={abs(q.x + (el.dx ?? 0) * k, q.y + (el.dy ?? 0) * k, {...mapText(size), textAlign: 'center', opacity: out, transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(${k})`,
+      return <div style={abs(q.x + (el.dx ?? 0) * k, q.y + (el.dy ?? 0) * k, {...mapText(size), textAlign: 'center', opacity: el.plate || el.swap ? out : 1, transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(${k})`,
         ...(el.color ? {color: el.color} : {}), ...(el.italic ? {fontStyle: 'italic', fontWeight: 700} : {}),
-        ...(el.glow ? {textShadow: `0 0 26px ${el.glow}, 0 0 60px ${el.glow}, 0 3px 8px rgba(0,0,0,.45)`} : {}),
+        ...(el.glow && !el.text.includes('**') ? {textShadow: `0 0 26px ${el.glow}, 0 0 60px ${el.glow}, 0 3px 8px rgba(0,0,0,.45)`} : {}),
         ...(el.plate ? {background: el.plate, padding: '6px 20px 9px', boxShadow: '7px 9px 0 rgba(0,0,0,.32)', textShadow: '0 2px 5px rgba(0,0,0,.35)', clipPath: `inset(-20px ${100 - 102 * ramp(frame, from, 16 * s)}% -20px -20px)`} : {})})}>
-        <Letters text={head} frame={frame} from={from} s={s} />
+        <Letters text={head} frame={frame} from={from} s={s} to={el.swap ? undefined : end} glow={el.glow} />
         {el.swap ? swapped ? <span style={{color: C.yellowHot}}><Letters text={el.swap.to} frame={frame} from={swapAt + 34 * s} s={s} /></span>
           : <span style={{position: 'relative', display: 'inline-block', opacity: 1 - 0.35 * strike}}><Letters text={el.swap.word} frame={frame} from={from + head.length * 2.1 * s} s={s} />
               <span style={{position: 'absolute', left: '-6%', top: '50%', height: '0.13em', width: `${112 * strike}%`, background: C.danger, boxShadow: `0 0 14px ${C.danger}`}} /></span> : null}
-        {tail}{el.sub ? <div style={{fontSize: '0.5em', marginTop: 4}}><Letters text={el.sub} frame={frame} from={from + 12 * s} s={s} /></div> : null}
+        {tail}{el.sub ? <div style={{fontSize: '0.5em', marginTop: 4}}><Letters text={el.sub} frame={frame} from={from + 12 * s} s={s} to={end} /></div> : null}
       </div>;
     }
     case 'pin': {
@@ -135,8 +151,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
           <path d={`M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`} strokeLinejoin="round" />
           <path d="M34 0L-8 -21L0 0L-8 21Z" stroke="#fff" strokeWidth={5} strokeLinejoin="round" transform={`translate(${hx} ${hy}) rotate(${(Math.atan2(uy, ux) * 180) / Math.PI})`} />
         </g></Svg>
-        <div style={abs(lx, ly, {...mapText(size), textAlign: 'center', opacity: out, ...(el.color ? {color: el.color} : {}), ...(el.italic ? {fontStyle: 'italic', fontWeight: 700} : {}), transform: `translate(-50%,-50%) rotate(${tilt}deg)`})}>
-          <Letters text={el.text} frame={frame} from={from} s={s} />{el.sub ? <div style={{fontSize: '0.5em'}}><Letters text={el.sub} frame={frame} from={from + 12 * s} s={s} /></div> : null}
+        <div style={abs(lx, ly, {...mapText(size), textAlign: 'center', ...(el.color ? {color: el.color} : {}), ...(el.italic ? {fontStyle: 'italic', fontWeight: 700} : {}), transform: `translate(-50%,-50%) rotate(${tilt}deg)`})}>
+          <Letters text={el.text} frame={frame} from={from} s={s} to={end} />{el.sub ? <div style={{fontSize: '0.5em'}}><Letters text={el.sub} frame={frame} from={from + 12 * s} s={s} to={end} /></div> : null}
         </div>
       </>;
     }
@@ -243,9 +259,39 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   }
 };
 
-export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => (
-  <>{[...elements].sort((a, b) => Number(a.el.type === 'smoke') - Number(b.el.type === 'smoke')).map((t) => <One key={t.id} t={t} {...rest} />)}</>
-);
+/** Full-screen stages can slide. Whatever stands on one moves with it. */
+export const STAGES = ['board', 'page', 'profile', 'footage'];
+const isStage = ({el}: TElement) => STAGES.includes(el.type) && (el.type !== 'footage' || el.shape === 'full');
+const slideOf = (t: TElement) => ('slide' in t.el ? t.el.slide : undefined);
+const SLIDE = 28; // frames at 60 fps
+/** Sideways offset of a sliding stage and the last frame it is needed. */
+const slideAt = (stage: TElement, all: TElement[], frame: number, s: number, frames: number) => {
+  const dir = slideOf(stage) === 'left' ? -1 : 1, next = all.find((t) => t !== stage && isStage(t) && slideOf(t) && Math.abs(t.from - stage.to) <= 3);
+  const last = stage.to >= frames;
+  const away = next || last ? 0 : ramp(frame, stage.to - SLIDE * s, SLIDE * s, 'glide');
+  return {x: ((1 - ramp(frame, stage.from, SLIDE * s, 'glide')) - away) * dir * 1100, until: next ? stage.to + SLIDE * s : stage.to};
+};
+/** How far out of focus the map is, in pixels. */
+export const blurAt = (frame: number, elements: TElement[], fps: number) => Math.max(0, ...elements.map(({el, from, to}) =>
+  (el.type === 'blur' ? (el.strength ?? 14) * ramp(frame, from, fps * 0.4) * (1 - ramp(frame, to - fps * 0.3, fps * 0.3, 'linear')) : 0)));
+
+export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => {
+  const frame = useCurrentFrame(), {fps} = useVideoConfig(), s = fps / 60, frames = rest.timeline.frames;
+  const stages = elements.filter((t) => isStage(t) && slideOf(t)), soft = blurAt(frame, elements, fps), sharpFrom = Math.max(-1, ...elements.filter((t) => t.el.type === 'blur' && t.from <= frame && frame < t.to).map((t) => t.from));
+  const order = [...elements].sort((a, b) => Number(a.el.type === 'smoke') - Number(b.el.type === 'smoke'));
+  return <>{order.map((t) => {
+    const stage = stages.find((x) => x === t) ?? stages.find((x) => t.from >= x.from && t.to <= x.to && elements.indexOf(t) > elements.indexOf(x) && !isStage(t) && t.el.type !== 'smoke');
+    let el = <One key={t.id} t={t} {...rest} />;
+    if (stage) {
+      const {x, until} = slideAt(stage, elements, frame, s, frames);
+      if (frame < stage.from || frame >= until) return null;
+      // The slide replaces the usual fade, so the stage is shown as if it had been there for a second.
+      const shown: TElement = {...t, from: t === stage ? t.from - fps : t.from, to: t.to === stage.to ? t.to + 2 * fps : t.to};
+      el = <div key={t.id} style={{position: 'absolute', inset: 0, transform: x ? `translateX(${x}px)` : undefined, boxShadow: t === stage && x ? '0 0 0 8px #fff, 0 0 60px rgba(0,0,0,.6)' : undefined}}><One t={shown} {...rest} /></div>;
+    }
+    return soft > 0.3 && t.from < sharpFrom && t.el.type !== 'smoke' ? <div key={t.id} style={{position: 'absolute', inset: 0, filter: `blur(${soft}px)`}}>{el}</div> : el;
+  })}</>;
+};
 
 /** Damped impact shake, as an offset for the whole picture. */
 export const shakeAt = (frame: number, elements: TElement[], fps: number) => {

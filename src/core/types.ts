@@ -80,7 +80,7 @@ export type MapElement =
 export type ScreenElement =
   /**
    * The signature map name: bold, pops in letter by letter, tilts and scales with the map, so it rushes in huge during a pull-back.
-   * **word** turns yellow. plate: solid name tag. glow: light behind the name. swap: strike a word out and replace it after some seconds.
+   * **word** turns yellow. plate: solid name tag. glow: light behind the name, or only behind the **word** if there is one (it stays white). \n: stepped lines, for a hook. swap: strike a word out and replace it after some seconds.
    */
   | (Base & {type: 'label'; text: string; sub?: string; center: LngLat; size?: number; color?: string; plate?: string; glow?: string; italic?: boolean; dx?: number; dy?: number; swap?: {word: string; to: string; after: number}})
   | (Base & {type: 'pin'; text: string; sub?: string; center: LngLat; color?: string; side?: 'left' | 'right'})
@@ -90,7 +90,14 @@ export type ScreenElement =
   /** Hand-drawn double ellipse around a place. width, height in pixels where the camera rests. */
   | (Base & {type: 'ring'; center: LngLat; width: number; height: number; rotate?: number; color?: string})
   /** Blueprint table that covers the map, for objects, animals and comparisons. List it before the stickers that stand on it. Never for a map. */
-  | (Base & {type: 'board'})
+  | (Base & {type: 'board'; slide?: Slide})
+  /** Puts the map, and everything that was already on it, out of focus behind what starts now or later. */
+  | (Base & {type: 'blur'; strength?: number})
+  /**
+   * Side view of a landscape. heights: real elevations in metres, evenly spaced from left to right. deck: height of a bridge across it.
+   * The yellow line measures from the deck (or the highest point) down to heights[measureAt] (default: the lowest). Heights are to scale, width is not.
+   */
+  | (Base & {type: 'profile'; heights: number[]; deck?: number; measureAt?: number; text: string; sub?: string; slide?: Slide})
   /** Speech bubble. The tail points down to center (map) or x, y (screen). */
   | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
@@ -114,9 +121,9 @@ export type ScreenElement =
   | (Base & {type: 'icons'; icon: IconName; points: LngLat[]; size?: number})
   | (Base & {type: 'laser'; from: LngLat; to: LngLat; color?: string})
   /** Photo or video from public/footage: hexagon, card, or full screen with a flash cut. */
-  | (Base & {type: 'footage'; src: string; shape?: 'hex' | 'card' | 'full'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'footage'; src: string; shape?: 'hex' | 'card' | 'full'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
-  | (Base & {type: 'page'; src: string; views?: PageView[]; marks?: PageMark[]})
+  | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
   | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
@@ -125,6 +132,8 @@ export type ScreenElement =
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number});
 
+/** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */
+export type Slide = 'left' | 'right';
 /** x and y: the point of the page to centre, 0-1 of its width and height. Zoom 1 = page as wide as the picture. */
 export type PageView = {at?: Cue; x: number; y: number; zoom: number};
 /** box: left, top, width, height, 0-1 of the page. */

@@ -7,6 +7,7 @@ import path from 'node:path';
 import {PUBLIC, ROOT, getVideo} from './lib/util.ts';
 import {boxOf, groupParts} from '../src/core/geo.ts';
 import {loadTimeline} from './lib/load.ts';
+import {appearTime} from '../src/core/timeline.ts';
 import {blueprint} from './lib/blueprint.ts';
 import {imagesOf} from './lib/images.ts';
 
@@ -50,13 +51,24 @@ v.beats.forEach((b, i) => {
 });
 
 // Something has to change on screen at least every 2.5 s.
-const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter(Number.isFinite)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
+const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > 2.5) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
-  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'blur', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
   if (active.length > 4) { warnings.push(`${active.length} overlays at ${sec(f).toFixed(1)}s, keep to 2-3 focal elements`); break; }
 }
 t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${m.pitch} is above 45 degrees`); });
+// The hook has to be readable at once, and a video needs more than one kind of scene.
+const texts = t.elements.filter((e) => ['label', 'hook', 'callout', 'pin', 'counter', 'crowd', 'measure', 'groundLabel'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+const ready = Math.min(...texts.map((e) => sec(e.from) + appearTime(e.el)));
+if (ready > 1.2) warnings.push(`the first lettering is complete at ${Number.isFinite(ready) ? `${ready.toFixed(1)}s` : 'no time'}, a hook should be readable by about 1 s`);
+const stage = t.elements.some(({el}) => ['board', 'page', 'profile', 'card', 'blur'].includes(el.type) || (el.type === 'footage' && el.shape === 'full'));
+if (length > 30 && !stage) warnings.push('the whole video stays on the map: change the kind of scene at least once (footage, page, profile, board, blur with a sticker)');
+for (const {el} of t.elements) if (el.type === 'profile') {
+  if (el.heights.length < 3) errors.push('profile: give at least 3 heights');
+  const drawn = (el.deck ?? Math.max(...el.heights)) - (el.measureAt === undefined ? Math.min(...el.heights) : el.heights[el.measureAt]);
+  console.log(`profile "${el.text}": the yellow line spans ${drawn} m. Compare with the text and its source.`);
+}
 // Neighbours need clearly different hues: warm against cool.
 const hue = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b);

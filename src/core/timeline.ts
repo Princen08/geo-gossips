@@ -41,7 +41,7 @@ const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
-  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
+  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   shake: ['impact', 0.9],
 };
 /** Seconds between the clicks of a run. */
@@ -59,7 +59,15 @@ const clicks = (el: Element): number => {
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile']);
+/** Seconds until all of an element's lettering is on screen. */
+export const appearTime = (el: Element): number => {
+  const e = el as {text?: string; caption?: string; sub?: string};
+  const main = (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub = e.sub ?? '';
+  return el.type === 'hook' ? 0.2 : el.type === 'counter' ? COUNT_FRAMES_60 / 60 : Math.max(main.length, sub ? 6 + sub.length : 0) * 0.035 + 0.15;
+};
+/** A value for cues that never come. */
+const NEVER = 1e9;
 /** Seconds something has to stay: the time to appear, then the time to read it once without hurry. */
 export const readingTime = (el: Element): number => {
   if (el.type === 'card') return 2.6;
@@ -67,8 +75,7 @@ export const readingTime = (el: Element): number => {
   const e = el as {text?: string; caption?: string; sub?: string};
   const main = (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub = e.sub ?? '';
   const words = `${main} ${sub}`.split(/[\s/]+/).filter(Boolean).length + (el.type === 'counter' ? 1 : 0);
-  const appear = el.type === 'hook' ? 0.2 : el.type === 'counter' ? COUNT_FRAMES_60 / 60 : Math.max(main.length, sub ? 6 + sub.length : 0) * 0.035 + 0.15;
-  return appear + Math.max(1.1, 0.45 + 0.3 * words);
+  return appearTime(el) + Math.max(1.1, 0.45 + 0.3 * words);
 };
 /** Seconds the camera rests after a move, so the place can be taken in. */
 const REST = 1;
@@ -172,7 +179,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const to = el.until === 'video' ? frames : cue(el.until, k, beats[k].to);
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
       const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
-      elements.push({id: `b${k}e${n}`, el, from, to, page, cues: el.type === 'crowd' ? {mark: cue(el.mark, k, Infinity), fly: cue(el.fly, k, Infinity)} : undefined});
+      elements.push({id: `b${k}e${n}`, el, from, to, page, cues: el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)} : undefined});
       if (el.type === 'crowd' && el.sfx !== false) {
         if (el.mark !== undefined) for (let i = 0; i < 3; i++) sfx.push({on: cue(el.mark, k, 0) + f(i * RUN), name: 'tap', volume: CLICK * (i ? 0.8 : 1)});
         if (el.fly !== undefined) sfx.push({on: cue(el.fly, k, 0) + f(0.4), name: 'whoosh', volume: AIR});

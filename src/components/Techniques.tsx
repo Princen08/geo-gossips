@@ -83,10 +83,13 @@ export const Footage: React.FC<{el: Of<'footage'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), w = el.width ?? 560, hex = el.shape !== 'card', h = hex ? w * 0.92 : w * 0.75;
   const clip = hex ? 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' : 'inset(0 round 18px)';
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 720};
-  return <div style={{position: 'absolute', left: q.x, top: q.y, width: w, height: h, transform: `translate(-50%,-50%) scale(${p.scale})`, opacity: p.opacity, filter: 'drop-shadow(0 10px 22px rgba(0,0,0,.5))'}}>
+  const tied = el.center && (el.dx !== undefined || el.dy !== undefined), x = q.x + (tied ? el.dx ?? 0 : 0), y = q.y + (tied ? el.dy ?? -420 : 0), stem = ramp(c.frame, c.from, c.fps / 4);
+  return <>{tied ? <Layer opacity={leave(c)}>
+    <line x1={q.x} y1={q.y} x2={q.x + (x - q.x) * stem} y2={q.y + (y - q.y) * stem} stroke="#fff" strokeWidth={5} style={{filter: 'drop-shadow(0 2px 4px rgba(0,0,0,.6))'}} /><circle cx={q.x} cy={q.y} r={11 * Math.min(1, stem * 2)} fill={C.yellowHot} stroke="#fff" strokeWidth={4} />
+  </Layer> : null}<div style={{position: 'absolute', left: x, top: y, width: w, height: h, transform: `translate(-50%,-50%) scale(${p.scale})`, opacity: p.opacity, filter: 'drop-shadow(0 10px 22px rgba(0,0,0,.5))'}}>
     <div style={{position: 'absolute', inset: 0, background: '#fff', clipPath: clip}} />
     <div style={{position: 'absolute', inset: 8, clipPath: clip, overflow: 'hidden'}}>{media}</div>
-  </div>;
+  </div></>;
 };
 
 /** A document on the table: slides in, the view glides from passage to passage, a marker swipes on the word. */
