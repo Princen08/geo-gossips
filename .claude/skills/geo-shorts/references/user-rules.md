@@ -48,6 +48,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 ## Working together
 
 - Chat with the user in English, even when the script or voice is Hindi.
+- Save every image the user sends: original in `images/originals`, cleaned version in `public/stickers`, one line in `images/README.md`. Look there first before asking for or drawing an icon.
 - Send the draft video as soon as it is ready and checked; the user should not have to ask.
 - Say plainly what is a placeholder, what is estimated and what was only measured. You cannot hear: ask the user to judge sounds.
 - Check every fact, border and number against a source. If sources disagree, say so or leave it out.
