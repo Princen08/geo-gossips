@@ -103,6 +103,8 @@ export type ScreenElement =
   | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
+  /** The library volcano on a real place, erupting: simulated fire and smoke, glowing streams. width in pixels, default 430. */
+  | (Base & {type: 'eruption'; center: LngLat; width?: number})
   /** enter: pop (default), rise = comes up from below into a close-up, past = starts in front of the lens and shrinks into place. */
   | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'})
   /**
