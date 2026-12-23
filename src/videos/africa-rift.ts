@@ -95,10 +95,11 @@ export const africaRift: VideoConfig = {
     },
     {
       say: 'और एर्टा आले जैसे **वोल्केनोज़** एक्टिव हैं।',
-      hero: 'the crater of Erta Ale from straight above',
+      hero: 'the real crater of Erta Ale from straight above, with a glowing volcano beside it',
       camera: [{center: ERTA_ALE, zoom: 13.6, pitch: 0, bearing: 0, duration: 2.4, ease: 'dive'}],
       elements: [
         {type: 'callout', sfx: 'typing', text: '**Erta Ale**', sub: 'Ethiopia', center: ERTA_ALE, at: 'एक्टिव', dx: -150, dy: -420, size: 96}, {type: 'shake', at: 'वोल्केनोज़', strength: 0.6},
+        {type: 'sticker', src: 'library/volcano.png', center: [ERTA_ALE[0] + 0.0085, ERTA_ALE[1] - 0.0105], width: 430, at: 'एक्टिव', sfx: false},
       ],
     },
     {

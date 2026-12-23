@@ -183,7 +183,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'sticker': {
       const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 760, visible: true};
       if (!q.visible) return null;
-      const line = [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
+      // Library figures have their own dark outline and no white border; photos cut out by hand keep one.
+      const line = el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
       const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
       const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
       return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
