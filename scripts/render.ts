@@ -92,6 +92,7 @@ if (stills) {
             ...common, composition, inputProps, puppeteerInstance: browser, outputLocation: half, codec: 'h264', crf: uhd ? 20 : 17, // 4K at 17 would be about 70 Mbit/s
             muted: true, frameRange: range, concurrency: Number(flag('concurrency') ?? (shards > 1 ? 1 : 0)) || null,
             onProgress: ({renderedFrames}) => progress(piece, renderedFrames),
+            onBrowserLog: (l) => { if (l.text.startsWith('map waits')) console.log(l.text); },
           });
           fs.renameSync(half, parts[piece]);
           break;

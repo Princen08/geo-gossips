@@ -63,8 +63,16 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     }});
   }
   if (esri) {
-    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 6, maxzoom: 18};
-    layers.push({id: 'esri', type: 'raster', source: 'esri', paint: {'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 5.6, 0, 6.8, 1]}});
+    const fade = (from: number, to: number) => ({'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], from, 0, to, 1] as never});
+    // From level 12 Esri shows other photos, with clouds and seams in a wide view. In 4K they would already replace the calm ones at map zoom 9.5, in one frame.
+    // So wide views stay on level 11, as in Full HD, and the fine photos melt in while the camera descends.
+    const fine = pixelRatio > 1;
+    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 6, maxzoom: fine ? 11 : 18};
+    layers.push({id: 'esri', type: 'raster', source: 'esri', paint: fade(5.6, 6.8)});
+    if (fine) {
+      sources['esri-fine'] = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 12, maxzoom: 18};
+      layers.push({id: 'esri-fine', type: 'raster', source: 'esri-fine', minzoom: 10.2, paint: fade(10.2, 10.9)});
+    }
   }
   const dem = metas.find((m) => m.demMaxZoom);
   if (dem) sources.dem = {type: 'raster-dem', tiles: tiles(`basemap/regions/${dem.id}/dem`, 'png'), tileSize: 256, encoding: 'terrarium', minzoom: dem.minZoom, maxzoom: dem.demMaxZoom, bounds: dem.demBounds};
@@ -87,7 +95,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? ['esri'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, update, areas, rasters: ['world', ...(esri ? (pixelRatio > 1 ? ['esri', 'esri-fine'] : ['esri']) : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
 export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
@@ -139,8 +147,8 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     const d = level(index - 1) + (level(index) - level(index - 1)) * mixIn;
     for (const id of rasters) {
       map.setPaintProperty(id, 'raster-brightness-max', (video.brightness ?? 1) * (1 - 0.42 * d));
-      map.setPaintProperty(id, 'raster-brightness-min', id === 'esri' ? 0.05 : 0);
-      map.setPaintProperty(id, 'raster-saturation', (id === 'esri' ? 0.06 : 0) - 0.78 * d);
+      map.setPaintProperty(id, 'raster-brightness-min', id.startsWith('esri') ? 0.05 : 0);
+      map.setPaintProperty(id, 'raster-saturation', (id.startsWith('esri') ? 0.06 : 0) - 0.78 * d);
       map.setPaintProperty(id, 'raster-contrast', 0.03 + 0.05 * d);
     }
     // Reference borders stay hidden during the opening glide.
@@ -159,7 +167,20 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     const onIdle = () => setSettled((p) => ({frame, tick: p.tick + 1}));
     map.once('idle', onIdle);
     map.triggerRepaint();
-    return () => { map.off('idle', onIdle); continueRender(handle); };
+    // Rarely the map misses its last tile and never says "idle", which would stop a whole render. Nudge it, and after 10 s load the missing tiles again.
+    let waited = 0;
+    const watchdog = setInterval(() => {
+      waited += 2;
+      if (waited % 10 === 0) {
+        type Tiles = {loaded(): boolean; clearTiles(): void};
+        const style = map.style as unknown as Record<'tileManagers' | 'sourceCaches', Record<string, Tiles> | undefined>;
+        const stuck = Object.entries(style.tileManagers ?? style.sourceCaches ?? {}).filter(([, tiles]) => !tiles.loaded());
+        console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
+        for (const [, tiles] of stuck) tiles.clearTiles();
+      }
+      map.triggerRepaint();
+    }, 2000);
+    return () => { clearInterval(watchdog); map.off('idle', onIdle); continueRender(handle); };
   }, [frame, stage, timeline, video, rendering]);
 
   // Labels were re-projected with the final terrain height; only now may the frame be captured.
