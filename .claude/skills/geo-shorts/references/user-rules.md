@@ -47,6 +47,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Working together
 
+- Chat with the user in English, even when the script or voice is Hindi.
 - Send the draft video as soon as it is ready and checked; the user should not have to ask.
 - Say plainly what is a placeholder, what is estimated and what was only measured. You cannot hear: ask the user to judge sounds.
 - Check every fact, border and number against a source. If sources disagree, say so or leave it out.
