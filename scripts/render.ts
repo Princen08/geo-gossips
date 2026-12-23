@@ -4,6 +4,7 @@
  *     --draft: 540x960 at 30 fps, same timing, several times faster
  *     --4k: 2160x3840 at 60 fps, several times slower. The sharpest file for YouTube
  *     --sound-only: keeps the picture of the finished file and replaces only its sound
+ *     --resume: goes on after a crash with the finished pieces
  *     --shards: separate browsers, for machines without a GPU
  * The finished file is loudness-normalised to -14 LUFS / -1 dBTP.
  */
@@ -64,35 +65,53 @@ if (stills) {
     serveUrl, chromiumOptions, browserExecutable, imageFormat: 'jpeg', jpegQuality: 95, pixelFormat: 'yuv420p', colorSpace: 'bt709',
     scale, timeoutInMilliseconds: 180000,
   } as const;
-  const began = Date.now(), total = last - first + 1, done = Array(shards).fill(0);
+  const began = Date.now(), total = last - first + 1;
   let shown = -1;
   const progress = (i: number, frames: number) => {
     done[i] = frames;
-    const p = Math.floor((done.reduce((x, y) => x + y, 0) / total) * 20) * 5;
+    const p = Math.floor((done.reduce((x, y) => x + y, 0) / total) * 50) * 2;
     if (p > shown) console.log(`render ${(shown = p)}% (${Math.round((Date.now() - began) / 1000)} s)`);
   };
-  const parts = Array.from({length: shards}, (_, i) => path.join(out, `part-${i}.mp4`));
+  // Pieces of two seconds. A finished piece is kept: a failed one is tried again, and --resume continues after a crash (only if nothing in the video changed).
+  const size = Math.round(fps * 2), count = Math.max(1, Math.ceil(total / size)), pieces = path.join(out, `pieces${draft ? '-draft' : uhd ? '-4k' : ''}`);
   const keep = process.argv.includes('--sound-only');
   if (keep && !fs.existsSync(file)) throw new Error(`--sound-only needs a finished ${file}`);
+  if (!keep && !process.argv.includes('--resume')) fs.rmSync(pieces, {recursive: true, force: true});
+  fs.mkdirSync(pieces, {recursive: true});
+  const parts = Array.from({length: count}, (_, i) => path.join(pieces, `${first + i * size}-${Math.min(last, first + (i + 1) * size - 1)}.mp4`));
+  const done = Array(count).fill(0);
+  const queue = parts.map((_, i) => i).filter((i) => !fs.existsSync(parts[i]) || !(done[i] = Math.min(size, total - i * size)));
   // One browser means one GPU process. Without a GPU that is one busy core, so shards use separate browsers.
-  if (!keep) await Promise.all(parts.map(async (outputLocation, i) => {
-    const browser = i === 0 ? puppeteerInstance : await openBrowser('chrome', {browserExecutable, chromiumOptions});
-    await renderMedia({
-      ...common, composition, inputProps, puppeteerInstance: browser, outputLocation, codec: 'h264', crf: uhd ? 20 : 17, // 4K at 17 would be about 70 Mbit/s
-      muted: true,
-      frameRange: [first + Math.round((total * i) / shards), first + Math.round((total * (i + 1)) / shards) - 1],
-      concurrency: Number(flag('concurrency') ?? (shards > 1 ? 1 : 0)) || null,
-      onProgress: ({renderedFrames}) => progress(i, renderedFrames),
-    });
-    if (i) await browser.close({silent: true});
+  if (!keep) await Promise.all(Array.from({length: Math.min(shards, queue.length)}, async (_, worker) => {
+    let browser = worker === 0 ? puppeteerInstance : await openBrowser('chrome', {browserExecutable, chromiumOptions});
+    for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+      const piece = i, half = parts[piece].replace('.mp4', '.half.mp4'), range = path.basename(parts[piece], '.mp4').split('-').map(Number) as [number, number];
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await renderMedia({
+            ...common, composition, inputProps, puppeteerInstance: browser, outputLocation: half, codec: 'h264', crf: uhd ? 20 : 17, // 4K at 17 would be about 70 Mbit/s
+            muted: true, frameRange: range, concurrency: Number(flag('concurrency') ?? (shards > 1 ? 1 : 0)) || null,
+            onProgress: ({renderedFrames}) => progress(piece, renderedFrames),
+          });
+          fs.renameSync(half, parts[piece]);
+          break;
+        } catch (e) {
+          console.error(`piece ${range.join('-')} failed (${attempt}): ${String(e).slice(0, 160)}`);
+          if (attempt === 4) throw e;
+          if (worker) { await browser.close({silent: true}).catch(() => {}); browser = await openBrowser('chrome', {browserExecutable, chromiumOptions}); }
+        }
+      }
+    }
+    if (worker) await browser.close({silent: true});
   }));
   // Sound is rendered in one piece, without the map, so there is never a seam in it.
   const sound = path.join(out, 'sound.wav');
   await renderMedia({...common, composition: {...composition, props: {...composition.props, soundOnly: true}}, inputProps: {...inputProps, soundOnly: true}, puppeteerInstance, outputLocation: sound, codec: 'wav', frameRange: [first, last]});
   const joined = path.join(out, 'parts.txt');
-  fs.writeFileSync(joined, parts.map((p) => `file '${path.basename(p)}'`).join('\n'));
+  fs.writeFileSync(joined, parts.map((p) => `file '${path.basename(pieces)}/${path.basename(p)}'`).join('\n'));
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...(keep ? ['-i', file] : ['-f', 'concat', '-safe', '0', '-i', joined]), '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', raw]);
-  for (const f of [...parts, sound, joined]) fs.rmSync(f, {force: true});
+  for (const f of [sound, joined]) fs.rmSync(f, {force: true});
+  if (!keep) fs.rmSync(pieces, {recursive: true, force: true});
   const target = 'loudnorm=I=-14:TP=-1:LRA=11';
   const probe = spawnSync('ffmpeg', ['-hide_banner', '-i', raw, '-af', `${target}:print_format=json`, '-vn', '-f', 'null', '-'], {encoding: 'utf8'}).stderr;
   const m = JSON.parse(probe.slice(probe.lastIndexOf('{'), probe.lastIndexOf('}') + 1));

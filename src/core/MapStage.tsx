@@ -150,7 +150,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       setSettled((p) => ({frame, tick: p.tick + 1}));
       return;
     }
-    const handle = delayRender(`Map tiles for frame ${frame}`, {timeoutInMilliseconds: 60000});
+    const handle = delayRender(`Map tiles for frame ${frame}`, {timeoutInMilliseconds: 170000});
     pending.current = handle;
     if (loading.current !== null) {
       continueRender(loading.current);

@@ -9,14 +9,14 @@ export const startEsriRelay = async () => {
   const memory = new Map<string, Promise<Buffer>>();
   const get = async (key: string) => {
     let last: unknown;
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 9; i++) {
       try {
-        const res = await fetch(`https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${key}`, {signal: AbortSignal.timeout(20000)});
+        const res = await fetch(`https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${key}`, {signal: AbortSignal.timeout(6000 + 2000 * i)});
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return Buffer.from(await res.arrayBuffer());
       } catch (e) {
         last = e;
-        await new Promise((r) => setTimeout(r, 400 * 2 ** i));
+        await new Promise((r) => setTimeout(r, Math.min(4000, 400 * 2 ** i)));
       }
     }
     throw last;
