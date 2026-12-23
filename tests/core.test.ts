@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {alignScript, key} from '../src/core/align.ts';
@@ -84,4 +85,21 @@ test('breaths: a fast voice is split only in silence, no word is lost, labels ge
     assert.ok(take, `"${w.text}" is cut`);
     assert.ok(Math.abs(w.from - take.at + take.skip - (words[i].startMs / 1000) * t.fps) <= 1, `"${w.text}" is out of sync`);
   });
+});
+
+test('real recordings are only split where they are silent', () => {
+  for (const v of videos) {
+    const file = new URL(`../public/voiceover/${v.id}.json`, import.meta.url);
+    if (!fs.existsSync(file)) continue;
+    const voice = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!voice.pauses) continue;
+    const t = buildTimeline(v, voice);
+    for (const take of t.voice.slice(1)) {
+      const ms = (take.skip / t.fps) * 1000;
+      assert.ok(voice.pauses.some(([a, b]: [number, number]) => ms > a + 20 && ms < b - 20), `${v.id}: split inside a word at ${Math.round(ms)} ms`);
+    }
+    assert.ok(Math.abs(t.voice.reduce((n, x) => n + x.length, 0) / t.fps - voice.durationMs / 1000) < 0.05, `${v.id}: part of the recording is missing`);
+    const from = t.beats.flatMap((b) => b.words.map((w) => w.from));
+    assert.ok(from.every((x, i) => !i || x > from[i - 1]), `${v.id}: words out of order`);
+  }
 });

@@ -46,6 +46,8 @@ type Base = {
   until?: Cue | 'video';
   /** Overrides the default sound, false mutes it. */
   sfx?: SfxName | false;
+  /** Keyboard typing while the letters appear. Only for names of countries and places. */
+  typed?: boolean;
 };
 
 /** A role from soundRoles.ts, or the name of any file in soundCatalog.ts. */
@@ -161,12 +163,10 @@ export type VideoConfig = {
   music?: string | false;
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
-  /** Lettering is typed: fast keyboard keys for as long as the letters appear, instead of dry clicks. */
-  typing?: boolean;
   /** Extra lines for credits.txt, e.g. the source of boundary files. */
   credits?: string[];
   beats: Beat[];
 };
 
 export type Word = {text: string; startMs: number; endMs: number};
-export type VoiceFile = {audio: string; durationMs: number; words: Word[]};
+export type VoiceFile = {audio: string; durationMs: number; words: Word[]; /** Measured silences in ms. The recording is only split inside these. */ pauses?: [number, number][]};

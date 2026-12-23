@@ -23,9 +23,9 @@ const spot = (x: number, y: number): LngLat => {
 };
 /** The user's icon, its name, and a red stroke on the spoken word. */
 const without = (icon: string, text: string, at: string, y: number): ScreenElement[] => [
-  {type: 'sticker', src: `${icon}.png`, plain: true, width: 170, center: spot(-300, y), at, sfx: false},
-  {type: 'x', size: 92, slash: true, center: spot(-300, y), at},
-  {type: 'label', text, center: spot(95, y), at, size: 82},
+  {type: 'sticker', until: 'बाहर', src: `${icon}.png`, plain: true, width: 170, center: spot(-300, y), at, sfx: false},
+  {type: 'x', until: 'बाहर', size: 92, slash: true, center: spot(-300, y), at},
+  {type: 'label', until: 'बाहर', text, center: spot(95, y), at, size: 82, sfx: false},
 ];
 
 export const dahalaKhagrabari: VideoConfig = {
@@ -35,7 +35,7 @@ export const dahalaKhagrabari: VideoConfig = {
   worldview: 'ind',
   accent: KEY,
   imagery: 'esri',
-  tail: 1.2,
+
   brightness: 0.82,
   start: {center: DK, zoom: 16.7, pitch: 0, bearing: -8},
   areas: {
@@ -44,7 +44,8 @@ export const dahalaKhagrabari: VideoConfig = {
     upanchowki: {file: 'enclaves/upanchowki.geojson'}, upanchowkiRing: {file: 'enclaves/upanchowki-ring.geojson'},
     dahala: {file: 'enclaves/dahala.geojson'}, enclaves: {file: 'enclaves/enclaves.geojson'},
   },
-  typing: true,
+  // The user wants the length of the recording, 49.2 s: no breaths, no tail.
+  autoHold: false, tail: 0,
   facts: [
     'Borders of Dahala Khagrabari, Upanchowki Bhajni and Balapara Khagrabari: OpenStreetMap former enclaves, from LSIB3 (US State Department); a short stretch in the north of Balapara and some other enclaves: DataMeet, assembly constituencies. 54 pieces are drawn, not all 162',
     'Dahala Khagrabari: about 7,000 m2 of farmland, nobody lived on it; its owner lived in the enclave around it; the only third-order enclave in the world until 1 August 2015: Wikipedia, Dahala Khagrabari',
@@ -64,7 +65,7 @@ export const dahalaKhagrabari: VideoConfig = {
       hero: 'one step out of a field, three borders',
       camera: [{at: 'यहाँ', center: [88.757, 26.1489], zoom: 14.35, pitch: 0, bearing: 0, duration: 1.5}],
       elements: [
-        {type: 'hook', text: '3 borders\nto leave a field', y: 380, until: 'यहाँ'},
+        {type: 'hook', text: '3 borders\nto leave a field', y: 380, until: 'को'},
         {type: 'fill', area: 'dahala', color: IND, opacity: 0.45, at: 0, flash: false, sfx: false}, {type: 'border', area: 'dahala', color: IND, at: 0, draw: 0.6, sfx: false},
         {type: 'border', area: 'upanchowki', color: BGD, at: 'यहाँ', draw: 0.8, sfx: false}, {type: 'border', area: 'balapara', color: IND, at: 'लोगों', draw: 0.8, sfx: false},
         {type: 'route', points: [DK, OUT], color: KEY, arrow: true, at: 'तीन', draw: 2.2},
@@ -77,25 +78,25 @@ export const dahalaKhagrabari: VideoConfig = {
       camera: [{center: DK, zoom: 16.5, pitch: 12, bearing: 8, duration: 1.4}],
       elements: [
         {type: 'flag', area: 'dahala', iso2: 'in', at: 'भारत', opacity: 0.62}, {type: 'border', area: 'dahala', color: IND, at: 0, draw: 0.05, sfx: false},
-        {type: 'callout', text: 'Dahala **Khagrabari**', sub: 'about 7,000 m²', center: DK, at: 'दहला', dx: 40, dy: -350, size: 80},
+        {type: 'callout', text: 'Dahala **Khagrabari**', typed: true, sub: 'about 7,000 m²', center: DK, at: 'दहला', dx: 40, dy: -350, size: 80},
       ],
     },
     {
       say: 'जो **बांग्लादेश** के अंदर था, जो फिर से **भारत** के अंदर था, और वो पूरा इलाका **बांग्लादेश** में था।',
       hero: 'three pull-backs, each one a bigger country around the last',
       camera: [
-        {at: 0, center: [88.7655, 26.149], zoom: 14.7, pitch: 0, bearing: 0, duration: 1.3},
-        {at: 'जो फिर', center: [88.777, 26.186], zoom: 11.9, bearing: -5, duration: 1.4},
-        {at: 'और वो', center: [89.6, 24.6], zoom: 6.1, bearing: 0, duration: 1.9},
+        {at: 0, center: [88.7655, 26.149], zoom: 14.7, pitch: 0, bearing: 0, duration: 0.9},
+        {at: 'जो फिर', center: [88.777, 26.186], zoom: 11.9, bearing: -5, duration: 0.9},
+        {at: 'पूरा', center: [89.6, 24.6], zoom: 6.1, bearing: 0, duration: 1.3},
       ],
       elements: [
-        {type: 'flag', area: 'dahala', iso2: 'in', at: 0, sfx: false, opacity: 0.62, until: 'और वो'},
-        {type: 'border', area: 'dahala', color: IND, at: 0, draw: 0.05, sfx: false, until: 'और वो'},
+        {type: 'flag', area: 'dahala', iso2: 'in', at: 0, sfx: false, opacity: 0.62, until: 'पूरा'},
+        {type: 'border', area: 'dahala', color: IND, at: 0, draw: 0.05, sfx: false, until: 'पूरा'},
         {type: 'flag', area: 'upanchowkiRing', iso2: 'bd', at: 0, opacity: 0.62}, {type: 'flag', area: 'balaparaRing', iso2: 'in', at: 'जो फिर', opacity: 0.62},
-        {type: 'flag', area: 'bangladeshRest', iso2: 'bd', at: 'और वो', opacity: 0.62},
-        {type: 'label', text: 'Bangladesh', center: [88.7655, 26.149], at: 'बांग्लादेश', dy: -360, size: 88, until: 'जो फिर'},
-        {type: 'label', text: 'India', center: [88.777, 26.186], at: 'भारत', dy: -420, size: 100, until: 'और वो'},
-        {type: 'label', text: 'Bangladesh', center: [89.9, 24.2], at: 'में था', size: 100},
+        {type: 'flag', area: 'bangladeshRest', iso2: 'bd', at: 'पूरा', opacity: 0.62},
+        {type: 'label', text: 'Bangladesh', typed: true, center: [88.7655, 26.149], at: 0.45, dy: -360, size: 88, until: 'जो फिर'},
+        {type: 'label', text: 'India', typed: true, center: [88.777, 26.186], at: 'फिर', dy: -420, size: 100, until: 'पूरा'},
+        {type: 'label', text: 'Bangladesh', typed: true, center: [89.9, 24.2], at: 4.3, size: 100},
       ],
     },
     {
@@ -110,9 +111,9 @@ export const dahalaKhagrabari: VideoConfig = {
       grade: 'vintage',
       camera: [{center: [89.32, 25.98], zoom: 8.2, pitch: 0, bearing: -4, duration: 1.8, ease: 'dive'}],
       elements: [
-        {type: 'timeline', stops: YEARS, from: 2015, to: 1713, slide: 1.3, at: 0.3},
-        {type: 'label', text: 'Cooch Behar', sub: 'kingdom', center: COOCH, at: 'पुराने', italic: true, dy: -85, size: 80},
-        {type: 'label', text: 'Mughal **Rangpur**', center: RANGPUR, at: 'राजाओं', italic: true, dy: 80, size: 80},
+        {type: 'timeline', stops: YEARS, from: 2015, to: 1713, slide: 1.1, at: 0.15},
+        {type: 'label', text: 'Cooch Behar', typed: true, sub: 'kingdom', center: COOCH, at: 'थी', italic: true, dy: -85, size: 80},
+        {type: 'label', text: 'Mughal **Rangpur**', typed: true, center: RANGPUR, at: 'पुराने', italic: true, dy: 80, size: 80},
         {type: 'route', points: [COOCH, RANGPUR], color: '#9c1f16', dashed: true, arrow: true, at: 'ज़मीन', draw: 0.7},
       ],
     },
@@ -120,12 +121,12 @@ export const dahalaKhagrabari: VideoConfig = {
       say: 'नाइनटीन फॉर्टी सेवन के बंटवारे में **असली बॉर्डर** बन गए।',
       hero: 'the new border runs around East Pakistan',
       grade: 'vintage',
-      camera: [{center: [88.8, 24.6], zoom: 5.75, pitch: 0, bearing: 4, duration: 1.5}],
+      camera: [{center: [88.8, 24.6], zoom: 5.75, pitch: 0, bearing: 4, duration: 1.1}],
       elements: [
-        {type: 'timeline', stops: YEARS, from: 1713, to: 1947, at: 0},
+        {type: 'timeline', stops: YEARS, from: 1713, to: 1947, at: 0, slide: 0.7},
         {type: 'fill', area: 'bangladesh', color: '#5d8a4e', opacity: 0.4, flash: false, edge: false, at: 'असली', sfx: false},
         {type: 'border', area: 'bangladesh', color: '#b3241a', at: 'बंटवारे', draw: 1.2},
-        {type: 'label', text: 'India', center: [84.6, 24.2], at: 'बंटवारे', size: 86}, {type: 'label', text: 'East Pakistan', sub: 'now Bangladesh', center: [90.1, 24.1], at: 'असली', size: 66},
+        {type: 'label', text: 'India', typed: true, center: [84.6, 24.2], at: 'बंटवारे', size: 86}, {type: 'label', text: 'East Pakistan', typed: true, sub: 'now Bangladesh', center: [90.1, 24.1], at: 'बंटवारे', size: 66},
       ],
     },
     {
@@ -141,7 +142,7 @@ export const dahalaKhagrabari: VideoConfig = {
       say: 'नतीजा? **पचास हज़ार** से ज़्यादा लोग मानो **कैद** हो गए।',
       hero: 'a crowd inside a closed line',
       grade: 'data',
-      camera: [{center: [88.777, 26.205], zoom: 12.1, pitch: 0, bearing: 6, duration: 1.6}],
+      camera: [{center: [88.777, 26.205], zoom: 12.1, pitch: 0, bearing: 6, duration: 1.1}],
       elements: [
         {type: 'border', area: 'balapara', color: RED, at: 0, draw: 1},
         {type: 'counter', value: 50000, suffix: '+', caption: 'people', at: 'पचास', y: 310},
@@ -149,23 +150,15 @@ export const dahalaKhagrabari: VideoConfig = {
       ],
     },
     {
-      say: 'न **बिजली**, न **स्कूल**, न **पुलिस**।',
-      hero: 'three things missing, one after another',
+      say: 'न **बिजली**, न **स्कूल**, न **पुलिस**। और बिना परमिशन बाहर कदम रखना **इल्लीगल** था।',
+      hero: 'three things missing, then one step over the line is stopped',
       grade: 'data',
+      camera: [{at: 'बाहर', center: [88.79, 26.2], zoom: 12.7, pitch: 0, bearing: -6, duration: 1}],
       elements: [
         {type: 'border', area: 'balapara', color: RED, at: 0, draw: 0.05, sfx: false},
         ...without('no-electricity', '**No** electricity', 'बिजली', -330),
         ...without('no-school', '**No** schools', 'स्कूल', -60),
         ...without('no-police', '**No** police', 'पुलिस', 210),
-      ],
-    },
-    {
-      say: 'और बिना परमिशन बाहर कदम रखना **इल्लीगल** था।',
-      hero: 'one step over the line is stopped',
-      grade: 'data',
-      camera: [{center: [88.79, 26.2], zoom: 12.7, pitch: 0, bearing: -6, duration: 1.2}],
-      elements: [
-        {type: 'border', area: 'balapara', color: RED, at: 0, draw: 0.05, sfx: false},
         {type: 'route', points: [[88.785, 26.2], [88.803, 26.2]], color: KEY, arrow: true, at: 'बाहर', draw: 0.8},
         {type: 'x', center: [88.803, 26.2], at: 'इल्लीगल'}, {type: 'label', text: '**Illegal**', center: [88.79, 26.2], at: 'इल्लीगल', dy: -330, size: 104},
       ],
@@ -194,12 +187,12 @@ export const dahalaKhagrabari: VideoConfig = {
       hero: 'the same field as in the first second, and its borders vanish',
       camera: [{center: [88.757, 26.1489], zoom: 14.35, pitch: 0, bearing: 0, duration: 2, ease: 'dive'}],
       elements: [
-        ...rings(0, 'मिट'),
-        {type: 'border', area: 'balapara', color: IND, at: 'मिट', draw: 0.9, erase: true, sfx: false, until: 'video'}, {type: 'border', area: 'upanchowki', color: BGD, at: 'मिट', draw: 0.9, erase: true, sfx: false, until: 'video'},
-        {type: 'border', area: 'dahala', color: IND, at: 'मिट', draw: 0.9, erase: true, sfx: false, until: 'video'},
+        ...rings(0, 'हमेशा'),
+        {type: 'border', area: 'balapara', color: IND, at: 'हमेशा', draw: 0.7, erase: true, sfx: false, until: 'video'}, {type: 'border', area: 'upanchowki', color: BGD, at: 'हमेशा', draw: 0.7, erase: true, sfx: false, until: 'video'},
+        {type: 'border', area: 'dahala', color: IND, at: 'हमेशा', draw: 0.7, erase: true, sfx: false, until: 'video'},
         {type: 'shake', at: 'मिट', strength: 0.6},
-        {type: 'route', points: [DK, OUT], color: KEY, arrow: true, at: 'गया', until: 'video', draw: 1},
-        {type: 'label', text: '**0** borders', center: DK, at: 'मिट', dy: -390, size: 104, until: 'video'},
+        {type: 'route', points: [DK, OUT], color: KEY, arrow: true, at: 'मिट', until: 'video', draw: 0.6},
+        {type: 'label', text: '**0** borders', center: DK, at: 'लिए', dy: -390, size: 104, until: 'video'},
       ],
     },
   ],

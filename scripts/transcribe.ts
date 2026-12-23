@@ -11,6 +11,7 @@ import {downloadWhisperModel, installWhisperCpp, toCaptions, transcribe, type La
 import {alignScript} from '../src/core/align.ts';
 import {scriptWords} from '../src/core/timeline.ts';
 import type {VoiceFile, Word} from '../src/core/types.ts';
+import {measurePauses} from './lib/pauses.ts';
 import {CACHE, PUBLIC, ROOT, getVideo} from './lib/util.ts';
 
 const VERSION = '1.7.4';
@@ -99,6 +100,6 @@ for (const [i, w] of words.entries()) {
 }
 const rushed = words.filter((w, i) => i && w.startMs - words[i - 1].startMs < 45).length;
 if (rushed > 3) console.warn(`warning: ${rushed} words are timed impossibly fast. Listen, and compare the timing before rendering.`);
-const out: VoiceFile = {audio: `voiceover/${path.basename(audio)}`, durationMs, words};
+const out: VoiceFile = {audio: `voiceover/${path.basename(audio)}`, durationMs, words, pauses: measurePauses(audio)};
 fs.writeFileSync(path.join(dir, `${video.id}.json`), JSON.stringify(out, null, 1));
 console.log(`Saved public/voiceover/${video.id}.json. Captions, cues and scene lengths now follow the voice.`);

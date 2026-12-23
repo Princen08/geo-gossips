@@ -61,7 +61,9 @@ The user found drafts too fast: labels vanished before they could be read and sc
 ## Sound effects like GeoGlobeTales
 - "make sure sfx should sound like geoglobetales": measured in four of their videos, nearly every effect is a dry 25 ms click, about 13 dB under the voice, 7-15 per 10 s. Longer names click 2-4 times, 0.13 s apart. Whooshes are low and about 19 dB under the voice. One boom per video, at the turning point (`shake`).
 - The engine does this by itself (`tap`, `whoosh`, `impact` = Map Click / Map Whoosh / Map Boom, shaped from the user's own files). Do not add sparkles, bells, sword slashes, typewriter, cartoon or water sounds, and no boom on coloured areas, unless the user asks.
-- Typing for text (asked for in dahala-khagrabari): `typing: true` on the video plays Fast Keyboard Typing while letters appear, cut to the length of the word. The file called Rapid Keyboard Typing is slow and has gaps.
+- Typing only on names of countries and places, never on every text: `typed: true` on the label plays Fast Keyboard Typing while letters appear, cut to the length of the word. The file called Rapid Keyboard Typing is slow and has gaps.
+- The `timeline` slider ticks as the years pass and clicks into place (automatic).
+- The video is exactly as long as the voiceover: `autoHold: false, tail: 0`. Do not add breaths or split the recording. Make labels readable by moving cues and shortening camera moves.
 - Send a sound sample with the storyboard.
 
 ## Voice

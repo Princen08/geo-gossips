@@ -1,6 +1,6 @@
 import type {Beat, Cue, Element, SfxName, VideoConfig, VoiceFile} from './types.ts';
 import {key} from './align.ts';
-import {peakOf} from './motion.ts';
+import {peakOf, ramp} from './motion.ts';
 import {pickSound} from './soundRoles.ts';
 
 export type TWord = {text: string; from: number; to: number; emph: boolean};
@@ -120,10 +120,29 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   // Breaths: everything from the held word on moves back, and the recording is split in the silence before it.
   const flat = words.flat(), total = flat.length, takes: TVoice[] = [];
   let shift = 0, cutAt = 0;
+  // Whisper's word times are up to 0.15 s off, so the recording may only be split where it is measured to be silent.
+  const silence = (n: number) => {
+    if (!voice?.pauses || n <= 0 || n >= total) return undefined;
+    const at = (Math.min(voice.words[n - 1].endMs, voice.words[n].startMs) + voice.words[n].startMs) / 2;
+    const far = (p: [number, number]) => Math.max(p[0] - at, at - p[1], 0);
+    const best = [...voice.pauses].sort((a, b) => far(a) - far(b))[0];
+    return best && far(best) <= 260 ? best : null;
+  };
+  // Where a breath is put, the words on both sides follow the measured silence.
   flat.forEach((w, n) => {
-    const h = f(holds[n] ?? 0);
+    const p = holds[n] ? silence(n) : null;
+    if (!p) return;
+    flat[n - 1].to = Math.max(flat[n - 1].from + 6, Math.min(flat[n - 1].to, f(p[0] / 1000)));
+    w.from = Math.max(w.from, f(p[1] / 1000));
+    for (let k = n; k < total && (k === n || flat[k].from < flat[k - 1].from + 6); k++) {
+      if (k > n) flat[k].from = flat[k - 1].from + 6;
+      flat[k].to = Math.max(flat[k].to, flat[k].from + 6);
+    }
+  });
+  flat.forEach((w, n) => {
+    const p = silence(n), h = p === null ? 0 : f(holds[n] ?? 0);
     if (h) {
-      const cut = n ? Math.round((flat[n - 1].to - shift + w.from) / 2) : 0; // flat[n - 1] has already moved
+      const cut = p ? f((p[0] + p[1]) / 2000) : n ? Math.round((flat[n - 1].to - shift + w.from) / 2) : 0; // flat[n - 1] has already moved
       if (cut > cutAt) takes.push({at: cutAt + shift, skip: cutAt, length: cut - cutAt});
       cutAt = cut;
       shift += h;
@@ -170,9 +189,18 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
       elements.push({id: `b${k}e${n}`, el, from, to});
       if (el.sfx === false || (el.type === 'groundLabel' && el.quiet)) return;
-      if (v.typing && !el.sfx && TYPED.has(el.type) && 'text' in el && el.text) {
+      if (el.typed && !el.sfx && TYPED.has(el.type) && 'text' in el && el.text) {
         sfx.push({on: from, name: KEYS, volume: CLICK, seconds: typingTime(el.text)});
         return;
+      }
+      if (el.type === 'timeline' && !el.sfx) {
+        // The slider ticks as the years pass, so it speeds up and slows down with the knob, and clicks into place.
+        const start = from + 6 * (fps / 60), slide = (el.slide ?? 0.9) * fps, steps = Math.round((el.slide ?? 0.9) * 13);
+        for (let step = 0, t = 0; t <= slide; t++) {
+          const now = Math.floor(ramp(t, 0, slide, 'glide') * steps + 1e-6);
+          if (now > step) sfx.push({on: Math.round(start + t), name: 'tap', volume: CLICK * (now >= steps ? 1.5 : 0.7), run: true});
+          step = now;
+        }
       }
       const d = el.sfx ? ([el.sfx, 0.5] as const) : el.type === 'border' && el.erase ? (['scrub', 0.5] as const) : el.type === 'counter' ? (['tap', CLICK] as const) : DEFAULT_SFX[el.type];
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});
@@ -184,7 +212,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const breath = (end: number): number | null => {
     if (end >= frames) return total;
     const n = flat.findIndex((w) => w.from >= end);
-    return n > 0 && /[.,:;?!।]$/.test(flat[n - 1].text) ? n : null;
+    return n > 0 && /[.,:;?!।]$/.test(flat[n - 1].text) && silence(n) !== null ? n : null;
   };
   const want = (what: string, from: number, to: number, needs: number) => {
     const has = (to - from) / fps;
@@ -206,14 +234,15 @@ const m80 = (m: TMove) => m.from + (m.to - m.from) * 0.8;
 const FROM_START = new Set<string>(['swoosh', 'scrub', 'crowd', 'type', 'paper', 'shimmer']);
 const VARIED = new Set<string>(['pop', 'blip', 'tick', 'swoosh', 'tap', 'whoosh', 'water']);
 
-type Placed = {on: number; name: SfxName; volume: number; /** Cut off after this long. */ seconds?: number};
+type Placed = {on: number; name: SfxName; volume: number; /** Cut off after this long. */ seconds?: number; /** Part of a fast run: always kept. */ run?: boolean};
 const placeSounds = (list: Placed[], fps: number, frames: number): TSound[] => {
   const used: Record<string, number> = {}, kept: typeof list = [];
   // One click at a time, and at most two sounds at the same moment, the strongest first.
   for (const s of [...list].sort((a, b) => b.volume - a.volume)) {
     if (s.on >= frames) continue;
+    if (s.run) { kept.push(s); continue; }
     if (s.name === 'tap' && kept.some((k) => k.name === 'tap' && Math.abs(k.on - s.on) < fps * 0.09)) continue;
-    if (kept.filter((k) => Math.abs(k.on - s.on) < fps * 0.09).length < 2) kept.push(s);
+    if (kept.filter((k) => !k.run && Math.abs(k.on - s.on) < fps * 0.09).length < 2) kept.push(s);
   }
   return kept.sort((a, b) => a.on - b.on).map((s, i) => {
     const {file, hit, seconds: whole} = pickSound(s.name, (used[s.name] = (used[s.name] ?? -1) + 1));
