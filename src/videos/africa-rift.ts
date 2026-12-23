@@ -23,7 +23,6 @@ export const africaRift: VideoConfig = {
   facts: [
     'Two plates, Nubia in the west and Somalia in the east: Bird 2003 (PB2002), whose boundary is the cut line. Simplified: small plates (Victoria, Rovuma) lie between them, and south of Malawi maps differ',
     'Opening speed: up to about 6 mm a year at Afar (Stamps et al. 2014), 4.7 mm at Turkana (Rowan et al. 2026), about 2.2 mm in southern Malawi (GPS study)',
-    'NOT TRUE AS SPOKEN: fingernails grow about 3.5 mm a MONTH, about 40 mm a year (Yaemsiri 2010), six times faster than the rift opens',
     'Length over 3,000 km, Gulf of Aden to Zimbabwe: L. Perez Diaz, The Conversation / PBS 2018',
     'Crust about 13 km thick in the middle of the Turkana Rift, more than 35 km further out: Rowan et al., Nature Communications 2026, reported by Lamont-Doherty',
     'Erta Ale, 13.601 N 40.666 E, active with lava lakes: Smithsonian Global Volcanism Program',
@@ -70,12 +69,12 @@ export const africaRift: VideoConfig = {
       ],
     },
     {
-      say: 'हर साल लगभग **कुछ मिलीमीटर**, बिल्कुल नाखून बढ़ने की स्पीड से!',
+      say: 'हर साल लगभग **कुछ मिलीमीटर**।',
       hero: 'the real speed, over the pulled-apart valley',
-      camera: [{center: [37.2, 2.5], zoom: 5.1, pitch: 25, bearing: -10, duration: 1.6}],
+      camera: [{center: [37.2, 2.5], zoom: 5.1, pitch: 25, bearing: -10, duration: 1.3}],
       elements: [
         {type: 'route', points: [...RIFT, ...KENYA.slice(1)], color: RED, glow: true, at: 0, draw: 1.1, sfx: 'ratchet'},
-        {type: 'label', text: '**2 to 6** mm', sub: 'a year', center: [36.3, 3], at: 'कुछ', dy: -330, size: 112},
+        {type: 'label', text: '**2 to 6** mm', sub: 'a year', center: [36.3, 3], at: 'साल', dy: -330, size: 112},
       ],
     },
     {
