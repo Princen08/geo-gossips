@@ -163,6 +163,11 @@ export type VideoConfig = {
   /** Seconds held after the last word. */
   tail?: number;
   music?: string | false;
+  /**
+   * Pictures to ask the user for, by file name (the `src` of sticker, swap and footage).
+   * what: plain description for the request. prompt: for an image generator. real: a real photo is required (a person, an event, a place shown as proof).
+   */
+  images?: Record<string, {what: string; prompt?: string; real?: boolean}>;
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
   beats: Beat[];

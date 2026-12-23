@@ -16,6 +16,7 @@ Commit and push new videos, voices and skill changes when the user agrees, so th
 1. `npm run new -- <id>`, then write `src/videos/<id>.ts`. See `src/videos/lonar.ts` (a full story), `src/videos/style-demo.ts` (the reference look), `src/videos/gallery.ts` (every technique) and `src/core/types.ts` for every option.
    Each beat has one idea, one `hero`, and cues that are words from its own `say`. Put every claim and its source in `facts`.
 2. `npm run setup-video -- <id>` then `npm run check -- <id>`. Fix the warnings. **Gate:** user approves `out/<id>/blueprint.md` (script, style sheet, frame table, asset list).
+   If the video uses photos, objects or footage: `npm run images -- <id>` and send the user the list with the blueprint. Ask, do not wait to be offered. The final render refuses placeholders.
 3. `npm run storyboard -- <id>`. Look at every frame, fix, repeat. **Gate:** user approves `out/<id>/storyboard.pdf`, with a sound sample once the voice exists.
 4. The user records the script. `npm run transcribe -- <id> <file>`. Everything re-times itself. Run check and stills again.
 5. `npm run render -- <id> --draft`, **gate**, then `npm run render -- <id>`.

@@ -19,6 +19,7 @@ npm run new -- my-video               # creates src/videos/my-video.ts
 npm run setup-video -- my-video
 npm run check -- my-video             # lint + full blueprint in out/my-video/blueprint.md
 npm run stills -- my-video            # contact sheet, or: stills -- my-video 2.5,8
+npm run images -- my-video            # which photos and objects to send; add one with  photo.png=/path/to/file
 npm run transcribe -- my-video ~/voice.m4a
 npm run render -- my-video --draft    # 540x960, 30 fps
 npm run render -- my-video            # 1080x1920, 60 fps, -14 LUFS

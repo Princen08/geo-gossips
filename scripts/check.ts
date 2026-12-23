@@ -8,6 +8,7 @@ import {PUBLIC, ROOT, getVideo} from './lib/util.ts';
 import {boxOf, groupParts} from '../src/core/geo.ts';
 import {loadTimeline} from './lib/load.ts';
 import {blueprint} from './lib/blueprint.ts';
+import {imagesOf} from './lib/images.ts';
 
 const v = await getVideo();
 const t = loadTimeline(v); // throws on cues that are not in the narration
@@ -20,11 +21,15 @@ need(`geo/${v.id}/areas.json`, `npm run geo -- ${v.id}`);
 for (const r of v.regions ?? []) need(`basemap/regions/${r.id}/meta.json`, `npm run basemap -- ${v.id}`);
 for (const {el, from} of t.elements) {
   if ('area' in el && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
-  if (el.type === 'sticker') need(`stickers/${el.src}`, 'add the PNG');
   if (el.type === 'flag') need(`flags/${el.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
   if (v.opening === 'clouds' && el.type === 'border' && !el.erase && sec(from) < 2.5) warnings.push(`border "${el.area}" starts at ${sec(from).toFixed(1)}s, inside the borderless opening (2.5 s)`);
   if ('x' in el && el.x !== undefined && (el.x < 64 || el.x > 930)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (64-930)`);
   if ('y' in el && el.y !== undefined && (el.y < 220 || el.y > 1320)) warnings.push(`${el.type} at y=${el.y} is outside the safe zone (220-1320)`);
+}
+for (const x of imagesOf(v)) {
+  if (x.state === 'missing') errors.push(`missing picture ${x.name} (run: npm run images -- ${v.id}, then ask the user for it)`);
+  if (x.state === 'placeholder') warnings.push(`${x.name} is still a placeholder: ask the user for it (out/${v.id}/images-needed.md)`);
+  if (x.state !== 'ready' && !x.what) warnings.push(`${x.name} has no description in images, so the user cannot know what to send`);
 }
 if (t.elements.filter((e) => e.el.type === 'flag').length === 0) warnings.push('no flag highlight, the signature element of the channel');
 

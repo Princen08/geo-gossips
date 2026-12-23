@@ -79,7 +79,7 @@ ${rows.join('\n')}
 
 ## 4. Assets and SFX
 
-${media.length ? media.map((m) => `- \`${m}\`: isolated subject, transparent background, even light, no outline (the white sticker edge is added in code)`).join('\n') : '- No photo or sticker assets needed.'}
+${media.length ? media.map((m) => `- \`${m}\`: ${m.startsWith('public/footage') ? 'photo or video' : 'one object, transparent background, no outline (the white sticker edge is added in code)'}`).join('\n') + `\n\nWhat to send: \`npm run images -- ${v.id}\`` : '- No photo or sticker assets needed.'}
 
 | Sound | Files, in turn | Frames |
 |---|---|---|

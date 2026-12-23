@@ -15,12 +15,15 @@ import sharp from 'sharp';
 import {ROOT, getVideo, pool} from './lib/util.ts';
 import {startEsriRelay} from './lib/esri.ts';
 import {loadTimeline} from './lib/load.ts';
+import {imagesOf} from './lib/images.ts';
 
 const video = await getVideo();
 const stills = process.env.npm_lifecycle_event === "stills" || process.argv.includes("--stills");
 const draft = process.argv.includes('--draft');
 const flag = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
 const list = process.argv.slice(3).find((a) => /^[\d.,]+$/.test(a));
+const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft));
+if (waiting.length) { console.error(`Pictures still needed: ${waiting.map((x) => x.name).join(', ')}. Run: npm run images -- ${video.id}`); process.exit(1); }
 const out = path.join(ROOT, 'out', video.id);
 fs.mkdirSync(out, {recursive: true});
 

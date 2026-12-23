@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fingerprint, imagesOf, markerOf} from '../scripts/lib/images.ts';
 import {alignScript, key} from '../src/core/align.ts';
 import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
 import {cameraAt} from '../src/core/motion.ts';
@@ -7,6 +11,20 @@ import {distanceKm, offset, relocate, slice} from '../src/core/geo.ts';
 import {videos} from '../src/videos/index.ts';
 import {SOUNDS} from '../src/core/soundCatalog.ts';
 import {ROLES, pickSound} from '../src/core/soundRoles.ts';
+
+test('a picture is ready only when the placeholder has been replaced', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'images-')), file = path.join(dir, 'stickers/bird.png');
+  const v = {...videos[0], images: {'bird.png': {what: 'a bird'}}, beats: [{say: 'a', hero: 'b', elements: [{type: 'sticker' as const, src: 'bird.png', width: 400}]}, {say: 'c', hero: 'd', elements: [{type: 'sticker' as const, src: 'bird.png', width: 600}]}]};
+  const state = () => imagesOf(v, dir)[0].state;
+  assert.equal(state(), 'missing');
+  fs.mkdirSync(path.dirname(file)); fs.writeFileSync(file, 'grey box'); fs.writeFileSync(markerOf(file), fingerprint(file));
+  assert.equal(state(), 'placeholder');
+  fs.writeFileSync(file, 'real bird');
+  assert.equal(state(), 'ready');
+  const [x] = imagesOf(v, dir);
+  assert.deepEqual([x.beats, x.minWidth, x.what], [[1, 2], 720, 'a bird']);
+  fs.rmSync(dir, {recursive: true});
+});
 
 const heard = (s: string) => s.split(' ').map((text, i) => ({text, startMs: i * 400, endMs: i * 400 + 300}));
 

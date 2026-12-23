@@ -65,6 +65,9 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - The user sent ten more of their Shorts and asked for the skill to follow them. What the stills showed is in `style.md`, "Ten more videos". The rules in this file still win where the two differ: no badges, no black outlines, no plain-colour maps.
 - `board` (blueprint) is for objects and animals only. Every map stays satellite.
 
+## Pictures
+- "update skill so that it will ask for images, objects it needed for video": list every photo, object and clip the video needs and ask for them with the script, before the storyboard. Steps in `SKILL.md`, "Pictures from the user".
+
 ## Voice
 - Offer to rewrite a weak script: comparison with something Indian viewers know in the first line, one clear mystery, answer near the end, last line worth repeating.
 - After transcribing, read the word times. A warning about words timed impossibly fast means Whisper lost its place.
