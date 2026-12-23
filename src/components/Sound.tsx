@@ -10,7 +10,7 @@ export const Sound: React.FC<{timeline: Timeline; music: string | false}> = ({ti
   const talk: [number, number][] = [];
   for (const w of timeline.beats.flatMap((b) => b.words)) {
     const last = talk.at(-1);
-    if (last && w.from - last[1] < release + attack) last[1] = w.to;
+    if (last && w.from - last[1] < release + attack) last[1] = Math.max(last[1], w.to);
     else talk.push([w.from, w.to]);
   }
   const bed = (frame: number) => {

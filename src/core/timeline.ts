@@ -104,7 +104,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (voice) {
         const w = voice.words[i++];
         if (!w || w.text !== t.text) throw new Error(`Script changed after transcription near "${t.text}". Run: npm run transcribe -- ${v.id}`);
-        return {text: t.text, emph: t.emph, from: f(w.startMs / 1000), to: f(w.endMs / 1000)};
+        return {text: t.text, emph: t.emph, from: f(w.startMs / 1000), to: Math.max(f(w.endMs / 1000), f(w.startMs / 1000) + 6)}; // a corrected end can land before its start
       }
       const spoken = (0.13 + key(t.text).length * 0.043) * (3.1 / (v.wordsPerSecond ?? 3.1));
       const from = clock;

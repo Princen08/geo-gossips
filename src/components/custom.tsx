@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {C, FONT} from '../core/theme.ts';
 
@@ -35,5 +36,24 @@ const CraterProfile: React.FC<CardProps> = ({frame, fps}) => {
   );
 };
 
+/** Four countries inside each other, drawn as flags of true proportions. Schematic: sizes are not to scale. */
+const NestedCountries: React.FC<CardProps> = ({frame, fps}) => {
+  const s = fps / 60;
+  // Official proportions: Bangladesh 5:3, India 3:2.
+  const sets: [string, number, number, number][] = [['bd', 780, 468, 0], ['in', 540, 360, 34], ['bd', 340, 204, 76], ['in', 150, 100, 134]];
+  return (
+    <div style={{position: 'relative', width: 846, height: 690}}>
+      {sets.map(([iso, w, h, at], i) => {
+        const k = ramp(frame, at * s, 20 * s);
+        return <Img key={i} src={staticFile(`flags/${iso}.svg`)} style={{position: 'absolute', left: 423 - w / 2, top: 262 - h / 2, width: w, height: h, opacity: k, transform: `scale(${1.25 - 0.25 * k})`,
+          outline: '5px solid #fff', boxShadow: '0 12px 34px rgba(0,0,0,.65)'}} />;
+      })}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 545, textAlign: 'center', font: `800 44px/1.25 ${FONT}`, color: '#fff'}}>
+        {['Bangladesh', 'India', 'Bangladesh', 'India'].map((n, i) => <span key={i} style={{opacity: ramp(frame, sets[i][3] * s, 16 * s), color: i === 3 ? C.yellow : '#fff', fontSize: 38}}>{i ? '  ›  ' : ''}{n}</span>)}
+      </div>
+    </div>
+  );
+};
+
 /** Register one-off explainer graphics here, then use {type: 'card', component: '<name>'}. */
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile};
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, NestedCountries};
