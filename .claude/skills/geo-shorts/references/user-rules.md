@@ -88,3 +88,4 @@ The user found drafts too fast: labels vanished before they could be read and sc
 ## Typing and ratchet sounds
 - Asked for in africa-rift: names of countries, plates and places type on with "Rapid Keyboard Typing" (`sfx: 'typing'`), lines being drawn run with "Rapid Mechanical Clicks" (`sfx: 'ratchet'`). Both stop when the letters or the line are done.
 - Use them the same way in new videos. Numbers, sentences and coloured areas keep the dry click. When a flag and its name appear together, give the flag `sfx: false`; of two lines drawn at once, only one sounds.
+- Land tearing apart (`breakaway`) sounds like crumpling paper ("Paper Crumple"). The engine does this by itself.

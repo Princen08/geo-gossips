@@ -28,6 +28,8 @@ export const ROLES = {
   // Numbers
   tick: {use: ['single-mouse-click'], fallback: 'tick'},
   chime: {use: ['crisp-bell-ding', 'success-chime-ding'], fallback: 'chime'},
+  // Land tearing off
+  crumple: {use: ['paper-crumple'], fallback: 'scrub'},
   // Weight
   thud: {use: ['cinematic-bass-boom', 'deep-bass-boom'], fallback: 'thud'},
   impact: {use: ['map-boom'], fallback: 'thud'},
