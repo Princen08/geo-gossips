@@ -61,6 +61,10 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - The engine does this by itself (`tap`, `whoosh`, `impact` = Map Click / Map Whoosh / Map Boom, shaped from the user's own files). Do not add sparkles, bells, sword slashes, typewriter, cartoon or water sounds, and no boom on coloured areas, unless the user asks.
 - Send a sound sample with the storyboard.
 
+## More GeoGlobeTales looks
+- The user sent ten more of their Shorts and asked for the skill to follow them. What the stills showed is in `style.md`, "Ten more videos". The rules in this file still win where the two differ: no badges, no black outlines, no plain-colour maps.
+- `board` (blueprint) is for objects and animals only. Every map stays satellite.
+
 ## Voice
 - Offer to rewrite a weak script: comparison with something Indian viewers know in the first line, one clear mystery, answer near the end, last line worth repeating.
 - After transcribing, read the word times. A warning about words timed impossibly fast means Whisper lost its place.

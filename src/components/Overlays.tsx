@@ -6,7 +6,7 @@ import {cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
 import {C, FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
 import type {LngLat, VideoConfig} from '../core/types.ts';
-import {FlagBuddy, Footage, Icons, Laser, Swap, Swarm, Weather} from './Techniques.tsx';
+import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather} from './Techniques.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
@@ -57,6 +57,9 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'footage': return <Footage el={el} c={c} />;
     case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
     case 'weather': return <Weather el={el} c={c} />;
+    case 'ring': return <Ring el={el} c={c} {...onMap()} />;
+    case 'board': return <Board c={c} />;
+    case 'bubble': return <Bubble el={el} c={c} />;
     case 'swap': return <Swap el={el} c={c} />;
     case 'split': {
       const [a, b] = splitAnchors(el, areas[el.area]).map(at), v = ramp(frame, from + 14 * s, 36 * s), cols = el.colors ?? [C.cyan, C.focus];

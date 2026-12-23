@@ -43,7 +43,7 @@ v.beats.forEach((b, i) => {
 const events = [...new Set([0, ...t.elements.map((e) => e.from), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > 2.5) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
-  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+  const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
   if (active.length > 4) { warnings.push(`${active.length} overlays at ${sec(f).toFixed(1)}s, keep to 2-3 focal elements`); break; }
 }
 t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${m.pitch} is above 45 degrees`); });

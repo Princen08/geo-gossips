@@ -8,7 +8,7 @@
 | "X and Y" | two `fill`s, red and blue, two `label`s with `plate` |
 | "right here", a small place | `callout` or `pin`, `radar` |
 | "X is not a Y but a Z" | `label` with `swap: {word: 'Y', to: 'Z', after: 1.2}` |
-| "N km apart", "N km wide" | `measure`: white double arrow with the real distance in yellow, km on one side, mi on the other |
+| "N km apart", "N km wide" | `measure` (between two countries the reference uses a thin dashed line with km over mi): white double arrow with the real distance in yellow, km on one side, mi on the other |
 | "as big as Z" | `lift`: a true-size copy flies there |
 | "N deep", "N high" | `counter` with a white unit, second unit in `caption` |
 | "N percent" | `split`, or `counter` with `suffix: '%'` |
@@ -20,6 +20,14 @@
 | "in 1917" | `year` |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
 | wind, storm, dry, frozen | `weather`, or `fill` with `texture` |
+| "this place", "known as X" | `ring`, the name beside it as a `callout` |
+| "strange", "nobody knows why" on a border | `icons` with `question`, two or three along the line |
+| "they feared", "refused", "closed" | `icons` with `stop` |
+| "but that is wrong" | `icons` with `cross`, size 3, on the wrong place, map dimmed with `grade: 'data'` |
+| an animal, object or tool, "twice the height of" | `board`, then `sticker`s on it (one, or two side by side), name and arrow |
+| what people say | `bubble` over a `sticker` or a place |
+| one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
+| "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
 ## Copyable beats

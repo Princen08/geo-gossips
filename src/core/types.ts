@@ -38,7 +38,7 @@ export type AreaRef =
   | {disputed: string} // Natural Earth disputed area by name, e.g. "Bir Tawil", "Halayib Triangle"
   | {file: string}; // GeoJSON polygon feature inside /public
 
-export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person';
+export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person' | 'question' | 'stop' | 'cross';
 
 type Base = {
   at?: Cue;
@@ -87,6 +87,12 @@ export type ScreenElement =
   /** The same lettering with a thick curved arrow swinging down to the place. dx, dy: label offset in pixels. */
   | (Base & {type: 'callout'; text: string; sub?: string; center: LngLat; dx?: number; dy?: number; bend?: number; size?: number; italic?: boolean; color?: string})
   | (Base & {type: 'radar'; center: LngLat; color?: string})
+  /** Hand-drawn double ellipse around a place. width, height in pixels where the camera rests. */
+  | (Base & {type: 'ring'; center: LngLat; width: number; height: number; rotate?: number; color?: string})
+  /** Blueprint table that covers the map, for objects, animals and comparisons. List it before the stickers that stand on it. Never for a map. */
+  | (Base & {type: 'board'})
+  /** Speech bubble. The tail points down to center (map) or x, y (screen). */
+  | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
   | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number})

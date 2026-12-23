@@ -19,6 +19,10 @@ export const ICONS: Record<string, React.ReactNode> = {
   hazard: <><path d="M0 48C-12 24-34 10-34-14A34 34 0 1 1 34-14C34 10 12 24 0 48Z" fill={C.danger} stroke="#fff" strokeWidth={7} /><path d="M0-30V-10M0 3V4" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></>,
   plane: <path d="M0-46C7-46 8-30 8-18L44 8V18L8 8V28L20 38V45L0 39L-20 45V38L-8 28V8L-44 18V8L-8-18C-8-30-7-46 0-46Z" fill="#fff" stroke="#0A0E14" strokeWidth={4} />,
   ship: <><path d="M-42 8H42L28 36H-28Z" fill="#fff" /><path d="M-22 4V-14H22V4M-6-18V-36H8V-18" fill="#fff" stroke="#0A0E14" strokeWidth={3} /></>,
+  question: <text y={34} textAnchor="middle" style={{font: `900 104px ${FONT}`}} fill={C.yellowHot}>?</text>,
+  stop: <><path d="M-18-44H18L44-18V18L18 44H-18L-44 18V-18Z" fill={C.danger} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+    <path d="M-15-12V8M-5-22V4M5-22V4M15-14V8" stroke="#fff" strokeWidth={8} strokeLinecap="round" /><path d="M-19 4H19V10Q17 28 0 28Q-12 28-24 10Z" fill="#fff" /></>,
+  cross: <><circle r={42} fill={C.danger} stroke="#fff" strokeWidth={5} /><path d="M-16-16L16 16M16-16L-16 16" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></>,
   person: <><circle cy={-26} r={15} fill="#fff" /><path d="M-24 40V10A24 20 0 0 1 24 10V40Z" fill="#fff" /></>,
 };
 
@@ -103,6 +107,39 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
       <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
     </svg>
   </div>;
+};
+
+/** A place circled by hand: two loose ellipses, drawn one after the other. */
+export const Ring: React.FC<{el: Of<'ring'>; c: Ctx; k: number; tilt: number}> = ({el, c, k, tilt}) => {
+  const q = c.at(el.center), s = c.fps / 60, rx = (el.width / 2) * k, ry = (el.height / 2) * k;
+  if (!q.visible) return null;
+  return <Layer opacity={leave(c)}>{[[1, 1, 0, 0], [1.05, 0.93, -3, 14]].map(([a, b, turn, wait], i) => {
+    const p = ramp(c.frame, c.from + wait * s, 30 * s, 'glide');
+    return p > 0 ? <path key={i} pathLength={1} strokeDasharray={`${p * 0.97} 2`} fill="none" stroke={el.color ?? C.yellowHot} strokeWidth={i ? 6 : 9} strokeLinecap="round"
+      d={`M${rx * a * 0.5} ${-ry * b * 0.87}A${rx * a} ${ry * b} 0 1 0 ${rx * a * 0.52} ${-ry * b * 0.854}`} transform={`translate(${q.x} ${q.y}) rotate(${(el.rotate ?? 0) + turn + tilt})`}
+      style={{filter: 'drop-shadow(0 3px 6px rgba(0,0,0,.5))'}} /> : null;
+  })}</Layer>;
+};
+
+/** Blueprint table: the reference puts animals, objects and comparisons here, never a map. */
+export const Board: React.FC<{c: Ctx}> = ({c}) => {
+  const t = (c.frame - c.from) / c.fps, zoom = 1.06 + t * 0.012;
+  const line = (gap: number, w: number, a: number) => `repeating-linear-gradient(0deg,rgba(255,255,255,${a}) 0 ${w}px,transparent ${w}px ${gap}px),repeating-linear-gradient(90deg,rgba(255,255,255,${a}) 0 ${w}px,transparent ${w}px ${gap}px)`;
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: ramp(c.frame, c.from, c.fps / 5) * leave(c)}}>
+    <div style={{position: 'absolute', inset: -80, transform: `scale(${zoom}) rotate(${-1.5 + t * 0.4}deg)`, background: `${line(176, 3, 0.16)},${line(44, 1, 0.07)},radial-gradient(circle at 46% 42%,#1f6fb4,#0f5492 45%,#0b3563)`}} />
+  </div>;
+};
+
+/** Speech bubble; the tail tip sits on the given point. */
+export const Bubble: React.FC<{el: Of<'bubble'>; c: Ctx}> = ({el, c}) => {
+  const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 700, visible: true}, p = pop(c.frame, c.from, c.to, c.fps);
+  if (!q.visible) return null;
+  const x = Math.min(SAFE.right - 230, Math.max(SAFE.left + 170, q.x + 60));
+  return <>
+    <Layer opacity={p.opacity}><path d={`M${x - 70} ${q.y - 110}L${q.x} ${q.y}L${x + 10} ${q.y - 110}Z`} fill="#f1efe9" transform={`translate(${q.x} ${q.y}) scale(${p.scale}) translate(${-q.x} ${-q.y})`} /></Layer>
+    <div style={{position: 'absolute', left: x, top: q.y - 90, transform: `translate(-50%,-100%) scale(${p.scale}) rotate(-2deg)`, transformOrigin: '40% 130%', opacity: p.opacity, background: '#f1efe9', color: '#111',
+      borderRadius: 70, padding: '34px 48px', font: `800 ${el.size ?? 68}px/1.08 ${FONT}`, textAlign: 'center', whiteSpace: 'pre', boxShadow: '0 12px 26px rgba(0,0,0,.4)'}}>{el.text}</div>
+  </>;
 };
 
 /** WEATHER_TERRAIN_VFX: wind along a real path, falling snow or rain, or a storm vortex. */

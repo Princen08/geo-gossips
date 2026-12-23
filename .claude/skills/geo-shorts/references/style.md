@@ -3,7 +3,7 @@
 Four GeoGlobeTales Shorts were analysed frame by frame (camera tracking, colour sampling, voice/music separation, word timing).
 Numbers are medians or ranges over all four. The analysis measured the sound; nobody listened to it, so words like "calm" are inferred from pitch and level.
 
-Contents: Camera, Colour, Territories, Lettering, Captions, Sound, What was not copied
+Contents: Camera, Colour, Territories, Lettering, Captions, Sound, Ten more videos, What was not copied
 
 ## Camera
 
@@ -83,6 +83,29 @@ Leave the sounds to the engine. A deliberate `sfx:` from `src/core/soundCatalog.
 
 Weather and water scenes have a soft wind or water bed. The user's first brief asked for a 110-125 BPM marimba groove; later they chose dark ambient tracks to match the reference, so follow that.
 Music prompt that worked: instrumental dark ambient documentary underscore, sustained sub-bass drone in A minor, warm low pads, airy shimmer, beatless, steady energy, room in the midrange for a narrator.
+
+## Ten more videos, from stills
+
+Three full-size stills each of ten later GeoGlobeTales Shorts (bridge, New York, penguins, Spain, Everest, Australia, upstate New York, UK weather, Brazil, dingo fence).
+Only stills: YouTube would not play the videos to us. They say nothing about camera speed, letter timing or sound; for those the four measured videos above still count.
+
+What they confirm
+- Satellite with teal sea (`#13505a`-`#396f6b` near land, `#053543`-`#174d57` deep) in seven of ten. Mean brightness 54-116 on map stills: dark enough for white names.
+- One flat strong colour per country, relief showing through, thin white edge: red `#d21322`, orange `#d27537`-`#cd7a10`, blue `#2d63cb`-`#2a83a5`, green `#57bb13`, purple `#8915d0`. Two to four colours at once at most.
+- Names large, heavy, white, lying tilted on the map, no outline. Yellow is for the thing being pointed at (name, ring, arrow, question marks).
+- Caption in the same place in all thirty stills, small, white, no box, one to four words.
+
+What they add
+- **The map is one of several stages.** Animals, objects and comparisons move to a blue blueprint table (`board`, `#0f5492` with a white grid). In the engine: `board` under `sticker`s.
+- **Point by hand:** a loose double yellow ellipse (`ring`), a thin curved yellow arrow from the name, fat white arrows on an edge.
+- **Repeat an icon to show amount or mood:** ninety pins for ninety bridges, stop hands on boroughs, camping signs over empty land, question marks along a border.
+- **Real footage and photos full screen** for the bridge, the bird, a statistics sheet with the lines highlighted in yellow (`footage`, `shape: 'full'`).
+- **A joke with a face:** country with angry eyes and a cartoon hand, a little man with an umbrella. Two or three seconds.
+- **The wrong answer gets a big red cross** over a darkened globe, then the right answer.
+- **Glow means "this one":** a bright yellow edge with a halo on the country in question (`border` over `fill`).
+- **Turn the world:** Australia upside down as an opening picture.
+
+Seen, but against this user's rules, so do not use: coloured name plates and rounded boxes (New York, UK weather), black country outlines and old plain-colour maps (Brazil), a sand-coloured relief map.
 
 ## What was not copied
 
