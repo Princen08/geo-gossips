@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sarvam": {
+      "command": "uvx",
+      "args": ["sarvam-mcp@0.3.2"],
+      "env": {
+        "SARVAM_API_KEY": "${SARVAM_API_KEY:-sk_added_by_the_environment}"
+      }
+    }
+  }
+}
