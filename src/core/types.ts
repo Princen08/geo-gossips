@@ -161,6 +161,8 @@ export type VideoConfig = {
   music?: string | false;
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
+  /** Lettering is typed: fast keyboard keys for as long as the letters appear, instead of dry clicks. */
+  typing?: boolean;
   /** Extra lines for credits.txt, e.g. the source of boundary files. */
   credits?: string[];
   beats: Beat[];

@@ -8,7 +8,7 @@ export type TElement = {id: string; el: Element; from: number; to: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
 export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data' | 'vintage'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
-export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
+export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number; /** Ends early, so the last frames fade. */ fade?: boolean};
 /** One uncut stretch of the recording. */
 export type TVoice = {at: number; skip: number; length: number};
 /** Too short to read or to look at, and no comma or full stop to breathe at. For npm run check. */
@@ -55,6 +55,10 @@ const clicks = (el: Element): number => {
   const text = 'text' in el && typeof el.text === 'string' ? el.text.replace(/\*\*/g, '') : '';
   return Math.min(4, 1 + Math.floor(text.length / 7));
 };
+/** Lettering that appears letter by letter, and the seconds it takes (2.1 frames a letter at 60 fps, see Letters). */
+const TYPED = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'hook', 'year']);
+const KEYS = 'fast-keyboard-typing', KEYS_SECONDS = 0.83;
+const typingTime = (text: string) => Math.min(KEYS_SECONDS, Math.max(0.2, text.replace(/\*\*/g, '').length * 0.035 + 0.05));
 export const COUNT_FRAMES_60 = 40;
 
 const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'timeline', 'card', 'flag', 'split', 'icons']);
@@ -150,7 +154,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   };
 
   // on: the frame the sound belongs to.
-  const sfx: {on: number; name: SfxName; volume: number}[] = [];
+  const sfx: Placed[] = [];
   const elements: TElement[] = [];
   const moves: TMove[] = [];
   v.beats.forEach((b: Beat, k) => {
@@ -166,6 +170,10 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
       elements.push({id: `b${k}e${n}`, el, from, to});
       if (el.sfx === false || (el.type === 'groundLabel' && el.quiet)) return;
+      if (v.typing && !el.sfx && TYPED.has(el.type) && 'text' in el && el.text) {
+        sfx.push({on: from, name: KEYS, volume: CLICK, seconds: typingTime(el.text)});
+        return;
+      }
       const d = el.sfx ? ([el.sfx, 0.5] as const) : el.type === 'border' && el.erase ? (['scrub', 0.5] as const) : el.type === 'counter' ? (['tap', CLICK] as const) : DEFAULT_SFX[el.type];
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});
     });
@@ -198,7 +206,8 @@ const m80 = (m: TMove) => m.from + (m.to - m.from) * 0.8;
 const FROM_START = new Set<string>(['swoosh', 'scrub', 'crowd', 'type', 'paper', 'shimmer']);
 const VARIED = new Set<string>(['pop', 'blip', 'tick', 'swoosh', 'tap', 'whoosh', 'water']);
 
-const placeSounds = (list: {on: number; name: SfxName; volume: number}[], fps: number, frames: number): TSound[] => {
+type Placed = {on: number; name: SfxName; volume: number; /** Cut off after this long. */ seconds?: number};
+const placeSounds = (list: Placed[], fps: number, frames: number): TSound[] => {
   const used: Record<string, number> = {}, kept: typeof list = [];
   // One click at a time, and at most two sounds at the same moment, the strongest first.
   for (const s of [...list].sort((a, b) => b.volume - a.volume)) {
@@ -207,9 +216,10 @@ const placeSounds = (list: {on: number; name: SfxName; volume: number}[], fps: n
     if (kept.filter((k) => Math.abs(k.on - s.on) < fps * 0.09).length < 2) kept.push(s);
   }
   return kept.sort((a, b) => a.on - b.on).map((s, i) => {
-    const {file, hit, seconds} = pickSound(s.name, (used[s.name] = (used[s.name] ?? -1) + 1));
-    const start = s.on - (FROM_START.has(s.name) ? 0 : Math.round(hit * fps));
+    const {file, hit, seconds: whole} = pickSound(s.name, (used[s.name] = (used[s.name] ?? -1) + 1));
+    const seconds = s.seconds ?? whole;
+    const start = s.on - (s.seconds || FROM_START.has(s.name) ? 0 : Math.round(hit * fps));
     // Repeats vary by up to 10% in pitch, so quick runs never sound mechanical.
-    return {at: Math.max(0, start), skip: Math.max(0, -start), length: Math.max(1, Math.ceil(seconds * fps * 1.12)), name: s.name, file, volume: s.volume, pitch: VARIED.has(s.name) ? 0.9 + ((i * 7) % 11) / 50 : 1};
+    return {at: Math.max(0, start), skip: Math.max(0, -start), length: Math.max(1, Math.ceil(seconds * fps * (s.seconds ? 1 : 1.12))), ...(s.seconds ? {fade: true} : {}), name: s.name, file, volume: s.volume, pitch: VARIED.has(s.name) ? 0.9 + ((i * 7) % 11) / 50 : 1};
   });
 };

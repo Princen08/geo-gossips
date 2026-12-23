@@ -25,7 +25,7 @@ const spot = (x: number, y: number): LngLat => {
 const without = (icon: string, text: string, at: string, y: number): ScreenElement[] => [
   {type: 'sticker', src: `${icon}.png`, plain: true, width: 170, center: spot(-300, y), at, sfx: false},
   {type: 'x', size: 92, slash: true, center: spot(-300, y), at},
-  {type: 'label', text, center: spot(95, y), at, size: 82, sfx: false},
+  {type: 'label', text, center: spot(95, y), at, size: 82},
 ];
 
 export const dahalaKhagrabari: VideoConfig = {
@@ -44,6 +44,7 @@ export const dahalaKhagrabari: VideoConfig = {
     upanchowki: {file: 'enclaves/upanchowki.geojson'}, upanchowkiRing: {file: 'enclaves/upanchowki-ring.geojson'},
     dahala: {file: 'enclaves/dahala.geojson'}, enclaves: {file: 'enclaves/enclaves.geojson'},
   },
+  typing: true,
   facts: [
     'Borders of Dahala Khagrabari, Upanchowki Bhajni and Balapara Khagrabari: OpenStreetMap former enclaves, from LSIB3 (US State Department); a short stretch in the north of Balapara and some other enclaves: DataMeet, assembly constituencies. 54 pieces are drawn, not all 162',
     'Dahala Khagrabari: about 7,000 m2 of farmland, nobody lived on it; its owner lived in the enclave around it; the only third-order enclave in the world until 1 August 2015: Wikipedia, Dahala Khagrabari',
@@ -94,7 +95,7 @@ export const dahalaKhagrabari: VideoConfig = {
         {type: 'flag', area: 'bangladeshRest', iso2: 'bd', at: 'और वो', opacity: 0.62},
         {type: 'label', text: 'Bangladesh', center: [88.7655, 26.149], at: 'बांग्लादेश', dy: -360, size: 88, until: 'जो फिर'},
         {type: 'label', text: 'India', center: [88.777, 26.186], at: 'भारत', dy: -420, size: 100, until: 'और वो'},
-        {type: 'label', text: 'Bangladesh', center: [89.9, 24.2], at: 'इलाका', size: 100},
+        {type: 'label', text: 'Bangladesh', center: [89.6, 24.3], at: 'इलाका', size: 100},
       ],
     },
     {
