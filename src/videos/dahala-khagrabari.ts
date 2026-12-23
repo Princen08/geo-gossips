@@ -95,7 +95,7 @@ export const dahalaKhagrabari: VideoConfig = {
         {type: 'flag', area: 'bangladeshRest', iso2: 'bd', at: 'और वो', opacity: 0.62},
         {type: 'label', text: 'Bangladesh', center: [88.7655, 26.149], at: 'बांग्लादेश', dy: -360, size: 88, until: 'जो फिर'},
         {type: 'label', text: 'India', center: [88.777, 26.186], at: 'भारत', dy: -420, size: 100, until: 'और वो'},
-        {type: 'label', text: 'Bangladesh', center: [89.6, 24.3], at: 'इलाका', size: 100},
+        {type: 'label', text: 'Bangladesh', center: [89.9, 24.2], at: 'में था', size: 100},
       ],
     },
     {
