@@ -167,19 +167,17 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     const onIdle = () => setSettled((p) => ({frame, tick: p.tick + 1}));
     map.once('idle', onIdle);
     map.triggerRepaint();
-    // Rarely the map misses its last tile and never says "idle", which would stop a whole render. Nudge it, and after 10 s load the missing tiles again.
+    // Rarely the map misses its last tile and never says "idle", which would stop a whole render. Nudge it after 40 s, then load the missing tiles again.
+    // Not sooner: a 4K frame takes 7 s without a GPU, and every nudge starts its drawing again.
     let waited = 0;
     const watchdog = setInterval(() => {
-      waited += 2;
-      if (waited % 10 === 0) {
-        type Tiles = {loaded(): boolean; clearTiles(): void};
-        const style = map.style as unknown as Record<'tileManagers' | 'sourceCaches', Record<string, Tiles> | undefined>;
-        const stuck = Object.entries(style.tileManagers ?? style.sourceCaches ?? {}).filter(([, tiles]) => !tiles.loaded());
-        console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
-        for (const [, tiles] of stuck) tiles.clearTiles();
-      }
+      waited += 40;
+      const managers = (map.style as unknown as {tileManagers: Record<string, {loaded(): boolean; clearTiles(): void}>}).tileManagers;
+      const stuck = Object.entries(managers).filter(([, tiles]) => !tiles.loaded());
+      console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
+      if (waited > 40) for (const [, tiles] of stuck) tiles.clearTiles();
       map.triggerRepaint();
-    }, 2000);
+    }, 40000);
     return () => { clearInterval(watchdog); map.off('idle', onIdle); continueRender(handle); };
   }, [frame, stage, timeline, video, rendering]);
 
