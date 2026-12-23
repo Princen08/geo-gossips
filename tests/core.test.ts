@@ -157,9 +157,10 @@ test('movement is smooth: no jolt in any camera path, also when a move starts be
 
 test('a sheet is cut into its figures in reading order, on green as well as transparent', async () => {
   const shapes = '<g stroke="#432" stroke-width="6"><circle cx="150" cy="150" r="80" fill="#c33"/><rect x="380" y="60" width="150" height="190" fill="#36c"/><ellipse cx="160" cy="450" rx="110" ry="60" fill="#eee"/><path d="M460 360L560 540H360Z" fill="#fb0"/></g><circle cx="150" cy="50" r="9" fill="#432"/>';
+  const mark = '<path d="M285 500l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff" opacity="0.4"/>'; // a generator's faint sparkle beside the ellipse
   for (const back of ['<rect width="620" height="600" fill="#00ff00"/>', '<rect width="620" height="600" fill="#ff00ff"/>', '']) {
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-')), 'a.png');
-    await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="600">${back}${shapes}</svg>`)).png().toFile(file);
+    await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="600">${back}${shapes}${back && mark}</svg>`)).png().toFile(file);
     const pieces = await split(await keyed(file)), near = (a: number, b: number) => Math.abs(a - b) <= 5;
     assert.equal(pieces.length, 4);
     assert.ok(near(pieces[0].width, 166) && near(pieces[0].height, 192), 'the loose dot belongs to the circle');

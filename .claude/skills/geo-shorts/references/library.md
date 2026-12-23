@@ -17,3 +17,6 @@ The six `man-*` pictures are one person: change the picture on a word to show a 
 
 If a new sheet still has a white border, `npm run library` takes it off by itself. White gaps shut in by ropes, spokes or an arm stay white until named: `--gaps=raft,warship:248` (the number is the brightness from which a white area counts as a gap; the default 250 spares white paint, 247-249 takes more). Look at every cut figure on a strong colour before committing: coats, sails and hulls must still be whole.
 The user attaches `out/library/style-reference.png` (made by `--prompts`) so new pictures match.
+
+Look at each sheet before naming it: the user may send them in another order than the list (it happened with tools and treasure). The names go with what is in the picture, not with the file number.
+Everything faces right; mirror a picture that came out facing left.

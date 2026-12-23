@@ -28,24 +28,26 @@ export const keyed = async (file: string): Promise<Raw> => {
   }
   for (let p = 0; p < rim.length; p++) if (rim[p]) {
     const i = p * 4, [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-    if (hue === 'green') data[i + 1] = Math.min(g, Math.max(r, b)); else if (Math.min(r, b) > g) { data[i] = Math.min(r, g + Math.max(0, r - b)); data[i + 2] = Math.min(b, g + Math.max(0, b - r)); }
+    // Dark ink with green in it would stay olive, so the darker the pixel, the closer green goes to the middle of the other two.
+    if (hue === 'green') { const top = Math.max(r, b), k = Math.max(0, Math.min(1, (top - 110) / 90)); data[i + 1] = Math.round(Math.min(g, (r + b) / 2 + (top - (r + b) / 2) * k)); }
+    else if (Math.min(r, b) > g) { data[i] = Math.min(r, g + Math.max(0, r - b)); data[i + 2] = Math.min(b, g + Math.max(0, b - r)); }
   }
   return {data, width, height};
 };
 
 /** Finds the separate figures on a sheet, in reading order. Small loose parts (a hat feather, steam) go to the nearest figure. */
 export const split = async ({data, width, height}: Raw): Promise<Piece[]> => {
-  const step = Math.max(1, Math.round(Math.max(width, height) / 600)), w = Math.ceil(width / step), h = Math.ceil(height / step), solid = new Uint8Array(w * h), id = new Int32Array(w * h);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3] > 60) solid[Math.floor(y / step) * w + Math.floor(x / step)] = 1;
-  type Blob = {ids: number[]; n: number; x0: number; y0: number; x1: number; y1: number};
+  const step = Math.max(1, Math.round(Math.max(width, height) / 600)), w = Math.ceil(width / step), h = Math.ceil(height / step), solid = new Uint8Array(w * h), full = new Uint8Array(w * h), id = new Int32Array(w * h);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) { const a = data[(y * width + x) * 4 + 3], c = Math.floor(y / step) * w + Math.floor(x / step); if (a > 60) solid[c] = 1; if (a > 220) full[c] = 1; }
+  type Blob = {ids: number[]; n: number; full: number; x0: number; y0: number; x1: number; y1: number};
   const blobs: Blob[] = [];
   for (let start = 0; start < solid.length; start++) {
     if (!solid[start] || id[start]) continue;
-    const b: Blob = {ids: [blobs.length + 1], n: 0, x0: w, y0: h, x1: 0, y1: 0}, stack = [start];
+    const b: Blob = {ids: [blobs.length + 1], n: 0, full: 0, x0: w, y0: h, x1: 0, y1: 0}, stack = [start];
     id[start] = b.ids[0];
     while (stack.length) {
       const p = stack.pop()!, x = p % w, y = Math.floor(p / w);
-      b.n++; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
+      b.n++; b.full += full[p]; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
       for (const [i, j] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1], [x - 1, y - 1], [x + 1, y - 1], [x - 1, y + 1], [x + 1, y + 1]]) if (i >= 0 && j >= 0 && i < w && j < h) { const q = j * w + i; if (solid[q] && !id[q]) { id[q] = b.ids[0]; stack.push(q); } }
     }
     blobs.push(b);
@@ -53,7 +55,7 @@ export const split = async ({data, width, height}: Raw): Promise<Piece[]> => {
   if (!blobs.length) throw new Error('The picture is empty');
   const biggest = Math.max(...blobs.map((b) => b.n)), main = blobs.filter((b) => b.n > biggest * 0.12);
   const gap = (a: Blob, b: Blob) => Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
-  for (const b of blobs) if (!main.includes(b) && b.n > 3) {
+  for (const b of blobs) if (!main.includes(b) && b.n > 3 && b.full) { // a loose part that is see-through all over is a mark on the background, not part of a figure
     const near = main.reduce((x, y) => (gap(b, y) < gap(b, x) ? y : x));
     if (gap(b, near) < Math.max(w, h) * 0.05) { near.ids.push(...b.ids); near.x0 = Math.min(near.x0, b.x0); near.y0 = Math.min(near.y0, b.y0); near.x1 = Math.max(near.x1, b.x1); near.y1 = Math.max(near.y1, b.y1); }
   }
