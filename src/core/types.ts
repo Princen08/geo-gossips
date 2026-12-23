@@ -89,11 +89,13 @@ export type ScreenElement =
   | (Base & {type: 'radar'; center: LngLat; color?: string})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
-  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number})
+  | (Base & {type: 'sticker'; /** Flat icon: soft shadow only, no white cut-out line. */ plain?: boolean; src: string; center?: LngLat; x?: number; y?: number; width: number})
   | (Base & {type: 'counter'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: string; caption?: string; color?: string; x?: number; y?: number; /** Pins the number to the map; dx, dy in pixels. */ center?: LngLat; dx?: number; dy?: number})
   | (Base & {type: 'hook'; text: string; accent?: string; y?: number})
   | (Base & {type: 'year'; text: string; y?: number})
-  | (Base & {type: 'x'; center: LngLat})
+  /** Time bar, true to scale. The knob runs from one year to another (backwards too) while the big number counts. */
+  | (Base & {type: 'timeline'; stops: number[]; from: number; to: number; y?: number; /** Seconds of the slide. */ slide?: number})
+  | (Base & {type: 'x'; center: LngLat; /** Half width in pixels, default 70. */ size?: number; /** One diagonal stroke instead of two, so what lies under it stays readable. */ slash?: boolean})
   | (Base & {type: 'swarm'; center: LngLat; icon?: IconName; count?: number; radius?: number})
   | (Base & {type: 'icons'; icon: IconName; points: LngLat[]; size?: number})
   | (Base & {type: 'laser'; from: LngLat; to: LngLat; color?: string})
@@ -117,8 +119,8 @@ export type Beat = {
   hero: string;
   camera?: CameraMove[];
   elements?: Element[];
-  /** standard = full colour, data = dimmed satellite for glowing statistics. */
-  grade?: 'standard' | 'data';
+  /** vintage = aged paper map with ink coasts and rivers, for history. standard = full colour, data = dimmed satellite for glowing statistics. */
+  grade?: 'standard' | 'data' | 'vintage';
 };
 
 export type VideoConfig = {
@@ -159,6 +161,8 @@ export type VideoConfig = {
   music?: string | false;
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
+  /** Extra lines for credits.txt, e.g. the source of boundary files. */
+  credits?: string[];
   beats: Beat[];
 };
 

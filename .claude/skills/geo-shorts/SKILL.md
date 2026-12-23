@@ -74,7 +74,7 @@ Stop for the user's approval at each gate. A wrong fact or a dull hook costs a m
 ## Rules that hold when something conflicts
 
 - What the user says now beats everything here. Then `references/user-rules.md`, then the measurements. Write new corrections into that file.
-- Satellite imagery only: no parchment, no plain-colour maps. (The reference sometimes uses old paper maps; this user does not want them.) Dark moments use `grade: 'data'`.
+- Satellite imagery, except history beats, which use `grade: 'vintage'` and a `timeline` slider. No plain-colour maps. Dark moments use `grade: 'data'`.
 - Boundaries come from Natural Earth or a GeoJSON file, flags from the flag set. Never draw either by hand or with an image model: viewers from that country notice at once.
 - Esri tiles are streamed, not saved. The user wants no credit label in the scenes, so the credit Esri requires goes in the video description: always hand over `credits.txt`.
 - State only what you checked. A draft without a voice has estimated timing; say so.

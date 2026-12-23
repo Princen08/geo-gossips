@@ -49,6 +49,13 @@ if (stills) {
   const file = path.join(out, `stills${process.env.TAGX ?? ''}.jpg`);
   await sharp({create: {width: cols * w, height: Math.ceil(frames.length / cols) * h, channels: 3, background: '#000'}}).composite(shots).jpeg({quality: 90}).toFile(file);
   console.log(file);
+} else if (process.argv.includes('--sound-sample')) {
+  // Voice, effects and music without the picture, for approval with the storyboard.
+  const wav = path.join(out, 'sample.wav'), mp3 = path.join(out, `${video.id}-sound-sample.mp3`);
+  await renderMedia({serveUrl, chromiumOptions, browserExecutable, composition: {...composition, props: {...composition.props, soundOnly: true}}, inputProps: {...inputProps, soundOnly: true}, puppeteerInstance, outputLocation: wav, codec: 'wav'});
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', '-b:a', '192k', mp3]);
+  fs.rmSync(wav);
+  console.log(mp3);
 } else {
   const raw = path.join(out, 'raw.mkv'), file = path.join(out, `${video.id}${draft ? '-draft' : ''}.mp4`);
   const range = flag('frames')?.split('-').map(Number) as [number, number] | undefined;
@@ -97,7 +104,7 @@ if (stills) {
   fs.writeFileSync(path.join(out, 'credits.txt'), [
     video.imagery === 'esri' ? 'Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community. NASA Blue Marble.'
       : 'Imagery: NASA Blue Marble. ESA WorldCover 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0.',
-    'Terrain: Mapzen/Tilezen terrain tiles (SRTM, GMTED2010, ETOPO1). Boundaries: Natural Earth.', ''].join('\n'));
+    'Terrain: Mapzen/Tilezen terrain tiles (SRTM, GMTED2010, ETOPO1). Boundaries: Natural Earth.', ...(video.credits ?? []), ''].join('\n'));
   console.log(`rendered in ${Math.round((Date.now() - began) / 1000)} s`);
   console.log(file);
 }

@@ -6,7 +6,7 @@ import {pickSound} from './soundRoles.ts';
 export type TWord = {text: string; from: number; to: number; emph: boolean};
 export type TElement = {id: string; el: Element; from: number; to: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
-export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'};
+export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data' | 'vintage'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
 export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
 /** One uncut stretch of the recording. */
@@ -41,7 +41,7 @@ const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK],
-  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
+  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR], timeline: ['whoosh', AIR * 1.3],
   shake: ['impact', 0.9],
 };
 /** Seconds between the clicks of a run. */
@@ -57,11 +57,12 @@ const clicks = (el: Element): number => {
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'timeline', 'card', 'flag', 'split', 'icons']);
 /** Seconds something has to stay: the time to appear, then the time to read it once without hurry. */
 export const readingTime = (el: Element): number => {
   if (el.type === 'card') return 2.6;
   if (el.type === 'flag') return 1.6;
+  if (el.type === 'timeline') return (el.slide ?? 0.9) + 1.1;
   const e = el as {text?: string; caption?: string; sub?: string};
   const main = (e.text ?? e.caption ?? '').replace(/\*\*/g, ''), sub = e.sub ?? '';
   const words = `${main} ${sub}`.split(/[\s/]+/).filter(Boolean).length + (el.type === 'counter' ? 1 : 0);

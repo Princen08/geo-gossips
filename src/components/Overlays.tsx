@@ -16,9 +16,11 @@ const mapText = (size: number): React.CSSProperties => ({
   textShadow: '0 3px 12px rgba(0,0,0,.7), 0 0 26px rgba(0,0,0,.45)',
 });
 /** Letters pop up one after the other from the left; **word** is yellow and a little bigger. */
-const Letters: React.FC<{text: string; frame: number; from: number; s: number}> = ({text, frame, from, s}) => {
+/** Old maps are written in brown ink, with the key word in red. */
+const INK = '#3b2412', INK_KEY = '#9c1f16', inkShadow = '0 0 14px rgba(244,228,186,.95), 0 0 4px rgba(244,228,186,.9)';
+const Letters: React.FC<{text: string; frame: number; from: number; s: number; hot?: string}> = ({text, frame, from, s, hot}) => {
   let n = 0;
-  return <>{text.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: C.yellowHot, fontSize: '1.16em'} : undefined}>
+  return <>{text.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: hot ?? C.yellowHot, fontSize: '1.16em'} : undefined}>
     {[...part].map((l, k) => {
       const t = frame - from - n++ * 2.1 * s, p = ramp(t, 0, 13 * s);
       return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: `translateY(${(1 - p) * 0.28}em) scale(${p})`, transformOrigin: '50% 90%'}}>{l}</span>;
@@ -43,6 +45,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   const out = 1 - ramp(frame, to - 10 * s, 10 * s, 'linear');
   const at = (c: LngLat) => project(c);
+  const old = timeline.beats.find((b) => from < b.to)?.grade === 'vintage';
 
   /** Lettering belongs to the map: it grows, shrinks and tilts with the camera. */
   const onMap = () => {
@@ -72,10 +75,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const strike = el.swap ? ramp(frame, swapAt, 14 * s) : 0, swapped = el.swap && frame > swapAt + 34 * s;
       const [head, tail] = el.swap ? el.text.split(el.swap.word) : [el.text, ''];
       return <div style={abs(q.x + (el.dx ?? 0) * k, q.y + (el.dy ?? 0) * k, {...mapText(size), textAlign: 'center', opacity: out, transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(${k})`,
-        ...(el.color ? {color: el.color} : {}), ...(el.italic ? {fontStyle: 'italic', fontWeight: 700} : {}),
+        ...(old ? {color: INK, textShadow: inkShadow, fontFamily: SERIF} : {}), ...(el.color ? {color: el.color} : {}), ...(el.italic ? {fontStyle: 'italic', fontWeight: 700} : {}),
         ...(el.glow ? {textShadow: `0 0 26px ${el.glow}, 0 0 60px ${el.glow}, 0 3px 8px rgba(0,0,0,.45)`} : {}),
         ...(el.plate ? {background: el.plate, padding: '6px 20px 9px', boxShadow: '7px 9px 0 rgba(0,0,0,.32)', textShadow: '0 2px 5px rgba(0,0,0,.35)', clipPath: `inset(-20px ${100 - 102 * ramp(frame, from, 16 * s)}% -20px -20px)`} : {})})}>
-        <Letters text={head} frame={frame} from={from} s={s} />
+        <Letters text={head} frame={frame} from={from} s={s} hot={old ? INK_KEY : undefined} />
         {el.swap ? swapped ? <span style={{color: C.yellowHot}}><Letters text={el.swap.to} frame={frame} from={swapAt + 34 * s} s={s} /></span>
           : <span style={{position: 'relative', display: 'inline-block', opacity: 1 - 0.35 * strike}}><Letters text={el.swap.word} frame={frame} from={from + head.length * 2.1 * s} s={s} />
               <span style={{position: 'absolute', left: '-6%', top: '50%', height: '0.13em', width: `${112 * strike}%`, background: C.danger, boxShadow: `0 0 14px ${C.danger}`}} /></span> : null}
@@ -161,7 +164,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       if (!q.visible) return null;
       const line = [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
       return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width,
-        transform: `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
+        transform: `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${el.plain ? '' : line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
     }
     case 'counter': {
       const start = el.from ?? 0;
@@ -193,12 +196,29 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
         {el.text}<div style={{height: 2, marginTop: 8, background: C.cream, boxShadow: `0 0 12px ${C.cream}`, transform: `scaleX(${w})`}} />
       </div>;
     }
+    case 'timeline': {
+      const [a, z] = [Math.min(...el.stops), Math.max(...el.stops)], left = 150, wide = 694, y = el.y ?? 350;
+      const px = (year: number) => left + ((year - a) / (z - a)) * wide;
+      const year = el.from + (el.to - el.from) * ramp(frame, from + 6 * s, (el.slide ?? 0.9) * fps, 'glide');
+      const grow = ramp(frame, from, 18 * s), ink = old ? INK : '#fff', key = old ? INK_KEY : C.yellowHot, shadow = old ? inkShadow : textShadow;
+      const arrived = Math.abs(year - el.to) < 0.5;
+      return <div style={{position: 'absolute', inset: 0, opacity: grow * out}}>
+        <div style={abs(SAFE.cx, y - 88, {transform: 'translate(-50%,-50%)', font: `800 112px/1 ${SERIF}`, fontVariantNumeric: 'lining-nums tabular-nums', color: key, textShadow: shadow})}>{Math.round(year)}</div>
+        <Svg><g style={{filter: `drop-shadow(0 2px 5px ${old ? 'rgba(244,228,186,.9)' : 'rgba(0,0,0,.7)'})`}}>
+          <line x1={left} x2={left + wide * grow} y1={y} y2={y} stroke={ink} strokeWidth={6} strokeLinecap="round" />
+          <line x1={left} x2={Math.min(px(year), left + wide * grow)} y1={y} y2={y} stroke={key} strokeWidth={10} strokeLinecap="round" />
+          {el.stops.map((v) => <line key={v} x1={px(v)} x2={px(v)} y1={y - 16} y2={y + 16} stroke={ink} strokeWidth={5} strokeLinecap="round" />)}
+          <circle cx={px(year)} cy={y} r={19} fill={key} stroke={old ? '#f4e4ba' : '#fff'} strokeWidth={6} />
+        </g></Svg>
+        {el.stops.map((v) => <div key={v} style={abs(px(v), y + 50, {transform: 'translate(-50%,-50%)', font: `800 40px/1 ${SERIF}`, fontVariantNumeric: 'lining-nums', color: arrived && v === el.to ? key : ink, textShadow: shadow})}>{v}</div>)}
+      </div>;
+    }
     case 'x': {
-      const q = at(el.center), r = 70, a = ramp(frame, from, 9 * s), b = ramp(frame, from + 7 * s, 9 * s);
+      const q = at(el.center), r = el.size ?? 70, a = ramp(frame, from, 9 * s), b = ramp(frame, from + 7 * s, 9 * s);
       if (!q.visible) return null;
-      return <Svg opacity={out}><g stroke={C.danger} strokeWidth={26} strokeLinecap="round" style={{filter: `drop-shadow(0 0 18px ${C.danger})`}}>
+      return <Svg opacity={out}><g stroke={C.danger} strokeWidth={el.slash ? 16 : (26 * r) / 70} strokeLinecap="round" style={{filter: `drop-shadow(0 0 18px ${C.danger})`}}>
         <line x1={q.x - r} y1={q.y - r} x2={q.x - r + 2 * r * a} y2={q.y - r + 2 * r * a} />
-        {b > 0 ? <line x1={q.x + r} y1={q.y - r} x2={q.x + r - 2 * r * b} y2={q.y - r + 2 * r * b} /> : null}
+        {b > 0 && !el.slash ? <line x1={q.x + r} y1={q.y - r} x2={q.x + r - 2 * r * b} y2={q.y - r + 2 * r * b} /> : null}
       </g></Svg>;
     }
     case 'route': {

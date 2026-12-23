@@ -3,7 +3,7 @@ import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ramp} from '../core/motion.ts';
 
 /** Fractal value noise. Seeded, so every render worker draws the same sky. */
-const noiseTexture = (size: number, seed: string, paint: (n: number) => [number, number, number, number], octaves: number, base: number) => {
+export const noiseTexture = (size: number, seed: string, paint: (n: number) => [number, number, number, number], octaves: number, base: number) => {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d')!;
@@ -49,6 +49,24 @@ export const Clouds: React.FC = () => {
           opacity: fade * 0.8, transform: `rotate(${i * 75}deg) scale(${1 + i * 0.25 + p * (0.9 + i * 0.7)})`,
         }} />;
       })}
+    </AbsoluteFill>
+  );
+};
+
+/** Aged paper over the map: fibres, stains, folds and burnt edges. level: 0 = none, 1 = all. */
+export const Paper: React.FC<{level: number}> = ({level}) => {
+  const {stain, fibre} = useMemo(() => ({
+    stain: noiseTexture(256, 'stain', (n) => { const k = Math.min(1, Math.max(0, (n - 0.35) / 0.4)); return [255 - 70 * k, 250 - 95 * k, 235 - 125 * k, 255]; }, 5, 3),
+    fibre: noiseTexture(256, 'fibre', (n) => { const v = 205 + 50 * n; return [v, v * 0.98, v * 0.93, 255]; }, 2, 128),
+  }), []);
+  if (level <= 0) return null;
+  const fold = (deg: number, at: number) => `linear-gradient(${deg}deg, transparent ${at - 1.2}%, rgba(70,40,15,.22) ${at}%, rgba(255,245,215,.28) ${at + 0.25}%, transparent ${at + 1.4}%)`;
+  return (
+    <AbsoluteFill style={{opacity: level}}>
+      <AbsoluteFill style={{backgroundImage: `url(${stain})`, backgroundSize: '1920px 1920px', mixBlendMode: 'multiply', opacity: 0.75}} />
+      <AbsoluteFill style={{backgroundImage: `url(${fibre})`, backgroundSize: '512px 512px', mixBlendMode: 'multiply', opacity: 0.8}} />
+      <AbsoluteFill style={{background: [fold(90, 50), fold(180, 33), fold(180, 67)].join(',')}} />
+      <AbsoluteFill style={{background: 'radial-gradient(78% 70% at 50% 45%, transparent 55%, rgba(74,42,14,.62) 100%)', mixBlendMode: 'multiply'}} />
     </AbsoluteFill>
   );
 };

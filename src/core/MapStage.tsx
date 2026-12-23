@@ -6,6 +6,7 @@ import {createMapElements, type Areas} from './mapLayers.ts';
 import {cameraAt, ramp} from './motion.ts';
 import {C, H, MAP_PADDING, W} from './theme.ts';
 import {fontsReady} from './fonts.ts';
+import {Paper} from '../components/Atmosphere.tsx';
 import type {Timeline} from './timeline.ts';
 import type {LngLat, VideoConfig} from './types.ts';
 
@@ -82,10 +83,28 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     },
   });
   map.on('error', (e) => cancelRender(e.error));
+  const vintage = t.beats.some((b) => b.grade === 'vintage') ? await json(`geo/${v.id}/vintage.json`) : null;
   await new Promise<void>((r) => map.once('load', () => r()));
+  if (vintage) {
+    const line = (id: string, source: string, color: string, width: number, blur: number) =>
+      map.addLayer({id, type: 'line', source, layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': color, 'line-width': width, 'line-blur': blur, 'line-opacity': 0}});
+    for (const k of ['land', 'coast', 'rivers']) map.addSource(`v-${k}`, {type: 'geojson', tolerance: 0.2, data: {type: 'Feature', properties: {}, geometry: vintage[k]}});
+    map.addLayer({id: 'v-sea', type: 'background', paint: {'background-color': '#b3bfa6', 'background-opacity': 0}});
+    line('v-shore', 'v-coast', '#5d7468', 34, 26);
+    // A little of the grey satellite relief shines through, like hand-drawn hills.
+    map.addLayer({id: 'v-land', type: 'fill', source: 'v-land', paint: {'fill-color': '#ead6a6', 'fill-opacity': 0, 'fill-antialias': false}});
+    line('v-river', 'v-rivers', '#5f7680', 3, 0.6);
+    line('v-coast', 'v-coast', '#4b2f17', 3, 0.5);
+  }
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? ['esri'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, update, areas, vintage: !!vintage, rasters: ['world', ...(esri ? ['esri'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+};
+
+/** How much of the picture is old paper, 0 to 1. The satellite melts into it at the start of the beat, and back. */
+export const paperAt = (frame: number, t: Timeline) => {
+  const i = Math.max(0, t.beats.findIndex((b) => frame < b.to)), on = (k: number) => (t.beats[k]?.grade === 'vintage' ? 1 : 0);
+  return on(i - 1) + (on(i) - on(i - 1)) * ramp(frame, t.beats[i].from, 0.75 * t.fps, 'glide');
 };
 
 export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({video, timeline, esriTiles, pixelRatio, children}) => {
@@ -134,7 +153,11 @@ export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTil
     const index = Math.max(0, timeline.beats.findIndex((b) => frame < b.to));
     const level = (i: number) => (timeline.beats[i]?.grade === 'data' ? 1 : 0);
     const mixIn = ramp(frame, timeline.beats[index].from, 22 * s, 'glide');
-    const d = level(index - 1) + (level(index) - level(index - 1)) * mixIn;
+    const d = Math.max(level(index - 1) + (level(index) - level(index - 1)) * mixIn, paperAt(frame, timeline));
+    if (stage.vintage) {
+      const o = paperAt(frame, timeline);
+      for (const [id, prop, max] of [['v-sea', 'background-opacity', 0.93], ['v-shore', 'line-opacity', 0.55], ['v-land', 'fill-opacity', 0.8], ['v-river', 'line-opacity', 0.85], ['v-coast', 'line-opacity', 0.9]] as const) map.setPaintProperty(id, prop, max * o);
+    }
     for (const id of rasters) {
       map.setPaintProperty(id, 'raster-brightness-max', (video.brightness ?? 1) * (1 - 0.42 * d));
       map.setPaintProperty(id, 'raster-brightness-min', id === 'esri' ? 0.05 : 0);
@@ -142,7 +165,7 @@ export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTil
       map.setPaintProperty(id, 'raster-contrast', 0.03 + 0.05 * d);
     }
     // Reference borders stay hidden during the opening glide.
-    map.setPaintProperty('borders', 'line-opacity', 0.26 * ramp(frame, 2.5 * timeline.fps, 40 * s, 'glide'));
+    map.setPaintProperty('borders', 'line-opacity', 0.26 * ramp(frame, 2.5 * timeline.fps, 40 * s, 'glide') * (1 - paperAt(frame, timeline)));
 
     if (!rendering) {
       setSettled((p) => ({frame, tick: p.tick + 1}));
@@ -199,6 +222,7 @@ export const MapStage: React.FC<{video: VideoConfig; timeline: Timeline; esriTil
       <div style={{width: W, height: H, position: 'absolute', filter: blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined}}>
         <div ref={box} style={{width: W, height: H, position: 'absolute'}} />
       </div>
+      {stage?.vintage ? <Paper level={paperAt(frame, timeline)} /> : null}
       {stage ? <AreasContext.Provider value={stage.areas}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></AreasContext.Provider> : null}
     </AbsoluteFill>
   );

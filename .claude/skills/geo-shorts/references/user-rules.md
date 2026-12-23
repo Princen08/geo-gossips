@@ -21,7 +21,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Picture
 
-- Satellite imagery only. No parchment, vintage or plain-colour maps. Dark moments are dimmed satellite.
+- Satellite imagery, except for history: beats about the past use `grade: 'vintage'` (aged paper map) with a `timeline` slider. No plain-colour maps. Dark moments are dimmed satellite.
 - Map colours, brightness and contrast like the GeoGlobeTales screenshot the user sent: teal ocean, natural land, fairly dark.
 - Close-ups from Esri World Imagery (`imagery: 'esri'`), with **no credit label in any scene**. The credit goes into the description: hand over `credits.txt`.
 - A featured country shows its real flag inside its exact borders, terrain visible.

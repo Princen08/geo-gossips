@@ -17,7 +17,7 @@
 | "blocked", "impossible" | `x` on the route, `shake` |
 | "thousands of...", density | `heatmap` or `swarm`, `grade: 'data'` |
 | "underground", "how deep" | `card` with a component from `src/components/custom.tsx` |
-| "in 1917" | `year` |
+| "in 1917" | `year`; for a jump between dates `timeline` with `grade: 'vintage'` |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
 | wind, storm, dry, frozen | `weather`, or `fill` with `texture` |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
