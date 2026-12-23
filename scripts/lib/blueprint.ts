@@ -15,6 +15,7 @@ const TECH: [string, (v: VideoConfig, el: Element[]) => boolean][] = [
   ['STAGE_SLIDE', (_, e) => e.some((x) => 'slide' in x && !!x.slide)],
   ['FOCUS_BLUR', (_, e) => e.some((x) => x.type === 'blur')],
   ['EMPTY_REACH', (_, e) => e.some((x) => x.type === 'reach')],
+  ['LAND_BREAKS_AWAY', (_, e) => e.some((x) => x.type === 'breakaway')],
   ['SHOCK_RINGS', (_, e) => e.some((x) => x.type === 'quake')],
   ['STREAMS', (_, e) => e.some((x) => x.type === 'flows')],
   ['LIGHT_CIRCLE', (_, e) => e.some((x) => x.type === 'light')],

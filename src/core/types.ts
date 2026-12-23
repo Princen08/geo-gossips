@@ -134,6 +134,11 @@ export type ScreenElement =
    * How far away or alone a place is: a hatched disc sweeps round `center`. Give `to` (the nearest neighbour, the real distance is drawn and written first) or `km`.
    */
   | (Base & {type: 'reach'; center: LngLat; to?: LngLat; km?: number; text?: string; color?: string})
+  /**
+   * A piece of the real satellite ground tears off, turns clockwise by `degrees` around `pole` and leaves a new sea behind. duration: seconds until it rests.
+   * For continents splitting or land drifting apart. List it first in its beat. What it shows is imagined: say on screen or in `facts` that it is not to scale.
+   */
+  | (Base & {type: 'breakaway'; area: string; pole: LngLat; degrees: number; duration?: number; color?: string})
   /** Red shock rings that keep spreading from real epicentres. km: how far they spread. */
   | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
   /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */

@@ -28,6 +28,7 @@
 | the hook | `label` in three short lines: `'World\'s\n**Highest**\nBridge'` with `glow: '#ff1030'`: lines step to the right, only the key word glows. On the dark map (`grade: 'data'`) for a threat |
 | "in the middle of nowhere", one place in the dark | `light` on the place, with a `callout` |
 | "the nearest neighbour is N km away", "alone in an area of" | `reach` with `to`: writes the real distance, then the empty disc sweeps round. Then `lift` a known country into it |
+| "it is splitting apart", "it will drift away", land that becomes an island | `breakaway`: a GeoJSON piece of the real satellite ground turns clockwise around `pole` and sea fills the gap. Cut the shape from published plate or coast data and say it is not to scale. Example: `africa-rift.ts` |
 | "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
 | "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |
 | "seven families", "all connected" | `network`, lines on the word in `link` |

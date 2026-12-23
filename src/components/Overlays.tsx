@@ -8,6 +8,7 @@ import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
+import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -48,6 +49,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'laser': return <Laser el={el} c={c} />;
     case 'footage': return el.shape === 'pin' ? <PhotoPin el={el} c={c} /> : <Footage el={el} c={c} />;
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
+    case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;

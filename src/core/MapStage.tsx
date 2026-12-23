@@ -16,6 +16,9 @@ export const useProject = () => useContext(ProjectContext);
 
 const AreasContext = createContext<Areas>({});
 export const useAreas = () => useContext(AreasContext);
+/** The finished map picture of this frame, for effects that move pieces of it. */
+const CanvasContext = createContext<HTMLCanvasElement | null>(null);
+export const useMapCanvas = () => useContext(CanvasContext);
 
 const json = async (file: string) => {
   const res = await fetch(staticFile(file));
@@ -221,7 +224,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       <div style={{width: W, height: H, position: 'absolute', filter: soft > 0.3 ? `blur(${soft}px) brightness(${1 - soft * 0.012})` : blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined, transform: soft > 0.3 ? `scale(${1 + soft * 0.004})` : undefined}}>
         <div ref={box} style={{width: W, height: H, position: 'absolute'}} />
       </div>
-      {stage ? <AreasContext.Provider value={stage.areas}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></AreasContext.Provider> : null}
+      {stage ? <CanvasContext.Provider value={stage.map.getCanvas()}><AreasContext.Provider value={stage.areas}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></AreasContext.Provider></CanvasContext.Provider> : null}
     </AbsoluteFill>
   );
 };
