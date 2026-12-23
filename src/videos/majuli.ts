@@ -49,7 +49,7 @@ export const majuli: VideoConfig = {
       hero: 'India in its flag, Majuli in the far north-east',
       camera: [{center: [87.5, 23.4], zoom: 4.35, pitch: 0, bearing: 2, duration: 1.4}],
       elements: [
-        {type: 'flag', area: 'india', iso2: 'in', at: 0},
+        {type: 'flag', area: 'india', iso2: 'in', at: 0.85},
         {type: 'callout', text: '**Majuli**', sub: 'Assam', center: ISLAND, at: 'माजुली', dx: -230, dy: -330, size: 92},
         {type: 'border', area: 'assam', color: KEY, at: 'असम', draw: 0.8},
       ],
