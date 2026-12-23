@@ -20,8 +20,15 @@ export const keyed = async (file: string): Promise<Raw> => {
     const [r, g, b] = [data[i], data[i + 1], data[i + 2]], excess = hue === 'green' ? g - Math.max(r, b) : Math.min(r, b) - g;
     const k = Math.max(0, Math.min(1, (excess / pure - 0.22) / 0.6));
     data[i + 3] = Math.round(data[i + 3] * (1 - k));
-    // The colour of the background that spilled onto the edge goes too.
-    if (excess > 0 && k > 0) { if (hue === 'green') data[i + 1] = Math.max(r, b); else { data[i] = Math.min(r, g + 20); data[i + 2] = Math.min(b, g + 20); } }
+  }
+  // Background colour that spilled onto the rim: every pixel within 3 px of a see-through one loses it.
+  const reach = 3, rim = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (data[at(x, y) + 3] < 250 && data[at(x, y) + 3] > 0 || (data[at(x, y) + 3] === 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => x + i >= 0 && y + j >= 0 && x + i < width && y + j < height && data[at(x + i, y + j) + 3] > 0))) {
+    for (let j = Math.max(0, y - reach); j <= Math.min(height - 1, y + reach); j++) for (let i = Math.max(0, x - reach); i <= Math.min(width - 1, x + reach); i++) rim[j * width + i] = 1;
+  }
+  for (let p = 0; p < rim.length; p++) if (rim[p]) {
+    const i = p * 4, [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    if (hue === 'green') data[i + 1] = Math.min(g, Math.max(r, b)); else if (Math.min(r, b) > g) { data[i] = Math.min(r, g + Math.max(0, r - b)); data[i + 2] = Math.min(b, g + Math.max(0, b - r)); }
   }
   return {data, width, height};
 };

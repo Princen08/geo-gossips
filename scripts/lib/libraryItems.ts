@@ -28,7 +28,7 @@ export const GROUPS: Group[] = [
   {title: 'Danger and science', kind: 'front', items: {bomb: 'round black cartoon bomb with fuse, not burning', skull: 'simple white skull', cage: 'empty iron cage', chain: 'heavy iron chain, a short piece', satellite: 'space satellite with blue solar panels', thermometer: 'large thermometer with red liquid, no numbers'}},
 ];
 
-const STYLE = 'cute chibi cartoon, soft hand-painted 2D illustration, clean dark-brown outline of even thickness, gentle cel shading with light from the top left, warm muted natural colours, simple readable shapes that work at small size, high detail, sharp edges';
+const STYLE = 'cute chibi cartoon, soft hand-painted 2D illustration, clean dark-brown outline of even thickness, gentle cel shading with light from the top left, warm muted natural colours, simple readable shapes that work at small size, high detail, sharp edges, an even white sticker border of medium width around the whole figure';
 const KIND: Record<Kind, string> = {
   people: 'big round head, small body (about 2.5 heads tall), small black oval eyes, tiny nose, simple mouth. Full body with feet visible, standing, turned slightly to the right.',
   side: 'exact side view, front pointing to the RIGHT, slightly rounded toy-like proportions. No water, waves, ground, smoke or people.',

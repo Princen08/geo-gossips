@@ -167,7 +167,7 @@ test('a sheet is cut into its figures in reading order, on green as well as tran
     const {data, info} = await sharp(pieces[2].png).raw().toBuffer({resolveWithObject: true}), mid = (Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)) * 4;
     assert.deepEqual([...data.subarray(mid, mid + 4)], [238, 238, 238, 255]);
     assert.equal(data[3], 0);
-    for (let i = 0; i < data.length; i += 4) { const [r, g, b, alpha] = data.subarray(i, i + 4); assert.ok(alpha < 128 || Math.max(g - Math.max(r, b), Math.min(r, b) - g) < 60, 'no coloured fringe'); }
+    for (let i = 0; i < data.length; i += 4) { const [r, g, b, alpha] = data.subarray(i, i + 4); assert.ok(alpha < 128 || Math.max(g - Math.max(r, b), Math.min(r, b) - g) < 12, 'no coloured fringe'); }
   }
   const white = path.join(os.tmpdir(), 'white-sheet.png');
   await sharp({create: {width: 90, height: 90, channels: 3, background: '#fff'}}).png().toFile(white);

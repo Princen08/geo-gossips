@@ -11,3 +11,6 @@ Reusable chibi characters, ships, animals, plants and objects in `public/sticker
 In a video: `src: 'library/sailing-ship.png'` in `sticker`, `travel`, `gather`, `crowd`, `stack`, or an actor of a `scene`. Things face right; `flip: true` turns them.
 
 Something new: add it to a group in `libraryItems.ts` (green things in a `pink` group), then send its prompt. Real people, real products and famous landmarks are never drawn: use a photo.
+
+Look of the set: chibi, dark-brown outline, white sticker border. Figures from a sheet are about 550 px on their longer side, so show them at most that large in a 1080p video, half that in `--4k`. For a close-up ask for the single prompt of that figure and use `--replace`.
+The six `man-*` pictures are one person: change the picture on a word to show a feeling.
