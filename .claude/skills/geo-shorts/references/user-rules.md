@@ -84,3 +84,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - Every animation and transition is very smooth: nothing starts, stops, appears or disappears with a jolt. Use the eases in `motion.ts` (`glide`, `snap`, `dive` for the camera, `soft` for fades, `leaving` for exits); never `linear` for something visible that comes or goes, no white flash into footage. `npm test` fails when a camera path jolts.
 - Characters, boats, trees and objects are chibi cut-outs from the shared library, made by the user from our prompts, stored in the repo and reused in every video.
 - Library figures and objects have no white sticker border; the dark outline is the edge. Prompts must say so.
+
+## Typing and ratchet sounds
+- Asked for in africa-rift: names of countries, plates and places type on with "Rapid Keyboard Typing" (`sfx: 'typing'`), lines being drawn run with "Rapid Mechanical Clicks" (`sfx: 'ratchet'`). Both stop when the letters or the line are done.
+- Use them the same way in new videos. Numbers, sentences and coloured areas keep the dry click. When a flag and its name appear together, give the flag `sfx: false`; of two lines drawn at once, only one sounds.

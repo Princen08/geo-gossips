@@ -38,7 +38,7 @@ export const africaRift: VideoConfig = {
       elements: [
         {type: 'breakaway', area: 'east', pole: POLE, degrees: 5, duration: 2.4, at: 'मिलियन'},
         {type: 'hook', text: 'Africa is\nripping apart', y: 330, until: 'यहाँ'},
-        {type: 'route', points: [...RIFT, ...WESTERN], color: RED, glow: true, at: 0.25, draw: 1.5, until: 'सालों'},
+        {type: 'route', points: [...RIFT, ...WESTERN], color: RED, glow: true, at: 0.25, draw: 1.5, until: 'सालों', sfx: 'ratchet'},
         {type: 'label', text: 'A **new** ocean?', center: [36, 6], at: 'नया', dx: -190, dy: -150, size: 88},
       ],
     },
@@ -55,7 +55,7 @@ export const africaRift: VideoConfig = {
       hero: 'the two plates get their names',
       elements: [
         {type: 'fill', area: 'west', color: WEST, opacity: 0.42, at: 0, flash: false, sfx: false}, {type: 'fill', area: 'east', color: EAST, opacity: 0.55, at: 0, flash: false, sfx: false},
-        {type: 'label', text: '**Nubian**\nplate', center: [14, 12], at: 'नूबियन', size: 84}, {type: 'label', text: '**Somali**\nplate', center: [41, -3], at: 'सोमालीयन', size: 72},
+        {type: 'label', sfx: 'typing', text: '**Nubian**\nplate', center: [14, 12], at: 'नूबियन', size: 84}, {type: 'label', sfx: 'typing', text: '**Somali**\nplate', center: [41, -3], at: 'सोमालीयन', size: 72},
       ],
     },
     {
@@ -63,10 +63,10 @@ export const africaRift: VideoConfig = {
       hero: 'three countries light up along the crack, then arrows pull it apart',
       camera: [{center: [36.5, 0.5], zoom: 4.05, pitch: 0, bearing: 0, duration: 1.6}],
       elements: [
-        {type: 'flag', area: 'ethiopia', iso2: 'et', at: 'इथियोपिया', until: 'एक-दूसरे'}, {type: 'flag', area: 'kenya', iso2: 'ke', at: 'केन्या', until: 'एक-दूसरे'}, {type: 'flag', area: 'malawi', iso2: 'mw', at: 'मलावी', until: 'एक-दूसरे'},
-        {type: 'label', text: 'Ethiopia', center: [40, 8.6], at: 'इथियोपिया', until: 'एक-दूसरे', dy: -170, size: 66}, {type: 'label', text: 'Kenya', center: [38, 0.3], at: 'केन्या', until: 'एक-दूसरे', dx: 190, size: 66}, {type: 'label', text: 'Malawi', center: [34, -13], at: 'मलावी', until: 'एक-दूसरे', dx: 170, size: 66},
+        {type: 'flag', area: 'ethiopia', iso2: 'et', at: 'इथियोपिया', until: 'एक-दूसरे', sfx: false}, {type: 'flag', area: 'kenya', iso2: 'ke', at: 'केन्या', until: 'एक-दूसरे', sfx: false}, {type: 'flag', area: 'malawi', iso2: 'mw', at: 'मलावी', until: 'एक-दूसरे', sfx: false},
+        {type: 'label', sfx: 'typing', text: 'Ethiopia', center: [40, 8.6], at: 'इथियोपिया', until: 'एक-दूसरे', dy: -170, size: 66}, {type: 'label', sfx: 'typing', text: 'Kenya', center: [38, 0.3], at: 'केन्या', until: 'एक-दूसरे', dx: 190, size: 66}, {type: 'label', sfx: 'typing', text: 'Malawi', center: [34, -13], at: 'मलावी', until: 'एक-दूसरे', dx: 170, size: 66},
         {type: 'fill', area: 'west', color: WEST, opacity: 0.3, at: 'एक-दूसरे', flash: false, edge: false}, {type: 'fill', area: 'east', color: EAST, opacity: 0.42, at: 'एक-दूसरे', flash: false, edge: false, sfx: false},
-        {type: 'route', points: [[31, 1], [20, 1]], color: WEST, arrow: true, glow: true, at: 'खिसक', draw: 0.8}, {type: 'route', points: [[42, 1], [53, 1]], color: EAST, arrow: true, glow: true, at: 'खिसक', draw: 0.8, sfx: false},
+        {type: 'route', points: [[31, 1], [20, 1]], color: WEST, arrow: true, glow: true, at: 'खिसक', draw: 0.8, sfx: 'ratchet'}, {type: 'route', points: [[42, 1], [53, 1]], color: EAST, arrow: true, glow: true, at: 'खिसक', draw: 0.8, sfx: false},
       ],
     },
     {
@@ -74,7 +74,7 @@ export const africaRift: VideoConfig = {
       hero: 'the real speed, over the pulled-apart valley',
       camera: [{center: [37.2, 2.5], zoom: 5.1, pitch: 25, bearing: -10, duration: 1.6}],
       elements: [
-        {type: 'route', points: [...RIFT, ...KENYA.slice(1)], color: RED, glow: true, at: 0, draw: 1.1},
+        {type: 'route', points: [...RIFT, ...KENYA.slice(1)], color: RED, glow: true, at: 0, draw: 1.1, sfx: 'ratchet'},
         {type: 'label', text: '**2 to 6** mm', sub: 'a year', center: [36.3, 3], at: 'कुछ', dy: -330, size: 112},
       ],
     },
@@ -83,8 +83,8 @@ export const africaRift: VideoConfig = {
       hero: 'both arms of the rift glow over their full length',
       camera: [{center: [36, -2], zoom: 3.95, pitch: 0, bearing: 0, duration: 1.6}, {at: 'एक', center: [36.2, 3.3], zoom: 7.1, pitch: 40, bearing: 14, duration: 1.8, ease: 'dive'}],
       elements: [
-        {type: 'route', points: [...RIFT, ...WESTERN], color: RED, glow: true, at: 'खिंचाव', draw: 1.6}, {type: 'route', points: KENYA, color: RED, glow: true, at: 'बनाया', draw: 1.2, sfx: false},
-        {type: 'label', text: 'East African **Rift**', center: [36, 13], at: 'ईस्ट', until: 'एक', dy: -90, size: 82},
+        {type: 'route', points: [...RIFT, ...WESTERN], color: RED, glow: true, at: 'खिंचाव', draw: 1.6, sfx: 'ratchet'}, {type: 'route', points: KENYA, color: RED, glow: true, at: 'बनाया', draw: 1.2, sfx: false},
+        {type: 'label', sfx: 'typing', text: 'East African **Rift**', center: [36, 13], at: 'ईस्ट', until: 'एक', dy: -90, size: 82},
         {type: 'label', text: '**3,000+**\nkm long', center: [45.2, -9], at: 'तीन', until: 'एक', size: 86},
       ],
     },
@@ -98,7 +98,7 @@ export const africaRift: VideoConfig = {
       hero: 'the crater of Erta Ale from straight above',
       camera: [{center: ERTA_ALE, zoom: 13.6, pitch: 0, bearing: 0, duration: 2.4, ease: 'dive'}],
       elements: [
-        {type: 'callout', text: '**Erta Ale**', sub: 'Ethiopia', center: ERTA_ALE, at: 'एक्टिव', dx: -150, dy: -420, size: 96}, {type: 'shake', at: 'वोल्केनोज़', strength: 0.6},
+        {type: 'callout', sfx: 'typing', text: '**Erta Ale**', sub: 'Ethiopia', center: ERTA_ALE, at: 'एक्टिव', dx: -150, dy: -420, size: 96}, {type: 'shake', at: 'वोल्केनोज़', strength: 0.6},
       ],
     },
     {
@@ -116,8 +116,8 @@ export const africaRift: VideoConfig = {
       camera: [{center: [39.5, 2.5], zoom: 3.95, pitch: 0, bearing: 0, duration: 2.2}, {at: 'अलग', center: [38, -3], zoom: 3.78, bearing: 4, duration: 2}],
       elements: [
         {type: 'breakaway', area: 'east', pole: POLE, degrees: 9, duration: 7, at: 'पानी', until: 'video'},
-        {type: 'route', points: [[38.5, 20], [41.2, 15.2], [42.8, 12.6]], color: WATER, glow: true, arrow: true, at: 'रेड', until: 'अलग', draw: 1}, {type: 'label', text: 'Red Sea', center: [38.5, 20], at: 'रेड', until: 'अलग', dx: -150, size: 64},
-        {type: 'route', points: [[50, 13], [46, 12.1], [43.6, 11.7]], color: WATER, glow: true, arrow: true, at: 'गल्फ़', until: 'अलग', draw: 1}, {type: 'label', text: 'Gulf of Aden', center: [48, 12.8], at: 'गल्फ़', until: 'अलग', dy: -100, size: 56},
+        {type: 'route', points: [[38.5, 20], [41.2, 15.2], [42.8, 12.6]], color: WATER, glow: true, arrow: true, at: 'रेड', until: 'अलग', draw: 1, sfx: 'ratchet'}, {type: 'label', sfx: 'typing', text: 'Red Sea', center: [38.5, 20], at: 'रेड', until: 'अलग', dx: -150, size: 64},
+        {type: 'route', points: [[50, 13], [46, 12.1], [43.6, 11.7]], color: WATER, glow: true, arrow: true, at: 'गल्फ़', until: 'अलग', draw: 1, sfx: false}, {type: 'label', sfx: 'typing', text: 'Gulf of Aden', center: [48, 12.8], at: 'गल्फ़', until: 'अलग', dy: -100, size: 56},
         {type: 'label', text: '**New** ocean', center: [35.5, 3], at: 'अलग', until: 'video', dx: -130, dy: -90, size: 72},
         {type: 'label', text: 'A **giant**\nisland', center: [43, -3], at: 'जायंट', until: 'video', dx: 20, size: 92},
       ],

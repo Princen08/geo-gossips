@@ -46,6 +46,12 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
+type Cued = {on: number; name: SfxName; volume: number; /** Plays this many seconds from `begin` on, instead of the whole file. */ lasts?: number; begin?: number; first?: boolean};
+/** Sounds that run while something is written or drawn. loop: seconds until it repeats without a gap, starts: where in the file each use begins, just before a keystroke. */
+const LASTING: Record<string, {volume: number; loop: number; starts: number[]}> = {
+  typing: {volume: 0.75, loop: 1.4, starts: [0, 0.69, 1.42]},
+  ratchet: {volume: 0.26, loop: 0.78, starts: [0]},
+};
 /** Seconds between the clicks of a run. */
 const RUN = 0.135;
 /** Longer lettering and groups click several times while they appear. */
@@ -173,7 +179,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   };
 
   // on: the frame the sound belongs to.
-  const sfx: {on: number; name: SfxName; volume: number}[] = [];
+  const sfx: Cued[] = [];
   const elements: TElement[] = [];
   const moves: TMove[] = [];
   v.beats.forEach((b: Beat, k) => {
@@ -223,6 +229,13 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
         page.marks.forEach((on) => sfx.push({on, name: 'scrub', volume: 0.2}));
       }
       if (el.sfx === false || (el.type === 'groundLabel' && el.quiet)) return;
+      if (el.sfx && el.sfx in LASTING) {
+        const {volume, loop, starts} = LASTING[el.sfx], nth = sfx.filter((s) => s.name === el.sfx && s.first).length;
+        // A route or border draws for `draw` seconds, everything else writes its letters.
+        const lasts = Math.max(0.4, 'draw' in el || el.type === 'route' || el.type === 'border' ? ('draw' in el ? (el.draw as number) : 0.6) : appearTime(el));
+        for (let done = 0; done < lasts - 0.05; done += loop) sfx.push({on: from + f(done), name: el.sfx, volume, first: !done, begin: starts[nth % starts.length], lasts: Math.min(loop, lasts - done)});
+        return;
+      }
       const d = el.sfx ? ([el.sfx, 0.5] as const) : el.type === 'border' && el.erase ? (['scrub', 0.5] as const) : el.type === 'counter' ? (['tap', CLICK] as const) : DEFAULT_SFX[el.type];
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});
     });
@@ -257,7 +270,7 @@ const m80 = (m: TMove) => m.from + (m.to - m.from) * 0.8;
 const FROM_START = new Set<string>(['swoosh', 'scrub', 'crowd', 'type', 'paper', 'shimmer']);
 const VARIED = new Set<string>(['pop', 'blip', 'tick', 'swoosh', 'tap', 'whoosh', 'water']);
 
-const placeSounds = (list: {on: number; name: SfxName; volume: number}[], fps: number, frames: number): TSound[] => {
+const placeSounds = (list: Cued[], fps: number, frames: number): TSound[] => {
   const used: Record<string, number> = {}, kept: typeof list = [];
   // One click at a time, and at most two sounds at the same moment, the strongest first.
   for (const s of [...list].sort((a, b) => b.volume - a.volume)) {
@@ -266,6 +279,7 @@ const placeSounds = (list: {on: number; name: SfxName; volume: number}[], fps: n
     if (kept.filter((k) => Math.abs(k.on - s.on) < fps * 0.09).length < 2) kept.push(s);
   }
   return kept.sort((a, b) => a.on - b.on).map((s, i) => {
+    if (s.lasts) return {at: s.on, skip: Math.round(s.begin! * fps), length: Math.round(s.lasts * fps), name: s.name, file: pickSound(s.name, 0).file, volume: s.volume, pitch: 1};
     const {file, hit, seconds} = pickSound(s.name, (used[s.name] = (used[s.name] ?? -1) + 1));
     const start = s.on - (FROM_START.has(s.name) ? 0 : Math.round(hit * fps));
     // Repeats vary by up to 10% in pitch, so quick runs never sound mechanical.

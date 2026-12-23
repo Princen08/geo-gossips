@@ -12,6 +12,9 @@ export const ROLES = {
   dive: {use: ['map-whoosh-2', 'map-whoosh-3'], fallback: 'whoosh'},
   // Lettering and markers
   tap: {use: ['map-click-1', 'map-click-2', 'map-click-3', 'map-click-4'], fallback: 'tap'},
+  // These two last as long as the letters or the line take to appear
+  typing: {use: ['rapid-keyboard-typing'], fallback: 'tap'},
+  ratchet: {use: ['rapid-mechanical-clicks'], fallback: 'tick'},
   pop: {use: ['hollow-water-pop', 'quick-cork-pop', 'soft-bubble-pop', 'crisp-single-pop'], fallback: 'pop'},
   water: {use: ['water-drop-bloop', 'water-droplet-plop'], fallback: 'blip'},
   type: {use: ['mechanical-typewriter-burst'], fallback: 'thud'},

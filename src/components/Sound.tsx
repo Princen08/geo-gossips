@@ -30,7 +30,7 @@ export const Sound: React.FC<{timeline: Timeline; music: string | false}> = ({ti
       {music ? <Audio src={staticFile(music)} loop volume={bed} loopVolumeCurveBehavior="extend" /> : null}
       {timeline.sfx.map((s, i) => (
         <Sequence key={i} from={s.at} durationInFrames={s.length} layout="none">
-          <Audio src={staticFile(s.file)} trimBefore={s.skip} volume={s.volume} toneFrequency={s.pitch} />
+          <Audio src={staticFile(s.file)} trimBefore={s.skip} volume={(n) => s.volume * Math.min(1, (s.length - n) / 3)} toneFrequency={s.pitch} />
         </Sequence>
       ))}
     </>
