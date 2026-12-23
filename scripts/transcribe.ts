@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {downloadWhisperModel, installWhisperCpp, toCaptions, transcribe, type Language, type WhisperModel} from '@remotion/install-whisper-cpp';
-import {alignScript} from '../src/core/align.ts';
+import {alignScript, settleWords} from '../src/core/align.ts';
 import {scriptWords} from '../src/core/timeline.ts';
 import type {VoiceFile, Word} from '../src/core/types.ts';
 import {CACHE, PUBLIC, ROOT, getVideo} from './lib/util.ts';
@@ -88,15 +88,7 @@ const audio = path.join(dir, `${video.id}.mix.wav`);
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-af',
   'highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=2,equalizer=f=3500:t=q:w=1:g=2.5,loudnorm=I=-16:TP=-2:LRA=9',
   '-ar', '48000', '-c:a', 'pcm_s16le', audio]);
-// Nobody starts a word inside a pause: move it to where the voice really comes back.
-for (const [i, w] of words.entries()) {
-  const p = pauses.find((x) => w.startMs > (x.at - x.long / 2) * 1000 - 120 && w.startMs < (x.at + x.long / 2) * 1000);
-  if (!p) continue;
-  const back = Math.round((p.at + p.long / 2) * 1000);
-  if (w.endMs <= back + 40 || (words[i + 1] && words[i + 1].startMs <= back + 40)) continue;
-  w.startMs = back;
-  if (i) words[i - 1].endMs = Math.min(words[i - 1].endMs, Math.round((p.at - p.long / 2) * 1000) + 60);
-}
+settleWords(words, pauses);
 const rushed = words.filter((w, i) => i && w.startMs - words[i - 1].startMs < 45).length;
 if (rushed > 3) console.warn(`warning: ${rushed} words are timed impossibly fast. Listen, and compare the timing before rendering.`);
 const out: VoiceFile = {audio: `voiceover/${path.basename(audio)}`, durationMs, words};

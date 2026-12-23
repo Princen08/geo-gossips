@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import {GROUPS, allNames, single} from '../scripts/lib/libraryItems.ts';
 import {keyed, split, unborder} from '../scripts/lib/sheet.ts';
 import {fingerprint, imagesOf, markerOf} from '../scripts/lib/images.ts';
-import {alignScript, key} from '../src/core/align.ts';
+import {alignScript, key, settleWords} from '../src/core/align.ts';
 import {buildTimeline, parseSay, scriptWords} from '../src/core/timeline.ts';
 import {EASE, cameraAt} from '../src/core/motion.ts';
 import {distanceKm, offset, pointsInside, relocate, slice} from '../src/core/geo.ts';
@@ -191,4 +191,11 @@ test('a white sticker border comes off, white inside the outline stays', async (
   const {data, info} = await sharp(done.png).raw().toBuffer({resolveWithObject: true});
   assert.equal(data[(Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)) * info.channels + 3], 255, 'the white body stays');
   assert.equal((await unborder(await png(false))).bordered, false, 'a picture without a border is left alone');
+});
+
+test('words timed inside a pause move behind it and keep a length', () => {
+  const w = (text: string, startMs: number, endMs: number) => ({text, startMs, endMs});
+  const out = settleWords([w('है।', 2300, 2750), w('ये', 2750, 2930), w('है', 2930, 3000), w('माजुली।', 3000, 3520), w('असम', 3520, 3750)], [{at: 2.85, long: 0.4}]);
+  assert.ok(out.slice(1, 4).every((x) => x.startMs >= 3050));
+  assert.ok(out.every((x, i) => x.endMs > x.startMs && (!out[i + 1] || x.endMs <= out[i + 1].startMs)));
 });

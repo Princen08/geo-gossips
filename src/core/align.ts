@@ -80,3 +80,25 @@ export const alignScript = (script: string[], heard: Word[]): {words: Word[]; ma
   }
   return {words, matched: hit.filter(Boolean).length};
 };
+
+/** Nobody starts a word inside a pause. Words timed there are spread, by length, from the moment the voice really comes back. */
+export const settleWords = (words: Word[], pauses: {at: number; long: number}[]) => {
+  for (const {at, long} of pauses) {
+    const from = Math.round((at - long / 2) * 1000), back = Math.round((at + long / 2) * 1000);
+    const i = words.findIndex((w) => w.startMs > from - 40 && w.startMs < back);
+    if (i < 0) continue;
+    let j = i;
+    while (words[j + 1] && words[j + 1].startMs < back) j++;
+    // The word before the pause may only be timed late: it needs no room behind the pause.
+    let end = words[j].endMs;
+    if (end <= back + 40) { if (i === j) continue; end = Math.min(back + 180 * (j - i + 1), words[j + 1]?.startMs ?? Infinity); }
+    if (end - back < 40 * (j - i + 1)) continue;
+    const size = words.slice(i, j + 1).map((w) => w.text.length + 1), all = size.reduce((a, b) => a + b, 0);
+    let t = back;
+    for (let k = i; k <= j; k++) { words[k].startMs = Math.round(t); t += ((end - back) * size[k - i]) / all; words[k].endMs = Math.round(t); }
+    if (i) words[i - 1].endMs = Math.max(words[i - 1].startMs + 60, Math.min(words[i - 1].endMs, from + 60));
+  }
+  // Whatever happened above: every word lasts, and none runs into the next.
+  words.forEach((w, i) => { w.endMs = Math.max(w.startMs + 40, Math.min(w.endMs, words[i + 1]?.startMs ?? w.endMs)); });
+  return words;
+};

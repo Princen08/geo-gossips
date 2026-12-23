@@ -6,6 +6,8 @@ Add a line here whenever the user corrects something, so the same correction is 
 ## Voice, words, length
 
 - The user records the voiceover. Never generate a voice, not even as a stand-in.
+  Exception, only when the user asks for it in that video: Sarvam AI (`.mcp.json`), voice `aditya`, `bulbul:v3`, pace 1.15, pitch 0.1, temperature 0.4 (chosen for Majuli).
+  Generate two or three lines at a time and transcribe each piece back: given the whole script at once it skipped a line. Ask before using it for another video.
 - 45-60 seconds, breaths included. English, Hindi or Hinglish, as the topic asks.
 - The first second makes people curious; the end answers the opening. No greeting, logo, intro or "subscribe".
 
