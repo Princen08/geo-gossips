@@ -47,14 +47,14 @@ Stop for the user's approval at each gate. A wrong fact or a dull hook costs a m
 5. **Look.** `npm run stills -- <id>`, and stills in the middle of the big moves (`stills -- <id> 2.1,9.4`). Look at every one against the list below. **Gate:** show the sheet.
 6. **Voice.** The user records the script. `npm run transcribe -- <id> <file>`. If the voice is quick, the engine adds silent breaths where labels need time. Run check and stills again, because every time has moved.
 7. **Draft.** `npm run render -- <id> --draft`. Measure it: `python3 <this skill>/scripts/measure.py out/<id>/<id>-draft.mp4` compares camera, pace and loudness with the reference. **Gate:** the user watches it. Changed only sounds or music? Add `--sound-only`: it keeps the picture and takes seconds.
-8. **Final.** `npm run render -- <id>` gives 1080x1920, 60 fps, -14 LUFS. Hand over `out/<id>/credits.txt` and remind the user to paste it into the description.
+8. **Final.** `npm run render -- <id> --4k` gives 2160x3840, 60 fps, the sharpest file (measured about 1.8 s per frame with `--shards=2`: a 55 s video takes over an hour). Without `--4k`: 1080x1920. Both -14 LUFS. Ask which one the user wants. Hand over `out/<id>/credits.txt` and remind the user to paste it into the description.
 
 ## Pictures from the user
 
 The user wants to be asked for every photo, object or clip a video needs, instead of finding a gap or a weak substitute in the result.
 
 1. While writing the beats, look for lines a real picture would make stronger: an animal, a person, a tool, a building, the place itself. Two to four per video; a map that already proves the line needs none.
-2. Use them as `sticker`, `swap` or `footage` with a clear file name, and describe each in `images` of the video file: `what` in plain words, `prompt` for an image generator, `real: true` when it shows a real person, event or place as proof.
+2. Use them as `sticker`, `swap`, `footage` or `page` with a clear file name, and describe each in `images` of the video file: `what` in plain words, `prompt` for an image generator, `real: true` when it shows a real person, event or place as proof.
 3. `npm run images -- <id>` writes `out/<id>/images-needed.md` and puts marked placeholders in, so the storyboard already shows where each picture goes.
 4. Send the request in the chat, in the user's language, numbered: what it shows, which scene, format, and the prompt if AI is fine. Say which are essential and what you will do without the others. For real places, first offer a free licensed photo from Wikimedia Commons (`cinematic-film/scripts/fetch_commons.py`), with its credit.
 5. When files arrive, look at each one, then `npm run images -- <id> name.png=/path/to/file`. It checks transparency and size. If something is wrong, say what and ask again.

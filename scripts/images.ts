@@ -41,7 +41,7 @@ for (const arg of process.argv.slice(3)) {
 
 const missing = imagesOf(v).filter((x) => x.state !== 'ready');
 for (const x of missing.filter((m) => m.state === 'missing')) {
-  const [w, h] = x.cutout ? [800, 800] : x.shape === 'full' ? [1080, 1920] : [1200, 900];
+  const [w, h] = x.cutout ? [800, 800] : x.shape === 'full' ? [1080, 1920] : x.shape === 'page' ? [1080, 1400] : [1200, 900];
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const png = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="28" fill="#5b6672" stroke="#fff" stroke-width="8" stroke-dasharray="34 22"/>
     <text x="50%" y="47%" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="76" fill="#fff">IMAGE NEEDED</text><text x="50%" y="${47 + (80 / h) * 100}%" text-anchor="middle" font-family="sans-serif" font-size="46" fill="#fff">${esc(x.name)}</text></svg>`)).png().toBuffer();
@@ -59,7 +59,7 @@ ${missing.map((x, i) => `## ${i + 1}. \`${x.name}\`
 
 - **Shows:** ${x.what ?? 'NOT DESCRIBED: add it to `images` in the video file'}
 - **Used in:** scene ${x.beats.join(', ')}
-- **Format:** ${x.cutout ? 'PNG, one object, transparent background, nothing cut off, no text or shadow' : `${VIDEO.test(x.name) ? 'video, 5 s or more' : 'photo'}, ${x.shape === 'full' ? 'vertical 9:16' : 'landscape'}`}, ${x.minWidth} px wide or more
+- **Format:** ${x.cutout ? 'PNG, one object, transparent background, nothing cut off, no text or shadow' : `${VIDEO.test(x.name) ? 'video, 5 s or more' : 'photo'}, ${x.shape === 'full' ? 'vertical 9:16' : x.shape === 'page' ? 'the page itself, sharp enough to read (PDF page or full screenshot)' : 'landscape'}`}, ${x.minWidth} px wide or more
 ${x.real ? '- **Must be a real picture**, not made by AI. Tell me where it is from and whether you may use it.\n' : ''}${x.prompt ? `- **Prompt, if you make it with AI:** ${x.prompt}\n` : ''}`).join('\n')}` : `All images for "${v.title}" are in place.\n`;
 fs.writeFileSync(path.join(out, 'images-needed.md'), text);
 console.log(text);

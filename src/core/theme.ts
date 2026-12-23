@@ -8,6 +8,8 @@ export const H = 1920;
 export const SAFE = {left: 64, right: 930, top: 220, bottom: 1320, captionY: 1366, cx: 497};
 /** The map's optical centre sits in the middle of the safe area, not of the canvas. */
 export const MAP_PADDING = {left: 0, right: 86, top: 0, bottom: 380};
+/** Names, numbers and hooks on the picture: a heavy Franklin like the reference channel. Captions stay Roboto. */
+export const MAP_FONT = '"Libre Franklin", "Roboto", "Noto Sans Devanagari", Arial, sans-serif';
 export const FONT = '"Roboto", "Noto Sans Devanagari", Arial, sans-serif';
 export const SERIF = '"Playfair Display", serif';
 export const textShadow = '0 3px 10px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.6)';

@@ -2,6 +2,7 @@
  *   npm run stills -- <id> [seconds,seconds,...]   contact sheet for review (default: 2 per beat)
  *   npm run render -- <id> [--draft] [--frames=0-299] [--concurrency=2] [--shards=4]
  *     --draft: 540x960 at 30 fps, same timing, several times faster
+ *     --4k: 2160x3840 at 60 fps, several times slower. The sharpest file for YouTube
  *     --sound-only: keeps the picture of the finished file and replaces only its sound
  *     --shards: separate browsers, for machines without a GPU
  * The finished file is loudness-normalised to -14 LUFS / -1 dBTP.
@@ -19,7 +20,8 @@ import {imagesOf} from './lib/images.ts';
 
 const video = await getVideo();
 const stills = process.env.npm_lifecycle_event === "stills" || process.argv.includes("--stills");
-const draft = process.argv.includes('--draft');
+const draft = process.argv.includes('--draft'), uhd = process.argv.includes('--4k');
+if (draft && uhd) throw new Error('Choose --draft or --4k');
 const flag = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
 const list = process.argv.slice(3).find((a) => /^[\d.,]+$/.test(a));
 const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft));
@@ -30,7 +32,8 @@ fs.mkdirSync(out, {recursive: true});
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 const chromiumOptions: ChromiumOptions = {gl: (process.env.REMOTION_GL as 'angle' | 'swangle') ?? 'angle'};
 const relay = video.imagery === 'esri' ? await startEsriRelay() : null;
-const inputProps = {id: video.id, timeline: null, esriTiles: relay?.url ?? null, draft};
+const scale = draft ? 0.5 : uhd ? 2 : 1;
+const inputProps = {id: video.id, timeline: null, esriTiles: relay?.url ?? null, density: scale};
 const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), symlinkPublicDir: true, webpackOverride: (c) => c});
 const puppeteerInstance = await openBrowser('chrome', {browserExecutable, chromiumOptions});
 const composition = await selectComposition({serveUrl, id: video.id, inputProps, puppeteerInstance, chromiumOptions, browserExecutable});
@@ -44,7 +47,7 @@ if (stills) {
   const shots: {input: Buffer; left: number; top: number}[] = [];
   const cols = Math.min(5, frames.length);
   await pool(frames.map((f, i) => ({f, i})), 2, async ({f, i}) => {
-    const {buffer} = await renderStill({serveUrl, composition, inputProps, frame: f, puppeteerInstance, chromiumOptions, output: null, imageFormat: 'jpeg', onBrowserLog: process.env.DEBUG_MAP ? (l) => console.log(l.text) : undefined, jpegQuality: 92, timeoutInMilliseconds: 120000});
+    const {buffer} = await renderStill({serveUrl, composition, inputProps, frame: f, scale: uhd ? 2 : 1, puppeteerInstance, chromiumOptions, output: null, imageFormat: 'jpeg', onBrowserLog: process.env.DEBUG_MAP ? (l) => console.log(l.text) : undefined, jpegQuality: 92, timeoutInMilliseconds: 120000});
     if (list) fs.writeFileSync(path.join(out, `still-${(f / fps).toFixed(1)}s.jpg`), buffer!);
     const tag = Buffer.from(`<svg width="${w}" height="30"><rect width="120" height="30" fill="#000a"/><text x="8" y="21" font-family="sans-serif" font-size="18" fill="#fff">${(f / fps).toFixed(1)}s</text></svg>`);
     shots.push({input: await sharp(buffer!).resize(w, h).composite([{input: tag, left: 0, top: 0}]).toBuffer(), left: (i % cols) * w, top: Math.floor(i / cols) * h});
@@ -53,13 +56,13 @@ if (stills) {
   await sharp({create: {width: cols * w, height: Math.ceil(frames.length / cols) * h, channels: 3, background: '#000'}}).composite(shots).jpeg({quality: 90}).toFile(file);
   console.log(file);
 } else {
-  const raw = path.join(out, 'raw.mkv'), file = path.join(out, `${video.id}${draft ? '-draft' : ''}.mp4`);
+  const raw = path.join(out, 'raw.mkv'), file = path.join(out, `${video.id}${draft ? '-draft' : uhd ? '-4k' : ''}.mp4`);
   const range = flag('frames')?.split('-').map(Number) as [number, number] | undefined;
   const [first, last] = range ?? [0, durationInFrames - 1];
   const shards = Math.max(1, Number(flag('shards') ?? 1));
   const common = {
     serveUrl, chromiumOptions, browserExecutable, imageFormat: 'jpeg', jpegQuality: 95, pixelFormat: 'yuv420p', colorSpace: 'bt709',
-    scale: Number(flag('scale') ?? (draft ? 0.5 : 1)), timeoutInMilliseconds: 180000,
+    scale, timeoutInMilliseconds: 180000,
   } as const;
   const began = Date.now(), total = last - first + 1, done = Array(shards).fill(0);
   let shown = -1;
@@ -75,7 +78,8 @@ if (stills) {
   if (!keep) await Promise.all(parts.map(async (outputLocation, i) => {
     const browser = i === 0 ? puppeteerInstance : await openBrowser('chrome', {browserExecutable, chromiumOptions});
     await renderMedia({
-      ...common, composition, inputProps, puppeteerInstance: browser, outputLocation, codec: 'h264', crf: 17, muted: true,
+      ...common, composition, inputProps, puppeteerInstance: browser, outputLocation, codec: 'h264', crf: uhd ? 20 : 17, // 4K at 17 would be about 70 Mbit/s
+      muted: true,
       frameRange: [first + Math.round((total * i) / shards), first + Math.round((total * (i + 1)) / shards) - 1],
       concurrency: Number(flag('concurrency') ?? (shards > 1 ? 1 : 0)) || null,
       onProgress: ({renderedFrames}) => progress(i, renderedFrames),

@@ -65,6 +65,11 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - The user sent ten more of their Shorts and asked for the skill to follow them. What the stills showed is in `style.md`, "Ten more videos". The rules in this file still win where the two differ: no badges, no black outlines, no plain-colour maps.
 - `board` (blueprint) is for objects and animals only. Every map stays satellite.
 
+## Sharpness
+- "text is very clear and high quality, while in our case it's not": lettering is Libre Franklin with a tight shadow. Do not go back to wide soft shadows.
+- "highest possible resolution": offer `--4k` (2160x3840, 60 fps) for the final. Judge sharpness on the final file, not on a draft (540x960) or a copy sent through a chat app.
+- Render a video only when the user asks for one. For changes to the skill, stills are enough.
+
 ## Pictures
 - "update skill so that it will ask for images, objects it needed for video": list every photo, object and clip the video needs and ask for them with the script, before the storyboard. Steps in `SKILL.md`, "Pictures from the user".
 

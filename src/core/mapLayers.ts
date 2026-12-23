@@ -3,7 +3,7 @@ import type {MultiPolygon, Position} from 'geojson';
 import {random} from 'remotion';
 import {boxOf, centreOf, centroid, circle, greatCircle, groupParts, mercY, offset, relocate, slice, splitParts} from './geo.ts';
 import {ramp} from './motion.ts';
-import {C, FONT} from './theme.ts';
+import {C, MAP_FONT} from './theme.ts';
 import type {TElement} from './timeline.ts';
 import type {LngLat} from './types.ts';
 
@@ -77,9 +77,9 @@ type LabelLook = {color: string; water: boolean; curve: number; italic?: boolean
 const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  const px = 190, gap = px * (water ? 0.12 : 0.01);
+  const px = 190, gap = px * (water ? 0.12 : -0.02);
   const letters = [...text];
-  const font = `${italic ? 'italic 700' : '800'} ${px}px ${FONT}`;
+  const font = `${italic ? 'italic 700' : '800'} ${px}px ${MAP_FONT}`;
   ctx.font = font;
   const widths = letters.map((l) => ctx.measureText(l).width + gap);
   const length = widths.reduce((x, y) => x + y, 0) - gap;
@@ -108,8 +108,9 @@ const textCanvas = (text: string, {color, water, curve, italic}: LabelLook) => {
   // Soft shadow only, no outline. Drawn for the whole word first, so no letter darkens its neighbour.
   ctx.fillStyle = color;
   ctx.shadowColor = `rgba(0,0,0,${water ? 0.45 : 0.7})`;
-  ctx.shadowBlur = 34;
-  ctx.shadowOffsetY = 8;
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetX = 4;
+  ctx.shadowOffsetY = 7;
   each((l) => ctx.fillText(l, 0, 0));
   ctx.shadowColor = 'transparent';
   each((l) => ctx.fillText(l, 0, 0));

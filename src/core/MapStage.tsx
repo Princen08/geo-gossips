@@ -29,6 +29,8 @@ const tiles = (dir: string, ext: string) => [`${window.location.origin}${staticF
 
 const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTiles = ESRI_TILES, pixelRatio = 1) => {
   await fontsReady;
+  // A 4K picture needs imagery one level finer, or the ground is only enlarged.
+  const tileSize = pixelRatio > 1 ? 128 : 256;
   const [areas, borders, metas] = await Promise.all([
     json(`geo/${v.id}/areas.json`) as Promise<Areas>,
     json(`geo/${v.id}/borders.json`),
@@ -43,7 +45,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   }
 
   const sources: Record<string, SourceSpecification> = {
-    world: {type: 'raster', tiles: tiles('basemap/world', 'jpg'), tileSize: 256, maxzoom: 5},
+    world: {type: 'raster', tiles: tiles('basemap/world', 'jpg'), tileSize, maxzoom: 5},
     borders: {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: borders}},
   };
   const layers: LayerSpecification[] = [{id: 'world', type: 'raster', source: 'world', paint: {'raster-fade-duration': 0}}];
@@ -53,7 +55,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   }
   const esri = v.imagery === 'esri';
   if (!esri) for (const m of metas) {
-    sources[`r-${m.id}`] = {type: 'raster', tiles: tiles(`basemap/regions/${m.id}`, 'webp'), tileSize: 256, minzoom: m.minZoom, maxzoom: m.maxZoom, bounds: m.bounds};
+    sources[`r-${m.id}`] = {type: 'raster', tiles: tiles(`basemap/regions/${m.id}`, 'webp'), tileSize, minzoom: m.minZoom, maxzoom: m.maxZoom, bounds: m.bounds};
     layers.push({id: `r-${m.id}`, type: 'raster', source: `r-${m.id}`, paint: {
       'raster-fade-duration': 0,
       // Sharper imagery melts in while the camera descends; there is no visible switch.
@@ -61,7 +63,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     }});
   }
   if (esri) {
-    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize: 256, minzoom: 6, maxzoom: 18};
+    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 6, maxzoom: 18};
     layers.push({id: 'esri', type: 'raster', source: 'esri', paint: {'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 5.6, 0, 6.8, 1]}});
   }
   const dem = metas.find((m) => m.demMaxZoom);

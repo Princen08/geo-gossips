@@ -11,7 +11,7 @@ const metadata: CalculateMetadataFunction<ShortProps> = async ({props}) => {
   // No transcript yet: a draft timeline is estimated from the script, so you can animate before recording.
   const res = await fetch(staticFile(`voiceover/${video.id}.json`));
   const isJson = res.ok && res.headers.get('content-type')?.includes('json');
-  const timeline = buildTimeline(props.draft ? {...video, fps: 30} : video, isJson ? ((await res.json()) as VoiceFile) : null);
+  const timeline = buildTimeline((props.density ?? 1) < 1 ? {...video, fps: 30} : video, isJson ? ((await res.json()) as VoiceFile) : null);
   return {durationInFrames: timeline.frames, fps: timeline.fps, props: {...props, timeline}};
 };
 

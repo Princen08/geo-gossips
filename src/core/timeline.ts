@@ -4,7 +4,7 @@ import {peakOf} from './motion.ts';
 import {pickSound} from './soundRoles.ts';
 
 export type TWord = {text: string; from: number; to: number; emph: boolean};
-export type TElement = {id: string; el: Element; from: number; to: number};
+export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
 export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
@@ -41,7 +41,7 @@ const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
-  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
+  border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   shake: ['impact', 0.9],
 };
 /** Seconds between the clicks of a run. */
@@ -163,7 +163,12 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const from = cue(el.at, k, beats[k].from);
       const to = el.until === 'video' ? frames : cue(el.until, k, beats[k].to);
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
-      elements.push({id: `b${k}e${n}`, el, from, to});
+      const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
+      elements.push({id: `b${k}e${n}`, el, from, to, page});
+      if (page && el.sfx !== false) {
+        page.views.slice(1).forEach((on) => sfx.push({on: on + f(0.35), name: 'whoosh', volume: AIR}));
+        page.marks.forEach((on) => sfx.push({on, name: 'scrub', volume: 0.2}));
+      }
       if (el.sfx === false || (el.type === 'groundLabel' && el.quiet)) return;
       const d = el.sfx ? ([el.sfx, 0.5] as const) : el.type === 'border' && el.erase ? (['scrub', 0.5] as const) : el.type === 'counter' ? (['tap', CLICK] as const) : DEFAULT_SFX[el.type];
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});

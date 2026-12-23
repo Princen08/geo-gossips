@@ -35,6 +35,8 @@ export const gallery: VideoConfig = {
       elements: [{type: 'fill', area: 'india', texture: 'ice'}, {type: 'weather', kind: 'snow'}, {type: 'footage', src: 'demo.jpg', y: 1000, width: 460}]},
     {say: 'Lift a country, compare the true size.', hero: 'lift', camera: [{center: [106, 0], zoom: 2.7, duration: 1.5}],
       elements: [{type: 'lift', area: 'india', to: [134, -25], color: '#FF6B00'}, {type: 'border', area: 'australia', at: 1}]},
+    {say: 'Then a report proves the number with a marker.', hero: 'page', elements: [{type: 'page', src: 'demo-page.png', views: [{x: 0.5, y: 0.4, zoom: 0.92}, {at: 'proves', x: 0.34, y: 0.38, zoom: 1.5}],
+      marks: [{at: 'number', box: [0.1, 0.3, 0.3, 0.08]}, {at: 'marker', box: [0.1, 0.5, 0.52, 0.045]}]}]},
     {say: 'Then cut to the real world.', hero: 'full footage', elements: [{type: 'footage', src: 'demo.jpg', shape: 'full', at: 0.5}]},
   ],
 };

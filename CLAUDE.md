@@ -19,7 +19,7 @@ Commit and push new videos, voices and skill changes when the user agrees, so th
    If the video uses photos, objects or footage: `npm run images -- <id>` and send the user the list with the blueprint. Ask, do not wait to be offered. The final render refuses placeholders.
 3. `npm run storyboard -- <id>`. Look at every frame, fix, repeat. **Gate:** user approves `out/<id>/storyboard.pdf`, with a sound sample once the voice exists.
 4. The user records the script. `npm run transcribe -- <id> <file>`. Everything re-times itself. Run check and stills again.
-5. `npm run render -- <id> --draft`, **gate**, then `npm run render -- <id>`.
+5. `npm run render -- <id> --draft`, **gate**, then `npm run render -- <id>` (`--4k` for 2160x3840).
 
 ## Directing rules
 

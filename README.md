@@ -23,6 +23,7 @@ npm run images -- my-video            # which photos and objects to send; add on
 npm run transcribe -- my-video ~/voice.m4a
 npm run render -- my-video --draft    # 540x960, 30 fps
 npm run render -- my-video            # 1080x1920, 60 fps, -14 LUFS
+npm run render -- my-video --4k       # 2160x3840, 60 fps, sharpest, much slower
 ```
 
 Before you record, timing is estimated from the script, so you can animate first. After `transcribe`, the same file follows your voice.
@@ -41,7 +42,7 @@ If you change `say`, transcribe again.
 
 On the map (`groundLabel` has land, water and mountain lettering, and can curve): `fill` `border` (also `erase`) `flag` `spotlight` `route` `circle` `lift` (true-size comparison) `groundLabel` `split` `heatmap`.
 On screen: `hook` `label` `pin` `callout` `radar` `measure` `sticker` `counter` `year` `x` `shake` `card` `swarm` `icons`
-`laser` `footage` `flagBuddy` `weather` `swap`. See them all in the `gallery` video.
+`laser` `footage` `page` `flagBuddy` `weather` `swap`. See them all in the `gallery` video.
 Each one brings its own sound; `sfx: false` mutes it, `sfx: 'glass-shatter'` plays any role or library file. Stickers are transparent PNGs in `public/stickers`.
 
 Map names: `label` and `callout`. `**word**` turns yellow, `swap` strikes a word out and replaces it, `plate` makes a name tag.

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, OffthreadVideo, random, staticFile} from 'remotion';
 import {pop, ramp} from '../core/motion.ts';
-import {C, FONT, H, SAFE, W, textShadow} from '../core/theme.ts';
+import {C, FONT, H, MAP_FONT, SAFE, W, textShadow} from '../core/theme.ts';
 import type {Element, LngLat} from '../core/types.ts';
 
 type Ctx = {frame: number; fps: number; from: number; to: number; at: (c: LngLat) => {x: number; y: number; visible: boolean}};
@@ -19,7 +19,7 @@ export const ICONS: Record<string, React.ReactNode> = {
   hazard: <><path d="M0 48C-12 24-34 10-34-14A34 34 0 1 1 34-14C34 10 12 24 0 48Z" fill={C.danger} stroke="#fff" strokeWidth={7} /><path d="M0-30V-10M0 3V4" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></>,
   plane: <path d="M0-46C7-46 8-30 8-18L44 8V18L8 8V28L20 38V45L0 39L-20 45V38L-8 28V8L-44 18V8L-8-18C-8-30-7-46 0-46Z" fill="#fff" stroke="#0A0E14" strokeWidth={4} />,
   ship: <><path d="M-42 8H42L28 36H-28Z" fill="#fff" /><path d="M-22 4V-14H22V4M-6-18V-36H8V-18" fill="#fff" stroke="#0A0E14" strokeWidth={3} /></>,
-  question: <text y={34} textAnchor="middle" style={{font: `900 104px ${FONT}`}} fill={C.yellowHot}>?</text>,
+  question: <text y={34} textAnchor="middle" style={{font: `900 104px ${MAP_FONT}`}} fill={C.yellowHot}>?</text>,
   stop: <><path d="M-18-44H18L44-18V18L18 44H-18L-44 18V-18Z" fill={C.danger} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
     <path d="M-15-12V8M-5-22V4M5-22V4M15-14V8" stroke="#fff" strokeWidth={8} strokeLinecap="round" /><path d="M-19 4H19V10Q17 28 0 28Q-12 28-24 10Z" fill="#fff" /></>,
   cross: <><circle r={42} fill={C.danger} stroke="#fff" strokeWidth={5} /><path d="M-16-16L16 16M16-16L-16 16" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></>,
@@ -89,6 +89,26 @@ export const Footage: React.FC<{el: Of<'footage'>; c: Ctx}> = ({el, c}) => {
   </div>;
 };
 
+/** A document on the table: slides in, the view glides from passage to passage, a marker swipes on the word. */
+export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; marks: number[]}}> = ({el, c, cues}) => {
+  const s = c.fps / 60, views = el.views?.length ? el.views : [{x: 0.5, y: 0.3, zoom: 0.92}];
+  let {x, y, zoom} = views[0];
+  views.slice(1).forEach((v, i) => {
+    const k = ramp(c.frame, cues.views[i + 1], 42 * s);
+    x += (v.x - x) * k; y += (v.y - y) * k; zoom *= (v.zoom / zoom) ** k;
+  });
+  const inn = ramp(c.frame, c.from, 30 * s), t = (c.frame - c.from) / c.fps;
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a4d86', opacity: ramp(c.frame, c.from, 10 * s) * leave(c), perspective: 2600}}>
+    <div style={{position: 'absolute', left: SAFE.cx, top: 760 + (1 - inn) * 1300, width: 1080, transformOrigin: `${x * 100}% ${y * 100}%`,
+      transform: `translate(${-x * 100}%,${-y * 100}%) rotateX(16deg) rotateZ(${-3 + t * 0.35}deg) scale(${zoom * (1 + t * 0.008)})`, boxShadow: '0 30px 70px rgba(0,0,0,.5)'}}>
+      <Img src={staticFile(`footage/${el.src}`)} style={{width: '100%', display: 'block'}} />
+      {el.marks?.map(({box: [l, top, w, h]}, i) => <div key={i} style={{position: 'absolute', left: `${l * 100}%`, top: `${top * 100}%`, width: `${w * 100}%`, height: `${h * 100}%`,
+        background: '#FFC21A', mixBlendMode: 'multiply', transformOrigin: '0 50%', transform: `scaleX(${ramp(c.frame, cues.marks[i], 24 * s)})`, clipPath: 'polygon(0 8%, 99% 0, 100% 90%, 1% 100%)'}} />)}
+    </div>
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(transparent 58%, rgba(6,12,20,.72) 69%, rgba(6,12,20,.82)), radial-gradient(ellipse at 50% 36%, transparent 45%, rgba(0,0,0,.45))'}} />
+  </div>;
+};
+
 /** FLAG_SKIT_BEAT: a flag with eyes and stick arms, for 2-3 s of comedy. */
 export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
@@ -138,7 +158,7 @@ export const Bubble: React.FC<{el: Of<'bubble'>; c: Ctx}> = ({el, c}) => {
   return <>
     <Layer opacity={p.opacity}><path d={`M${x - 70} ${q.y - 110}L${q.x} ${q.y}L${x + 10} ${q.y - 110}Z`} fill="#f1efe9" transform={`translate(${q.x} ${q.y}) scale(${p.scale}) translate(${-q.x} ${-q.y})`} /></Layer>
     <div style={{position: 'absolute', left: x, top: q.y - 90, transform: `translate(-50%,-100%) scale(${p.scale}) rotate(-2deg)`, transformOrigin: '40% 130%', opacity: p.opacity, background: '#f1efe9', color: '#111',
-      borderRadius: 70, padding: '34px 48px', font: `800 ${el.size ?? 68}px/1.08 ${FONT}`, textAlign: 'center', whiteSpace: 'pre', boxShadow: '0 12px 26px rgba(0,0,0,.4)'}}>{el.text}</div>
+      borderRadius: 70, padding: '34px 48px', font: `800 ${el.size ?? 68}px/1.08 ${MAP_FONT}`, textAlign: 'center', whiteSpace: 'pre', boxShadow: '0 12px 26px rgba(0,0,0,.4)'}}>{el.text}</div>
   </>;
 };
 
@@ -180,7 +200,7 @@ export const Swap: React.FC<{el: Of<'swap'>; c: Ctx}> = ({el, c}) => {
   const word = k < 0.5 ? el.before : el.after;
   return <>
     <Img src={staticFile(`stickers/${el.src}`)} style={{position: 'absolute', left: q.x, top: q.y, width: el.width, opacity: p.opacity * (1 - k), transform: `translate(-50%,-50%) scale(${p.scale * (1 + k * 0.12)})`, filter: `blur(${k * 14}px) drop-shadow(0 8px 18px rgba(0,0,0,.45))`}} />
-    <div style={{position: 'absolute', left: SAFE.left, width: 866, top: 320, textAlign: 'center', font: `900 120px ${FONT}`, color: '#fff', textShadow, opacity: leave(c), textTransform: 'uppercase'}}>
+    <div style={{position: 'absolute', left: SAFE.left, width: 866, top: 320, textAlign: 'center', font: `900 120px ${MAP_FONT}`, color: '#fff', textShadow, opacity: leave(c), textTransform: 'uppercase'}}>
       {[...word].map((l, i) => {
         const changed = el.before[i] !== el.after[i];
         return <span key={i} style={{display: 'inline-block', color: changed ? C.yellow : undefined, transform: changed ? `scaleY(${Math.abs(1 - 2 * k)})` : undefined, whiteSpace: 'pre'}}>{l}</span>;

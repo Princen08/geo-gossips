@@ -18,6 +18,7 @@
 | "thousands of...", density | `heatmap` or `swarm`, `grade: 'data'` |
 | "underground", "how deep" | `card` with a component from `src/components/custom.tsx` |
 | "in 1917" | `year` |
+| "according to a study", an official number | `page`: the real report, `views` to travel over it, `marks` swiped on the spoken word. Real pages only, never a made-up report |
 | the real place | `footage`, `shape: 'full'`, or a dive with `imagery: 'esri'` |
 | wind, storm, dry, frozen | `weather`, or `fill` with `texture` |
 | "this place", "known as X" | `ring`, the name beside it as a `callout` |

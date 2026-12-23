@@ -9,9 +9,9 @@ import {Overlays, shakeAt} from './components/Overlays.tsx';
 import {Sound} from './components/Sound.tsx';
 import {videos} from './videos/index.ts';
 
-export type ShortProps = {id: string; timeline: Timeline | null; esriTiles?: string | null; draft?: boolean; soundOnly?: boolean};
+export type ShortProps = {id: string; timeline: Timeline | null; esriTiles?: string | null; /** Picture size: 1 = 1080x1920, 2 = 2160x3840, 0.5 = draft. The map draws and loads tiles to match. */ density?: number; soundOnly?: boolean};
 
-export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, draft, soundOnly}) => {
+export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 1, soundOnly}) => {
   const frame = useCurrentFrame();
   const video = videos.find((v) => v.id === id)!;
   if (!timeline) return null;
@@ -21,7 +21,7 @@ export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, draft, sou
   return (
     <AbsoluteFill style={{background: '#040a12'}}>
       <AbsoluteFill style={{transform: x || y ? `translate(${x}px,${y}px) scale(1.02)` : undefined}}>
-        <MapStage video={video} timeline={timeline} esriTiles={esriTiles ?? undefined} pixelRatio={draft ? 0.5 : 1}>
+        <MapStage video={video} timeline={timeline} esriTiles={esriTiles ?? undefined} pixelRatio={density}>
           {video.opening === 'clouds' ? <Clouds /> : null}
           <Overlays video={video} timeline={timeline} elements={timeline.elements} accent={video.accent ?? C.focus} />
         </MapStage>

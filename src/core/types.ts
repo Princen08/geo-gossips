@@ -105,6 +105,8 @@ export type ScreenElement =
   | (Base & {type: 'laser'; from: LngLat; to: LngLat; color?: string})
   /** Photo or video from public/footage: hexagon, card, or full screen with a flash cut. */
   | (Base & {type: 'footage'; src: string; shape?: 'hex' | 'card' | 'full'; center?: LngLat; x?: number; y?: number; width?: number})
+  /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
+  | (Base & {type: 'page'; src: string; views?: PageView[]; marks?: PageMark[]})
   | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
@@ -112,6 +114,11 @@ export type ScreenElement =
   | (Base & {type: 'shake'; strength?: number})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number});
+
+/** x and y: the point of the page to centre, 0-1 of its width and height. Zoom 1 = page as wide as the picture. */
+export type PageView = {at?: Cue; x: number; y: number; zoom: number};
+/** box: left, top, width, height, 0-1 of the page. */
+export type PageMark = {at?: Cue; box: [number, number, number, number]};
 
 export type Element = MapElement | ScreenElement;
 export type ElementType = Element['type'];

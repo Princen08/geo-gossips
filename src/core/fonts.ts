@@ -5,9 +5,13 @@ import r8 from '@fontsource/roboto/files/roboto-latin-800-normal.woff2';
 import r9 from '@fontsource/roboto/files/roboto-latin-900-normal.woff2';
 import d8 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-800-normal.woff2';
 import p8 from '@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2';
+import f8i from '@fontsource/libre-franklin/files/libre-franklin-latin-800-italic.woff2';
+import f8 from '@fontsource/libre-franklin/files/libre-franklin-latin-800-normal.woff2';
+import f9 from '@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2';
 import {continueRender, delayRender} from 'remotion';
 
 const faces: [string, string, string, string?][] = [
+  ['Libre Franklin', '700 800', f8i, 'italic'], ['Libre Franklin', '800', f8], ['Libre Franklin', '900', f9],
   ['Roboto', '700', r7i, 'italic'], ['Roboto', '600', r6],
   ['Roboto', '700', r7], ['Roboto', '800', r8], ['Roboto', '900', r9],
   ['Noto Sans Devanagari', '700 900', d8], ['Playfair Display', '800', p8],

@@ -3,17 +3,17 @@ import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAreas, useProject} from '../core/MapStage.tsx';
 import {distanceKm, greatCircle, slice, splitAnchors} from '../core/geo.ts';
 import {cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
-import {C, FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
+import {C, FONT, MAP_FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
 import type {LngLat, VideoConfig} from '../core/types.ts';
-import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather} from './Techniques.tsx';
+import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
-/** Map lettering: white and bold with a soft shadow. No outline. */
+/** Map lettering: white and heavy. A tight shadow keeps the edge crisp; a wide one alone makes letters look blurred. No outline. */
 const mapText = (size: number): React.CSSProperties => ({
-  font: `800 ${size}px/1.08 ${FONT}`, color: '#fff', whiteSpace: 'nowrap',
-  textShadow: '0 3px 12px rgba(0,0,0,.7), 0 0 26px rgba(0,0,0,.45)',
+  font: `800 ${size}px/1.08 ${MAP_FONT}`, letterSpacing: '-0.025em', color: '#fff', whiteSpace: 'nowrap',
+  textShadow: '0.02em 0.035em 0.03em rgba(0,0,0,.75), 0 0 0.3em rgba(0,0,0,.3)',
 });
 /** Letters pop up one after the other from the left; **word** is yellow and a little bigger. */
 const Letters: React.FC<{text: string; frame: number; from: number; s: number}> = ({text, frame, from, s}) => {
@@ -21,7 +21,7 @@ const Letters: React.FC<{text: string; frame: number; from: number; s: number}> 
   return <>{text.split('**').map((part, i) => <span key={i} style={i % 2 ? {color: C.yellowHot, fontSize: '1.16em'} : undefined}>
     {[...part].map((l, k) => {
       const t = frame - from - n++ * 2.1 * s, p = ramp(t, 0, 13 * s);
-      return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: `translateY(${(1 - p) * 0.28}em) scale(${p})`, transformOrigin: '50% 90%'}}>{l}</span>;
+      return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', transform: p < 1 ? `translateY(${(1 - p) * 0.28}em) scale(${p})` : undefined, transformOrigin: '50% 90%'}}>{l}</span>;
     })}
   </span>)}</>;
 };
@@ -32,7 +32,7 @@ const Svg: React.FC<{children: React.ReactNode; opacity?: number}> = ({children,
   <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
 
-const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {el, from, to}, accent, video, timeline}) => {
+const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {el, from, to, page}, accent, video, timeline}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const project = useProject();
@@ -58,6 +58,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
+    case 'page': return <Page el={el} c={c} cues={page!} />;
     case 'board': return <Board c={c} />;
     case 'bubble': return <Bubble el={el} c={c} />;
     case 'swap': return <Swap el={el} c={c} />;
@@ -172,7 +173,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const v = (start + (el.value - start) * k).toLocaleString('en-US', {minimumFractionDigits: el.decimals ?? 0, maximumFractionDigits: el.decimals ?? 0});
       const color = el.color ?? C.yellowHot, q = el.center ? at(el.center) : null;
       return <div style={abs(q ? q.x + (el.dx ?? 0) : (el.x ?? SAFE.cx), q ? q.y + (el.dy ?? 0) : (el.y ?? 400), {...popStyle, textAlign: 'center', whiteSpace: 'nowrap'})}>
-        <div style={{font: `900 132px/1 ${FONT}`, fontVariantNumeric: 'tabular-nums', letterSpacing: -2, color, textShadow: '0 4px 14px rgba(0,0,0,.6)'}}>
+        <div style={{font: `900 132px/1 ${MAP_FONT}`, fontVariantNumeric: 'tabular-nums', letterSpacing: -2, color, textShadow: '3px 5px 4px rgba(0,0,0,.7), 0 0 30px rgba(0,0,0,.3)'}}>
           {el.prefix}{v}<span style={{fontSize: 84, letterSpacing: 0, color: el.suffix === '%' ? undefined : '#fff'}}>{el.suffix}</span>
         </div>
         {el.caption ? <div style={{...mapText(54)}}><Letters text={el.caption} frame={frame} from={from + 14 * s} s={s} /></div> : null}
@@ -180,8 +181,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     }
     case 'hook': {
       const parts = el.text.split('\n');
-      return <div style={abs(SAFE.cx, el.y ?? 380, {transform: 'translate(-50%,-50%)', width: 866, textAlign: 'center', opacity: out, font: `900 104px/1.02 ${FONT}`, letterSpacing: -2,
-        color: '#fff', textShadow: '0 6px 22px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.7)', textTransform: 'uppercase'})}>
+      return <div style={abs(SAFE.cx, el.y ?? 380, {transform: 'translate(-50%,-50%)', width: 866, textAlign: 'center', opacity: out, font: `900 100px/1.02 ${MAP_FONT}`, letterSpacing: -2,
+        color: '#fff', textShadow: '3px 5px 4px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.45)', textTransform: 'uppercase'})}>
         {parts.map((line, i) => {
           const r = ramp(frame, from + i * 7 * s, 16 * s);
           // Frame 0 must already show the hook: it is also the thumbnail.

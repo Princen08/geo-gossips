@@ -3,7 +3,7 @@
 Four GeoGlobeTales Shorts were analysed frame by frame (camera tracking, colour sampling, voice/music separation, word timing).
 Numbers are medians or ranges over all four. The analysis measured the sound; nobody listened to it, so words like "calm" are inferred from pitch and level.
 
-Contents: Camera, Colour, Territories, Lettering, Captions, Sound, Ten more videos, What was not copied
+Contents: Camera, Colour, Territories, Lettering, Captions, Sound, Ten more videos, Blueprint of two full videos, What was not copied
 
 ## Camera
 
@@ -47,7 +47,7 @@ White flash for about 0.2 s, then the colour soaks in over about 0.7 s, with a t
 
 ## Lettering
 
-- Heavy upright sans, white, soft shadow, no outline. First letters capital, not all capitals. One key word or number in yellow, about 15% bigger: `'**LARGEST** country'`.
+- Heavy upright Franklin (engine: Libre Franklin 800/900, set tight), white, no outline. The shadow is **tight and close** (about 3% of the letter height): a wide soft shadow makes the same letters look blurred. First letters capital, not all capitals. One key word or number in yellow, about 15% bigger: `'**LARGEST** country'`.
 - Letters grow from nothing, left to right, about 35 ms apart, each about 0.2 s.
 - Fixed to the map: it tilts and scales with the camera. A name revealed in a pull-back starts huge and shrinks into place.
 - Water names may have a blue `glow`. Italic only for things of the past (an ancient sea, an empire). Serif (`year`) for dates.
@@ -106,6 +106,53 @@ What they add
 - **Turn the world:** Australia upside down as an opening picture.
 
 Seen, but against this user's rules, so do not use: coloured name plates and rounded boxes (New York, UK weather), black country outlines and old plain-colour maps (Brazil), a sand-coloured relief map.
+
+## Blueprint of two full videos
+
+A: highest bridge (70 s, the file had **no sound**). B: dangerous Australia (83 s, with sound). Both 30 fps. Cuts, camera, brightness and sound measured; the rest read from frames.
+Use this to plan a new topic; the user's rules win where they differ.
+
+**Look.** Dark satellite, teal sea, one saturated country colour with a thin white edge, white lettering, yellow for the pointed-at thing. Mean brightness 115 (A), 98 (B). Mood: curious, slightly ominous, then a joke.
+Before a threat the whole map darkens and one word gets a red halo (`grade: 'data'`, `label` with `glow`).
+
+**Stages.** The map is home; the video leaves it for a reason and returns.
+| Stage | Share, use | Engine |
+|---|---|---|
+| Satellite map | most of A, first 52 s of B | default |
+| Real footage, full screen | A 38-56 s, a new shot about every 1.9 s | `footage`, `shape: 'full'` |
+| Cut-out object over the blurred map | B, 27-31 s | `sticker` |
+| Flat side-view diagram, two known objects stacked for scale | A 56-63 s | `board` with `sticker`s and `counter` |
+| Source document, tilted, words marked in yellow-orange as they are spoken | B from 52 s to the end | `page` |
+
+**Frame.** Lettering in the upper third (y 15-40%), subject in the middle (35-65%), caption at 71%, nothing below it. No hook banner: the hook is lettering on the map in the first second. Wide shot for context, close-up for the object, pull-back for the total.
+
+**Type.** Three staggered lines, tilted with the map, key word bigger or haloed; hook complete at about 0.8 s. Captions: white Roboto, 1-5 words, one line, fade in 4-5 frames, whole phrase at once, no karaoke, no highlight. A label leaves the way it came, letters shrinking.
+
+**Pace.**
+| | A | B |
+|---|---|---|
+| Hard cuts | about 15, ten of them inside the footage block | 3 |
+| Camera travels per 10 s | 2.9 | 3.3 |
+| Time travelling | 34% | 24% |
+| Typical travel, fastest point | 0.9 s, 42% | 0.6 s, 43% |
+So average shot length says little: B is almost one shot. What counts is a new thing every 2-3 s: a name, a fill, a ring, a travel, an icon crowd, a change of stage.
+
+**Transitions.** Map to map: travel, never a cut. Stage to stage: the next picture slides over from the side while the camera keeps moving, or objects fly past the lens and shrink into a grid (B 9 s), or a close-up rises from below (B 27 s), or smoke covers the frame (B 40 s). Cuts only between real shots.
+
+**Crowds.** Amount is shown by repeating an icon (25 snakes, 30 spiders, 90 dots); the ones that matter turn red, then all fly to the country. One icon shape per kind.
+
+**Sound (B only, voice removed by software, nobody listened).** Music: drone, 64% of the energy under 120 Hz, no measurable beat, about 19 dB under the voice, quieter in the document part. 48 effects, 5.8 per 10 s, median 18 dB under the voice.
+| When | What was measured |
+|---|---|
+| first 2 s, objects popping in | six clicks, the densest spot of the video |
+| names, icons, numbers | dry click on the pop, runs of 2-5 |
+| snake grid flies in (8.8 s), smoke (40.2 s) | the only low booms |
+| match lands (37.9 s), red fill (47.0 s) | loud bright hit, 2-4 dB under the voice |
+| big close-up (27.2 s) | short mid-range hit as it stops |
+| document part | almost silent: four or five faint swishes and clicks in 30 s |
+No long riser was found.
+
+**Not for this user:** the plain white street map (A 9-15 s), yellow boxes behind words (A 29 s), lengths over 60 s, facts taken from these videos without checking.
 
 ## What was not copied
 

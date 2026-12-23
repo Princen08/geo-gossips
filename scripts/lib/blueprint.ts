@@ -27,7 +27,7 @@ const TECH: [string, (v: VideoConfig, el: Element[]) => boolean][] = [
 ];
 const describe = (el: Element) => {
   const skip = new Set(['type', 'at', 'until', 'sfx', 'points', 'path']);
-  const props = Object.entries(el).filter(([k, v]) => !skip.has(k) && v !== undefined).map(([k, v]) => `${k} ${Array.isArray(v) ? v.join(', ') : String(v).replace(/\n/g, ' / ')}`);
+  const props = Object.entries(el).filter(([k, v]) => !skip.has(k) && v !== undefined).map(([k, v]) => `${k} ${Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' ? JSON.stringify(x) : x)).join(', ') : String(v).replace(/\n/g, ' / ')}`);
   return `**${el.type}** ${props.join('; ')}`;
 };
 const cell = (s: string[]) => (s.length ? s.join('<br>').replaceAll('|', '/') : '-');
@@ -51,7 +51,7 @@ export const blueprint = (v: VideoConfig, t: Timeline) => {
     if (mine.some((e) => e.el.type === 'counter')) sfx.push(`tick loop over ${Math.round((COUNT_FRAMES_60 * t.fps) / 60)} frames`);
     return `| ${sec(beat.from)}-${sec(beat.to)}s (${beat.from}-${beat.to}f) | ${b.say.replaceAll('|', '/')} | ${cell(cams)} | grade ${beat.grade}<br>${cell(mine.filter((e) => ON_MAP.includes(e.el.type)).map(line))} | ${cell(mine.filter((e) => !ON_MAP.includes(e.el.type)).map(line))} | ${cell(sfx)} |`;
   });
-  const media = [...new Set(all.flatMap((e) => ('src' in e ? [`${e.type === 'footage' ? 'public/footage' : 'public/stickers'}/${e.src}`] : [])))];
+  const media = [...new Set(all.flatMap((e) => ('src' in e ? [`${e.type === 'footage' || e.type === 'page' ? 'public/footage' : 'public/stickers'}/${e.src}`] : [])))];
   const used = [...new Set(t.sfx.map((s) => s.name))];
   return `# ${v.title}: production blueprint
 
