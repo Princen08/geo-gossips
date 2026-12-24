@@ -63,8 +63,8 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'और इस दरवाज़े की चाबी, रूस के पास नहीं है।', hero: 'the door belongs to Turkey',
-      camera: [{center: [32.5, 41.8], zoom: 5.6, duration: 2, ease: 'glide'}],
-      elements: [flag('tur', 'tr', 0.4), {type: 'label', text: "Not Russia's **key**", center: [34.5, 43.6], at: 0.8, size: 104}, door(BOSPH, 'दरवाज़े')],
+      camera: [{center: [32.5, 41.8], zoom: 5.6, duration: 1.7, ease: 'glide'}],
+      elements: [flag('tur', 'tr', 0.4), {type: 'label', text: "Not Russia's **key**", center: [34.5, 43.6], at: 1.3, size: 104}, door(BOSPH, 'दरवाज़े')],
     },
     {
       say: 'तीन सौ साल से ज़्यादा समय से, रूस खुले समुद्र का रास्ता ढूँढ रहा है। इसके लिए शहर बसे, युद्ध हुए, और लगभग एक पूरा बेड़ा तबाह हो गया।', hero: 'three hundred years in three pictures', grade: 'data',
@@ -85,7 +85,7 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'सर्दियों में यहाँ समुद्र जम जाता है। पानी के ऊपर, बर्फ़ की मोटी चादर।', hero: 'the sea turns to ice',
-      elements: [{type: 'weather', kind: 'snow', center: [95, 80], radius: 620, at: 'सर्दियों'}, {type: 'label', text: 'Winter: **frozen**', center: [95, 84], at: 'जम', size: 104}, {type: 'sticker', src: 'library/iceberg.png', center: [45, 73.5], width: 150, at: 'पानी'}, {type: 'sticker', src: 'library/iceberg.png', center: [150, 74.5], width: 150, at: 'मोटी'}],
+      elements: [{type: 'weather', kind: 'snow', center: [95, 80], radius: 620, at: 'सर्दियों'}, {type: 'label', text: 'Winter: **frozen**', center: [95, 88.5], at: 'जम', size: 104}, {type: 'sticker', src: 'library/iceberg.png', center: [50, 71.5], width: 125, at: 'पानी'}, {type: 'sticker', src: 'library/iceberg.png', center: [142, 73], width: 125, at: 'मोटी'}],
     },
     {
       say: 'नदियाँ भी साथ नहीं देतीं। ओब, येनिसेई, लेना। तीनों बड़ी नदियाँ उत्तर की तरफ़ बहती हैं, सीधे बर्फ़ की ओर।', hero: 'three rivers run north into the ice',
@@ -107,7 +107,7 @@ export const russiaOcean: VideoConfig = {
     {
       chapter: 'पीटर का सपना', say: 'सोलह सौ के दशक में, रूस का बड़ा बंदरगाह सिर्फ़ एक था। आर्खांगेल्स्क। सर्दी आते ही, वो महीनों तक बर्फ़ में बंद हो जाता था।', hero: 'one big port, locked in ice',
       camera: [{center: [41, 63.6], zoom: 5.7, duration: 2}],
-      elements: [{type: 'film', text: '1600s', at: 'दशक'}, {type: 'pin', text: 'Arkhangelsk', center: ARKH, at: 'आर्खांगेल्स्क', side: 'right'}, {type: 'weather', kind: 'snow', center: [40, 65], radius: 560, at: 'सर्दी'}, {type: 'label', text: '**Frozen** for months', center: [41, 60.6], at: 'महीनों', size: 92}],
+      elements: [{type: 'film', text: '1600s', at: 'दशक'}, {type: 'pin', text: 'Arkhangelsk', center: ARKH, at: 'बड़ा', side: 'right'}, {type: 'weather', kind: 'snow', center: [40, 65], radius: 560, at: 'सर्दी'}, {type: 'label', text: '**Frozen** for months', center: [41, 60.6], at: 'महीनों', size: 92}],
     },
     {
       say: 'फिर आया एक राजा, पीटर। उसे यूरोप से व्यापार चाहिए था, और एक नौसेना भी।', hero: 'a king who wants ships',
@@ -178,11 +178,11 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'इसके बाद एक और पतला रास्ता, डार्डनेल्स। दोनों तुर्की के अंदर हैं।', hero: 'two straits, both inside Turkey',
       camera: [{center: [28, 40.6], zoom: 7.4, duration: 1.8}],
-      elements: [flag('tur', 'tr', 'डार्डनेल्स', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: -200, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
+      elements: [flag('tur', 'tr', 'पतला', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: -200, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
     },
     {
       say: 'उन्नीस सौ छत्तीस के एक समझौते ने, इसकी चाबी तुर्की को दे दी। व्यापारी जहाज़ जा सकते हैं। पर युद्ध में, तुर्की लड़ने वाले देशों के युद्धपोत रोक सकता है।', hero: 'who may pass: trade yes, warships maybe',
-      elements: [{type: 'film', text: '1936', at: 'छत्तीस'}, door(BOSPH, 'चाबी', 'व्यापारी'), {type: 'blur', at: 'व्यापारी'}, {type: 'sticker', src: 'library/cargo-ship.png', x: 560, y: 520, width: 380, at: 'व्यापारी'}, {type: 'counter', value: 1, prefix: 'Rule ', caption: 'trade ships may pass', x: 560, y: 180, at: 'व्यापारी', color: GOOD}, {type: 'sticker', src: 'library/warship.png', x: 1360, y: 520, width: 380, at: 'पर युद्ध'}, {type: 'counter', value: 2, prefix: 'Rule ', caption: 'at war: warships can be stopped', x: 1360, y: 180, at: 'पर युद्ध', color: RED}],
+      elements: [{type: 'film', text: '1936', at: 'छत्तीस'}, door(BOSPH, 'चाबी', 'व्यापारी'), {type: 'blur', at: 'व्यापारी'}, {type: 'sticker', src: 'library/cargo-ship.png', x: 560, y: 520, width: 380, at: 'व्यापारी'}, {type: 'counter', value: 1, from: 1, prefix: 'Rule ', caption: 'trade ships may pass', x: 560, y: 180, at: 'व्यापारी', color: GOOD}, {type: 'sticker', src: 'library/warship.png', x: 1360, y: 520, width: 380, at: 'पर युद्ध'}, {type: 'counter', value: 2, from: 2, prefix: 'Rule ', caption: 'at war: warships can be stopped', x: 1360, y: 180, at: 'पर युद्ध', color: RED}],
     },
     {
       say: 'और दो हज़ार बाईस में, यही हुआ। रूस ने यूक्रेन पर हमला किया, और तुर्की ने ये दरवाज़ा युद्धपोतों के लिए बंद कर दिया।', hero: 'the door closes',
@@ -302,7 +302,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'पर इसका बंदरगाह? पूरी सर्दी खुला रहता है।', hero: 'yet the port stays open',
       camera: [{center: [33.2, 69.03], zoom: 9.6, duration: 1.9}],
-      elements: [{type: 'travel', points: [[33.04, 68.97], [33.08, 69.05], [33.36, 69.1], [33.5, 69.2], [33.6, 69.3], [33.75, 69.42]], src: 'library/cargo-ship.png', width: 250, duration: 2.2, at: 0.3}, {type: 'label', text: '**Never** freezes', center: [31.7, 69.08], at: 'पूरी', size: 104}],
+      elements: [{type: 'travel', points: [[33.04, 68.97], [33.08, 69.05], [33.36, 69.1], [33.5, 69.2], [33.6, 69.29]], src: 'library/cargo-ship.png', width: 250, duration: 2.2, at: 0.3}, {type: 'label', text: '**Never** freezes', center: [32.25, 69.1], at: 'पूरी', size: 104}],
     },
     {
       say: 'वजह है, अटलांटिक से आती एक गर्म धारा। वो नॉर्वे के किनारे-किनारे, यहाँ तक पहुँचती है।', hero: 'a warm river in the sea',
@@ -316,7 +316,7 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'यानी बिना बर्फ़ वाला बंदरगाह, रूस के पास पहले से है। इसीलिए कई इतिहासकार कहते हैं, कि रूस सिर्फ़ गर्म पानी के पीछे भागता है, ये एक मिथक है।', hero: 'the famous idea falls',
-      elements: [{type: 'label', text: 'Ice-free port: **yes**', center: [20, 73], at: 'बिना', until: 'इसीलिए', size: 96, glow: GOOD}, {type: 'card', component: 'WarmMyth', full: true, marks: ['रूस सिर्फ़', 'मिथक'], at: 'इसीलिए'}],
+      elements: [{type: 'label', text: 'Ice-free port: **yes**', center: [20, 73], at: 'बिना', until: 'इसीलिए', size: 96, glow: GOOD}, {type: 'card', component: 'WarmMyth', full: true, marks: ['इतिहासकार', 'भागता'], at: 'इसीलिए'}],
     },
     {
       say: 'असली दिक़्क़त पानी की नहीं, रास्ते की है।', hero: 'not water, the way out',
@@ -352,7 +352,7 @@ export const russiaOcean: VideoConfig = {
       camera: [{center: [72, 75], zoom: 5.0, duration: 1.8}],
       elements: [{type: 'travel', points: [[56, 74.2], [68, 76], [80, 75.6]], src: 'library/icebreaker.png', width: 330, duration: 3.4, at: 'परमाणु'}, {type: 'counter', value: 8, caption: 'nuclear icebreakers', x: 420, y: 250, at: 'आठ'}, {type: 'label', text: '**Only** Russia has them', center: [72, 71.6], at: 'किसी', size: 84}],
     },
-    {say: 'सुनने में कमाल है। पर ज़रा गिनती देखिए। दो हज़ार पच्चीस में, बॉस्फ़ोरस से चालीस हज़ार जहाज़ गुज़रे। और इस पूरे आर्कटिक रास्ते को पार किया, सिर्फ़ एक सौ तीन ने।', hero: '390 dots against one', elements: [{type: 'label', text: 'But **count** the ships', center: [72, 74], at: 0.1, size: 104, until: 'दो'}, {type: 'card', component: 'ShipCount', full: true, marks: ['चालीस', 'एक सौ'], at: 'दो'}]},
+    {say: 'सुनने में कमाल है। पर ज़रा गिनती देखिए। दो हज़ार पच्चीस में, बॉस्फ़ोरस से चालीस हज़ार जहाज़ गुज़रे। और इस पूरे आर्कटिक रास्ते को पार किया, सिर्फ़ एक सौ तीन ने।', hero: '390 dots against one', elements: [{type: 'label', text: 'But **count** the ships', center: [72, 74], at: 0.1, size: 104, until: 'दो'}, {type: 'card', component: 'ShipCount', full: true, marks: ['चालीस', 'आर्कटिक'], at: 'दो'}]},
     {
       say: 'बर्फ़ अब भी ख़तरनाक है, और मौसम छोटा।', hero: 'ice is still in charge',
       camera: [{center: [118, 76], zoom: 4.5, duration: 1.5}],
