@@ -94,7 +94,7 @@ export const antarctica: VideoConfig = {
     },
     {
       say: 'न खेत, न बाज़ार, न कोई अपना शहर। फिर भी, सात देश कहते हैं, इसका एक हिस्सा हमारा है।', hero: 'an empty land, and seven flags light up',
-      elements: [label('No farms, no **towns**', p(60, -85), 'खेत', 96, 'फिर'), ...seven('सात'), {type: 'counter', value: 7, caption: 'countries claim a piece', x: 330, y: 300, at: 'सात'}, pic('house', p(100, -80), 'शहर', 200, 'फिर'), {type: 'x', center: p(100, -80), at: 'कोई', until: 'फिर'}],
+      elements: [label('No farms, no **towns**', p(60, -85), 'खेत', 96, 'फिर'), ...seven('सात'), {type: 'counter', value: 7, caption: 'countries claim a piece', x: 330, y: 300, at: 'सात'}, pic('house', p(145, -76.5), 'खेत', 200, 'फिर'), {type: 'x', center: p(145, -76.5), at: 'शहर', until: 'फिर'}],
     },
     {
       chapter: 'सात दावेदार', say: 'ज़रा इस नक़्शे को देखिए। ये किसी केक जैसा दिखता है।', hero: 'white cuts run to the pole like on a cake',
@@ -193,7 +193,7 @@ export const antarctica: VideoConfig = {
     {
       say: 'सात जनवरी उन्नीस सौ अठहत्तर को, एमिलियो पाल्मा पैदा हुए। अंटार्कटिका महाद्वीप पर जन्मे, पहले इंसान जिनका रिकॉर्ड है।', hero: 'the first birth on the continent',
       camera: [{center: p(-57, -63.36), zoom: 10.2, duration: 2.4}],
-      elements: [pic('hut', by(p(-57, -63.36), 420, 130, 10.2), 0.6, 320), label('7 January **1978**', by(p(-57, -63.36), -200, -230, 10.2), 0.1, 92, 'पैदा'), label('Emilio **Palma**', by(p(-57, -63.36), -200, -230, 10.2), 'पैदा', 120, undefined, {sub: 'first known birth on the continent'}), {type: 'ring', center: by(p(-57, -63.36), 420, 130, 10.2), width: 430, height: 330, at: 'पहले'}],
+      elements: [pic('hut', by(p(-57, -63.36), 420, 130, 10.2), 1.7, 320), label('7 January **1978**', by(p(-57, -63.36), -200, -230, 10.2), 1.3, 92, 'पैदा'), label('Emilio **Palma**', by(p(-57, -63.36), -200, -230, 10.2), 'पैदा', 120, undefined, {sub: 'first known birth on the continent'}), {type: 'ring', center: by(p(-57, -63.36), 420, 130, 10.2), width: 430, height: 330, at: 'पहले'}],
     },
     {
       say: 'और ये बेस कहाँ था? उसी होप बे में, जहाँ मशीन गन चली थी। संदेश साफ़ था। देखिए, यहाँ हमारे परिवार रहते हैं। ये हमारा घर है।', hero: 'a family in front of the base',
@@ -264,7 +264,7 @@ export const antarctica: VideoConfig = {
     {
       say: 'पर लालच असली था। उन्नीस सौ अट्ठासी में, देशों ने खनन के नियम तक लिख लिए थे। यानी दरवाज़ा खुलने ही वाला था।', hero: 'the door to mining stands ajar',
       camera: [{...ALL, duration: 2}],
-      elements: [label('**1988**', p(-160, -72), 'अट्ठासी', 110), pic('excavator', p(75, -84), 'खनन', 300), label('Mining rules **written**', p(60, -76.5), 'नियम', 96), pic('coins', p(75, -84), 'लालच', 240, 'उन्नीस')],
+      elements: [label('**1988**', p(-160, -72), 'अट्ठासी', 110), pic('excavator', p(75, -84), 'खनन', 300), label('Mining rules **written**', by(p(60, -76.5), 0, -150, 4.34), 'नियम', 96), pic('coins', p(75, -84), 'लालच', 240, 'उन्नीस')],
     },
     {
       say: 'फिर ऑस्ट्रेलिया और फ़्रांस ने दस्तख़त करने से मना कर दिया। और बाज़ी पलट गई।', hero: 'two flags say no',
@@ -343,6 +343,6 @@ export const antarctica: VideoConfig = {
       camera: [jump(p(-122, -78), 5.6), {center: ALL.center, zoom: 4.36, duration: 3}],
       elements: [snow, label('It belongs to **nobody**', p(60, -85), 'किसी', 120, '+1')],
     },
-    {say: 'शायद इसीलिए, वो अब तक बचा हुआ है।', hero: 'penguins on the last untouched land', elements: [pic('penguin', p(20, -74), 'शायद', 170), pic('penguin', p(38, -75), 'इसीलिए', 140), pic('penguin', p(-120, -80), 'बचा', 150)]},
+    {say: 'शायद इसीलिए, वो अब तक बचा हुआ है।', hero: 'penguins on the last untouched land', elements: [pic('penguin', p(20, -74), 'शायद', 170), pic('penguin', p(38, -75), 'इसीलिए', 140), pic('penguin', p(150, -74.5), 'बचा', 150)]},
   ],
 };

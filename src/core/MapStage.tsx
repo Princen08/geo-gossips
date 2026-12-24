@@ -80,9 +80,11 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   const hasPolar = t.beats.some((b) => b.world === 'polar');
   if (hasPolar) {
     const rim = Array.from({length: 181}, (_, i) => { const a = (i / 90) * Math.PI; return fromMetres(RIM * Math.sin(a), RIM * Math.cos(a)); });
-    sources.polar = {type: 'raster', tiles: [esriTiles === ESRI_TILES ? POLAR_TILES : esriTiles.replace('/{z}', '/polar/{z}')], tileSize, maxzoom: 13};
+    sources.polar = {type: 'raster', tiles: [esriTiles === ESRI_TILES ? POLAR_TILES : esriTiles.replace('/{z}', '/polar/{z}')], tileSize, maxzoom: 9};
+    // From level 10 the sea is almost black instead of blue: the fine photos melt in during the descent, or it would snap in one frame.
+    sources['polar-fine'] = {...sources.polar, minzoom: 10, maxzoom: 13} as never;
     sources['polar-rim'] = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [[[-90, -70], [130, -70], [130, 60], [-90, 60], [-90, -70]], rim]}}};
-    layers.push({id: 'polar', type: 'raster', source: 'polar', paint: {'raster-fade-duration': 0}}, {id: 'polar-rim', type: 'fill', source: 'polar-rim', paint: {'fill-color': '#020c24'}}, {id: 'polar-soft', type: 'line', source: 'polar-rim', paint: {'line-color': '#020c24', 'line-width': 90, 'line-blur': 70}});
+    layers.push({id: 'polar', type: 'raster', source: 'polar', paint: {'raster-fade-duration': 0}}, {id: 'polar-fine', type: 'raster', source: 'polar-fine', minzoom: 8.5, paint: {'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.7, 1]}}, {id: 'polar-rim', type: 'fill', source: 'polar-rim', paint: {'fill-color': '#020c24'}}, {id: 'polar-soft', type: 'line', source: 'polar-rim', paint: {'line-color': '#020c24', 'line-width': 90, 'line-blur': 70}});
   }
   const dem = metas.find((m) => m.demMaxZoom);
   if (dem) sources.dem = {type: 'raster-dem', tiles: tiles(`basemap/regions/${dem.id}/dem`, 'png'), tileSize: 256, encoding: 'terrarium', minzoom: dem.minZoom, maxzoom: dem.demMaxZoom, bounds: dem.demBounds};
@@ -107,7 +109,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`)), ...(hasPolar ? ['polar'] : [])], demFrom: dem?.minZoom as number | undefined};
+  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`)), ...(hasPolar ? ['polar', 'polar-fine'] : [])], demFrom: dem?.minZoom as number | undefined};
 };
 
 /** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
@@ -172,7 +174,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       for (const id of [...rasters, 'sheet', 'borders', 'polar-rim', 'polar-soft']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', id.startsWith('polar') === polar ? 'visible' : 'none');
     }
     for (const id of rasters) {
-      map.setPaintProperty(id, 'raster-brightness-max', (id === 'polar' ? 0.8 : video.brightness ?? 1) * (1 - 0.42 * d));
+      map.setPaintProperty(id, 'raster-brightness-max', (id.startsWith('polar') ? 0.8 : video.brightness ?? 1) * (1 - 0.42 * d));
       map.setPaintProperty(id, 'raster-brightness-min', id.startsWith('esri') ? 0.05 : 0);
       map.setPaintProperty(id, 'raster-saturation', (id.startsWith('esri') ? 0.06 : 0) - 0.78 * d);
       map.setPaintProperty(id, 'raster-contrast', 0.03 + 0.05 * d);
