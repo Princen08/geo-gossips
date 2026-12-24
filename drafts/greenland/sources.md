@@ -28,3 +28,8 @@ Checked 24 December 2026. Recheck chapters 6 to 8 just before the final render: 
 
 From general knowledge, still to be checked against a source before the storyboard: Burj Khalifa 828 m, Grand Canyon 446 km,
 tunnels squeezed by moving ice, "Kalaallit Nunaat" = land of the Kalaallit.
+
+## Pictures
+
+- `public/footage/camp-century-art.jpg`, `buried-canyon-art.jpg`: made with an AI image tool by the user (1344 x 756, small spark mark bottom right). Label both on screen as illustrations, not to scale.
+- Library figures of the "Arctic" sheet are about 270 px: show them at most that large.

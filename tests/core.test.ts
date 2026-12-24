@@ -175,10 +175,10 @@ test('a sheet is cut into its figures in reading order, on green as well as tran
   await assert.rejects(keyed(white), /neither transparent/);
 });
 
-test('library list: unique names, six to a sheet, plants never on green', () => {
+test('library list: unique names, full sheets, plants never on green', () => {
   assert.equal(new Set(allNames).size, allNames.length);
   for (const g of GROUPS) {
-    assert.equal(Object.keys(g.items).length, 6, g.title);
+    assert.ok([6, 8, 9].includes(Object.keys(g.items).length), g.title);
     for (const [name, what] of Object.entries(g.items)) { assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/); assert.ok(g.pink || !/green|leaf|palm/.test(what), `${name} would lose its green`); assert.ok(single(g, name).includes(what)); }
   }
 });
