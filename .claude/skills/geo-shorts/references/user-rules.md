@@ -101,3 +101,6 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## Captions
+- "We don't need caption" (long Nepal video): `captions: false`. No captions of the spoken words; map names, numbers and labels stay. Ask before assuming it for Shorts.

@@ -19,6 +19,7 @@ export const nepal: VideoConfig = {
   worldview: 'ind',
   format: 'wide',
   accent: KEY,
+  captions: false,
   imagery: 'esri',
   brightness: 0.86,
   sway: 0.45,
