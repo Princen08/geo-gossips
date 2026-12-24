@@ -6,10 +6,10 @@ import type {CardProps} from './custom.tsx';
 
 /** Full 1920x1080 explainers of the Greenland film. marks: the words on which their steps begin. */
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const T: React.FC<{x: number; y: number; size: number; k?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, size, k = 1, fill = '#fff', anchor = 'middle', children}) =>
+export const T: React.FC<{x: number; y: number; size: number; k?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, size, k = 1, fill = '#fff', anchor = 'middle', children}) =>
   <text x={x} y={y + (1 - k) * 26} opacity={k} style={{font: `800 ${size}px ${MAP_FONT}`, fill, textAnchor: anchor, letterSpacing: -size * 0.02, filter: 'drop-shadow(0 4px 9px rgba(0,0,0,.7))'}}>{children}</text>;
-const Y: React.FC<{children: React.ReactNode}> = ({children}) => <tspan fill={C.yellowHot}>{children}</tspan>;
-const Sheet: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Y: React.FC<{children: React.ReactNode}> = ({children}) => <tspan fill={C.yellowHot}>{children}</tspan>;
+export const Sheet: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{display: 'block'}}>
     <defs>
       <radialGradient id="gc-back" cx="50%" cy="38%" r="80%"><stop offset="0" stopColor="#1d4f86" /><stop offset="1" stopColor="#0a1f3a" /></radialGradient>

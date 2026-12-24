@@ -1,0 +1,381 @@
+import type {Element, LngLat, VideoConfig} from '../core/types.ts';
+import {LENA, OB, VOLGA, YENISEI} from './russia-ocean.lines.ts';
+
+// Built from drafts/russia-ocean/scenes.ts.txt and script.txt by drafts/russia-ocean/build.py: change those, not this file.
+const SPB: LngLat = [30.3, 59.94], ARKH: LngLat = [40.54, 64.54], SEV: LngLat = [33.53, 44.61], NOVO: LngLat = [37.78, 44.7], BOSPH: LngLat = [29.06, 41.085], VLAD: LngLat = [131.9, 43.11], MURM: LngLat = [33.08, 68.97], PETRO: LngLat = [158.65, 53.02], KGD: LngLat = [20.5, 54.71], YOKO: LngLat = [139.8, 35.3], BERING: LngLat = [-168.9, 65.85];
+const RED = '#E62E2D', KEY = '#FFD60A', WATER = '#00E5FF', GOOD = '#32D74B', RIVAL = '#1E6BFF';
+/** Rough course of the fleet of 1904-05: Libau, North Sea, Tangier, round Africa, Madagascar, Malacca, Tsushima. */
+const FLEET: LngLat[] = [[20.8, 56.5], [15, 55.2], [12.5, 56.3], [10.7, 58], [2, 54.6], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-6.5, 35.6], [-12, 31], [-18.5, 21], [-18.2, 14.5], [-13, 6.5], [-2, 2.5], [8.4, 0.2], [10.5, -10], [13.5, -24], [16.5, -34], [20.5, -36], [30, -33.5], [41, -25], [45.5, -26.8], [50.5, -20], [50.5, -12], [55, -6], [75, 1], [94, 6.2], [99, 4.8], [103.5, 1.2], [108, 6], [110, 12], [118, 19], [124, 26], [128.6, 33.4], [129.9, 34.5]];
+/** Rough shipping lines, not a chart. */
+const ARCTIC: LngLat[] = [[34, 69.9], [45, 71.5], [58, 73.5], [70, 76.3], [90, 77], [104.5, 78.3], [125, 76.5], [145, 75], [165, 71.8], [180, 70.4], [-170.5, 67.5], [-169, 65.8]];
+const SOUTH: LngLat[] = [[-169, 65.8], [-174, 62.5], [172, 56.5], [160, 48], [147, 39.5], [141.2, 35], YOKO];
+const SUEZ: LngLat[] = [[34, 69.9], [25, 71.8], [12, 69], [3, 62], [2, 54.5], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-5.6, 35.95], [3, 37.6], [11, 37.8], [20, 35.4], [32.3, 31.6], [32.6, 29.7], [36, 24.5], [41, 16.5], [43.4, 12.5], [51.5, 13], [66, 9.5], [80, 5.4], [94, 6.2], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 20], [126, 26.5], [135, 32.5], YOKO];
+const CHENNAI: LngLat[] = [[80.4, 13.1], [88, 9.5], [94.5, 6.4], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 21], [123.5, 28], [128.4, 33.3], [130.3, 35.3], [131.5, 39], VLAD];
+const MUMBAI: LngLat[] = [[72.7, 18.9], [60, 15], [51.5, 13], [43.4, 12.5], [41, 16.5], [36, 24.5], [32.6, 29.7], [32.3, 31.6], [20, 35.4], [11, 37.8], [3, 37.6], [-5.6, 35.95], [-9.8, 37.5], [-10, 43], [-6, 48.5], [1.4, 51], [6, 56], [10.7, 58], [12.4, 56.3], [14.5, 55.1], [19.5, 57], [24, 59.5], [29.5, 60]];
+/** Axis of the strait from the Black Sea to Istanbul, approximate. */
+const STRAIT: LngLat[] = [[29.13, 41.23], [29.09, 41.19], [29.065, 41.16], [29.055, 41.13], [29.07, 41.108], [29.06, 41.085], [29.045, 41.06], [29.03, 41.043], [29.0, 41.025], [28.99, 41.0]];
+const WARM: LngLat[][] = [[[-28, 50.5], [-16, 55.5], [-5, 61.5], [5, 65.5], [13, 69.5], [24, 72], [33, 70.6]], [[-32, 46.5], [-19, 52.5], [-9, 59.5], [1, 64], [9, 69], [20, 73]]];
+const flag = (area: string, iso2: string, at: Element['at'] = 0, until?: Element['until'], opacity = 0.6): Element => ({type: 'flag', area, iso2, at, until, opacity, sfx: false});
+const R = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.6) => flag('rus', 'ru', at, until, opacity);
+const door = (center: LngLat, at: Element['at'], until?: Element['until'], color = KEY): Element => ({type: 'radar', center, at, until, color, sfx: false});
+const NATO: [string, string][] = [['fin', 'fi'], ['swe', 'se'], ['dnk', 'dk'], ['deu', 'de'], ['pol', 'pl'], ['ltu', 'lt'], ['lva', 'lv'], ['est', 'ee']];
+
+export const russiaOcean: VideoConfig = {
+  id: 'russia-ocean',
+  title: 'Why the biggest country struggles to reach the sea',
+  language: 'hi',
+  worldview: 'ind',
+  format: 'wide',
+  captions: false,
+  projection: 'globe',
+  accent: KEY,
+  imagery: 'esri',
+  brightness: 0.86,
+  sway: 0.45,
+  tail: 2.5,
+  wordsPerSecond: 2.5,
+  start: {center: [92, 63], zoom: 3.3, pitch: 0, bearing: 0},
+  areas: {
+    rus: {country: 'RUS'}, ukr: {country: 'UKR'}, tur: {country: 'TUR'}, dnk: {country: 'DNK'}, swe: {country: 'SWE'}, fin: {country: 'FIN'}, nor: {country: 'NOR'}, isl: {country: 'ISL'}, gbr: {country: 'GBR'}, deu: {country: 'DEU'}, pol: {country: 'POL'},
+    ltu: {country: 'LTU'}, lva: {country: 'LVA'}, est: {country: 'EST'}, jpn: {country: 'JPN'}, kor: {country: 'KOR'}, usa: {country: 'USA'}, ind: {country: 'IND'}, fra: {country: 'FRA'}, kgd: {state: 'RU-KGD'}, crimea: {disputed: 'Crimea'},
+  },
+  facts: [
+    'Sources of every claim: drafts/russia-ocean/sources.md',
+    'Countries are drawn with the borders of today, also in the scenes of 1703 to 1945. Crimea is drawn as Ukrainian territory and hatched where the story speaks of its occupation (UN General Assembly 68/262)',
+    'The southern Kuril Islands, claimed by Japan, are drawn with Russia, which controls them',
+    'Rivers: real courses from Natural Earth. Ship routes, the warm current and the strait line are rough courses, not charts',
+    'Coast ring: 37,653 km (CIA) against 40,075 km round the equator, 94%. Coast lengths depend on how finely they are measured',
+    'Ship dots: 40,172 passages of the Bosphorus and 103 full crossings of the Northern Sea Route, both 2025. One dot = 103 ships',
+    'King, queen, soldiers and ships are drawings, not portraits or real vessels',
+    'India fits 5.2 times into Russia by area; the copy of India on the map is true to size',
+  ],
+  beats: [
+    {
+      chapter: 'शुरुआत', say: @0, hero: 'the whole of Russia in its flag',
+      elements: [R(), {type: 'label', text: "World's **largest** country", center: [92, 47], at: 0.1, until: 'लंबा', size: 96}, {type: 'border', area: 'rus', color: WATER, draw: 2.4, at: 'समुद्र', sfx: 'ratchet'}, {type: 'counter', value: 37000, suffix: '+ km', caption: 'of coast', x: 960, y: 830, at: 'लंबा'}],
+    },
+    {
+      say: @1, hero: 'dive to a strait 700 metres wide',
+      camera: [{center: BOSPH, zoom: 13.6, duration: 3.2, ease: 'dive'}],
+      elements: [{type: 'measure', from: [29.0555, 41.0838], to: [29.0632, 41.0812], text: '700 m / 2,300 ft', at: 'सिर्फ़', size: 72}, {type: 'travel', points: [[29.069, 41.1], [29.0605, 41.084], [29.053, 41.069]], src: 'library/warship.png', width: 230, flip: true, duration: 2.6, at: 'गुज़रता'}],
+    },
+    {
+      say: @2, hero: 'the door belongs to Turkey',
+      camera: [{center: [32.5, 41.8], zoom: 5.6, duration: 2.4, ease: 'glide'}],
+      elements: [flag('tur', 'tr', 'चाबी'), {type: 'label', text: "Not Russia's **key**", center: [34.5, 43.6], at: 'चाबी', size: 104}, door(BOSPH, 'दरवाज़े')],
+    },
+    {
+      say: @3, hero: 'three hundred years in three pictures', grade: 'data',
+      camera: [{center: [70, 57], zoom: 3.35, duration: 1.9}],
+      elements: [{type: 'label', text: '**300+** years', center: [75, 73], at: 'तीन', until: 'इसके', size: 120}, {type: 'label', text: 'New cities', center: [30, 63], at: 'शहर', size: 84}, {type: 'label', text: 'Wars', center: [58, 44], at: 'युद्ध', size: 84}, {type: 'label', text: 'A **lost** fleet', center: [122, 41], at: 'बेड़ा', size: 84}],
+    },
+    {say: @4, hero: 'one question', elements: [R(0.2), {type: 'label', text: "**Why** can't it reach the sea?", center: [84, 45], at: 'आख़िर', size: 104}]},
+    {
+      chapter: 'सबसे लंबा किनारा', say: @5+6, hero: 'India slides into Russia',
+      camera: [{center: [92, 50], zoom: 3.3, duration: 1.7}],
+      elements: [R(0, undefined, 0.5), {type: 'lift', area: 'ind', to: [98, 63], color: '#FF6B00', opacity: 0.85, duration: 1.8, at: 'भारत'}, {type: 'counter', value: 5, prefix: '×', caption: 'India, by area', x: 420, y: 740, at: 'भारत'}],
+    },
+    {say: @7, hero: 'the coast wound round the Earth', elements: [{type: 'card', component: 'CoastRing', full: true, marks: ['सैंतीस'], at: 0.1}]},
+    {
+      say: @8, hero: 'the longest coast faces the Arctic',
+      camera: [{center: [92, 76], zoom: 3.35, duration: 2}],
+      elements: [R(0.2, '+1', 0.5), {type: 'route', points: ARCTIC, color: WATER, glow: true, draw: 2.2, at: 'सबसे', sfx: 'ratchet'}, {type: 'label', text: '**Arctic** Ocean', center: [95, 84], at: 'आर्कटिक', size: 100}],
+    },
+    {
+      say: @9, hero: 'the sea turns to ice',
+      elements: [{type: 'weather', kind: 'snow', center: [95, 80], radius: 620, at: 'सर्दियों'}, {type: 'label', text: 'Winter: **frozen**', center: [95, 84], at: 'जम', size: 104}, {type: 'sticker', src: 'library/iceberg.png', center: [62, 78], width: 190, at: 'पानी'}, {type: 'sticker', src: 'library/iceberg.png', center: [132, 79], width: 190, at: 'मोटी'}],
+    },
+    {
+      say: @10, hero: 'three rivers run north into the ice',
+      camera: [{center: [98, 63], zoom: 3.95, duration: 1.7}],
+      elements: [{type: 'route', points: OB, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'ओब', sfx: 'ratchet'}, {type: 'route', points: YENISEI, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'येनिसेई', sfx: false}, {type: 'route', points: LENA, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'लेना', sfx: false},
+        {type: 'label', text: 'Ob', center: [63, 60], at: 'ओब', size: 78}, {type: 'label', text: 'Yenisei', center: [100, 61.5], at: 'येनिसेई', size: 78}, {type: 'label', text: 'Lena', center: [133, 62], at: 'लेना', size: 78}, {type: 'label', text: '**North**, to the ice', center: [98, 75.5], at: 'सीधे', size: 88}],
+    },
+    {
+      say: @11, hero: 'the Volga ends in a closed sea',
+      camera: [{center: [46, 48.5], zoom: 4.95, duration: 1.8}],
+      elements: [{type: 'route', points: VOLGA, color: WATER, glow: true, arrow: true, draw: 1.8, at: 'वोल्गा', sfx: 'ratchet'}, {type: 'label', text: 'Volga', center: [53, 54.5], at: 'वोल्गा', size: 84}, {type: 'label', text: 'Caspian: **closed** sea', center: [51, 41.6], at: 'कैस्पियन', size: 84}],
+    },
+    {
+      say: @12, hero: 'three corners are left',
+      camera: [{center: [82, 52], zoom: 2.95, duration: 1.9}],
+      elements: [R(0.2, '+1', 0.5), door([20, 57.5], 'बाल्टिक', '+1', WATER), door([35, 43.3], 'काला', '+1', WATER), door([142, 44], 'प्रशांत', '+1', WATER), {type: 'label', text: '1 Baltic', center: [22, 64], at: 'बाल्टिक', until: '+1', size: 72}, {type: 'label', text: '2 Black Sea', center: [42, 35], at: 'काला', until: '+1', size: 72}, {type: 'label', text: '3 Pacific', center: [136, 34], at: 'प्रशांत', until: '+1', size: 72}],
+    },
+    {say: @13, hero: 'at every corner a door', elements: [{type: 'label', text: 'Each one has a **door**', center: [88, 22], at: 'दरवाज़ा', size: 100}]},
+    {
+      chapter: 'पीटर का सपना', say: @14+15, hero: 'one big port, locked in ice',
+      camera: [{center: [41, 63.6], zoom: 5.7, duration: 2}],
+      elements: [{type: 'film', text: '1600s', at: 'दशक'}, {type: 'pin', text: 'Arkhangelsk', center: ARKH, at: 'आर्खांगेल्स्क', side: 'right'}, {type: 'weather', kind: 'snow', center: [40, 65], radius: 560, at: 'सर्दी'}, {type: 'label', text: '**Frozen** for months', center: [41, 60.6], at: 'महीनों', size: 92}],
+    },
+    {
+      say: @16, hero: 'a king who wants ships',
+      camera: [{center: [33, 57.5], zoom: 5.2, duration: 1.7}],
+      elements: [{type: 'sticker', src: 'library/king.png', center: [38, 56.6], width: 290, at: 'राजा', enter: 'rise'}, {type: 'label', text: 'Peter the **Great**', center: [38, 62], at: 'पीटर', size: 96}, {type: 'sticker', src: 'library/sailing-ship.png', center: [20.5, 56.6], width: 230, at: 'नौसेना'}],
+    },
+    {
+      say: @17, hero: 'Sweden holds the shore',
+      camera: [{center: [22, 59.5], zoom: 5.0, duration: 1.5}],
+      elements: [flag('swe', 'se', 'स्वीडन'), {type: 'label', text: 'Sweden', center: [15.5, 65.5], at: 'स्वीडन', size: 92}, {type: 'route', points: [[36, 56.5], [32, 58.2], [28, 59]], color: RED, arrow: true, draw: 0.9, at: 'पीटर ने', sfx: 'ratchet'}, {type: 'counter', value: 21, suffix: ' years', caption: 'of war', center: [35, 63], at: 'इक्कीस'}],
+    },
+    {
+      say: @18, hero: 'a new city on a swamp',
+      camera: [{center: [30.2, 59.95], zoom: 9.8, duration: 2.6, ease: 'dive'}],
+      elements: [{type: 'film', text: '1703', at: 'सत्रह'}, {type: 'pin', text: 'St Petersburg', center: SPB, at: 'सेंट', side: 'right'}, {type: 'label', text: 'Built on a **swamp**', center: [30.2, 60.12], at: 'दलदल', size: 92}],
+    },
+    {say: @19, hero: 'a window is not a door', camera: [{center: [26, 59.6], zoom: 6.3, duration: 1.8}], elements: [{type: 'label', text: 'A **window** to Europe', center: [26.5, 61.3], at: 'खिड़की', size: 92}, {type: 'label', text: 'Not a **door**', center: [26.5, 58.4], at: 'दरवाज़ा', size: 104}]},
+    {
+      say: @20, hero: 'the narrow way out past Denmark',
+      camera: [{center: [12.4, 56.3], zoom: 6.3, duration: 1.6}, {at: 'एक जगह', center: [12.66, 56.04], zoom: 10.7, duration: 2.4, ease: 'dive'}],
+      elements: [flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Denmark', center: [9.2, 57.9], at: 'डेनमार्क', until: 'एक', size: 84}, {type: 'measure', from: [12.622, 56.041], to: [12.689, 56.042], text: '4 km / 2.5 mi', at: 'चार', size: 76}],
+    },
+    {
+      say: @21, hero: 'flag after flag round the Baltic',
+      camera: [{center: [21, 59.3], zoom: 4.85, duration: 2}],
+      elements: [R(0, '+1', 0.5), ...NATO.map(([a, i], n) => flag(a, i, n ? (n < 2 ? 'स्वीडन' : 'यानी') : 'फ़िनलैंड', '+1')), {type: 'label', text: 'Finland **2023**', center: [27, 66.3], at: 'फ़िनलैंड', until: 'यानी', size: 72}, {type: 'label', text: 'Sweden **2024**', center: [13, 63], at: 'स्वीडन', until: 'यानी', size: 72}, {type: 'label', text: 'All **NATO**, but one', center: [20.5, 57.6], at: 'किनारे', size: 92}],
+    },
+    {
+      say: @22, hero: 'trade sails, a war could stop it',
+      elements: [{type: 'travel', points: [[27.5, 59.8], [21, 58.6], [17.5, 56], [14, 55.1], [12.6, 56.1]], src: 'library/cargo-ship.png', width: 220, flip: true, duration: 2.8, at: 0.2}, {type: 'label', text: 'War: door **shut?**', center: [6, 60.5], at: 'युद्ध', size: 88}, door([12.6, 56], 'बंद', undefined, RED)],
+    },
+    {
+      say: @23, hero: 'a piece of Russia on its own',
+      camera: [{center: [21.6, 54.9], zoom: 6.9, duration: 1.7}],
+      elements: [flag('kgd', 'ru', 'टुकड़ा', '+2', 0.75), {type: 'border', area: 'kgd', color: KEY, draw: 1.1, at: 'टुकड़ा', until: '+2', sfx: 'ratchet'}, {type: 'label', text: '**Kaliningrad**', center: [21.2, 56], at: 'कैलिनिनग्राद', size: 104}],
+    },
+    {
+      say: @24, hero: 'a German city becomes Russian',
+      elements: [{type: 'film', text: '1945', at: 'पैंतालीस'}, {type: 'label', text: 'Königsberg', center: [21.2, 56], at: 'जर्मनी', swap: {word: 'Königsberg', to: 'Kaliningrad', after: 1.8}, size: 100}, {type: 'label', text: 'Usually **ice-free**', center: [19.2, 53.6], at: 'समुद्र', size: 84}],
+    },
+    {
+      say: @25, hero: 'other countries lie in between',
+      camera: [{center: [24.6, 55], zoom: 6.1, duration: 1.5}],
+      elements: [R(0.2, undefined, 0.5), {type: 'route', points: [KGD, [25, 55], [31, 55.2]], color: '#FFFFFF', dashed: true, draw: 1.1, at: 'ज़मीन'}, flag('ltu', 'lt', 'बीच'), flag('lva', 'lv', 'बीच'), flag('pol', 'pl', 'बीच'), {type: 'x', center: [25, 55], at: 'दूसरे'}, {type: 'label', text: '**Cut off** by land', center: [24.5, 58.3], at: 'बीच', size: 96}],
+    },
+    {say: @26, hero: 'the first door, then south', camera: [{center: [24, 51.5], zoom: 4.55, duration: 1.5}], elements: [flag('dnk', 'dk', 0.2), {type: 'label', text: 'Door **1**: Denmark', center: [13, 60], at: 'पहला', size: 96}, door([12.6, 56], 'पहला')]},
+    {
+      chapter: 'काला सागर का ताला', say: @27, hero: 'warm water at last',
+      camera: [{center: [35, 43.8], zoom: 5.6, duration: 1.8}],
+      elements: [{type: 'label', text: '**Black Sea**', center: [34, 42.9], at: 0.1, size: 110}, {type: 'pin', text: 'Novorossiysk', center: NOVO, at: 'बंदरगाह', side: 'right'}, {type: 'label', text: 'Open in **winter**', center: [44, 47.5], at: 'सर्दियों', size: 78}],
+    },
+    {
+      say: @28, hero: 'Catherine takes Crimea',
+      camera: [{center: [34.2, 45], zoom: 7.0, duration: 1.6}],
+      elements: [{type: 'film', text: '1783', at: 'तिरासी'}, {type: 'sticker', src: 'library/queen.png', center: [38, 44.4], width: 280, at: 'रानी', enter: 'rise'}, {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.6, at: 'क्रीमिया'}, {type: 'label', text: 'Crimea', center: [34.3, 46.5], at: 'क्रीमिया', size: 92}, {type: 'pin', text: 'Sevastopol', center: SEV, at: 'सेवास्तोपोल', side: 'left'}],
+    },
+    {say: @29, hero: 'zoom out and look again', camera: [{at: 'पर', center: [30, 41.5], zoom: 5.3, duration: 2}], elements: [{type: 'label', text: 'Problem **solved?**', center: [34.2, 43.3], at: 0.2, size: 100}]},
+    {
+      say: @30, hero: 'the only way out runs through a city',
+      camera: [{center: [29.06, 41.11], zoom: 9.9, duration: 2.5, ease: 'dive'}],
+      elements: [{type: 'route', points: STRAIT, color: WATER, glow: true, draw: 1.8, at: 'समुद्र', sfx: 'ratchet'}, {type: 'label', text: 'Istanbul', center: [28.72, 41.05], at: 'इस्तांबुल', size: 84}, {type: 'label', text: '**Bosphorus**', center: [29.42, 41.15], at: 'बॉस्फ़ोरस', size: 104}],
+    },
+    {
+      say: @31, hero: 'ships squeeze through 700 metres',
+      camera: [{center: BOSPH, zoom: 13.6, duration: 2}],
+      elements: [{type: 'measure', from: [29.0555, 41.0838], to: [29.0632, 41.0812], text: '700 m / 2,300 ft', at: 'सात', until: 'हर', size: 72}, {type: 'travel', points: [[29.069, 41.1], [29.0605, 41.084], [29.053, 41.069]], src: 'library/cargo-ship.png', width: 260, flip: true, duration: 3, at: 'हर'}, {type: 'counter', value: 40000, caption: 'ships a year', x: 420, y: 330, at: 'चालीस'}],
+    },
+    {
+      say: @32, hero: 'two straits, both inside Turkey',
+      camera: [{center: [28, 40.6], zoom: 7.4, duration: 1.8}],
+      elements: [flag('tur', 'tr', 'तुर्की', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: 190, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
+    },
+    {
+      say: @33, hero: 'who may pass: trade yes, warships maybe',
+      elements: [{type: 'film', text: '1936', at: 'छत्तीस'}, {type: 'blur', at: 'व्यापारी'}, {type: 'sticker', src: 'library/cargo-ship.png', x: 560, y: 520, width: 380, at: 'व्यापारी'}, {type: 'counter', value: 1, prefix: 'Rule ', caption: 'trade ships may pass', x: 560, y: 180, at: 'व्यापारी', color: GOOD}, {type: 'sticker', src: 'library/warship.png', x: 1360, y: 520, width: 380, at: 'पर युद्ध'}, {type: 'counter', value: 2, prefix: 'Rule ', caption: 'at war: warships can be stopped', x: 1360, y: 180, at: 'पर युद्ध', color: RED}],
+    },
+    {
+      say: @34, hero: 'the door closes',
+      camera: [{center: [33.5, 45.5], zoom: 5.0, duration: 1.6}],
+      elements: [{type: 'film', text: '2022', at: 'बाईस'}, R('रूस'), flag('ukr', 'ua', 'यूक्रेन'), flag('tur', 'tr', 'तुर्की'), {type: 'x', center: BOSPH, at: 'बंद'}, {type: 'label', text: 'Closed to **warships**', center: [21, 43.4], at: 'दरवाज़ा', size: 88}],
+    },
+    {
+      say: @35, hero: 'Crimea, taken but not recognised',
+      camera: [{center: [34.2, 46], zoom: 6.2, duration: 1.6}],
+      elements: [flag('ukr', 'ua', 0.2, undefined, 0.5), {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.7, at: 'क्रीमिया'}, {type: 'label', text: '**2014**', center: [39.6, 44.4], at: 'चौदह', size: 110}, {type: 'label', text: 'UN: part of **Ukraine**', center: [32, 49], at: 'संयुक्त', size: 88}],
+    },
+    {
+      say: @36+37, hero: 'the next sea has doors too',
+      camera: [{center: [15.5, 38], zoom: 4.7, duration: 1.9}],
+      elements: [{type: 'travel', points: [[29, 41.2], [28, 40.7], [26, 39.9], [24.8, 37.5], [18, 35.6]], src: 'library/warship.png', width: 190, flip: true, duration: 2.4, at: 'जहाज़'}, {type: 'label', text: 'Mediterranean', center: [16, 33.6], at: 'भूमध्य', size: 72}, {type: 'callout', text: 'Gibraltar', center: [-5.6, 35.95], at: 'दोनों', dx: 90, dy: -200, size: 76}, {type: 'callout', text: 'Suez', center: [32.4, 30.6], at: 'दोनों', dx: 60, dy: -190, size: 76}, door([-5.6, 35.95], 'एक दरवाज़े'), door([32.4, 30.6], 'दूसरा')],
+    },
+    {
+      chapter: 'आधी दुनिया का चक्कर', say: @38, hero: 'the price of the doors', grade: 'data',
+      camera: [{center: [85, 48], zoom: 3.0, duration: 1.8}],
+      elements: [{type: 'film', text: '1905', at: 'पाँच'}, {type: 'label', text: 'The **price**', center: [85, 48], at: 'क़ीमत', size: 120}],
+    },
+    {
+      say: @39, hero: 'two empires at war',
+      camera: [{center: [122, 48], zoom: 3.75, duration: 1.6}],
+      elements: [R('रूस', '+1'), flag('jpn', 'jp', 'जापान', '+1', 0.8), {type: 'label', text: 'Russia', center: [105, 60], at: 'रूस', size: 84}, {type: 'label', text: 'Japan', center: [146, 34], at: 'जापान', size: 84}, {type: 'label', text: 'Ships **needed here**', center: [152, 45], at: 'प्रशांत', size: 76}],
+    },
+    {
+      say: @40, hero: 'the ships are on the wrong side',
+      camera: [{center: [76, 50], zoom: 3.0, duration: 1.6}],
+      elements: [{type: 'sticker', src: 'library/warship.png', center: [20, 57], width: 200, at: 'बाल्टिक'}, {type: 'label', text: 'Fleet **here**', center: [24, 47], at: 'बाल्टिक', size: 84}, {type: 'label', text: 'War **there**', center: [133, 28], at: 'दूसरे', size: 84}, door([134, 38], 'दूसरे', undefined, RED)],
+    },
+    {
+      say: @41, hero: 'the fleet leaves the Baltic',
+      camera: [{center: [13.5, 56.6], zoom: 5.4, duration: 1.8}],
+      elements: [{type: 'film', text: 'Oct 1904', at: 'अक्टूबर'}, {type: 'travel', points: FLEET.slice(0, 5), src: 'library/warship.png', width: 260, flip: true, duration: 3.2, at: 'विशाल', color: RED, until: '+0'}],
+    },
+    {
+      say: @42, hero: 'shots at fishing boats in the dark', grade: 'data',
+      camera: [{center: [2.4, 54.7], zoom: 6.9, duration: 1.5}],
+      elements: [{type: 'sticker', src: 'library/warship.png', center: [5.2, 54.5], width: 300, at: 0.4}, {type: 'sticker', src: 'library/fishing-boat.png', center: [-0.6, 54.8], width: 190, at: 'मछुआरों'}, {type: 'sticker', src: 'library/fishing-boat.png', center: [0.8, 54.2], width: 190, at: 'नावों'}, {type: 'laser', from: [4.4, 54.65], to: [0.2, 54.6], color: RED, at: 'गोले', until: 'उन्हें'}, {type: 'label', text: '**Fishing** boats!', center: [0.2, 55.9], at: 'नावों', size: 92}, {type: 'label', text: 'Mistaken for Japan', center: [2.4, 53.2], at: 'जापानी', size: 72}],
+    },
+    {
+      say: @43+44, hero: 'round all of Africa',
+      camera: [{center: [54, 14], zoom: 2.78, duration: 2}],
+      elements: [{type: 'route', points: FLEET, color: RED, glow: true, arrow: true, draw: 6.5, at: 'बड़े', until: '+1', sfx: 'ratchet'}, {type: 'counter', value: 33000, suffix: ' km', caption: 'about 7 months at sea', x: 330, y: 400, at: 'तैंतीस'}],
+    },
+    {
+      say: @45, hero: 'Japan is waiting',
+      camera: [{center: [129.8, 34.6], zoom: 6.6, duration: 2.4, ease: 'dive'}],
+      elements: [flag('jpn', 'jp', 'जापान', undefined, 0.75), {type: 'sticker', src: 'library/warship.png', center: [127.4, 33.5], width: 250, at: 'इंतज़ार', until: 'लगभग'}, {type: 'label', text: '**Tsushima**', center: [129.6, 36.3], at: 'सुशिमा', size: 116}, {type: 'x', center: [128.6, 34], at: 'ख़त्म'}, {type: 'shake', at: 'ख़त्म'}],
+    },
+    {
+      say: @46, hero: 'three ships arrive',
+      camera: [{center: [131.4, 39.6], zoom: 5.9, duration: 1.3}],
+      elements: [{type: 'counter', value: 3, caption: 'ships got through', center: [138.5, 42.2], at: 'तीन'}, {type: 'pin', text: 'Vladivostok', center: VLAD, at: 'व्लादिवोस्तोक', side: 'left'}],
+    },
+    {
+      say: @47, hero: 'four seas that cannot help each other',
+      camera: [{center: [84, 60], zoom: 3.0, duration: 1.8}],
+      elements: [R(0.2, undefined, 0.5), {type: 'icons', icon: 'ship', points: [[20, 57.5], [36, 43.5], [37, 71.5], [137, 41]], size: 1.4, at: 'समुद्र'}, {type: 'route', points: [[21, 57.5], [80, 58], [135, 43]], color: '#FFFFFF', dashed: true, draw: 1, at: 'आपस'}, {type: 'x', center: [80, 64.3], at: 'नहीं'}, {type: 'label', text: '4 seas, **no** quick link', center: [84, 38], at: 'जुड़े', size: 92}],
+    },
+    {
+      chapter: 'पूरब का मालिक', say: @48, hero: 'look east',
+      camera: [{center: [135, 50], zoom: 4.0, duration: 1.7}],
+      elements: [R(0.2, undefined, 0.55), {type: 'label', text: 'Is the **east** open?', center: [150, 37], at: 'पूरब', size: 100}],
+    },
+    {
+      say: @49, hero: 'a city named for ruling the east',
+      camera: [{center: [131.95, 43.1], zoom: 9.6, duration: 2.5, ease: 'dive'}],
+      elements: [{type: 'pin', text: 'Vladivostok', center: VLAD, at: 0.4, side: 'right'}, {type: 'film', text: '1860', at: 'साठ'}, {type: 'label', text: '“Rule the **East**”', center: [131.95, 43.36], at: 'पूरब', size: 104}],
+    },
+    {
+      say: @50, hero: 'an icebreaker in the bay',
+      elements: [{type: 'weather', kind: 'snow', center: VLAD, radius: 620, at: 'सर्दियों'}, {type: 'travel', points: [[131.45, 42.97], [131.7, 43.0], [131.9, 42.98]], src: 'library/icebreaker.png', width: 300, duration: 2.6, at: 'जम'}, {type: 'label', text: '**Ice** in winter', center: [132.3, 42.93], at: 'बर्फ़', size: 92}],
+    },
+    {
+      say: @51, hero: 'a sea closed by neighbours',
+      camera: [{center: [134.5, 40.6], zoom: 5.0, duration: 1.8}],
+      elements: [{type: 'label', text: 'Sea of Japan', center: [134.5, 40], at: 'सागर', size: 84}, flag('jpn', 'jp', 'जापान और', undefined, 0.75), flag('kor', 'kr', 'कोरिया', undefined, 0.75), door([129.4, 34.7], 'रास्ते'), door([140.5, 41.5], 'रास्ते'), door([142, 45.8], 'रास्ते')],
+    },
+    {
+      say: @52, hero: 'one place touches the open ocean',
+      camera: [{center: [160, 54.5], zoom: 4.8, duration: 1.8}],
+      elements: [R(0.2, undefined, 0.45), {type: 'route', points: [[160, 52.8], [168, 50.5], [177, 48.5]], color: WATER, glow: true, arrow: true, draw: 1.2, at: 'खुले', sfx: 'ratchet'}, {type: 'label', text: 'Open **Pacific**', center: [172, 53], at: 'प्रशांत', size: 84}, {type: 'label', text: '**Kamchatka**', center: [158, 60.5], at: 'कामचटका', size: 104}],
+    },
+    {
+      say: @53, hero: 'submarines between volcanoes',
+      camera: [{center: [158.55, 53.0], zoom: 9.2, duration: 2.4, ease: 'dive'}],
+      elements: [{type: 'sticker', src: 'library/volcano.png', center: [158.83, 53.24], width: 220, at: 'ज्वालामुखियों'}, {type: 'label', text: 'Avacha **Bay**', center: [158.1, 53.2], at: 'खाड़ी', size: 92}, {type: 'travel', points: [[158.48, 52.93], [158.66, 52.83], [159.0, 52.76]], src: 'library/submarine.png', width: 260, duration: 2.6, at: 'पनडुब्बियाँ'}],
+    },
+    {
+      say: @54, hero: 'no road and no rail',
+      camera: [{center: [148, 58], zoom: 4.4, duration: 1.8}],
+      elements: [{type: 'route', points: [PETRO, [161, 58], [163, 61.5], [155, 62.5], [141, 62.5], [129.7, 62]], color: RED, dashed: true, draw: 1.3, at: 'बाकी'}, {type: 'x', center: [155, 62.5], at: 'सड़क'}, {type: 'label', text: '**No** road, **no** rail', center: [150, 51], at: 'न कोई', size: 100}],
+    },
+    {
+      say: @55, hero: 'from Chennai to Vladivostok',
+      camera: [{center: [106, 26], zoom: 3.8, duration: 1.8}],
+      elements: [flag('ind', 'in', 'भारत', '+1'), {type: 'route', points: CHENNAI, color: KEY, glow: true, arrow: true, draw: 2.2, at: 'चेन्नई', until: '+1', sfx: 'ratchet'}, {type: 'pin', text: 'Chennai', center: [80.27, 13.08], at: 'चेन्नई', side: 'left'}, {type: 'pin', text: 'Vladivostok', center: VLAD, at: 'यहाँ', side: 'right'}, {type: 'counter', value: 10500, suffix: ' km', caption: 'by sea', center: [133, 14], at: 'साढ़े'}],
+    },
+    {
+      say: @56, hero: 'forty days against twenty-four',
+      camera: [{center: [68, 31], zoom: 3.0, duration: 1.7}],
+      elements: [{type: 'route', points: MUMBAI, color: RED, glow: true, arrow: true, draw: 2.4, at: 'मुंबई', sfx: 'ratchet'}, {type: 'label', text: '~**40** days', center: [31, 47], at: 'चालीस', size: 100}, {type: 'label', text: '~**24** days', center: [112, 26], at: 'चौबीस', size: 100}],
+    },
+    {chapter: 'गर्म पानी का राज़', say: @57, hero: 'is ice the enemy?', camera: [{center: [75, 62], zoom: 3.1, duration: 1.7}], elements: [R(0.2, undefined, 0.5), {type: 'label', text: 'Is **ice** the enemy?', center: [84, 42], at: 'दुश्मन', size: 110}]},
+    {
+      say: @58, hero: 'same latitude, different winter',
+      camera: [{center: [70, 46], zoom: 3.0, duration: 1.4}],
+      elements: [{type: 'route', points: Array.from({length: 24}, (_, i): LngLat => [5.4 + i * 5.5, 43.2]), color: '#FFFFFF', dashed: true, draw: 1.6, at: 'उतना'}, {type: 'label', text: 'Vladivostok: **freezes**', center: [118, 31], at: 'व्लादिवोस्तोक', size: 72}, {type: 'label', text: 'Marseille', center: [16, 35], at: 'मार्सेय', size: 72}, door(VLAD, 'व्लादिवोस्तोक', undefined, WATER), door([5.37, 43.3], 'मार्सेय', undefined, KEY)],
+    },
+    {
+      say: @59, hero: 'Murmansk above the Arctic Circle', grade: 'data',
+      camera: [{center: [33, 68], zoom: 6.4, duration: 2.4}],
+      elements: [{type: 'pin', text: 'Murmansk', center: MURM, at: 'मुरमान्स्क', side: 'right'}, {type: 'route', points: Array.from({length: 13}, (_, i): LngLat => [15 + i * 3, 66.56]), color: WATER, dashed: true, draw: 1.2, at: 'आर्कटिक', sfx: 'ratchet'}, {type: 'label', text: 'Arctic Circle', center: [26, 66], at: 'सर्कल', size: 66}, {type: 'label', text: '**No sun** for weeks', center: [33, 70.6], at: 'हफ़्तों', size: 92}],
+    },
+    {
+      say: @60, hero: 'yet the port stays open',
+      camera: [{center: [33.2, 69.03], zoom: 9.6, duration: 1.9}],
+      elements: [{type: 'travel', points: [[33.03, 68.98], [33.35, 69.12], [33.55, 69.24]], src: 'library/cargo-ship.png', width: 250, duration: 2.2, at: 0.3}, {type: 'label', text: '**Never** freezes', center: [32.6, 69.15], at: 'पूरी', size: 104}],
+    },
+    {
+      say: @61, hero: 'a warm river in the sea',
+      camera: [{center: [4, 62.5], zoom: 4.3, duration: 2}],
+      elements: [...WARM.map((points, i): Element => ({type: 'route', points, color: '#FF6B00', glow: true, arrow: true, draw: 2.6, at: 'अटलांटिक', sfx: i ? false : 'ratchet'})), {type: 'label', text: 'Warm **current**', center: [-18, 63.5], at: 'गर्म', size: 100}, flag('nor', 'no', 'नॉर्वे'), {type: 'pin', text: 'Murmansk', center: MURM, at: 'यहाँ', side: 'right'}],
+    },
+    {
+      say: @62, hero: 'a city built for winter supplies',
+      camera: [{center: [22, 69], zoom: 5.0, duration: 1.7}],
+      elements: [{type: 'film', text: '1916', at: 'सोलह'}, {type: 'pin', text: 'Murmansk', center: MURM, at: 'शहर', side: 'right'}, {type: 'travel', points: [[3, 65.5], [12, 69.5], [24, 72], [33, 70.4]], src: 'library/cargo-ship.png', width: 230, duration: 3, at: 'दोस्त'}, {type: 'label', text: '**Winter** supplies', center: [13, 73], at: 'सामान', size: 88}],
+    },
+    {
+      say: @63, hero: 'the famous idea falls',
+      elements: [{type: 'label', text: 'Ice-free port: **yes**', center: [20, 73], at: 'बिना', until: 'इसीलिए', size: 96, glow: GOOD}, {type: 'blur', at: 'इसीलिए'}, {type: 'counter', value: 1, prefix: 'Theory ', caption: '“Russia only wants warm water”', x: 960, y: 330, at: 'गर्म'}, {type: 'sticker', src: 'library/man-think.png', x: 960, y: 680, width: 300, at: 'इतिहासकार'}, {type: 'counter', value: 0, from: 1, prefix: 'Myth? ', caption: 'many historians say so', x: 1500, y: 560, at: 'मिथक', color: RED}],
+    },
+    {
+      say: @64, hero: 'not water, the way out',
+      camera: [{center: [6, 65], zoom: 4.3, duration: 1.3}],
+      elements: [{type: 'label', text: 'Not water. The **way out**', center: [2, 69], at: 'रास्ते', size: 104}],
+    },
+    {
+      say: @65, hero: 'three NATO countries on the way',
+      camera: [{center: [2, 64], zoom: 4.3, duration: 1.2}],
+      elements: [{type: 'travel', points: [MURM, [33.5, 70.8], [22, 72.3], [9, 69.5], [-2, 65.5], [-9, 62.8], [-18, 58]], src: 'library/warship.png', width: 200, flip: true, duration: 4, at: 0.2, color: RED}, flag('nor', 'no', 'नॉर्वे'), flag('isl', 'is', 'आइसलैंड'), flag('gbr', 'gb', 'ब्रिटेन'), {type: 'label', text: 'All in **NATO**', center: [-17, 68.5], at: 'नेटो', size: 96}],
+    },
+    {
+      chapter: 'बर्फ़ का रास्ता', say: @66, hero: 'the enemy becomes a plan',
+      camera: [{center: [92, 74], zoom: 3.2, duration: 1.9}],
+      elements: [R(0.2, '+1', 0.45), {type: 'label', text: 'A new **bet**', center: [95, 83], at: 'दाँव', size: 116}, {type: 'sticker', src: 'library/iceberg.png', center: [130, 78], width: 200, at: 'बर्फ़'}],
+    },
+    {
+      say: @67, hero: 'a road along the north',
+      elements: [{type: 'route', points: ARCTIC, color: WATER, glow: true, arrow: true, draw: 2.6, at: 'रूस', sfx: 'ratchet'}, {type: 'label', text: 'Less summer ice', center: [95, 85], at: 'घट', until: 'एशिया', size: 84}, {type: 'label', text: 'Northern **Sea Route**', center: [95, 84], at: 'एशिया', size: 92}],
+    },
+    {
+      say: @68, hero: 'the long way through Suez',
+      camera: [{center: [72, 40], zoom: 2.85, duration: 1.8}],
+      elements: [{type: 'route', points: SUEZ, color: RED, glow: true, arrow: true, draw: 2.6, at: 'योकोहामा', until: '+1', sfx: 'ratchet'}, {type: 'label', text: '**24,000** km', center: [68, 21], at: 'चौबीस', until: '+1', size: 100}],
+    },
+    {
+      say: @69, hero: 'the short way over the top',
+      camera: [{center: [88, 56], zoom: 2.85, duration: 1.7}],
+      elements: [{type: 'route', points: ARCTIC.slice(0, -1).concat(SOUTH), color: WATER, glow: true, arrow: true, draw: 2.2, at: 0.2, sfx: 'ratchet'}, {type: 'label', text: 'under **11,000** km', center: [95, 68], at: 'ग्यारह', size: 100}],
+    },
+    {
+      say: @70, hero: 'eight ships with nuclear engines',
+      camera: [{center: [72, 75], zoom: 5.0, duration: 1.8}],
+      elements: [{type: 'travel', points: [[56, 74.2], [68, 76], [80, 75.6]], src: 'library/icebreaker.png', width: 330, duration: 3.4, at: 'परमाणु'}, {type: 'counter', value: 8, caption: 'nuclear icebreakers', x: 420, y: 250, at: 'आठ'}, {type: 'label', text: '**Only** Russia has them', center: [72, 71.6], at: 'किसी', size: 84}],
+    },
+    {say: @71+72, hero: '390 dots against one', elements: [{type: 'label', text: 'But **count** the ships', center: [72, 74], at: 'गिनती', size: 104, until: 'दो'}, {type: 'card', component: 'ShipCount', full: true, marks: ['चालीस', 'एक सौ'], at: 'दो'}]},
+    {
+      say: @73, hero: 'ice is still in charge',
+      camera: [{center: [118, 76], zoom: 4.5, duration: 1.5}],
+      elements: [{type: 'sticker', src: 'library/iceberg.png', center: [104, 77.4], width: 230, at: 0.3}, {type: 'sticker', src: 'library/iceberg.png', center: [135, 76.4], width: 230, at: 'ख़तरनाक'}, {type: 'label', text: '**Short** season', center: [119, 79.6], at: 'मौसम', size: 100}],
+    },
+    {
+      say: @74, hero: 'the last door, with America behind it',
+      camera: [{at: 'इस', center: [-169, 65.6], zoom: 6.3, duration: 2.6, ease: 'dive'}],
+      elements: [{type: 'label', text: 'One more **door**', center: [-169, 68.4], at: 'दरवाज़ा', size: 100}, {type: 'label', text: 'Bering Strait', center: [-169.5, 63.6], at: 'बेरिंग', size: 80}, R('बेरिंग'), flag('usa', 'us', 'अमेरिका'), {type: 'measure', from: [-169.66, 66.08], to: [-168.1, 65.64], text: '~85 km / ~53 mi', at: 'जलडमरूमध्य', size: 60}],
+    },
+    {chapter: 'अंत', say: @75, hero: 'back to the first question', camera: [{center: [84, 57], zoom: 3.0, duration: 2.2}], elements: [R(0.2, '+3', 0.55), {type: 'label', text: 'So, what is the **problem?**', center: [86, 38], at: 'दिक़्क़त', size: 104}]},
+    {
+      say: @76, hero: 'three doors light up',
+      elements: [flag('dnk', 'dk', 'डेनमार्क', '+2', 0.8), door([12.6, 56], 'डेनमार्क', '+2'), {type: 'label', text: '**Denmark**', center: [10, 46], at: 'डेनमार्क', size: 76}, flag('tur', 'tr', 'तुर्की', '+2', 0.8), door(BOSPH, 'तुर्की', '+2'), {type: 'label', text: '**Turkey**', center: [42, 30], at: 'तुर्की', size: 76}, flag('jpn', 'jp', 'जापान के', '+2', 0.8), door([138, 38], 'जापान के', '+2'), {type: 'label', text: '**Japan**', center: [135, 26], at: 'जापान के', size: 76}],
+    },
+    {
+      say: @77, hero: 'and two more in the north',
+      camera: [{center: [95, 70], zoom: 2.95, duration: 1.6}],
+      elements: [flag('nor', 'no', 'नॉर्वे', '+1', 0.8), {type: 'label', text: '**Norway**', center: [2, 74], at: 'नॉर्वे', size: 76}, flag('usa', 'us', 'अमेरिका', '+1', 0.8), {type: 'label', text: '**America**', center: [-172, 73], at: 'अमेरिका', size: 76}],
+    },
+    {say: @78, hero: 'plenty of sea', elements: [{type: 'border', area: 'rus', color: WATER, draw: 1.6, at: 0.2, sfx: 'ratchet'}, {type: 'label', text: '**Plenty** of sea', center: [98, 47], at: 'समुद्र', size: 110}]},
+    {
+      say: @79, hero: 'back at the 700 metre door',
+      camera: [{center: BOSPH, zoom: 13.2, duration: 3.2, ease: 'dive'}],
+      elements: [{type: 'label', text: 'No door with **its own key**', center: [29.06, 41.093], at: 'चाबी', size: 110, until: 'video'}],
+    },
+  ],
+};

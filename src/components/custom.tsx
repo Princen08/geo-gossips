@@ -2,6 +2,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {CampArt, CampTease, CanyonArt, IceTowers, Money, PollFree, PollUsa, SeaRise, Stadium, Steps, TunnelSqueeze} from './greenlandCards.tsx';
+import {CoastRing, ShipCount} from './russiaCards.tsx';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
 
 export type CardProps = {frame: number; fps: number; marks: number[]};
@@ -183,4 +184,4 @@ const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
   );
 };
 
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt, CoastRing, ShipCount};
