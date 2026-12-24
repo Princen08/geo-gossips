@@ -2,6 +2,7 @@ import type {VideoConfig} from '../core/types.ts';
 
 /** Reference sheet: every element that the Lonar sample does not use. All data here is made up for the demo. */
 export const gallery: VideoConfig = {
+  autoHold: true,
   id: 'gallery',
   title: 'Technique gallery (demo data)',
   language: 'en',

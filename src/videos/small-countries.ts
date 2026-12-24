@@ -6,6 +6,7 @@ const flags = (iso2: string, areas: string[], at: Element['at'], opacity = 0.8):
 const name = (text: string, center: LngLat, at: Element['at'], size = 62, more: {dx?: number; dy?: number; until?: string} = {}): Element => ({type: 'label', sfx: 'typing', text, center, at, size, ...more});
 
 export const smallCountries: VideoConfig = {
+  autoHold: true,
   id: 'small-countries',
   title: 'If every small country joined its biggest neighbour',
   language: 'hi',

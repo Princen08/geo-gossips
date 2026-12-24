@@ -41,7 +41,7 @@ if (t.elements.filter((e) => e.el.type === 'flag').length === 0) warnings.push('
 
 const words = t.beats.reduce((n, b) => n + b.words.length, 0), length = sec(t.frames);
 if (length < 40 || length > 60) warnings.push(`runtime ${length.toFixed(1)}s, target is 45-60 s`);
-if (words < 115 || words > 150) warnings.push(`${words} words, target is 115-140 (breaths for reading time take 5-10 s of the 45-60)`);
+if (words < 115 || words > 170) warnings.push(`${words} words, target is 135-165`);
 v.beats.forEach((b, i) => {
   const say = t.beats[i].words.map((w) => w.text).join(' ');
   if (t.beats[i].words.length > 22) warnings.push(`beat ${i + 1}: ${t.beats[i].words.length} words, split it (one idea per beat)`);

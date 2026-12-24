@@ -2,6 +2,7 @@ import type {VideoConfig} from '../core/types.ts';
 
 /** Reference sheet, part 2: distance, water, people and time. Depths and distances are drawn from the numbers given; names and reasons are demo text. */
 export const techniques: VideoConfig = {
+  autoHold: true,
   id: 'techniques',
   title: 'Technique gallery 2 (demo data)',
   language: 'en',

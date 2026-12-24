@@ -8,7 +8,7 @@ Add a line here whenever the user corrects something, so the same correction is 
 - The user records the voiceover. Never generate a voice, not even as a stand-in.
   Exception, only when the user asks for it in that video: Sarvam AI (`.mcp.json`), voice `aditya`, `bulbul:v3`, pace 1.15, pitch 0.1, temperature 0.4 (chosen for Majuli).
   Generate two or three lines at a time and transcribe each piece back: given the whole script at once it skipped a line. Ask before using it for another video.
-- 45-60 seconds, breaths included. English, Hindi or Hinglish, as the topic asks.
+- 45-60 seconds. English, Hindi or Hinglish, as the topic asks.
 - The first second makes people curious; the end answers the opening. No greeting, logo, intro or "subscribe".
 
 ## Time to read and look
@@ -17,9 +17,10 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 - One camera move per beat, two at most, and the view rests at least 1 s after each.
 - At most three names on a map at once.
-- A label needs the time its words take to read, counted after the camera has nearly stopped. The engine adds breaths at commas and
-  full stops, in the recording too. It cannot do that in the middle of a phrase, so end labels at a comma or with the beat.
-- Every `has ... s, needs ... s` warning of `npm run check` gets fixed, not explained away.
+- A label needs the time its words take to read, counted after the camera has nearly stopped. 
+  **Never add pauses to the user's recording:** it plays exactly as sent, from the first word to the last (`autoHold` stays off). The picture follows the voice:
+  fewer labels and camera moves, shorter words, a label that starts a word earlier or stays over the next sentence.
+- Fix the `has ... s, needs ... s` warnings of `npm run check` that way. With a quick voice a few short labels may stay slightly under.
 
 ## Picture
 

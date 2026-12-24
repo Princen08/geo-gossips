@@ -7,6 +7,7 @@ const flags = (iso2: string, areas: string[], at: Element['at'], opacity = 0.72)
 const quiet = {flash: false, sfx: false} as const;
 
 export const oldEmpires: VideoConfig = {
+  autoHold: true,
   id: 'old-empires',
   title: 'If every country went back to its old ruler',
   language: 'hi',

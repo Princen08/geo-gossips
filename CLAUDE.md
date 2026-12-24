@@ -28,7 +28,7 @@ hit-on-the-word, self-review and archive-photo rules apply here. Its own rendere
 is not used for map videos; `scripts/fetch_commons.py` is useful for licensed photo stickers. Where the two differ, this file wins:
 
 - Satellite imagery only. No parchment, no plain-colour maps (the flat satellite sheet is the default look). Objects and animals may stand on the blueprint `board`; maps never do. Dark moments use `grade: 'data'`.
-- 45-60 s including breaths, 115-150 words. Curiosity in the first second; the last beat answers the first.
+- 45-60 s, 135-165 words. Curiosity in the first second; the last beat answers the first.
 - With `opening: 'clouds'`, no borders before 2.5 s. Something changes on screen at least every 2.5 s. At most 2-3 focal elements at once.
 - Readable content stays in x 64-930, y 220-1320. Captions sit at y 1366.
 - Every featured country gets its real flag (`type: 'flag'`), boundaries only from Natural Earth or a GeoJSON file.
@@ -37,7 +37,7 @@ is not used for map videos; `scripts/fetch_commons.py` is useful for licensed ph
   Neighbours pair warm with cool. Bright desert: `blend: 'multiply'`, opacity 0.35-0.48. Disputed or buffer zones: `hatch: true`. Other countries stay satellite, dimmed with `spotlight`, never grey.
 - Look, lettering, camera and sound follow the measured reference: `.claude/skills/geo-shorts/references/style.md`.
   Map names are bold upright white, key word yellow, letters popping in, fixed to the map. Never outlined, never in badges or pills; numbers are yellow lettering. Use `label` and `callout`; `groundLabel` with `quiet: true` for neighbours and seas.
-- Reading time comes first: one camera move per beat, two at most; three names on a map at once. The engine adds breaths (silence in the recording too) at commas and full stops so each label can be read and each view rests 1 s. It cannot breathe mid-phrase: end labels at a comma or at the beat's end, and fix every `needs ... s` warning.
+- Reading time comes first: one camera move per beat, two at most; three names on a map at once. Never add pauses to the recording (`autoHold` stays off, the older videos keep it): it plays exactly as sent. Fix `needs ... s` warnings with fewer labels and moves, or shorter words.
 - Sounds: leave them to the engine. Dry clicks, faint whooshes and one boom (`shake`) per video, as measured in the reference. No sparkles, bells, cartoon or water sounds unless the user asks. The user confirmed the library and music are licence free.
 - Never invent facts, borders or coordinates. If sources disagree, say so or leave it out.
 

@@ -7,6 +7,7 @@ const TURKANA: LngLat = [36.1, 3.6], ERTA_ALE: LngLat = [40.666, 13.601];
 const POLE: LngLat = [31, -33];
 
 export const africaRift: VideoConfig = {
+  autoHold: true,
   id: 'africa-rift',
   title: 'Africa is splitting in two',
   language: 'hi',

@@ -3,6 +3,7 @@ import type {LngLat, VideoConfig} from '../core/types.ts';
 const CRATER: LngLat = [76.5083, 19.9767];
 
 export const lonar: VideoConfig = {
+  autoHold: true,
   id: 'lonar',
   title: 'Who drew this circle? (Lonar crater)',
   language: 'en',

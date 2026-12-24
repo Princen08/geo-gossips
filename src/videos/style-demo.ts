@@ -2,6 +2,7 @@ import type {VideoConfig} from '../core/types.ts';
 
 /** 15 seconds that show the reference look: map-fixed lettering, white-flash fills, name plates, the world sheet. */
 export const styleDemo: VideoConfig = {
+  autoHold: true,
   id: 'style-demo',
   title: 'Reference style demo',
   language: 'en',

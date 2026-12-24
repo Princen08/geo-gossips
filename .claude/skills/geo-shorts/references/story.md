@@ -40,18 +40,18 @@ Choose the first shape for "why is it like that", the second for "is it really l
 - One idea, 5-14 words. The key word goes last or gets its own pause: the picture lands on it.
 - Speak to one person: "you", "imagine", "if you drained it".
 - Every number is followed or replaced by something familiar. Check the comparison like any other claim.
-- Pauses are short: 0.3-0.4 s at full stops, one longer (0.6 s) before the reveal. Put a comma where a label has to end: that is where a breath can go.
+- Pauses are short: 0.3-0.4 s at full stops, one longer (0.6 s) before the reveal. Write them into the script, because nothing is added to the recording later.
 - No greeting, no "in this video", no request to subscribe.
 
 ## Length
 
 | Voice | Words a second | 50 s is |
 |---|---|---|
-| This user | 2.3-2.5 over the whole video, breaths included | 115-125 words |
+| This user | 2.3-2.5 in older videos, with added pauses (no longer done); about 3 in the recording itself | 115-125 words |
 | Reference channel | 3.0-3.4 | 150-165 words |
 
-The project estimates at `wordsPerSecond` (default 3.1) until a voice is transcribed. Aim for 45-60 s. The engine then adds breaths for reading time,
-usually 5-10 s, so write 115-140 words. If the video passes 60 s, cut a sentence or a label, not the reading time.
+The project estimates at `wordsPerSecond` (default 3.1) until a voice is transcribed. Aim for 45-60 s. The recording is never stretched: at this user's
+speed 135 words give about 46 s, so write 135-165 words.
 
 ## Voice direction to give the user
 

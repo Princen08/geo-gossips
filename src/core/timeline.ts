@@ -106,7 +106,7 @@ const MAX_HOLD = 1.6;
 export const buildTimeline = (v: VideoConfig, voice: VoiceFile | null): Timeline => {
   const holds: Record<number, number> = {};
   let t = build(v, voice, holds);
-  for (let pass = 0; pass < 5 && v.autoHold !== false; pass++) {
+  for (let pass = 0; pass < 5 && v.autoHold; pass++) {
     const more: Record<number, number> = {};
     for (const s of t.wanted) if (s.word !== null) more[s.word] = Math.max(more[s.word] ?? 0, s.needs - s.has);
     let changed = false;

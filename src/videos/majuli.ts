@@ -10,6 +10,7 @@ const RIVER: LngLat[] = [[94.66, 27.28], [94.609, 27.252], [94.559, 27.142], [94
 const NORTH: LngLat[] = [[94.559, 27.17], [94.462, 27.125], [94.423, 27.112], [94.346, 27.096], [94.269, 27.1], [94.231, 27.07], [94.192, 27.045], [94.154, 27.004], [94.115, 26.976], [94.038, 26.975], [93.99, 26.945], [93.945, 26.9]];
 
 export const majuli: VideoConfig = {
+  autoHold: true,
   id: 'majuli',
   title: 'Majuli: the island a river is eating',
   language: 'hi',

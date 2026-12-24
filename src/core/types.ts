@@ -225,7 +225,7 @@ export type VideoConfig = {
   captionHighlight?: 'emphasis' | 'spoken' | 'none';
   /** Speaking rate used only until the voiceover is transcribed. The reference channel speaks 3.0-3.4 words a second. */
   wordsPerSecond?: number;
-  /** Adds short breaths at commas and full stops, so every label can be read and every view taken in. Default true. */
+  /** Adds silence at commas and full stops of the recording, so labels stay longer. Off by default: the user wants the voice exactly as recorded. */
   autoHold?: boolean;
   /** Satellite brightness, 1 = as it is. Bright deserts need about 0.78 so white and yellow lettering glows. */
   brightness?: number;
