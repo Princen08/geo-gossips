@@ -12,7 +12,14 @@ const SEVEN: [string, string][] = [['gbr', 'gb'], ['nzl', 'nz'], ['aus', 'au'], 
 const seven = (at: At = 0, until?: Until, opacity = 0.8) => SEVEN.map(([a, i]) => flag(a, i, at, until, opacity));
 const label = (text: string, center: LngLat, at: At, size = 92, until?: Until, more: object = {}): Element => ({type: 'label', text, center, at, size, until, ...more});
 const empty = (at: At = 0, until?: Until, flash = false): Element => ({type: 'fill', area: 'free', color: SUBJECT, opacity: 0.62, at, until, flash});
-const pic = (name: string, center: LngLat, at: At, width = 250, until?: Until): Element => ({type: 'sticker', src: `library/${name}.png`, center, at, width, until});
+/** Drawn for this film, the rest comes from the library. */
+const OWN = ['hut', 'station', 'prop-plane', 'steamer', 'soldier-winter'];
+const pic = (name: string, center: LngLat, at: At, width = 250, until?: Until): Element => ({type: 'sticker', src: OWN.includes(name) ? `antarctica/${name}.svg` : `library/${name}.png`, center, at, width, until});
+/** The place dx, dy pixels beside a place, for the camera zoom of the scene. */
+const by = ([lng, lat]: LngLat, dx: number, dy: number, zoom: number): LngLat => {
+  const world = 512 * 2 ** zoom, y = Math.asinh(Math.tan((lat * Math.PI) / 180)) - (dy / world) * 2 * Math.PI;
+  return [lng + (dx / world) * 360, (Math.atan(Math.sinh(y)) * 180) / Math.PI];
+};
 /** Snow hides the change between the map of the world and the polar map. */
 const snow: Element = {type: 'smoke', color: '#dce8f0'};
 const jump = (center: LngLat, zoom: number): NonNullable<Beat['camera']>[number] => ({center, zoom, duration: 0});
@@ -51,24 +58,24 @@ export const antarctica: VideoConfig = {
     {
       chapter: 'शुरुआत', say: @0, world: 'polar', hero: 'a coloured piece of ice, India beside it',
       camera: [{at: 'लगभग', center: p(-124, -69.5), zoom: 4.95, duration: 1.8}],
-      elements: [empty(0, '+1'), label("**Nobody's** land", p(-122, -79), 0.1, 110), flag('indsea', 'in', 'आधे', undefined, 0.9), label('**Half** of India', p(-133, -52.5), 'भारत', 84)],
+      elements: [empty(0, '+1'), label("**Nobody's** land", p(-122, -79), 0.1, 110), flag('indsea', 'in', 'आधे', undefined, 0.9), label('**Half** of India', p(-133, -52.5), 'भारत', 84), {type: 'border', area: 'free', color: KEY, draw: 1.4, at: 'किसी'}],
     },
     {
       say: @1, hero: 'soldiers fight for one hill, nobody for this land',
       camera: [{at: 'वहाँ', ...EMPTY, duration: 1.8}],
-      elements: [{type: 'blur', at: 'जिस', until: 'वहाँ'}, {type: 'sticker', src: 'library/mountain.png', x: 960, y: 520, width: 520, at: 'पहाड़ी', until: 'वहाँ'}, {type: 'sticker', src: 'library/soldier.png', x: 480, y: 600, width: 230, at: 'लड़', until: 'वहाँ'}, {type: 'sticker', src: 'library/soldier.png', x: 1440, y: 600, width: 230, at: 'जाते', until: 'वहाँ'}, label('No **owner**', p(-120, -78), 'मालिक', 130)],
+      elements: [{type: 'blur', at: 'जिस', until: 'वहाँ'}, {type: 'sticker', src: 'library/mountain.png', x: 960, y: 520, width: 520, at: 'पहाड़ी', until: 'वहाँ'}, {type: 'sticker', src: 'antarctica/soldier-winter.svg', x: 480, y: 600, width: 230, at: 'लड़', until: 'वहाँ'}, {type: 'sticker', src: 'antarctica/soldier-winter.svg', x: 1440, y: 600, width: 230, at: 'जाते', until: 'वहाँ'}, label('No **owner**', p(-120, -78), 'मालिक', 130)],
     },
     {
       say: @2, hero: 'the pull-back shows where it is, flags all around it',
       camera: [{...ALL, duration: 2.4}],
-      elements: [empty(0, '+0'), label('**Antarctica**', p(60, -82), 'अंटार्कटिका', 130, 'और'), ...seven('चारों')],
+      elements: [empty(0, '+0'), label('**Antarctica**', p(60, -85), 'ये', 130, 'कहानी'), ...seven('चारों')],
     },
     {
       say: @3, hero: 'three strange moments on one coast',
       camera: [{center: p(-58, -67), zoom: 6.6, duration: 2}],
-      elements: [flag('gbr', 'gb', 0, 'झंडे'), flag('arg', 'ar', 'झंडे', undefined, 0.6), label('Flags torn down', p(-47, -65.2), 'झंडे', 84, 'मशीन'), pic('soldier', p(-68, -63.6), 'मशीन', 230, 'गर्भवती'), label('**Machine gun** fire', p(-47, -65.2), 'मशीन', 84, 'गर्भवती'), pic('plane', p(-68, -63.4), 'गर्भवती', 270), label('A baby **on ice**', p(-47, -65.2), 'ताकि', 84)],
+      elements: [flag('gbr', 'gb', 0, 'उखाड़े'), flag('arg', 'ar', 'उखाड़े', undefined, 0.6), label('Flags torn down', by(p(-58, -67), 170, -300, 6.6), 'एक-दूसरे', 84, 'मशीन'), pic('soldier-winter', p(-68, -63.6), 'मशीन', 230, 'गर्भवती'), label('**Machine gun** fire', by(p(-58, -67), 170, -300, 6.6), 'मशीन', 84, 'गर्भवती'), pic('prop-plane', p(-68, -63.4), 'गर्भवती', 270), label('A baby **on ice**', by(p(-58, -67), 170, -300, 6.6), 'भेज', 84)],
     },
-    {say: @4, hero: 'the continent alone in the light', camera: [{...ALL, duration: 2}], elements: [{type: 'light', center: p(60, -86), radius: 500, at: 0.3}, label('**Who** owns it?', p(60, -85), 'अंटार्कटिका', 140)]},
+    {say: @4, hero: 'the continent alone in the light', camera: [{...ALL, duration: 2}], elements: [{type: 'light', center: p(60, -86), radius: 500, at: 0.3}, label('**Who** owns it?', p(60, -85), 'आख़िर', 140)]},
     {
       chapter: 'सबसे मुश्किल ज़मीन', say: @5+6, hero: 'India lies on the ice, four times too small',
       elements: [flag('indice', 'in', 'भारत', 'लगभग', 0.95), {type: 'counter', value: 4, prefix: 'over ', suffix: '×', caption: 'the size of India', x: 330, y: 300, at: 'चार', until: 'लगभग'}, {type: 'fill', area: 'ata', color: '#dff1fb', texture: 'ice', at: 'पूरा'}, label('Almost **all** ice', p(70, -84), 'पूरा', 110)],
@@ -78,26 +85,26 @@ export const antarctica: VideoConfig = {
     {
       say: @9, hero: 'one point in the white: the coldest measurement', grade: 'data',
       camera: [{center: VOSTOK, zoom: 6.4, duration: 2.2}],
-      elements: [{type: 'pin', text: 'Vostok', sub: '1983', center: VOSTOK, at: 'तिरासी', side: 'left'}, {type: 'counter', value: -89.2, decimals: 1, suffix: ' °C', caption: 'coldest ever measured', x: 1370, y: 480, at: 'माइनस', color: WATER}],
+      elements: [label('The **coldest** place', by(VOSTOK, 0, -170, 6.4), 'सबसे', 100, 'सोवियत'), {type: 'pin', text: 'Vostok', sub: '1983', center: VOSTOK, at: 'तिरासी', side: 'left'}, {type: 'counter', value: -89.2, decimals: 1, suffix: ' °C', caption: 'coldest ever measured', x: 1370, y: 480, at: 'माइनस', color: WATER}],
     },
     {
       say: @10, hero: 'few people in summer, very few in winter',
       camera: [{...ALL, duration: 2}],
-      elements: [{type: 'counter', value: 5000, prefix: 'about ', caption: 'people in summer', x: 420, y: 330, at: 'पाँच'}, pic('tent', p(20, -78), 'पाँच', 230), pic('scientist', p(75, -78), 'लोग', 200), {type: 'counter', value: 1200, prefix: 'about ', caption: 'in winter', x: 1500, y: 330, at: 'सर्दियों', color: WATER}],
+      elements: [{type: 'counter', value: 5000, prefix: '~', caption: 'people in summer', x: 330, y: 300, at: 'पाँच'}, pic('tent', p(20, -78), 'पाँच', 230), pic('scientist', p(100, -82), 'लोग', 190), {type: 'counter', value: 1200, prefix: '~', caption: 'in winter', x: 1570, y: 300, at: 'और', color: WATER}],
     },
     {
       say: @11, hero: 'an empty land, and seven flags light up',
-      elements: [label('No farms, no **towns**', p(60, -85), 'खेत', 96, 'फिर'), ...seven('सात'), {type: 'counter', value: 7, caption: 'countries claim a piece', x: 330, y: 300, at: 'सात'}],
+      elements: [label('No farms, no **towns**', p(60, -85), 'खेत', 96, 'फिर'), ...seven('सात'), {type: 'counter', value: 7, caption: 'countries claim a piece', x: 330, y: 300, at: 'सात'}, pic('house', p(100, -80), 'शहर', 200, 'फिर'), {type: 'x', center: p(100, -80), at: 'कोई', until: 'फिर'}],
     },
     {
       chapter: 'सात दावेदार', say: @12, hero: 'white cuts run to the pole like on a cake',
-      elements: [...[-90, -20, 45, 136, 142, 160, -150].map((lng, i): Element => ({type: 'route', points: [p(lng, -66), POLE], color: '#FFFFFF', glow: true, draw: 1, at: 'नक़्शे', until: '+1', sfx: i ? false : 'ratchet'})), label('Cut like a **cake**', p(60, -84), 'किसी', 110)],
+      elements: [...[-90, -20, 45, 136, 142, 160, -150].map((lng, i): Element => ({type: 'route', points: [p(lng, -66), POLE], color: '#FFFFFF', glow: true, draw: 1, at: 'नक़्शे', until: '+1', sfx: i ? false : 'ratchet'})), label('Cut like a **cake**', p(60, -84), 'ये', 110)],
     },
     {
       say: @13, hero: 'one flag after the other takes its slice',
       elements: [flag('gbr', 'gb', 'ब्रिटेन', 'चिली'), label('**1908**', p(-50, -58), 'उन्नीस', 110, 'फिर'), flag('nzl', 'nz', 'न्यूज़ीलैंड', '+1'), flag('fra', 'fr', 'फ़्रांस', '+1'), flag('aus', 'au', 'ऑस्ट्रेलिया', '+1'), flag('nor', 'no', 'नॉर्वे', '+1'), flag('chl', 'cl', 'चिली', '+1'), flag('arg', 'ar', 'अर्जेंटीना', '+1')],
     },
-    {say: @14, hero: 'the largest slice', elements: [{type: 'counter', value: 42, prefix: 'about ', suffix: '%', caption: 'of the continent', center: p(92, -79.5), at: 'महाद्वीप'}, label('**Australia**', p(97, -73), 'ऑस्ट्रेलिया', 90)]},
+    {say: @14, hero: 'the largest slice', elements: [{type: 'counter', value: 42, prefix: 'about ', suffix: '%', caption: 'of the continent', center: p(92, -79.5), at: 'महाद्वीप'}, label('**Australia**', p(97, -73), 'ऑस्ट्रेलिया', 90, 'महाद्वीप')]},
     {
       say: @15, hero: 'three flags land on the same ground',
       camera: [{...HORN, duration: 2}],
@@ -107,40 +114,40 @@ export const antarctica: VideoConfig = {
     {
       say: @17, hero: 'five flags nod at each other, the rest of the world does not',
       camera: [{...ALL, duration: 2}],
-      elements: [...['gbr:gb', 'nzl:nz', 'aus:au', 'fra:fr', 'nor:no'].map((x) => flag(x.slice(0, 3), x.slice(4), 'पाँच')), {type: 'counter', value: 5, suffix: ' of 7', caption: 'accept each other', x: 330, y: 300, at: 'पाँच'}, label('Most of the world: **no**', p(60, -84), 'बाक़ी', 96)],
+      elements: [...['gbr:gb', 'nzl:nz', 'aus:au', 'fra:fr', 'nor:no'].map((x) => flag(x.slice(0, 3), x.slice(4), 'पाँच')), {type: 'counter', value: 5, suffix: ' of 7', caption: 'accept each other', x: 330, y: 300, at: 'पाँच'}, label('Most of the world: **no**', p(178, -74), 'बाक़ी', 96)],
     },
     {
       say: @18, hero: 'two giants who say no, but not for ever',
-      elements: [{type: 'blur', at: 0.2}, {type: 'flagBuddy', iso2: 'us', x: 480, y: 470, width: 300, at: 'अमेरिका'}, {type: 'flagBuddy', iso2: 'ru', x: 1440, y: 470, width: 300, at: 'रूस'}, {type: 'counter', value: 0, caption: 'claims accepted', x: 960, y: 330, at: 'हम', until: 'लेकिन', color: RED}, {type: 'hook', text: 'But maybe ours later', accent: 'later', y: 760, at: 'लेकिन'}],
+      elements: [{type: 'blur', at: 0}, {type: 'flagBuddy', iso2: 'us', x: 480, y: 470, width: 300, at: 0.3}, {type: 'flagBuddy', iso2: 'ru', x: 1440, y: 470, width: 300, at: 'रूस'}, {type: 'counter', value: 0, caption: 'claims accepted', x: 960, y: 330, at: 'हम', until: 'लेकिन', color: RED}, {type: 'hook', text: 'But maybe ours later', accent: 'later', y: 760, at: 'लेकिन'}],
     },
     {say: @19, hero: 'the overlap glows red', grade: 'data', camera: [{...HORN, duration: 2}], elements: [{type: 'fill', area: 'shared', color: RED, at: 'दावे'}, label('Trouble **ahead**', p(-35, -69.5), 'झगड़ा', 110)]},
     {
       chapter: 'झंडे और गोलियाँ', say: @20, world: 'earth', hero: 'a ship leaves Germany for the far south', 
       camera: [jump([10, 50], 3.7), {at: 'जर्मनी', center: [-6, 5], zoom: 2.75, duration: 2.6}],
-      elements: [snow, {type: 'fill', area: 'deu', color: RED, at: 'जर्मनी'}, label('Germany **1938**', [10.4, 45], 'जर्मनी', 92, '+1'), {type: 'travel', points: [[8, 54], [-9, 46], [-20, 15], [-14, -18], [-4, -50]], src: 'library/cargo-ship.png', width: 190, duration: 3, at: 'एक'}],
+      elements: [snow, {type: 'fill', area: 'deu', color: RED, at: 'जर्मनी'}, label('Germany **1938**', [10.4, 45], 'जर्मनी', 92, '+1'), {type: 'travel', points: [[8, 54], [-9, 46], [-20, 15], [-14, -18], [-4, -50]], src: 'antarctica/steamer.svg', width: 190, duration: 3, at: 'एक'}],
     },
     {
       say: @21, world: 'polar', hero: 'planes drop metal markers on the ice',
       camera: [jump(p(8, -68), 5.5), {at: 'इस', center: p(8, -72), zoom: 5.8, duration: 2}],
-      elements: [snow, pic('whale', p(-14, -65), 'व्हेल', 300, 'इस'), label('Whale **oil**', p(8, -63.5), 'तेल', 96, 'इस'), {type: 'travel', points: [p(-16, -69), p(2, -74), p(22, -70.5)], src: 'library/plane.png', width: 230, duration: 3, at: 'विमानों'}, {type: 'gather', center: p(4, -75), count: 7, icon: 'cross', size: 60, at: 'स्वस्तिक'}, label('Metal **markers**', p(4, -65.5), 'बर्फ़', 92)],
+      elements: [snow, pic('whale', p(-14, -65), 'व्हेल', 300, 'इस'), label('Whale **oil**', p(8, -63.5), 'तेल', 96, 'इस'), {type: 'travel', points: [p(-16, -69), p(2, -74), p(22, -70.5)], src: 'antarctica/prop-plane.svg', width: 230, duration: 3, at: 'विमानों'}, ...[[-10, -72.6], [-3, -74.4], [6, -75], [15, -73.6]].map(([a, b], i): Element => ({type: 'circle', center: p(a, b), km: 38, color: RED, at: ['स्वस्तिक', 'निशान', 'भाले', 'गिराए'][i]})), label('Metal **markers**', p(4, -65.5), 'बर्फ़', 92)],
     },
     {
       say: @22, hero: "Norway's flag is there first",
       camera: [{center: p(12, -76), zoom: 5.3, duration: 1.8}],
-      elements: [{type: 'travel', points: [p(-12, -57), p(-6, -66.5)], src: 'library/cargo-ship.png', width: 190, duration: 3, at: 'जर्मन'}, {type: 'counter', value: 5, suffix: ' days', caption: 'earlier', x: 380, y: 330, at: 'पाँच'}, flag('nor', 'no', 'नॉर्वे ने'), label('Claimed by **Norway**', p(14, -78), 'नॉर्वे ने', 92)],
+      elements: [{type: 'travel', points: [p(-12, -57), p(-6, -66.5)], src: 'antarctica/steamer.svg', width: 190, duration: 3, at: 'जर्मन'}, {type: 'counter', value: 5, suffix: ' days', caption: 'earlier', x: 380, y: 330, at: 'पाँच'}, flag('nor', 'no', 'नॉर्वे ने'), label('Claimed by **Norway**', p(14, -78), 'नॉर्वे ने', 92)],
     },
     {
       say: @23, hero: 'a ring of volcano rock in the sea',
       camera: [{at: 'इधर', center: p(-60.65, -62.93), zoom: 11.0, duration: 3, ease: 'dive'}],
-      elements: [label('World War **II**', p(12, -78), 'दूसरा', 120, 'इधर'), label('Deception **Island**', p(-60.65, -62.83), 'ज्वालामुखी', 96)],
+      elements: [label('World War **II**', p(12, -78), 'दूसरा', 120, 'इधर'), label('Deception **Island**', by(p(-60.65, -62.93), 0, -330, 11), 'ज्वालामुखी', 96)],
     },
     {
       say: @24, hero: 'one flag down, another up',
-      elements: [label('**1943**', p(-60.65, -62.83), 'तैंतालीस', 110, 'अगले'), {type: 'flagBuddy', iso2: 'ar', mood: 'shocked', x: 960, y: 480, width: 280, at: 'अर्जेंटीना', until: 'अगले'}, label('**1944**', p(-60.65, -62.83), 'अगले', 110), {type: 'flagBuddy', iso2: 'gb', mood: 'happy', x: 700, y: 500, width: 260, at: 'ब्रिटेन'}, {type: 'sticker', src: 'library/hut.png', x: 1220, y: 520, width: 310, at: 'डाकघर'}],
+      elements: [label('**1943**', by(p(-60.65, -62.93), 0, -330, 11), 'तैंतालीस', 110, 'अगले'), {type: 'flagBuddy', iso2: 'ar', mood: 'shocked', x: 1400, y: 560, width: 280, at: 'अर्जेंटीना', until: 'अगले'}, label('**1944**', by(p(-60.65, -62.93), 0, -330, 11), 'अगले', 110), {type: 'flagBuddy', iso2: 'gb', mood: 'happy', x: 1330, y: 560, width: 260, at: 'ब्रिटेन'}, {type: 'sticker', src: 'antarctica/hut.svg', x: 1610, y: 560, width: 300, at: 'डाकघर'}],
     },
     {
       say: @25, hero: 'the hut beats the soldier',
-      elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/hut.png', x: 660, y: 470, width: 380, at: 0.2}, {type: 'counter', value: 1, prefix: 'No. ', caption: 'post office', x: 660, y: 120, at: 'डाकघर'}, {type: 'sticker', src: 'library/soldier.png', x: 1300, y: 480, width: 230, at: 'बंदूक़'}, {type: 'counter', value: 2, prefix: 'No. ', caption: 'guns', x: 1300, y: 120, at: 'बंदूक़', color: RED}],
+      elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'antarctica/hut.svg', x: 660, y: 470, width: 380, at: 0.2}, {type: 'counter', value: 1, prefix: 'No. ', caption: 'post office', x: 660, y: 120, at: 'डाकघर'}, {type: 'sticker', src: 'antarctica/soldier-winter.svg', x: 1300, y: 480, width: 230, at: 'बंदूक़'}, {type: 'counter', value: 2, prefix: 'No. ', caption: 'guns', x: 1300, y: 120, at: 'बंदूक़', color: RED}],
     },
     {
       say: @26+27, hero: 'the bay at the tip of the peninsula',
@@ -149,11 +156,11 @@ export const antarctica: VideoConfig = {
     },
     {
       say: @28, hero: 'tracer fire over the heads',
-      elements: [{type: 'travel', points: [p(-56.3, -63.27), p(-56.75, -63.35)], src: 'library/icebreaker.png', width: 270, duration: 2.6, at: 'ब्रिटिश'}, pic('crate', p(-56.95, -63.42), 'सामान', 150), pic('soldier', p(-57.5, -63.45), 'अर्जेंटीना', 230), {type: 'laser', from: p(-57.42, -63.4), to: p(-56.55, -63.25), color: KEY, at: 'मशीन'}, {type: 'shake', at: 'मशीन'}, label('Fired **over** them', p(-57, -63.16), 'सिर', 92)],
+      elements: [{type: 'travel', points: [by(p(-57.1, -63.38), 760, -260, 9.7), by(p(-57.1, -63.38), 330, -120, 9.7)], src: 'library/icebreaker.png', width: 270, duration: 2.6, at: 'ब्रिटिश'}, pic('crate', by(p(-57.1, -63.38), 250, 60, 9.7), 'सामान', 150), pic('soldier-winter', by(p(-57.1, -63.38), -520, 110, 9.7), 'अर्जेंटीना', 210), {type: 'laser', from: by(p(-57.1, -63.38), -430, 20, 9.7), to: by(p(-57.1, -63.38), 760, -230, 9.7), color: KEY, at: 'मशीन'}, {type: 'shake', at: 'मशीन'}, label('Fired **over** them', by(p(-57.1, -63.38), -100, -350, 9.7), 'सिर', 92)],
     },
     {
       say: @29, hero: 'an apology, and a question', grade: 'data',
-      elements: [label('Nobody hurt', p(-57, -63.2), 0.1, 100, 'अर्जेंटीना'), {type: 'flagBuddy', iso2: 'ar', x: 960, y: 520, width: 270, at: 'अर्जेंटीना', until: 'पर'}, label('An **apology**', p(-57, -63.2), 'अर्जेंटीना', 100, 'पर'), label('And **next** time?', p(-57, -63.33), 'अगली', 140)],
+      elements: [label('Nobody hurt', p(-57, -63.2), 0.1, 100, 'अर्जेंटीना'), {type: 'flagBuddy', iso2: 'ar', x: 1330, y: 560, width: 270, at: 'अर्जेंटीना', until: 'पर'}, label('An **apology**', p(-57, -63.2), 'अर्जेंटीना', 100, 'पर'), label('And **next** time?', p(-57, -63.33), 'अगली', 140)],
     },
     {
       chapter: 'सबसे अजीब समझौता', say: @30, hero: 'two rivals, one at the pole, one on the plateau',
@@ -164,43 +171,43 @@ export const antarctica: VideoConfig = {
     {
       say: @32, world: 'earth', hero: 'twelve countries at one table in Washington',
       camera: [jump([-77, 30], 3.4), {at: 0, center: [-77, 36.5], zoom: 4.6, duration: 2.4}],
-      elements: [snow, label('1 December **1959**', [-77, 45], 'उनसठ', 100), {type: 'pin', text: 'Washington', center: [-77.04, 38.9], at: 'वॉशिंगटन', side: 'right'}, {type: 'counter', value: 12, caption: 'countries', x: 420, y: 420, at: 'बारह'}],
+      elements: [snow, label('1 December **1959**', [-79, 48], 'उनसठ', 100), {type: 'pin', text: 'Washington', center: [-77.04, 38.9], at: 'वॉशिंगटन', side: 'right'}, {type: 'counter', value: 12, caption: 'countries', x: 420, y: 420, at: 'बारह'}, label('The **Antarctic** Treaty', [-77, 30.5], 'सबसे', 100)],
     },
     {
       say: @33, world: 'polar', hero: 'the question is put aside',
       camera: [jump(ALL.center, 4.2), {center: ALL.center, zoom: 4.4, duration: 2.4}],
-      elements: [snow, label('Who **owns** it?', p(60, -85), 'अंटार्कटिका', 120, 'जवाब'), label('**Not** now.', p(60, -85), 'सवाल अभी', 150)],
+      elements: [snow, label('Who **owns** it?', p(60, -85), 'था', 120, 'जवाब'), label('**Not** now.', p(60, -85), 'जवाब था', 150)],
     },
-    {say: @34, hero: 'the flags freeze under a sheet of ice', elements: [...seven(0.1), label('Not right, not wrong', p(60, -84), 'दावे', 84, 'बस'), {type: 'fill', area: 'ata', color: '#dff1fb', texture: 'ice', at: 'जम'}, label('Claims **frozen**', p(60, -84), 'जम', 130)]},
+    {say: @34, hero: 'the flags freeze under a sheet of ice', elements: [...seven(0.1), label('Not right, not wrong', p(60, -84), 'पुराने', 84, 'बस'), {type: 'fill', area: 'ata', color: '#dff1fb', texture: 'ice', at: 'जम'}, label('Claims **frozen**', p(60, -84), 'जम', 130)]},
     {say: @35+36, hero: 'the rules, one after the other', elements: [{type: 'card', component: 'Rules', full: true, marks: ['नया', 'सैनिक', 'परमाणु', 'विज्ञान', 'जाँच'], at: 0.2}]},
     {
       say: @37, hero: 'two rivals sign the same paper',
-      elements: [{type: 'pin', text: 'USA', center: POLE, at: 'अमेरिका', side: 'left', color: WATER, until: 'अब'}, {type: 'pin', text: 'Soviet Union', center: VOSTOK, at: 'सोवियत', side: 'right', color: RED, until: 'अब'}, label('**Same** paper', p(178, -76), 'एक', 100, 'अब'), {type: 'counter', value: 58, caption: 'countries today', center: p(60, -85), at: 'अब'}],
+      elements: [{type: 'pin', text: 'USA', center: POLE, at: 'अमेरिका', side: 'left', color: WATER, until: 'अब'}, {type: 'pin', text: 'Soviet Union', center: VOSTOK, at: 'सोवियत', side: 'right', color: RED, until: 'अब'}, label('**Same** paper', p(178, -76), 'एक', 100, 'आज'), {type: 'counter', value: 58, caption: 'countries today', center: p(60, -85), at: 'अब'}, label('Still in **force**', p(178, -76), 'आज', 100, 'अब')],
     },
-    {chapter: 'बर्फ़ पर पैदा हुआ बच्चा', say: @38+39, hero: 'the flags shine through the ice again', grade: 'data', elements: [label('**Over?**', p(60, -85), 'ख़त्म', 140, 'दावे'), ...seven('देश', undefined, 0.6), label('Not **forgotten**', p(60, -85), 'देश', 120)]},
+    {chapter: 'बर्फ़ पर पैदा हुआ बच्चा', say: @38+39, hero: 'the flags shine through the ice again', grade: 'data', elements: [label('**Over?**', p(60, -85), 'ख़त्म', 140, 'दावे'), ...seven('देश', undefined, 0.6), label('Not **forgotten**', p(60, -85), 'देश', 120), {type: 'fill', area: 'ata', color: '#dff1fb', texture: 'ice', at: 'जम', until: 'देश'}]},
     {
       say: @40, hero: 'a plane brings a pregnant woman to the base',
-      camera: [{center: p(-61, -59.8), zoom: 7.0, duration: 2.2}],
-      elements: [label('**1977**', p(-49, -59.6), 0.2, 110, 'औरत'), {type: 'travel', points: [p(-68.3, -54.8), p(-62, -59.5), HOPE], src: 'library/plane.png', width: 240, duration: 3, at: 'अर्जेंटीना'}, {type: 'pin', text: 'Esperanza Base', center: HOPE, at: 'बेस', side: 'right'}, pic('woman', p(-49.5, -60.6), 'सात', 220), label('**7 months** pregnant', p(-49.5, -58.2), 'वो', 80)],
+      camera: [{center: by(p(-61, -59.8), 330, 40, 7), zoom: 7.0, duration: 2.2}],
+      elements: [label('**1977**', by(by(p(-61, -59.8), 330, 40, 7), 480, -250, 7), 0.2, 110, 'औरत'), {type: 'travel', points: [p(-68.3, -54.8), p(-62, -59.5), HOPE], src: 'antarctica/prop-plane.svg', width: 240, duration: 3, at: 'अर्जेंटीना'}, {type: 'pin', text: 'Esperanza Base', center: HOPE, at: 'बेस', side: 'left'}, pic('woman', by(by(p(-61, -59.8), 330, 40, 7), 560, 160, 7), 'सात', 210), label('**7 months** pregnant', by(by(p(-61, -59.8), 330, 40, 7), 500, -250, 7), 'वो', 80)],
     },
     {
       say: @41, hero: 'the first birth on the continent',
       camera: [{center: p(-57, -63.36), zoom: 10.2, duration: 2.4}],
-      elements: [pic('hut', p(-57.0, -63.42), 0.6, 300), label('7 January **1978**', p(-57, -63.24), 0.2, 92, 'एमिलियो'), label('Emilio **Palma**', p(-57, -63.24), 'एमिलियो', 120, undefined, {sub: 'first known birth on the continent'})],
+      elements: [pic('hut', by(p(-57, -63.36), 420, 130, 10.2), 0.6, 320), label('7 January **1978**', by(p(-57, -63.36), -200, -230, 10.2), 0.1, 92, 'पैदा'), label('Emilio **Palma**', by(p(-57, -63.36), -200, -230, 10.2), 'पैदा', 120, undefined, {sub: 'first known birth on the continent'}), {type: 'ring', center: by(p(-57, -63.36), 420, 130, 10.2), width: 430, height: 330, at: 'पहले'}],
     },
     {
       say: @42+43, hero: 'a family in front of the base',
-      elements: [{type: 'ring', center: HOPE, width: 420, height: 260, at: 'होप', until: 'संदेश'}, label('**Same** bay', p(-57, -63.24), 'उसी', 110, 'संदेश'), pic('man-happy', p(-57.28, -63.41), 'परिवार', 190), pic('hut', p(-57, -63.4), 'संदेश', 300), pic('boy', p(-56.74, -63.42), 'रहते', 170), label('Our **home**', p(-57, -63.24), 'ये हमारा', 130)],
+      elements: [{type: 'ring', center: HOPE, width: 420, height: 260, at: 'होप', until: 'संदेश'}, label('**Same** bay', by(p(-57, -63.36), -200, -230, 10.2), 'उसी', 110, 'संदेश'), pic('man-happy', by(p(-57, -63.36), 140, 150, 10.2), 'परिवार', 190), pic('hut', by(p(-57, -63.36), 420, 130, 10.2), 'संदेश', 320), pic('boy', by(p(-57, -63.36), 700, 160, 10.2), 'रहते', 170), label('Our **home**', by(p(-57, -63.36), -200, -230, 10.2), 'यहाँ', 130)],
     },
     {
       say: @44+45, hero: 'a whole village grows on an island',
       camera: [{center: p(-58.96, -62.19), zoom: 11.5, duration: 2.6}],
-      elements: [label('Chile, **1984**', p(-58.96, -62.115), 'चौरासी', 104, 'स्कूल'), pic('house', p(-59.08, -62.2), 'गाँव', 220, 'और'), pic('hut', p(-58.96, -62.21), 'बैंक', 220, 'और'), pic('house', p(-58.84, -62.2), 'चर्च', 220, 'और'), label('School, bank, **church**', p(-58.96, -62.115), 'स्कूल', 90, 'और'), label('Another **baby**', p(-58.96, -62.16), 'वहाँ', 130)],
+      elements: [label('Chile, **1984**', by(p(-58.96, -62.19), -60, -290, 11.5), 'चौरासी', 104, 'स्कूल'), pic('house', by(p(-58.96, -62.19), -420, 130, 11.5), 'गाँव', 220, 'और'), pic('hut', by(p(-58.96, -62.19), -100, 150, 11.5), 'बैंक', 220, 'और'), pic('house', by(p(-58.96, -62.19), 220, 130, 11.5), 'चर्च', 220, 'और'), label('School, bank, **church**', by(p(-58.96, -62.19), -60, -290, 11.5), 'स्कूल', 90, 'और'), label('Another **baby**', by(p(-58.96, -62.19), 0, 0, 11.5), 'वहाँ', 130)],
     },
     {
       say: @46, hero: 'a doctor before the journey, then the long way to a hospital',
-      camera: [{at: 'क्योंकि', center: p(-65, -57.9), zoom: 7.0, duration: 2.2}],
-      elements: [{type: 'sticker', src: 'library/doctor.png', x: 560, y: 520, width: 280, at: 'अपेंडिक्स', until: 'क्योंकि'}, label('Appendix out **first**', p(-58.88, -62.13), 'अपेंडिक्स', 92, 'क्योंकि'), {type: 'measure', from: VILLA, to: p(-70.9, -53.16), text: '1,226 km / to Chile', size: 70, at: 'क्योंकि'}],
+      camera: [{at: 'बच्चों', center: p(-65, -57.9), zoom: 7.0, duration: 2.2}],
+      elements: [{type: 'sticker', src: 'library/doctor.png', x: 560, y: 520, width: 280, at: 'अपेंडिक्स', until: 'बच्चों'}, label('Appendix out **first**', by(p(-58.96, -62.19), 200, -230, 11.5), 'अपेंडिक्स', 92, 'बच्चों'), {type: 'measure', from: VILLA, to: p(-70.9, -53.16), text: '1,226 km / to Chile', size: 70, at: 'क्योंकि'}, label('One strange **rule**', by(p(-58.96, -62.19), 0, -230, 11.5), 'अजीब', 100, 'अपेंडिक्स')],
     },
     {
       say: @47, hero: 'the claim has not grown',
@@ -210,7 +217,7 @@ export const antarctica: VideoConfig = {
     {
       chapter: 'भारत का पता', say: @48, hero: 'the continent without an Indian sector',
       camera: [{...ALL, duration: 2.2}],
-      elements: [{type: 'flagBuddy', iso2: 'in', mood: 'happy', x: 330, y: 400, width: 280, at: 'भारत'}, label('India claims **nothing**', p(60, -85), 'अंटार्कटिका', 104)],
+      elements: [{type: 'flagBuddy', iso2: 'in', mood: 'happy', x: 290, y: 290, width: 260, at: 'भारत'}, label('India claims **nothing**', p(60, -85), 'अंटार्कटिका', 104)],
     },
     {
       say: @49a|निकला।|, world: 'earth', hero: 'the ship leaves India',
@@ -220,7 +227,7 @@ export const antarctica: VideoConfig = {
     {
       say: @49b|निकला।|, world: 'polar', hero: "India's first station",
       camera: [jump(p(12, -70), 7.7), {center: p(12, -70), zoom: 8.6, duration: 2.4}],
-      elements: [snow, pic('hut', p(12, -70.12), 'स्टेशन', 270, '+1'), label('Dakshin **Gangotri**', p(12, -69.35), 'स्टेशन', 110)],
+      elements: [snow, pic('hut', p(12, -70.12), 'स्टेशन', 320, '+1'), label('Dakshin **Gangotri**', p(12, -69.35), 'स्टेशन', 110)],
     },
     {
       say: @50, hero: 'snow swallows the hut', grade: 'data',
@@ -228,36 +235,36 @@ export const antarctica: VideoConfig = {
     },
     {
       say: @51, hero: 'two new stations on the coast',
-      camera: [{center: p(45, -73.5), zoom: 5.3, duration: 2.2}],
-      elements: [{type: 'pin', text: 'Maitri', sub: '1989', center: MAITRI, at: 'मैत्री', side: 'left', until: '+1'}, {type: 'pin', text: 'Bharati', sub: '2012', center: BHARATI, at: 'भारती', side: 'right', until: '+1'}],
+      camera: [{center: by(p(45, -73.5), 0, -90, 5.3), zoom: 5.3, duration: 2.2}],
+      elements: [pic('station', by(BHARATI, -190, 130, 5.3), 'भारती', 250, '+0'), {type: 'pin', text: 'Maitri', sub: '1989', center: MAITRI, at: 'मैत्री', side: 'left', until: '+1'}, {type: 'pin', text: 'Bharati', sub: '2012', center: BHARATI, at: 'भारती', side: 'right', until: '+1'}],
     },
     {
       say: @52, hero: 'the pins stand on foreign claims',
-      elements: [flag('nor', 'no', 'नॉर्वे', '+1', 0.7), label('Claimed by **Norway**', p(12, -78.5), 'नॉर्वे', 72, '+1'), flag('aus', 'au', 'ऑस्ट्रेलिया', '+1', 0.7), label('Claimed by **Australia**', p(84, -78), 'ऑस्ट्रेलिया', 72)],
+      elements: [flag('nor', 'no', 'नॉर्वे', '+1', 0.7), label('Claimed by **Norway**', p(12, -78.5), 'नॉर्वे', 72, '+1'), flag('aus', 'au', 'ऑस्ट्रेलिया', '+1', 0.7), label('Claimed by **Australia**', p(84, -78), 'ऑस्ट्रेलिया', 72), {type: 'ring', center: MAITRI, width: 230, height: 150, at: 'मैत्री', until: 'और भारती'}, {type: 'ring', center: BHARATI, width: 230, height: 150, at: 'भारती'}],
     },
     {
       say: @53, hero: 'the tricolour stands there anyway',
-      elements: [{type: 'flagBuddy', iso2: 'in', mood: 'happy', center: MAITRI, width: 190, at: 'तिरंगा'}, {type: 'flagBuddy', iso2: 'in', mood: 'happy', center: BHARATI, width: 190, at: 'लहराता'}, label('Science: open to **all**', p(50, -83), 'विज्ञान', 96)],
+      elements: [{type: 'flagBuddy', iso2: 'in', mood: 'happy', center: MAITRI, width: 190, at: 'तिरंगा'}, {type: 'flagBuddy', iso2: 'in', mood: 'happy', center: BHARATI, width: 190, at: 'लहराता'}, label('Science: open to **all**', by(p(45, -73.5), -260, 330, 5.3), 'विज्ञान', 96)],
     },
     {say: @54, hero: '29 of 58 countries vote, India is one of them', elements: [{type: 'card', component: 'Votes', full: true, marks: ['वोट', 'उनतीस', 'भारत'], at: 0.2}]},
     {say: @55, hero: 'a doubt in the dark', grade: 'data', camera: [{...ALL, duration: 2}], elements: [{type: 'light', center: p(60, -86), radius: 460, at: 0.2}, label('Only **research?**', p(60, -85), 'सब', 130)]},
     {
       chapter: 'बर्फ़ के नीचे का ख़ज़ाना', say: @56, hero: 'ore on land, oil in the sea',
-      elements: [pic('ore', p(75, -80), 'खनिज', 260), pic('oil-drum', p(-35, -71), 'तेल', 200), label('Minerals and **oil?**', p(150, -76), 'तेल', 100)],
+      elements: [pic('ore', p(75, -80), 'खनिज', 260), pic('oil-drum', p(-35, -71), 'तेल', 200), label('Minerals and **oil?**', p(150, -76), 'तेल', 100), {type: 'radar', center: p(60, -84), at: 'नीचे', until: 'खनिज', color: KEY}],
     },
     {
       say: @57, hero: 'a huge number over the Weddell Sea',
       camera: [{center: p(-42, -72.5), zoom: 5.6, duration: 2.2}],
-      elements: [{type: 'flagBuddy', iso2: 'ru', x: 360, y: 620, width: 220, at: 'रूस'}, {type: 'counter', value: 511, suffix: ' billion', caption: 'barrels of oil "found"', center: p(-42, -70.5), at: 'पाँच'}, label('Weddell Sea', p(-42, -75), 1, 60)],
+      elements: [{type: 'flagBuddy', iso2: 'ru', x: 360, y: 620, width: 220, at: 'रूस'}, {type: 'counter', value: 511, suffix: ' billion', caption: 'barrels of oil "found"', center: p(-42, -70.5), at: 'पाँच'}, label('Weddell Sea', p(-42, -75), 1, 60), pic('oil-drum', p(-20, -70), 'तेल', 180)],
     },
     {
       say: @58, hero: 'no well, only an estimate',
-      elements: [pic('oil-rig', p(-42, -73), 'तेल', 260), {type: 'x', center: p(-42, -73), at: 'नहीं'}, {type: 'counter', value: 0, from: 9, caption: 'wells drilled', x: 420, y: 360, at: 'एक', color: RED}, label('Only an **estimate**', p(-42, -67.5), 'अंदाज़ा', 100)],
+      elements: [pic('oil-rig', p(-42, -73), 'तेल', 260), {type: 'x', center: p(-42, -73), at: 'नहीं'}, {type: 'counter', value: 0, from: 9, caption: 'wells drilled', x: 420, y: 360, at: 'एक', color: RED, until: 'वो'}, label('Only an **estimate**', p(-42, -67.5), 'अंदाज़ा', 100)],
     },
     {
       say: @59, hero: 'the door to mining stands ajar',
       camera: [{...ALL, duration: 2}],
-      elements: [label('**1988**', p(-160, -72), 'अट्ठासी', 110), pic('excavator', p(75, -84), 'खनन', 300), label('Mining rules **written**', p(60, -76.5), 'नियम', 96)],
+      elements: [label('**1988**', p(-160, -72), 'अट्ठासी', 110), pic('excavator', p(75, -84), 'खनन', 300), label('Mining rules **written**', p(60, -76.5), 'नियम', 96), pic('coins', p(75, -84), 'लालच', 240, 'उन्नीस')],
     },
     {
       say: @60, hero: 'two flags say no',
@@ -265,7 +272,7 @@ export const antarctica: VideoConfig = {
     },
     {
       say: @61, hero: 'the excavator is crossed out',
-      elements: [pic('excavator', p(75, -84), 0, 300), {type: 'x', center: p(75, -84), at: 'रोक'}, label('Mining **banned**', p(60, -76.5), 'खनन', 110), label('**1991**', p(-160, -72), 0.3, 110)],
+      elements: [pic('excavator', p(75, -84), 0, 300), {type: 'x', center: p(75, -84), at: 'रोक'}, label('Mining **banned**', p(175, -72), 'खनन', 110), label('**1991**', p(-110, -66), 0.3, 110)],
     },
     {say: @62+63+64, hero: 'the bar of the ban runs on past 2048', elements: [{type: 'card', component: 'Ban2048', full: true, marks: ['अड़तालीस', 'ख़त्म', 'सच', 'आख़िरी', 'दोबारा', 'हटाना'], at: 0.2}]},
     {
@@ -275,11 +282,11 @@ export const antarctica: VideoConfig = {
     },
     {
       chapter: 'वो टुकड़ा जो किसी ने नहीं लिया', say: @66, hero: 'its name and its size',
-      elements: [label('Marie Byrd **Land**', p(-122, -79.5), 'मैरी', 120), {type: 'counter', value: 1.6, decimals: 1, suffix: ' million km²', caption: 'largest unclaimed land on Earth', center: p(-122, -73.2), at: 'सोलह'}],
+      elements: [label('Marie Byrd **Land**', p(-122, -79.5), 'मैरी', 120), {type: 'counter', value: 1.6, decimals: 1, suffix: ' million km²', caption: 'largest unclaimed land on Earth', center: p(-122, -73.2), at: 'सोलह'}, {type: 'border', area: 'free', color: KEY, draw: 1.6, at: 'धरती'}],
     },
     {
       say: @67, hero: 'a plane crosses the white', 
-      elements: [{type: 'film', text: '1929', at: 'उनतीस'}, empty(0), {type: 'travel', points: [p(-158, -78), p(-135, -78.5), p(-108, -76)], src: 'library/plane.png', width: 250, duration: 3.6, at: 'अमेरिकी'}, label('Richard **Byrd**', p(-122, -81.5), 'रिचर्ड', 104, 'और'), label("His wife's name: **Marie**", p(-122, -81.5), 'पत्नी', 96)],
+      elements: [{type: 'film', text: '1929', at: 'उनतीस'}, empty(0), {type: 'travel', points: [p(-158, -77), p(-135, -76.5), p(-112, -74)], src: 'antarctica/prop-plane.svg', width: 250, duration: 3.6, at: 'अमेरिकी'}, label('Richard **Byrd**', by(p(-122, -77.5), 0, 350, 5.75), 'रिचर्ड', 104, 'और'), label("Named after **Marie**", by(p(-122, -77.5), 0, 350, 5.75), 'और इसका', 96)],
     },
     {
       say: @68, hero: 'a claim without a stamp',
@@ -287,44 +294,44 @@ export const antarctica: VideoConfig = {
     },
     {
       say: @69, hero: 'very far from everything', grade: 'data',
-      camera: [{center: p(-108, -70), zoom: 5.0, duration: 2}],
-      elements: [{type: 'measure', from: p(-125, -74.6), to: p(-67.3, -56), text: 'over 3,000 km / to South America', size: 72, at: 'दूर'}, label('**Remote**, even here', p(-122, -80), 'अंटार्कटिका', 92)],
+      camera: [{center: p(-97, -67), zoom: 4.65, duration: 2}],
+      elements: [{type: 'measure', from: p(-125, -74.6), to: p(-67.3, -56), text: 'over 3,000 km / to South America', size: 72, at: 'दूर'}, label('**Remote**, even here', by(p(-97, -67), 420, 330, 4.65), 'अंटार्कटिका', 92)],
     },
     {
       say: @70, hero: 'the door closes',
       camera: [{...EMPTY, duration: 1.8}],
       elements: [label('**1959**', p(-122, -80.5), 'उनसठ', 110, 'और'), {type: 'border', area: 'free', color: WATER, draw: 1.4, at: 'नए'}, label('No **new** claims', p(-122, -79), 'नए', 120)],
     },
-    {say: @71, hero: 'an iceberg and a penguin, nobody else', grade: 'data', elements: [empty(0), pic('penguin', p(-122, -78), 'दशकों', 190), label('Almost **empty**', p(-122, -81.5), 'दशकों', 110)]},
+    {say: @71, hero: 'an iceberg and a penguin, nobody else', grade: 'data', elements: [empty(0), pic('penguin', p(-122, -78.5), 'दशकों', 170), label('Almost **empty**', by(p(-122, -77.5), 0, 350, 5.75), 'दशकों', 110)]},
     {
       say: @72, hero: 'one red signal in the empty land', grade: 'data',
       camera: [{center: p(-134, -75.6), zoom: 7.4, duration: 2.2}],
-      elements: [{type: 'light', center: COX, radius: 320, at: 0.2}, {type: 'radar', center: COX, at: 'कोई', color: RED}, label('**Someone** is coming', p(-134, -77.3), 'यहाँ', 104)],
+      elements: [{type: 'light', center: COX, radius: 320, at: 0.2}, {type: 'radar', center: COX, at: 'कोई', color: RED}, label('**Someone** is coming', p(-134, -77.3), 'लेकिन', 104)],
     },
     {
       say: @73, hero: "China's sixth station",
-      elements: [{type: 'pin', text: 'Cox Point', sub: 'planned', center: COX, at: 'नया', side: 'right', color: RED, until: '+1'}, {type: 'flagBuddy', iso2: 'cn', x: 420, y: 420, width: 270, at: 'चीन'}, label('March **2025**', p(-134, -77.3), 'मार्च', 92, 'नया'), {type: 'counter', value: 6, caption: 'Chinese stations', x: 1450, y: 260, at: 'अंटार्कटिका'}, label('Opening **soon**', p(-134, -77.3), 'ख़बरों', 96)],
+      elements: [{type: 'pin', text: 'Cox Point', sub: 'planned', center: COX, at: 'नया', side: 'right', color: RED, until: '+1'}, {type: 'flagBuddy', iso2: 'cn', x: 420, y: 420, width: 270, at: 'चीन'}, label('March **2025**', p(-134, -77.3), 'मार्च', 92, 'नया'), {type: 'counter', value: 6, suffix: 'th', caption: 'Chinese station', x: 1450, y: 260, at: 'अंटार्कटिका', until: 'ख़बरों'}, label('Opening **soon**', p(-134, -77.3), 'ख़बरों', 96)],
     },
     {
       say: @74, hero: 'the old Soviet station next door',
-      camera: [{center: p(-136.8, -74.9), zoom: 9.6, duration: 2.2}],
-      elements: [{type: 'pin', text: 'Russkaya', sub: 'closed', center: RUSSKAYA, at: 'पुराना', side: 'left', color: WATER}, {type: 'flagBuddy', iso2: 'ru', x: 1500, y: 620, width: 240, at: 'रूस'}, {type: 'measure', from: RUSSKAYA, to: COX, text: '21 km', size: 70, at: 'फिर'}],
+      camera: [{center: p(-136.8, -74.9), zoom: 10.7, duration: 2.2}],
+      elements: [{type: 'pin', text: 'Russkaya', center: RUSSKAYA, at: 'पुराना', side: 'left', color: WATER}, {type: 'flagBuddy', iso2: 'ru', x: 1500, y: 620, width: 240, at: 'रूस'}, {type: 'measure', from: RUSSKAYA, to: COX, text: 'about 20 km', size: 70, at: 'फिर'}],
     },
     {
       say: @75, hero: 'allowed, but it buys nothing',
       camera: [{center: p(-128, -76.5), zoom: 6.4, duration: 2}],
       elements: [empty(0, '+1'), label('Allowed: **yes**', p(-124, -79), 'संधि', 110, 'और'), label('Ownership: **no**', p(-124, -79), 'ज़मीन', 110)],
     },
-    {say: @76, hero: 'the question over the orange land', camera: [{...EMPTY, duration: 2.4}], elements: [label('**Why** here?', p(-122, -78.5), 'क्यों', 150)]},
+    {say: @76, hero: 'the question over the orange land', camera: [{...EMPTY, duration: 2.4}], elements: [label('**Why** here?', p(-122, -78.5), 'क्यों', 150), empty(0), {type: 'border', area: 'free', color: RED, draw: 1.4, at: 'ठीक'}]},
     {
       chapter: 'अंत', say: @77+78, hero: 'seven flags, two giants, one treaty',
       camera: [{...ALL, duration: 2.6}],
-      elements: [label('**Who** owns it?', p(60, -85), 'अंटार्कटिका', 120, 'सात'), ...seven('सात', 'और'), {type: 'flagBuddy', iso2: 'us', x: 330, y: 330, width: 230, at: 'दो', until: 'और'}, {type: 'flagBuddy', iso2: 'ru', x: 330, y: 680, width: 230, at: 'बड़े', until: 'और'}, label('**Not** today.', p(60, -85), 'ये', 140)],
+      elements: [label('**Who** owns it?', p(60, -85), 0.05, 120, 'सात'), ...seven('सात', 'और'), {type: 'flagBuddy', iso2: 'us', x: 330, y: 330, width: 230, at: 'दो', until: 'और'}, {type: 'flagBuddy', iso2: 'ru', x: 330, y: 680, width: 230, at: 'बड़े', until: 'और'}, label('**Not** today.', p(60, -85), 'ये', 140)],
     },
-    {say: @79, hero: 'the years of quiet', elements: [{type: 'counter', value: 60, prefix: 'over ', suffix: ' years', caption: 'of peace', center: p(60, -85), at: 'साठ', color: GOOD}]},
+    {say: @79, hero: 'the years of quiet', elements: [{type: 'counter', value: 60, prefix: 'over ', suffix: ' years', caption: 'of peace', center: p(60, -85), at: 'साठ', color: GOOD}, label('An **unfinished** answer', p(60, -85), 'जवाब', 104, 'यहाँ')]},
     {
       say: @80, hero: 'three things that do not exist here',
-      elements: [{type: 'sticker', src: 'library/border-post.png', x: 460, y: 480, width: 260, at: 'सरहद'}, {type: 'sticker', src: 'library/tank.png', x: 960, y: 480, width: 330, at: 'सेना'}, {type: 'sticker', src: 'library/excavator.png', x: 1460, y: 480, width: 320, at: 'खदान'}, {type: 'blur', at: 0}, {type: 'hook', text: 'None of this here', accent: 'None', y: 760, at: 'सेना'}],
+      elements: [{type: 'sticker', src: 'library/border-post.png', x: 460, y: 480, width: 260, at: 'सरहद'}, {type: 'sticker', src: 'library/tank.png', x: 960, y: 480, width: 330, at: 'सेना'}, {type: 'sticker', src: 'library/excavator.png', x: 1460, y: 480, width: 320, at: 'खदान'}, {type: 'blur', at: 0}, {type: 'hook', text: 'None of this here', accent: 'None', y: 760, at: 'सरहद'}],
     },
     {
       say: @81, world: 'earth', hero: 'the rest of the world, line by line',

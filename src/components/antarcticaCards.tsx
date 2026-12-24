@@ -3,25 +3,28 @@ import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {C} from '../core/theme.ts';
 import type {CardProps} from './custom.tsx';
-import {Sheet, T, Y, tower} from './greenlandCards.tsx';
+import {Sheet, T, Y} from './greenlandCards.tsx';
 
 /** Full 1920x1080 explainers of the Antarctica film. marks: the words on which their steps begin. */
-const PX = 0.3, tall = (x: number, foot: number) => `translate(${x} ${foot}) scale(${PX / 0.165}) translate(${-x} ${-foot})`;
+const PX = 0.36;
 /** Mean ice of 2,148 m and two towers of 828 m, same scale. marks: [the thickness, first tower, sinking in] */
 export const IceMean: React.FC<CardProps> = ({frame, fps, marks}) => {
-  const s = fps / 60, G = 860, top = G - 2148 * PX, k = ramp(frame, marks[0], 40 * s, 'glide'), deep = ramp(frame, marks[2], 50 * s, 'glide');
+  const s = fps / 60, G = 950, top = G - 2148 * PX, k = ramp(frame, marks[0], 40 * s, 'glide'), deep = ramp(frame, marks[2], 50 * s, 'glide'), small = ramp(frame, marks[1] + 62 * s, 48 * s, 'glide');
   const surface = Array.from({length: 49}, (_, i) => `${i * 40},${top + Math.sin(i * 0.9) * 7}`).join(' ');
   return <Sheet>
     <rect y={G} width={1920} height={220} fill="url(#gc-rock)" />
     <polygon points={`0,${G} ${surface} 1920,${G}`} fill="url(#gc-ice)" />
-    {[0, 1].map((i) => { const a = ramp(frame, marks[1] + i * 28 * s, 28 * s); return <g key={i} opacity={a * (1 - 0.35 * deep)} transform={`translate(0 ${-(1 - a) * 120})`}><path d={tower(960, G - i * 828 * PX)} transform={tall(960, G - i * 828 * PX)} fill="url(#gc-steel)" stroke="#22313c" strokeWidth={1.6} /></g>; })}
+    {[0, 1].map((i) => { // the first stands large, then shrinks to its true size beside the ice, then the second lands on it
+      const a = ramp(frame, marks[1] + i * 112 * s, 24 * s), big = i ? 1 : 2.7 - 1.7 * small, h = 828 * PX * big;
+      return <foreignObject key={i} opacity={a * (1 - 0.3 * deep)} x={960 - 250} y={G - i * 828 * PX - h - (1 - a) * (i ? 120 : 0)} width={500} height={h}><Img src={staticFile('stickers/antarctica/burj-khalifa.png')} style={{display: 'block', height: '100%', margin: '0 auto'}} /></foreignObject>;
+    })}
     <polygon points={`0,${G} ${surface} 1920,${G}`} fill="#bfe3f2" opacity={0.42 * deep} />
     <polyline points={surface} fill="none" stroke="#fff" strokeWidth={6} />
     <g opacity={k}><path d={`M430 ${G}V${G - 2148 * PX * k}M405 ${G}H455M405 ${G - 2148 * PX * k}H455`} stroke="#0d2a40" strokeWidth={8} /></g>
     <T x={480} y={560} size={110} k={k} anchor="start"><Y>2.1 km</Y></T><T x={480} y={625} size={46} k={k} anchor="start">average thickness</T>
-    <T x={1090} y={560} size={62} k={ramp(frame, marks[1] + 40 * s, 22 * s)} anchor="start">2 × Burj Khalifa</T>
-    <T x={960} y={135} size={86} k={ramp(frame, marks[2], 22 * s)}>Both <Y>under the ice</Y></T>
-    <T x={1890} y={1050} size={26} fill="#c9d8e4" anchor="end" k={0.85}>Heights to scale</T>
+    <T x={1090} y={560} size={62} k={ramp(frame, marks[1] + 118 * s, 22 * s)} anchor="start">2 × Burj Khalifa</T>
+    <T x={960} y={118} size={80} k={ramp(frame, marks[2], 22 * s)}>Both <Y>under the ice</Y></T>
+    <T x={1890} y={1050} size={26} fill="#c9d8e4" anchor="end" k={0.85 * small}>Heights to scale</T>
   </Sheet>;
 };
 

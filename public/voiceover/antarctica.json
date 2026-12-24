@@ -1,0 +1,7241 @@
+{
+ "audio": "voiceover/antarctica.mix.wav",
+ "durationMs": 566372,
+ "words": [
+  {
+   "text": "धरती",
+   "startMs": 0,
+   "endMs": 440
+  },
+  {
+   "text": "पर",
+   "startMs": 440,
+   "endMs": 640
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 640,
+   "endMs": 1040
+  },
+  {
+   "text": "का",
+   "startMs": 1040,
+   "endMs": 1260
+  },
+  {
+   "text": "एक",
+   "startMs": 1260,
+   "endMs": 1500
+  },
+  {
+   "text": "टुकड़ा",
+   "startMs": 1500,
+   "endMs": 1900
+  },
+  {
+   "text": "है।",
+   "startMs": 1900,
+   "endMs": 2154
+  },
+  {
+   "text": "लगभग",
+   "startMs": 2549,
+   "endMs": 2980
+  },
+  {
+   "text": "आधे",
+   "startMs": 2980,
+   "endMs": 3380
+  },
+  {
+   "text": "भारत",
+   "startMs": 3380,
+   "endMs": 3780
+  },
+  {
+   "text": "जितना",
+   "startMs": 4004,
+   "endMs": 4320
+  },
+  {
+   "text": "बड़ा।",
+   "startMs": 4320,
+   "endMs": 4676
+  },
+  {
+   "text": "और",
+   "startMs": 4948,
+   "endMs": 5100
+  },
+  {
+   "text": "उस",
+   "startMs": 5100,
+   "endMs": 5280
+  },
+  {
+   "text": "पर",
+   "startMs": 5280,
+   "endMs": 5520
+  },
+  {
+   "text": "किसी",
+   "startMs": 5815,
+   "endMs": 6120
+  },
+  {
+   "text": "देश",
+   "startMs": 6120,
+   "endMs": 6400
+  },
+  {
+   "text": "का",
+   "startMs": 6400,
+   "endMs": 6600
+  },
+  {
+   "text": "दावा",
+   "startMs": 6600,
+   "endMs": 6940
+  },
+  {
+   "text": "नहीं",
+   "startMs": 6940,
+   "endMs": 7220
+  },
+  {
+   "text": "है।",
+   "startMs": 7220,
+   "endMs": 7455
+  },
+  {
+   "text": "सोचिए।",
+   "startMs": 7953,
+   "endMs": 8440
+  },
+  {
+   "text": "जिस",
+   "startMs": 9101,
+   "endMs": 9320
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 9320,
+   "endMs": 9620
+  },
+  {
+   "text": "में",
+   "startMs": 9620,
+   "endMs": 9780
+  },
+  {
+   "text": "देश",
+   "startMs": 9780,
+   "endMs": 10060
+  },
+  {
+   "text": "एक-एक",
+   "startMs": 10060,
+   "endMs": 10540
+  },
+  {
+   "text": "पहाड़ी",
+   "startMs": 10540,
+   "endMs": 10960
+  },
+  {
+   "text": "के",
+   "startMs": 10960,
+   "endMs": 11120
+  },
+  {
+   "text": "लिए",
+   "startMs": 11120,
+   "endMs": 11200
+  },
+  {
+   "text": "लड़",
+   "startMs": 11200,
+   "endMs": 11460
+  },
+  {
+   "text": "जाते",
+   "startMs": 11460,
+   "endMs": 11720
+  },
+  {
+   "text": "हैं,",
+   "startMs": 11720,
+   "endMs": 12300
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 12300,
+   "endMs": 12600
+  },
+  {
+   "text": "इतनी",
+   "startMs": 12600,
+   "endMs": 12920
+  },
+  {
+   "text": "बड़ी",
+   "startMs": 12920,
+   "endMs": 13160
+  },
+  {
+   "text": "ज़मीन,",
+   "startMs": 13160,
+   "endMs": 13615
+  },
+  {
+   "text": "और",
+   "startMs": 13853,
+   "endMs": 14000
+  },
+  {
+   "text": "कोई",
+   "startMs": 14000,
+   "endMs": 14200
+  },
+  {
+   "text": "मालिक",
+   "startMs": 14200,
+   "endMs": 14560
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 14560,
+   "endMs": 14873
+  },
+  {
+   "text": "ये",
+   "startMs": 15337,
+   "endMs": 15520
+  },
+  {
+   "text": "टुकड़ा",
+   "startMs": 15520,
+   "endMs": 15900
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 15900,
+   "endMs": 16600
+  },
+  {
+   "text": "में",
+   "startMs": 16600,
+   "endMs": 16780
+  },
+  {
+   "text": "है।",
+   "startMs": 16780,
+   "endMs": 17036
+  },
+  {
+   "text": "और",
+   "startMs": 17325,
+   "endMs": 17500
+  },
+  {
+   "text": "इसके",
+   "startMs": 17500,
+   "endMs": 17860
+  },
+  {
+   "text": "चारों",
+   "startMs": 17860,
+   "endMs": 18300
+  },
+  {
+   "text": "तरफ़,",
+   "startMs": 18300,
+   "endMs": 18603
+  },
+  {
+   "text": "कहानी",
+   "startMs": 18933,
+   "endMs": 19340
+  },
+  {
+   "text": "बिल्कुल",
+   "startMs": 19340,
+   "endMs": 19780
+  },
+  {
+   "text": "उलटी",
+   "startMs": 19780,
+   "endMs": 20160
+  },
+  {
+   "text": "है।",
+   "startMs": 20160,
+   "endMs": 20486
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 20957,
+   "endMs": 21240
+  },
+  {
+   "text": "देशों",
+   "startMs": 21240,
+   "endMs": 21620
+  },
+  {
+   "text": "ने",
+   "startMs": 21620,
+   "endMs": 21720
+  },
+  {
+   "text": "एक-दूसरे",
+   "startMs": 21720,
+   "endMs": 22320
+  },
+  {
+   "text": "के",
+   "startMs": 22320,
+   "endMs": 22460
+  },
+  {
+   "text": "झंडे",
+   "startMs": 22460,
+   "endMs": 22800
+  },
+  {
+   "text": "उखाड़े।",
+   "startMs": 22800,
+   "endMs": 23326
+  },
+  {
+   "text": "मशीन",
+   "startMs": 23989,
+   "endMs": 24360
+  },
+  {
+   "text": "गन",
+   "startMs": 24360,
+   "endMs": 24560
+  },
+  {
+   "text": "चली।",
+   "startMs": 24560,
+   "endMs": 24893
+  },
+  {
+   "text": "और",
+   "startMs": 25713,
+   "endMs": 25860
+  },
+  {
+   "text": "एक",
+   "startMs": 25860,
+   "endMs": 26020
+  },
+  {
+   "text": "देश",
+   "startMs": 26020,
+   "endMs": 26300
+  },
+  {
+   "text": "ने",
+   "startMs": 26300,
+   "endMs": 26460
+  },
+  {
+   "text": "तो",
+   "startMs": 26460,
+   "endMs": 26560
+  },
+  {
+   "text": "एक",
+   "startMs": 26560,
+   "endMs": 26760
+  },
+  {
+   "text": "गर्भवती",
+   "startMs": 26760,
+   "endMs": 27300
+  },
+  {
+   "text": "औरत",
+   "startMs": 27300,
+   "endMs": 27620
+  },
+  {
+   "text": "को",
+   "startMs": 27620,
+   "endMs": 27740
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 27740,
+   "endMs": 27980
+  },
+  {
+   "text": "भेज",
+   "startMs": 27980,
+   "endMs": 28260
+  },
+  {
+   "text": "दिया,",
+   "startMs": 28260,
+   "endMs": 28655
+  },
+  {
+   "text": "ताकि",
+   "startMs": 29051,
+   "endMs": 29320
+  },
+  {
+   "text": "बच्चा",
+   "startMs": 29320,
+   "endMs": 29700
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 29700,
+   "endMs": 30120
+  },
+  {
+   "text": "पर",
+   "startMs": 30120,
+   "endMs": 30220
+  },
+  {
+   "text": "पैदा",
+   "startMs": 30220,
+   "endMs": 30560
+  },
+  {
+   "text": "हो।",
+   "startMs": 30560,
+   "endMs": 30740
+  },
+  {
+   "text": "तो",
+   "startMs": 31217,
+   "endMs": 31380
+  },
+  {
+   "text": "आख़िर,",
+   "startMs": 31380,
+   "endMs": 31960
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 31960,
+   "endMs": 32760
+  },
+  {
+   "text": "किसका",
+   "startMs": 32760,
+   "endMs": 33180
+  },
+  {
+   "text": "है?",
+   "startMs": 33180,
+   "endMs": 33320
+  },
+  {
+   "text": "पहले",
+   "startMs": 34444,
+   "endMs": 34630
+  },
+  {
+   "text": "समझते",
+   "startMs": 34630,
+   "endMs": 35030
+  },
+  {
+   "text": "हैं,",
+   "startMs": 35030,
+   "endMs": 35270
+  },
+  {
+   "text": "ये",
+   "startMs": 35270,
+   "endMs": 35430
+  },
+  {
+   "text": "जगह",
+   "startMs": 35430,
+   "endMs": 35670
+  },
+  {
+   "text": "है",
+   "startMs": 35670,
+   "endMs": 35790
+  },
+  {
+   "text": "क्या।",
+   "startMs": 35790,
+   "endMs": 36086
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 36475,
+   "endMs": 37090
+  },
+  {
+   "text": "भारत",
+   "startMs": 37090,
+   "endMs": 37470
+  },
+  {
+   "text": "से",
+   "startMs": 37470,
+   "endMs": 37690
+  },
+  {
+   "text": "चार",
+   "startMs": 37690,
+   "endMs": 38070
+  },
+  {
+   "text": "गुना",
+   "startMs": 38070,
+   "endMs": 38350
+  },
+  {
+   "text": "से",
+   "startMs": 38350,
+   "endMs": 38530
+  },
+  {
+   "text": "भी",
+   "startMs": 38530,
+   "endMs": 38650
+  },
+  {
+   "text": "ज़्यादा",
+   "startMs": 38650,
+   "endMs": 38970
+  },
+  {
+   "text": "बड़ा",
+   "startMs": 38970,
+   "endMs": 39290
+  },
+  {
+   "text": "है।",
+   "startMs": 39290,
+   "endMs": 39517
+  },
+  {
+   "text": "और",
+   "startMs": 39879,
+   "endMs": 40010
+  },
+  {
+   "text": "इसका",
+   "startMs": 40010,
+   "endMs": 40270
+  },
+  {
+   "text": "लगभग",
+   "startMs": 40270,
+   "endMs": 40630
+  },
+  {
+   "text": "पूरा",
+   "startMs": 40630,
+   "endMs": 40950
+  },
+  {
+   "text": "हिस्सा",
+   "startMs": 40950,
+   "endMs": 41310
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 41310,
+   "endMs": 41650
+  },
+  {
+   "text": "के",
+   "startMs": 41650,
+   "endMs": 41790
+  },
+  {
+   "text": "नीचे",
+   "startMs": 41790,
+   "endMs": 42090
+  },
+  {
+   "text": "है।",
+   "startMs": 42090,
+   "endMs": 42330
+  },
+  {
+   "text": "ये",
+   "startMs": 42785,
+   "endMs": 42950
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 42950,
+   "endMs": 43470
+  },
+  {
+   "text": "औसतन",
+   "startMs": 43470,
+   "endMs": 43990
+  },
+  {
+   "text": "दो",
+   "startMs": 43990,
+   "endMs": 44430
+  },
+  {
+   "text": "किलोमीटर",
+   "startMs": 44450,
+   "endMs": 44950
+  },
+  {
+   "text": "मोटी",
+   "startMs": 44950,
+   "endMs": 45270
+  },
+  {
+   "text": "है।",
+   "startMs": 45270,
+   "endMs": 45502
+  },
+  {
+   "text": "यानी",
+   "startMs": 46193,
+   "endMs": 46530
+  },
+  {
+   "text": "बुर्ज",
+   "startMs": 46530,
+   "endMs": 46830
+  },
+  {
+   "text": "ख़लीफ़ा",
+   "startMs": 47344,
+   "endMs": 47745
+  },
+  {
+   "text": "जैसी",
+   "startMs": 47790,
+   "endMs": 48150
+  },
+  {
+   "text": "दो",
+   "startMs": 48150,
+   "endMs": 48350
+  },
+  {
+   "text": "इमारतें",
+   "startMs": 48350,
+   "endMs": 48930
+  },
+  {
+   "text": "एक",
+   "startMs": 48930,
+   "endMs": 49290
+  },
+  {
+   "text": "के",
+   "startMs": 49290,
+   "endMs": 49470
+  },
+  {
+   "text": "ऊपर",
+   "startMs": 49470,
+   "endMs": 49790
+  },
+  {
+   "text": "एक",
+   "startMs": 49790,
+   "endMs": 50050
+  },
+  {
+   "text": "रख",
+   "startMs": 50050,
+   "endMs": 50250
+  },
+  {
+   "text": "दो,",
+   "startMs": 50250,
+   "endMs": 50590
+  },
+  {
+   "text": "तो",
+   "startMs": 50590,
+   "endMs": 50750
+  },
+  {
+   "text": "भी",
+   "startMs": 50750,
+   "endMs": 50910
+  },
+  {
+   "text": "डूब",
+   "startMs": 50910,
+   "endMs": 51150
+  },
+  {
+   "text": "जाएँगी।",
+   "startMs": 51150,
+   "endMs": 51625
+  },
+  {
+   "text": "अगर",
+   "startMs": 52100,
+   "endMs": 52330
+  },
+  {
+   "text": "ये",
+   "startMs": 52330,
+   "endMs": 52470
+  },
+  {
+   "text": "सारी",
+   "startMs": 52470,
+   "endMs": 52770
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 52770,
+   "endMs": 53070
+  },
+  {
+   "text": "पिघल",
+   "startMs": 53070,
+   "endMs": 53330
+  },
+  {
+   "text": "जाए,",
+   "startMs": 53330,
+   "endMs": 53670
+  },
+  {
+   "text": "तो",
+   "startMs": 53947,
+   "endMs": 54010
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 54010,
+   "endMs": 54390
+  },
+  {
+   "text": "भर",
+   "startMs": 54390,
+   "endMs": 54570
+  },
+  {
+   "text": "का",
+   "startMs": 54570,
+   "endMs": 54710
+  },
+  {
+   "text": "समुद्र",
+   "startMs": 54710,
+   "endMs": 55110
+  },
+  {
+   "text": "क़रीब",
+   "startMs": 55110,
+   "endMs": 55450
+  },
+  {
+   "text": "अट्ठावन",
+   "startMs": 55450,
+   "endMs": 55930
+  },
+  {
+   "text": "मीटर",
+   "startMs": 55930,
+   "endMs": 56250
+  },
+  {
+   "text": "ऊपर",
+   "startMs": 56250,
+   "endMs": 56550
+  },
+  {
+   "text": "उठ",
+   "startMs": 56550,
+   "endMs": 56730
+  },
+  {
+   "text": "जाएगा।",
+   "startMs": 56730,
+   "endMs": 57176
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 57647,
+   "endMs": 57970
+  },
+  {
+   "text": "का",
+   "startMs": 57970,
+   "endMs": 58130
+  },
+  {
+   "text": "सबसे",
+   "startMs": 58130,
+   "endMs": 58510
+  },
+  {
+   "text": "कम",
+   "startMs": 58510,
+   "endMs": 58750
+  },
+  {
+   "text": "तापमान",
+   "startMs": 58750,
+   "endMs": 59290
+  },
+  {
+   "text": "भी",
+   "startMs": 59290,
+   "endMs": 59510
+  },
+  {
+   "text": "यहीं",
+   "startMs": 59510,
+   "endMs": 59870
+  },
+  {
+   "text": "नापा",
+   "startMs": 59870,
+   "endMs": 60150
+  },
+  {
+   "text": "गया।",
+   "startMs": 60150,
+   "endMs": 60451
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 61354,
+   "endMs": 61790
+  },
+  {
+   "text": "सौ",
+   "startMs": 61790,
+   "endMs": 61930
+  },
+  {
+   "text": "तिरासी",
+   "startMs": 61930,
+   "endMs": 62370
+  },
+  {
+   "text": "में,",
+   "startMs": 62370,
+   "endMs": 62644
+  },
+  {
+   "text": "सोवियत",
+   "startMs": 62872,
+   "endMs": 63350
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 63350,
+   "endMs": 63790
+  },
+  {
+   "text": "वोस्तोक",
+   "startMs": 63790,
+   "endMs": 64270
+  },
+  {
+   "text": "पर।",
+   "startMs": 64270,
+   "endMs": 64552
+  },
+  {
+   "text": "माइनस",
+   "startMs": 65288,
+   "endMs": 65690
+  },
+  {
+   "text": "नवासी",
+   "startMs": 65690,
+   "endMs": 66210
+  },
+  {
+   "text": "डिग्री।",
+   "startMs": 66210,
+   "endMs": 66627
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 67107,
+   "endMs": 67390
+  },
+  {
+   "text": "कोई",
+   "startMs": 67390,
+   "endMs": 67630
+  },
+  {
+   "text": "मूल",
+   "startMs": 67630,
+   "endMs": 67910
+  },
+  {
+   "text": "निवासी",
+   "startMs": 67910,
+   "endMs": 68310
+  },
+  {
+   "text": "नहीं",
+   "startMs": 68310,
+   "endMs": 68550
+  },
+  {
+   "text": "है।",
+   "startMs": 68550,
+   "endMs": 68793
+  },
+  {
+   "text": "गर्मियों",
+   "startMs": 69085,
+   "endMs": 69550
+  },
+  {
+   "text": "में",
+   "startMs": 69550,
+   "endMs": 69670
+  },
+  {
+   "text": "क़रीब",
+   "startMs": 69670,
+   "endMs": 69990
+  },
+  {
+   "text": "पाँच",
+   "startMs": 69990,
+   "endMs": 70350
+  },
+  {
+   "text": "हज़ार",
+   "startMs": 70350,
+   "endMs": 70670
+  },
+  {
+   "text": "लोग",
+   "startMs": 70670,
+   "endMs": 70890
+  },
+  {
+   "text": "रहते",
+   "startMs": 70890,
+   "endMs": 71150
+  },
+  {
+   "text": "हैं,",
+   "startMs": 71150,
+   "endMs": 71366
+  },
+  {
+   "text": "और",
+   "startMs": 71857,
+   "endMs": 71990
+  },
+  {
+   "text": "सर्दियों",
+   "startMs": 71990,
+   "endMs": 72470
+  },
+  {
+   "text": "में",
+   "startMs": 72470,
+   "endMs": 72610
+  },
+  {
+   "text": "सिर्फ़",
+   "startMs": 72610,
+   "endMs": 72970
+  },
+  {
+   "text": "बारह",
+   "startMs": 72970,
+   "endMs": 73250
+  },
+  {
+   "text": "सौ",
+   "startMs": 73250,
+   "endMs": 73390
+  },
+  {
+   "text": "के",
+   "startMs": 73390,
+   "endMs": 73550
+  },
+  {
+   "text": "आसपास।",
+   "startMs": 73550,
+   "endMs": 74193
+  },
+  {
+   "text": "न",
+   "startMs": 74646,
+   "endMs": 74770
+  },
+  {
+   "text": "खेत,",
+   "startMs": 74770,
+   "endMs": 75258
+  },
+  {
+   "text": "न",
+   "startMs": 75534,
+   "endMs": 75610
+  },
+  {
+   "text": "बाज़ार,",
+   "startMs": 75610,
+   "endMs": 76370
+  },
+  {
+   "text": "न",
+   "startMs": 76370,
+   "endMs": 76470
+  },
+  {
+   "text": "कोई",
+   "startMs": 76470,
+   "endMs": 76750
+  },
+  {
+   "text": "अपना",
+   "startMs": 76750,
+   "endMs": 77090
+  },
+  {
+   "text": "शहर।",
+   "startMs": 77090,
+   "endMs": 77486
+  },
+  {
+   "text": "फिर",
+   "startMs": 78042,
+   "endMs": 78230
+  },
+  {
+   "text": "भी,",
+   "startMs": 78230,
+   "endMs": 78526
+  },
+  {
+   "text": "सात",
+   "startMs": 78735,
+   "endMs": 79090
+  },
+  {
+   "text": "देश",
+   "startMs": 79090,
+   "endMs": 79390
+  },
+  {
+   "text": "कहते",
+   "startMs": 79390,
+   "endMs": 79730
+  },
+  {
+   "text": "हैं,",
+   "startMs": 79730,
+   "endMs": 80005
+  },
+  {
+   "text": "इसका",
+   "startMs": 80294,
+   "endMs": 80610
+  },
+  {
+   "text": "एक",
+   "startMs": 80610,
+   "endMs": 80850
+  },
+  {
+   "text": "हिस्सा",
+   "startMs": 80850,
+   "endMs": 81170
+  },
+  {
+   "text": "हमारा",
+   "startMs": 81170,
+   "endMs": 81570
+  },
+  {
+   "text": "है।",
+   "startMs": 81570,
+   "endMs": 81807
+  },
+  {
+   "text": "ज़रा",
+   "startMs": 82755,
+   "endMs": 83160
+  },
+  {
+   "text": "इस",
+   "startMs": 83476,
+   "endMs": 83600
+  },
+  {
+   "text": "नक़्शे",
+   "startMs": 83640,
+   "endMs": 83960
+  },
+  {
+   "text": "को",
+   "startMs": 83960,
+   "endMs": 84080
+  },
+  {
+   "text": "देखिए।",
+   "startMs": 84080,
+   "endMs": 84562
+  },
+  {
+   "text": "ये",
+   "startMs": 85106,
+   "endMs": 85280
+  },
+  {
+   "text": "किसी",
+   "startMs": 85280,
+   "endMs": 85600
+  },
+  {
+   "text": "केक",
+   "startMs": 85600,
+   "endMs": 85840
+  },
+  {
+   "text": "जैसा",
+   "startMs": 85840,
+   "endMs": 86140
+  },
+  {
+   "text": "दिखता",
+   "startMs": 86140,
+   "endMs": 86460
+  },
+  {
+   "text": "है।",
+   "startMs": 86460,
+   "endMs": 86683
+  },
+  {
+   "text": "शुरुआत",
+   "startMs": 87155,
+   "endMs": 87600
+  },
+  {
+   "text": "ब्रिटेन",
+   "startMs": 87600,
+   "endMs": 87920
+  },
+  {
+   "text": "ने",
+   "startMs": 87920,
+   "endMs": 88000
+  },
+  {
+   "text": "की,",
+   "startMs": 88000,
+   "endMs": 88217
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 88671,
+   "endMs": 89080
+  },
+  {
+   "text": "सौ",
+   "startMs": 89080,
+   "endMs": 89240
+  },
+  {
+   "text": "आठ",
+   "startMs": 89240,
+   "endMs": 89420
+  },
+  {
+   "text": "में।",
+   "startMs": 89420,
+   "endMs": 89634
+  },
+  {
+   "text": "फिर",
+   "startMs": 90408,
+   "endMs": 90580
+  },
+  {
+   "text": "न्यूज़ीलैंड,",
+   "startMs": 90580,
+   "endMs": 91600
+  },
+  {
+   "text": "फ़्रांस,",
+   "startMs": 91600,
+   "endMs": 92194
+  },
+  {
+   "text": "ऑस्ट्रेलिया,",
+   "startMs": 92530,
+   "endMs": 93480
+  },
+  {
+   "text": "नॉर्वे,",
+   "startMs": 93480,
+   "endMs": 94005
+  },
+  {
+   "text": "चिली",
+   "startMs": 94265,
+   "endMs": 94580
+  },
+  {
+   "text": "और",
+   "startMs": 94580,
+   "endMs": 94960
+  },
+  {
+   "text": "अर्जेंटीना।",
+   "startMs": 94960,
+   "endMs": 95604
+  },
+  {
+   "text": "सबसे",
+   "startMs": 96020,
+   "endMs": 96400
+  },
+  {
+   "text": "बड़ा",
+   "startMs": 96400,
+   "endMs": 96640
+  },
+  {
+   "text": "टुकड़ा",
+   "startMs": 96640,
+   "endMs": 97040
+  },
+  {
+   "text": "ऑस्ट्रेलिया",
+   "startMs": 97040,
+   "endMs": 97660
+  },
+  {
+   "text": "ने",
+   "startMs": 97660,
+   "endMs": 97800
+  },
+  {
+   "text": "लिया।",
+   "startMs": 97800,
+   "endMs": 98106
+  },
+  {
+   "text": "पूरे",
+   "startMs": 98529,
+   "endMs": 98760
+  },
+  {
+   "text": "महाद्वीप",
+   "startMs": 98760,
+   "endMs": 99320
+  },
+  {
+   "text": "का",
+   "startMs": 99320,
+   "endMs": 99500
+  },
+  {
+   "text": "क़रीब",
+   "startMs": 99500,
+   "endMs": 99840
+  },
+  {
+   "text": "बयालीस",
+   "startMs": 99840,
+   "endMs": 100280
+  },
+  {
+   "text": "प्रतिशत।",
+   "startMs": 100280,
+   "endMs": 100823
+  },
+  {
+   "text": "पर",
+   "startMs": 101290,
+   "endMs": 101440
+  },
+  {
+   "text": "एक",
+   "startMs": 101440,
+   "endMs": 101720
+  },
+  {
+   "text": "दिक़्क़त",
+   "startMs": 101720,
+   "endMs": 102180
+  },
+  {
+   "text": "थी।",
+   "startMs": 102180,
+   "endMs": 102369
+  },
+  {
+   "text": "ब्रिटेन,",
+   "startMs": 103015,
+   "endMs": 103564
+  },
+  {
+   "text": "चिली",
+   "startMs": 103855,
+   "endMs": 104200
+  },
+  {
+   "text": "और",
+   "startMs": 104508,
+   "endMs": 104640
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 104700,
+   "endMs": 105400
+  },
+  {
+   "text": "ने",
+   "startMs": 105400,
+   "endMs": 105560
+  },
+  {
+   "text": "जो",
+   "startMs": 105861,
+   "endMs": 106000
+  },
+  {
+   "text": "हिस्सा",
+   "startMs": 106020,
+   "endMs": 106400
+  },
+  {
+   "text": "माँगा,",
+   "startMs": 106400,
+   "endMs": 107220
+  },
+  {
+   "text": "वो",
+   "startMs": 107220,
+   "endMs": 107340
+  },
+  {
+   "text": "काफ़ी",
+   "startMs": 107340,
+   "endMs": 107720
+  },
+  {
+   "text": "हद",
+   "startMs": 107720,
+   "endMs": 107960
+  },
+  {
+   "text": "तक",
+   "startMs": 107960,
+   "endMs": 108180
+  },
+  {
+   "text": "एक",
+   "startMs": 108180,
+   "endMs": 108480
+  },
+  {
+   "text": "ही",
+   "startMs": 108480,
+   "endMs": 108600
+  },
+  {
+   "text": "था।",
+   "startMs": 108600,
+   "endMs": 108901
+  },
+  {
+   "text": "यानी",
+   "startMs": 109440,
+   "endMs": 109780
+  },
+  {
+   "text": "एक",
+   "startMs": 109780,
+   "endMs": 110220
+  },
+  {
+   "text": "ही",
+   "startMs": 110340,
+   "endMs": 110460
+  },
+  {
+   "text": "ज़मीन,",
+   "startMs": 110460,
+   "endMs": 110945
+  },
+  {
+   "text": "और",
+   "startMs": 111285,
+   "endMs": 111460
+  },
+  {
+   "text": "तीन",
+   "startMs": 111480,
+   "endMs": 111720
+  },
+  {
+   "text": "मालिक।",
+   "startMs": 111720,
+   "endMs": 112240
+  },
+  {
+   "text": "और",
+   "startMs": 112709,
+   "endMs": 112860
+  },
+  {
+   "text": "ये",
+   "startMs": 112860,
+   "endMs": 113000
+  },
+  {
+   "text": "बँटवारा",
+   "startMs": 113000,
+   "endMs": 113480
+  },
+  {
+   "text": "माना",
+   "startMs": 113480,
+   "endMs": 113700
+  },
+  {
+   "text": "किसने?",
+   "startMs": 113700,
+   "endMs": 114155
+  },
+  {
+   "text": "सात",
+   "startMs": 114676,
+   "endMs": 114895
+  },
+  {
+   "text": "में",
+   "startMs": 115060,
+   "endMs": 115260
+  },
+  {
+   "text": "से",
+   "startMs": 115260,
+   "endMs": 115400
+  },
+  {
+   "text": "पाँच",
+   "startMs": 115400,
+   "endMs": 115740
+  },
+  {
+   "text": "देश",
+   "startMs": 115740,
+   "endMs": 116020
+  },
+  {
+   "text": "एक-दूसरे",
+   "startMs": 116020,
+   "endMs": 116640
+  },
+  {
+   "text": "के",
+   "startMs": 116640,
+   "endMs": 116780
+  },
+  {
+   "text": "दावे",
+   "startMs": 116780,
+   "endMs": 117040
+  },
+  {
+   "text": "मानते",
+   "startMs": 117040,
+   "endMs": 117400
+  },
+  {
+   "text": "हैं।",
+   "startMs": 117400,
+   "endMs": 118030
+  },
+  {
+   "text": "बाक़ी",
+   "startMs": 118120,
+   "endMs": 118500
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 118500,
+   "endMs": 118860
+  },
+  {
+   "text": "के",
+   "startMs": 118860,
+   "endMs": 119000
+  },
+  {
+   "text": "ज़्यादातर",
+   "startMs": 119000,
+   "endMs": 119460
+  },
+  {
+   "text": "देश,",
+   "startMs": 119460,
+   "endMs": 119835
+  },
+  {
+   "text": "किसी",
+   "startMs": 119995,
+   "endMs": 120320
+  },
+  {
+   "text": "का",
+   "startMs": 120320,
+   "endMs": 120480
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 120480,
+   "endMs": 120777
+  },
+  {
+   "text": "अमेरिका",
+   "startMs": 121249,
+   "endMs": 121660
+  },
+  {
+   "text": "और",
+   "startMs": 121660,
+   "endMs": 121840
+  },
+  {
+   "text": "रूस",
+   "startMs": 121840,
+   "endMs": 122060
+  },
+  {
+   "text": "ने",
+   "startMs": 122060,
+   "endMs": 122220
+  },
+  {
+   "text": "तो",
+   "startMs": 122220,
+   "endMs": 122340
+  },
+  {
+   "text": "कुछ",
+   "startMs": 122340,
+   "endMs": 122540
+  },
+  {
+   "text": "और",
+   "startMs": 122540,
+   "endMs": 122800
+  },
+  {
+   "text": "ही",
+   "startMs": 122800,
+   "endMs": 122920
+  },
+  {
+   "text": "किया।",
+   "startMs": 122920,
+   "endMs": 123308
+  },
+  {
+   "text": "उन्होंने",
+   "startMs": 123735,
+   "endMs": 124040
+  },
+  {
+   "text": "कहा,",
+   "startMs": 124040,
+   "endMs": 124442
+  },
+  {
+   "text": "हम",
+   "startMs": 124840,
+   "endMs": 124980
+  },
+  {
+   "text": "किसी",
+   "startMs": 124980,
+   "endMs": 125300
+  },
+  {
+   "text": "का",
+   "startMs": 125300,
+   "endMs": 125460
+  },
+  {
+   "text": "दावा",
+   "startMs": 125460,
+   "endMs": 125740
+  },
+  {
+   "text": "नहीं",
+   "startMs": 125740,
+   "endMs": 125960
+  },
+  {
+   "text": "मानते।",
+   "startMs": 125960,
+   "endMs": 126432
+  },
+  {
+   "text": "लेकिन",
+   "startMs": 126982,
+   "endMs": 127240
+  },
+  {
+   "text": "अपना",
+   "startMs": 127240,
+   "endMs": 127500
+  },
+  {
+   "text": "दावा",
+   "startMs": 127500,
+   "endMs": 127800
+  },
+  {
+   "text": "करने",
+   "startMs": 127800,
+   "endMs": 128120
+  },
+  {
+   "text": "का",
+   "startMs": 128120,
+   "endMs": 128260
+  },
+  {
+   "text": "हक़",
+   "startMs": 128260,
+   "endMs": 128560
+  },
+  {
+   "text": "हमारे",
+   "startMs": 128560,
+   "endMs": 128820
+  },
+  {
+   "text": "पास",
+   "startMs": 128820,
+   "endMs": 129100
+  },
+  {
+   "text": "है।",
+   "startMs": 129100,
+   "endMs": 129332
+  },
+  {
+   "text": "अब",
+   "startMs": 129790,
+   "endMs": 129940
+  },
+  {
+   "text": "जहाँ",
+   "startMs": 129940,
+   "endMs": 130300
+  },
+  {
+   "text": "दावे",
+   "startMs": 130300,
+   "endMs": 130620
+  },
+  {
+   "text": "टकराते",
+   "startMs": 130620,
+   "endMs": 131140
+  },
+  {
+   "text": "हैं,",
+   "startMs": 131140,
+   "endMs": 131500
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 131500,
+   "endMs": 131920
+  },
+  {
+   "text": "झगड़ा",
+   "startMs": 131920,
+   "endMs": 132360
+  },
+  {
+   "text": "तो",
+   "startMs": 132360,
+   "endMs": 132480
+  },
+  {
+   "text": "होना",
+   "startMs": 132480,
+   "endMs": 132820
+  },
+  {
+   "text": "ही",
+   "startMs": 132820,
+   "endMs": 132940
+  },
+  {
+   "text": "था।",
+   "startMs": 132940,
+   "endMs": 133247
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 134259,
+   "endMs": 134630
+  },
+  {
+   "text": "सौ",
+   "startMs": 134630,
+   "endMs": 134730
+  },
+  {
+   "text": "अड़तीस।",
+   "startMs": 134730,
+   "endMs": 135369
+  },
+  {
+   "text": "हिटलर",
+   "startMs": 135859,
+   "endMs": 136150
+  },
+  {
+   "text": "का",
+   "startMs": 136150,
+   "endMs": 136330
+  },
+  {
+   "text": "जर्मनी",
+   "startMs": 136330,
+   "endMs": 136750
+  },
+  {
+   "text": "एक",
+   "startMs": 136750,
+   "endMs": 137050
+  },
+  {
+   "text": "जहाज़",
+   "startMs": 137050,
+   "endMs": 137550
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 137550,
+   "endMs": 138170
+  },
+  {
+   "text": "भेजता",
+   "startMs": 138170,
+   "endMs": 138570
+  },
+  {
+   "text": "है।",
+   "startMs": 138570,
+   "endMs": 138794
+  },
+  {
+   "text": "जर्मनी",
+   "startMs": 139265,
+   "endMs": 139770
+  },
+  {
+   "text": "को",
+   "startMs": 139770,
+   "endMs": 140030
+  },
+  {
+   "text": "व्हेल",
+   "startMs": 140341,
+   "endMs": 140610
+  },
+  {
+   "text": "का",
+   "startMs": 140610,
+   "endMs": 140810
+  },
+  {
+   "text": "तेल",
+   "startMs": 140810,
+   "endMs": 141110
+  },
+  {
+   "text": "चाहिए",
+   "startMs": 141110,
+   "endMs": 141530
+  },
+  {
+   "text": "था,",
+   "startMs": 141530,
+   "endMs": 141839
+  },
+  {
+   "text": "और",
+   "startMs": 142209,
+   "endMs": 142350
+  },
+  {
+   "text": "शायद",
+   "startMs": 142370,
+   "endMs": 142830
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 142830,
+   "endMs": 143290
+  },
+  {
+   "text": "भी।",
+   "startMs": 143290,
+   "endMs": 143593
+  },
+  {
+   "text": "इस",
+   "startMs": 144157,
+   "endMs": 144310
+  },
+  {
+   "text": "जहाज़",
+   "startMs": 144310,
+   "endMs": 144830
+  },
+  {
+   "text": "के",
+   "startMs": 144830,
+   "endMs": 144930
+  },
+  {
+   "text": "विमानों",
+   "startMs": 144930,
+   "endMs": 145450
+  },
+  {
+   "text": "ने",
+   "startMs": 145450,
+   "endMs": 145650
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 145650,
+   "endMs": 146370
+  },
+  {
+   "text": "पर",
+   "startMs": 146370,
+   "endMs": 146470
+  },
+  {
+   "text": "स्वस्तिक",
+   "startMs": 146470,
+   "endMs": 147030
+  },
+  {
+   "text": "के",
+   "startMs": 147030,
+   "endMs": 147190
+  },
+  {
+   "text": "निशान",
+   "startMs": 147190,
+   "endMs": 147630
+  },
+  {
+   "text": "वाले",
+   "startMs": 147630,
+   "endMs": 147990
+  },
+  {
+   "text": "भाले",
+   "startMs": 147990,
+   "endMs": 148290
+  },
+  {
+   "text": "गिराए।",
+   "startMs": 148290,
+   "endMs": 148767
+  },
+  {
+   "text": "लेकिन",
+   "startMs": 149241,
+   "endMs": 149610
+  },
+  {
+   "text": "नॉर्वे",
+   "startMs": 149610,
+   "endMs": 150350
+  },
+  {
+   "text": "को",
+   "startMs": 150350,
+   "endMs": 150570
+  },
+  {
+   "text": "ख़बर",
+   "startMs": 150570,
+   "endMs": 150910
+  },
+  {
+   "text": "मिल",
+   "startMs": 150910,
+   "endMs": 151090
+  },
+  {
+   "text": "चुकी",
+   "startMs": 151090,
+   "endMs": 151370
+  },
+  {
+   "text": "थी।",
+   "startMs": 151370,
+   "endMs": 151655
+  },
+  {
+   "text": "जर्मन",
+   "startMs": 152277,
+   "endMs": 152610
+  },
+  {
+   "text": "जहाज़",
+   "startMs": 152610,
+   "endMs": 153010
+  },
+  {
+   "text": "के",
+   "startMs": 153010,
+   "endMs": 153150
+  },
+  {
+   "text": "पहुँचने",
+   "startMs": 153150,
+   "endMs": 153630
+  },
+  {
+   "text": "से",
+   "startMs": 153630,
+   "endMs": 153810
+  },
+  {
+   "text": "सिर्फ़",
+   "startMs": 153810,
+   "endMs": 154290
+  },
+  {
+   "text": "पाँच",
+   "startMs": 154290,
+   "endMs": 154590
+  },
+  {
+   "text": "दिन",
+   "startMs": 154590,
+   "endMs": 154810
+  },
+  {
+   "text": "पहले,",
+   "startMs": 154810,
+   "endMs": 155335
+  },
+  {
+   "text": "नॉर्वे",
+   "startMs": 155713,
+   "endMs": 156110
+  },
+  {
+   "text": "ने",
+   "startMs": 156110,
+   "endMs": 156270
+  },
+  {
+   "text": "उस",
+   "startMs": 156270,
+   "endMs": 156470
+  },
+  {
+   "text": "इलाक़े",
+   "startMs": 156470,
+   "endMs": 156910
+  },
+  {
+   "text": "पर",
+   "startMs": 156910,
+   "endMs": 157130
+  },
+  {
+   "text": "अपना",
+   "startMs": 157130,
+   "endMs": 157570
+  },
+  {
+   "text": "दावा",
+   "startMs": 157570,
+   "endMs": 157850
+  },
+  {
+   "text": "कर",
+   "startMs": 157850,
+   "endMs": 158050
+  },
+  {
+   "text": "दिया।",
+   "startMs": 158050,
+   "endMs": 158405
+  },
+  {
+   "text": "फिर",
+   "startMs": 158884,
+   "endMs": 159110
+  },
+  {
+   "text": "दूसरा",
+   "startMs": 159110,
+   "endMs": 159550
+  },
+  {
+   "text": "विश्व",
+   "startMs": 159550,
+   "endMs": 159910
+  },
+  {
+   "text": "युद्ध।",
+   "startMs": 159910,
+   "endMs": 160279
+  },
+  {
+   "text": "उधर",
+   "startMs": 160691,
+   "endMs": 160930
+  },
+  {
+   "text": "यूरोप",
+   "startMs": 160930,
+   "endMs": 161270
+  },
+  {
+   "text": "जल",
+   "startMs": 161270,
+   "endMs": 161470
+  },
+  {
+   "text": "रहा",
+   "startMs": 161470,
+   "endMs": 161770
+  },
+  {
+   "text": "था,",
+   "startMs": 161770,
+   "endMs": 161979
+  },
+  {
+   "text": "और",
+   "startMs": 162438,
+   "endMs": 162590
+  },
+  {
+   "text": "इधर,",
+   "startMs": 162590,
+   "endMs": 162935
+  },
+  {
+   "text": "ब्रिटेन",
+   "startMs": 163248,
+   "endMs": 163670
+  },
+  {
+   "text": "और",
+   "startMs": 163670,
+   "endMs": 163910
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 163910,
+   "endMs": 164530
+  },
+  {
+   "text": "एक",
+   "startMs": 164530,
+   "endMs": 164890
+  },
+  {
+   "text": "ज्वालामुखी",
+   "startMs": 164890,
+   "endMs": 165510
+  },
+  {
+   "text": "वाले",
+   "startMs": 165510,
+   "endMs": 165790
+  },
+  {
+   "text": "टापू",
+   "startMs": 165790,
+   "endMs": 166130
+  },
+  {
+   "text": "पर",
+   "startMs": 166130,
+   "endMs": 166310
+  },
+  {
+   "text": "झंडे",
+   "startMs": 166310,
+   "endMs": 166670
+  },
+  {
+   "text": "बदल",
+   "startMs": 166670,
+   "endMs": 166930
+  },
+  {
+   "text": "रहे",
+   "startMs": 166930,
+   "endMs": 167170
+  },
+  {
+   "text": "थे।",
+   "startMs": 167170,
+   "endMs": 167328
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 167682,
+   "endMs": 168050
+  },
+  {
+   "text": "सौ",
+   "startMs": 168050,
+   "endMs": 168150
+  },
+  {
+   "text": "तैंतालीस",
+   "startMs": 168150,
+   "endMs": 168750
+  },
+  {
+   "text": "में,",
+   "startMs": 168750,
+   "endMs": 169044
+  },
+  {
+   "text": "ब्रिटिश",
+   "startMs": 169345,
+   "endMs": 169690
+  },
+  {
+   "text": "जहाज़",
+   "startMs": 169690,
+   "endMs": 170110
+  },
+  {
+   "text": "ने",
+   "startMs": 170110,
+   "endMs": 170310
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 170544,
+   "endMs": 171110
+  },
+  {
+   "text": "के",
+   "startMs": 171110,
+   "endMs": 171290
+  },
+  {
+   "text": "झंडे",
+   "startMs": 171290,
+   "endMs": 171630
+  },
+  {
+   "text": "उतार",
+   "startMs": 171630,
+   "endMs": 171970
+  },
+  {
+   "text": "दिए।",
+   "startMs": 171970,
+   "endMs": 172307
+  },
+  {
+   "text": "अगले",
+   "startMs": 172595,
+   "endMs": 172890
+  },
+  {
+   "text": "साल,",
+   "startMs": 172890,
+   "endMs": 173520
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 173550,
+   "endMs": 173810
+  },
+  {
+   "text": "ब्रिटेन",
+   "startMs": 173810,
+   "endMs": 174170
+  },
+  {
+   "text": "का",
+   "startMs": 174170,
+   "endMs": 174330
+  },
+  {
+   "text": "झंडा",
+   "startMs": 174330,
+   "endMs": 174750
+  },
+  {
+   "text": "और",
+   "startMs": 174750,
+   "endMs": 175050
+  },
+  {
+   "text": "एक",
+   "startMs": 175050,
+   "endMs": 175270
+  },
+  {
+   "text": "डाकघर",
+   "startMs": 175270,
+   "endMs": 175710
+  },
+  {
+   "text": "था।",
+   "startMs": 175710,
+   "endMs": 176046
+  },
+  {
+   "text": "जी",
+   "startMs": 176527,
+   "endMs": 176710
+  },
+  {
+   "text": "हाँ,",
+   "startMs": 176710,
+   "endMs": 177270
+  },
+  {
+   "text": "डाकघर।",
+   "startMs": 177270,
+   "endMs": 177761
+  },
+  {
+   "text": "क्योंकि",
+   "startMs": 178471,
+   "endMs": 178730
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 178730,
+   "endMs": 179090
+  },
+  {
+   "text": "पर",
+   "startMs": 179090,
+   "endMs": 179290
+  },
+  {
+   "text": "हक़",
+   "startMs": 179290,
+   "endMs": 179550
+  },
+  {
+   "text": "दिखाने",
+   "startMs": 179550,
+   "endMs": 179950
+  },
+  {
+   "text": "के",
+   "startMs": 179950,
+   "endMs": 180130
+  },
+  {
+   "text": "लिए,",
+   "startMs": 180130,
+   "endMs": 180760
+  },
+  {
+   "text": "बंदूक़",
+   "startMs": 180810,
+   "endMs": 181270
+  },
+  {
+   "text": "से",
+   "startMs": 181270,
+   "endMs": 181410
+  },
+  {
+   "text": "ज़्यादा",
+   "startMs": 181410,
+   "endMs": 181790
+  },
+  {
+   "text": "काग़ज़",
+   "startMs": 181790,
+   "endMs": 182310
+  },
+  {
+   "text": "काम",
+   "startMs": 182310,
+   "endMs": 182550
+  },
+  {
+   "text": "आते",
+   "startMs": 182550,
+   "endMs": 182790
+  },
+  {
+   "text": "हैं।",
+   "startMs": 182790,
+   "endMs": 183010
+  },
+  {
+   "text": "पर",
+   "startMs": 183522,
+   "endMs": 183650
+  },
+  {
+   "text": "एक",
+   "startMs": 183650,
+   "endMs": 183850
+  },
+  {
+   "text": "दिन,",
+   "startMs": 183850,
+   "endMs": 184146
+  },
+  {
+   "text": "बंदूक़",
+   "startMs": 184369,
+   "endMs": 184850
+  },
+  {
+   "text": "भी",
+   "startMs": 184850,
+   "endMs": 184970
+  },
+  {
+   "text": "चली।",
+   "startMs": 184970,
+   "endMs": 185376
+  },
+  {
+   "text": "फ़रवरी",
+   "startMs": 185880,
+   "endMs": 186390
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 186714,
+   "endMs": 187150
+  },
+  {
+   "text": "सौ",
+   "startMs": 187150,
+   "endMs": 187310
+  },
+  {
+   "text": "बावन।",
+   "startMs": 187310,
+   "endMs": 188035
+  },
+  {
+   "text": "होप",
+   "startMs": 188210,
+   "endMs": 188550
+  },
+  {
+   "text": "बे।",
+   "startMs": 188550,
+   "endMs": 188878
+  },
+  {
+   "text": "नाम",
+   "startMs": 189255,
+   "endMs": 189550
+  },
+  {
+   "text": "का",
+   "startMs": 189550,
+   "endMs": 189750
+  },
+  {
+   "text": "मतलब,",
+   "startMs": 189750,
+   "endMs": 190450
+  },
+  {
+   "text": "उम्मीद",
+   "startMs": 190450,
+   "endMs": 190870
+  },
+  {
+   "text": "की",
+   "startMs": 190870,
+   "endMs": 191010
+  },
+  {
+   "text": "खाड़ी।",
+   "startMs": 191010,
+   "endMs": 191494
+  },
+  {
+   "text": "ब्रिटिश",
+   "startMs": 191970,
+   "endMs": 192330
+  },
+  {
+   "text": "टीम",
+   "startMs": 192330,
+   "endMs": 192610
+  },
+  {
+   "text": "जहाज़",
+   "startMs": 192610,
+   "endMs": 193090
+  },
+  {
+   "text": "से",
+   "startMs": 193090,
+   "endMs": 193190
+  },
+  {
+   "text": "सामान",
+   "startMs": 193190,
+   "endMs": 193610
+  },
+  {
+   "text": "उतार",
+   "startMs": 193610,
+   "endMs": 193950
+  },
+  {
+   "text": "रही",
+   "startMs": 193950,
+   "endMs": 194190
+  },
+  {
+   "text": "थी।",
+   "startMs": 194190,
+   "endMs": 194421
+  },
+  {
+   "text": "और",
+   "startMs": 194971,
+   "endMs": 195170
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 195170,
+   "endMs": 195790
+  },
+  {
+   "text": "के",
+   "startMs": 195790,
+   "endMs": 195950
+  },
+  {
+   "text": "सैनिकों",
+   "startMs": 195950,
+   "endMs": 196450
+  },
+  {
+   "text": "ने",
+   "startMs": 196450,
+   "endMs": 196550
+  },
+  {
+   "text": "उनके",
+   "startMs": 196550,
+   "endMs": 196850
+  },
+  {
+   "text": "सिर",
+   "startMs": 196850,
+   "endMs": 197110
+  },
+  {
+   "text": "के",
+   "startMs": 197110,
+   "endMs": 197290
+  },
+  {
+   "text": "ऊपर",
+   "startMs": 197290,
+   "endMs": 197610
+  },
+  {
+   "text": "से",
+   "startMs": 197610,
+   "endMs": 197810
+  },
+  {
+   "text": "मशीन",
+   "startMs": 197810,
+   "endMs": 198170
+  },
+  {
+   "text": "गन",
+   "startMs": 198170,
+   "endMs": 198390
+  },
+  {
+   "text": "चला",
+   "startMs": 198390,
+   "endMs": 198690
+  },
+  {
+   "text": "दी।",
+   "startMs": 198690,
+   "endMs": 198936
+  },
+  {
+   "text": "किसी",
+   "startMs": 199385,
+   "endMs": 199630
+  },
+  {
+   "text": "को",
+   "startMs": 199630,
+   "endMs": 199750
+  },
+  {
+   "text": "गोली",
+   "startMs": 199750,
+   "endMs": 200090
+  },
+  {
+   "text": "नहीं",
+   "startMs": 200090,
+   "endMs": 200290
+  },
+  {
+   "text": "लगी।",
+   "startMs": 200290,
+   "endMs": 200584
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 201110,
+   "endMs": 201670
+  },
+  {
+   "text": "ने",
+   "startMs": 201670,
+   "endMs": 201810
+  },
+  {
+   "text": "माफ़ी",
+   "startMs": 201810,
+   "endMs": 202270
+  },
+  {
+   "text": "भी",
+   "startMs": 202270,
+   "endMs": 202410
+  },
+  {
+   "text": "माँगी।",
+   "startMs": 202410,
+   "endMs": 202761
+  },
+  {
+   "text": "पर",
+   "startMs": 203299,
+   "endMs": 203410
+  },
+  {
+   "text": "सोचिए,",
+   "startMs": 203410,
+   "endMs": 203933
+  },
+  {
+   "text": "अगली",
+   "startMs": 204282,
+   "endMs": 204570
+  },
+  {
+   "text": "बार",
+   "startMs": 204570,
+   "endMs": 204790
+  },
+  {
+   "text": "निशाना",
+   "startMs": 204790,
+   "endMs": 205230
+  },
+  {
+   "text": "थोड़ा",
+   "startMs": 205230,
+   "endMs": 205510
+  },
+  {
+   "text": "नीचे",
+   "startMs": 205510,
+   "endMs": 205850
+  },
+  {
+   "text": "होता,",
+   "startMs": 205850,
+   "endMs": 206224
+  },
+  {
+   "text": "तो?",
+   "startMs": 206534,
+   "endMs": 206650
+  },
+  {
+   "text": "और",
+   "startMs": 207689,
+   "endMs": 207860
+  },
+  {
+   "text": "तब",
+   "startMs": 207860,
+   "endMs": 208120
+  },
+  {
+   "text": "शीत",
+   "startMs": 208120,
+   "endMs": 208520
+  },
+  {
+   "text": "युद्ध",
+   "startMs": 208520,
+   "endMs": 208840
+  },
+  {
+   "text": "चल",
+   "startMs": 208840,
+   "endMs": 209040
+  },
+  {
+   "text": "रहा",
+   "startMs": 209040,
+   "endMs": 209340
+  },
+  {
+   "text": "था।",
+   "startMs": 209340,
+   "endMs": 209579
+  },
+  {
+   "text": "अमेरिका",
+   "startMs": 210173,
+   "endMs": 210640
+  },
+  {
+   "text": "और",
+   "startMs": 210640,
+   "endMs": 210900
+  },
+  {
+   "text": "सोवियत",
+   "startMs": 210900,
+   "endMs": 211300
+  },
+  {
+   "text": "संघ,",
+   "startMs": 211300,
+   "endMs": 211930
+  },
+  {
+   "text": "दोनों",
+   "startMs": 212260,
+   "endMs": 212620
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 212620,
+   "endMs": 212840
+  },
+  {
+   "text": "अपने",
+   "startMs": 212840,
+   "endMs": 213160
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 213160,
+   "endMs": 213560
+  },
+  {
+   "text": "बना",
+   "startMs": 213560,
+   "endMs": 213840
+  },
+  {
+   "text": "चुके",
+   "startMs": 213840,
+   "endMs": 214080
+  },
+  {
+   "text": "थे।",
+   "startMs": 214080,
+   "endMs": 214373
+  },
+  {
+   "text": "डर",
+   "startMs": 214797,
+   "endMs": 215000
+  },
+  {
+   "text": "ये",
+   "startMs": 215000,
+   "endMs": 215200
+  },
+  {
+   "text": "था,",
+   "startMs": 215200,
+   "endMs": 215540
+  },
+  {
+   "text": "कि",
+   "startMs": 215796,
+   "endMs": 215900
+  },
+  {
+   "text": "अगला",
+   "startMs": 215900,
+   "endMs": 216220
+  },
+  {
+   "text": "परमाणु",
+   "startMs": 216220,
+   "endMs": 216720
+  },
+  {
+   "text": "मुक़ाबला",
+   "startMs": 216720,
+   "endMs": 217260
+  },
+  {
+   "text": "कहीं",
+   "startMs": 217260,
+   "endMs": 217680
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 217680,
+   "endMs": 218100
+  },
+  {
+   "text": "के",
+   "startMs": 218100,
+   "endMs": 218280
+  },
+  {
+   "text": "इस",
+   "startMs": 218280,
+   "endMs": 218560
+  },
+  {
+   "text": "महाद्वीप",
+   "startMs": 218560,
+   "endMs": 219200
+  },
+  {
+   "text": "पर",
+   "startMs": 219200,
+   "endMs": 219300
+  },
+  {
+   "text": "न",
+   "startMs": 219300,
+   "endMs": 219460
+  },
+  {
+   "text": "हो",
+   "startMs": 219460,
+   "endMs": 219660
+  },
+  {
+   "text": "जाए।",
+   "startMs": 219660,
+   "endMs": 219933
+  },
+  {
+   "text": "फिर",
+   "startMs": 220434,
+   "endMs": 220660
+  },
+  {
+   "text": "एक",
+   "startMs": 220660,
+   "endMs": 221100
+  },
+  {
+   "text": "दिसंबर",
+   "startMs": 221440,
+   "endMs": 222140
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 222140,
+   "endMs": 222580
+  },
+  {
+   "text": "सौ",
+   "startMs": 222580,
+   "endMs": 222720
+  },
+  {
+   "text": "उनसठ",
+   "startMs": 223081,
+   "endMs": 223350
+  },
+  {
+   "text": "को,",
+   "startMs": 223420,
+   "endMs": 223706
+  },
+  {
+   "text": "बारह",
+   "startMs": 224188,
+   "endMs": 224530
+  },
+  {
+   "text": "देश",
+   "startMs": 224560,
+   "endMs": 224900
+  },
+  {
+   "text": "वॉशिंगटन",
+   "startMs": 224900,
+   "endMs": 225640
+  },
+  {
+   "text": "में",
+   "startMs": 225640,
+   "endMs": 225760
+  },
+  {
+   "text": "बैठे।",
+   "startMs": 225760,
+   "endMs": 226173
+  },
+  {
+   "text": "और",
+   "startMs": 226764,
+   "endMs": 226960
+  },
+  {
+   "text": "उन्होंने",
+   "startMs": 226960,
+   "endMs": 227360
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 227360,
+   "endMs": 227700
+  },
+  {
+   "text": "का",
+   "startMs": 227700,
+   "endMs": 227860
+  },
+  {
+   "text": "शायद",
+   "startMs": 227860,
+   "endMs": 228260
+  },
+  {
+   "text": "सबसे",
+   "startMs": 228260,
+   "endMs": 228660
+  },
+  {
+   "text": "अजीब",
+   "startMs": 228660,
+   "endMs": 229060
+  },
+  {
+   "text": "समझौता",
+   "startMs": 229060,
+   "endMs": 229540
+  },
+  {
+   "text": "किया।",
+   "startMs": 229540,
+   "endMs": 229895
+  },
+  {
+   "text": "सवाल",
+   "startMs": 230356,
+   "endMs": 230720
+  },
+  {
+   "text": "था,",
+   "startMs": 230720,
+   "endMs": 231001
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 231423,
+   "endMs": 231980
+  },
+  {
+   "text": "किसका",
+   "startMs": 231980,
+   "endMs": 232340
+  },
+  {
+   "text": "है?",
+   "startMs": 232340,
+   "endMs": 232515
+  },
+  {
+   "text": "और",
+   "startMs": 232982,
+   "endMs": 233100
+  },
+  {
+   "text": "जवाब",
+   "startMs": 233100,
+   "endMs": 233460
+  },
+  {
+   "text": "था,",
+   "startMs": 233460,
+   "endMs": 233721
+  },
+  {
+   "text": "ये",
+   "startMs": 234023,
+   "endMs": 234140
+  },
+  {
+   "text": "सवाल",
+   "startMs": 234140,
+   "endMs": 234460
+  },
+  {
+   "text": "अभी",
+   "startMs": 234460,
+   "endMs": 234660
+  },
+  {
+   "text": "छोड़",
+   "startMs": 234660,
+   "endMs": 234960
+  },
+  {
+   "text": "देते",
+   "startMs": 234960,
+   "endMs": 235200
+  },
+  {
+   "text": "हैं।",
+   "startMs": 235200,
+   "endMs": 235412
+  },
+  {
+   "text": "पुराने",
+   "startMs": 235799,
+   "endMs": 236140
+  },
+  {
+   "text": "दावे",
+   "startMs": 236140,
+   "endMs": 236400
+  },
+  {
+   "text": "न",
+   "startMs": 236400,
+   "endMs": 236520
+  },
+  {
+   "text": "सही",
+   "startMs": 236520,
+   "endMs": 236800
+  },
+  {
+   "text": "माने",
+   "startMs": 236800,
+   "endMs": 237060
+  },
+  {
+   "text": "गए,",
+   "startMs": 237060,
+   "endMs": 237400
+  },
+  {
+   "text": "न",
+   "startMs": 237400,
+   "endMs": 237560
+  },
+  {
+   "text": "ग़लत।",
+   "startMs": 237560,
+   "endMs": 237988
+  },
+  {
+   "text": "बस,",
+   "startMs": 238358,
+   "endMs": 238669
+  },
+  {
+   "text": "जम",
+   "startMs": 238932,
+   "endMs": 239160
+  },
+  {
+   "text": "गए।",
+   "startMs": 239160,
+   "endMs": 239474
+  },
+  {
+   "text": "बिल्कुल",
+   "startMs": 239747,
+   "endMs": 240060
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 240060,
+   "endMs": 240340
+  },
+  {
+   "text": "की",
+   "startMs": 240340,
+   "endMs": 240480
+  },
+  {
+   "text": "तरह।",
+   "startMs": 240480,
+   "endMs": 240732
+  },
+  {
+   "text": "जब",
+   "startMs": 241197,
+   "endMs": 241400
+  },
+  {
+   "text": "तक",
+   "startMs": 241400,
+   "endMs": 241560
+  },
+  {
+   "text": "ये",
+   "startMs": 241560,
+   "endMs": 241720
+  },
+  {
+   "text": "संधि",
+   "startMs": 241720,
+   "endMs": 242040
+  },
+  {
+   "text": "है,",
+   "startMs": 242040,
+   "endMs": 242356
+  },
+  {
+   "text": "कोई",
+   "startMs": 242582,
+   "endMs": 242720
+  },
+  {
+   "text": "नया",
+   "startMs": 242720,
+   "endMs": 243020
+  },
+  {
+   "text": "दावा",
+   "startMs": 243020,
+   "endMs": 243280
+  },
+  {
+   "text": "नहीं",
+   "startMs": 243280,
+   "endMs": 243540
+  },
+  {
+   "text": "कर",
+   "startMs": 243540,
+   "endMs": 243720
+  },
+  {
+   "text": "सकता।",
+   "startMs": 243720,
+   "endMs": 244137
+  },
+  {
+   "text": "कोई",
+   "startMs": 244958,
+   "endMs": 245100
+  },
+  {
+   "text": "सैनिक",
+   "startMs": 245100,
+   "endMs": 245500
+  },
+  {
+   "text": "अड्डा",
+   "startMs": 245500,
+   "endMs": 245760
+  },
+  {
+   "text": "नहीं,",
+   "startMs": 245760,
+   "endMs": 246097
+  },
+  {
+   "text": "कोई",
+   "startMs": 246411,
+   "endMs": 246540
+  },
+  {
+   "text": "परमाणु",
+   "startMs": 246540,
+   "endMs": 247040
+  },
+  {
+   "text": "धमाका",
+   "startMs": 247040,
+   "endMs": 247420
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 247420,
+   "endMs": 247817
+  },
+  {
+   "text": "विज्ञान",
+   "startMs": 248255,
+   "endMs": 248760
+  },
+  {
+   "text": "सबके",
+   "startMs": 248760,
+   "endMs": 249160
+  },
+  {
+   "text": "लिए",
+   "startMs": 249160,
+   "endMs": 249320
+  },
+  {
+   "text": "खुला।",
+   "startMs": 249320,
+   "endMs": 249705
+  },
+  {
+   "text": "और",
+   "startMs": 250067,
+   "endMs": 250240
+  },
+  {
+   "text": "संधि",
+   "startMs": 250240,
+   "endMs": 250580
+  },
+  {
+   "text": "के",
+   "startMs": 250580,
+   "endMs": 250760
+  },
+  {
+   "text": "मुख्य",
+   "startMs": 250760,
+   "endMs": 251060
+  },
+  {
+   "text": "देश,",
+   "startMs": 251060,
+   "endMs": 251690
+  },
+  {
+   "text": "एक-दूसरे",
+   "startMs": 251740,
+   "endMs": 252300
+  },
+  {
+   "text": "के",
+   "startMs": 252300,
+   "endMs": 252480
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 252480,
+   "endMs": 252880
+  },
+  {
+   "text": "की",
+   "startMs": 252880,
+   "endMs": 253060
+  },
+  {
+   "text": "जाँच",
+   "startMs": 253060,
+   "endMs": 253420
+  },
+  {
+   "text": "कभी",
+   "startMs": 253420,
+   "endMs": 253740
+  },
+  {
+   "text": "भी",
+   "startMs": 253740,
+   "endMs": 253880
+  },
+  {
+   "text": "कर",
+   "startMs": 253880,
+   "endMs": 254040
+  },
+  {
+   "text": "सकते",
+   "startMs": 254040,
+   "endMs": 254340
+  },
+  {
+   "text": "हैं।",
+   "startMs": 254340,
+   "endMs": 254580
+  },
+  {
+   "text": "शीत",
+   "startMs": 255074,
+   "endMs": 255320
+  },
+  {
+   "text": "युद्ध",
+   "startMs": 255320,
+   "endMs": 255540
+  },
+  {
+   "text": "के",
+   "startMs": 255540,
+   "endMs": 255680
+  },
+  {
+   "text": "बीच,",
+   "startMs": 255680,
+   "endMs": 256035
+  },
+  {
+   "text": "अमेरिका",
+   "startMs": 256346,
+   "endMs": 256800
+  },
+  {
+   "text": "और",
+   "startMs": 256800,
+   "endMs": 257000
+  },
+  {
+   "text": "सोवियत",
+   "startMs": 257000,
+   "endMs": 257420
+  },
+  {
+   "text": "संघ",
+   "startMs": 257420,
+   "endMs": 257700
+  },
+  {
+   "text": "ने",
+   "startMs": 257700,
+   "endMs": 257880
+  },
+  {
+   "text": "एक",
+   "startMs": 257880,
+   "endMs": 258320
+  },
+  {
+   "text": "ही",
+   "startMs": 258360,
+   "endMs": 258460
+  },
+  {
+   "text": "काग़ज़",
+   "startMs": 258460,
+   "endMs": 258940
+  },
+  {
+   "text": "पर",
+   "startMs": 258940,
+   "endMs": 259040
+  },
+  {
+   "text": "दस्तख़त",
+   "startMs": 259040,
+   "endMs": 259560
+  },
+  {
+   "text": "किए।",
+   "startMs": 259560,
+   "endMs": 259940
+  },
+  {
+   "text": "और",
+   "startMs": 259940,
+   "endMs": 260100
+  },
+  {
+   "text": "वो",
+   "startMs": 260100,
+   "endMs": 260220
+  },
+  {
+   "text": "काग़ज़",
+   "startMs": 260220,
+   "endMs": 260660
+  },
+  {
+   "text": "आज",
+   "startMs": 260660,
+   "endMs": 260880
+  },
+  {
+   "text": "भी",
+   "startMs": 260880,
+   "endMs": 261020
+  },
+  {
+   "text": "चल",
+   "startMs": 261020,
+   "endMs": 261200
+  },
+  {
+   "text": "रहा",
+   "startMs": 261200,
+   "endMs": 261460
+  },
+  {
+   "text": "है।",
+   "startMs": 261460,
+   "endMs": 261677
+  },
+  {
+   "text": "अब",
+   "startMs": 261925,
+   "endMs": 262060
+  },
+  {
+   "text": "उसमें",
+   "startMs": 262060,
+   "endMs": 262360
+  },
+  {
+   "text": "अट्ठावन",
+   "startMs": 262360,
+   "endMs": 262820
+  },
+  {
+   "text": "देश",
+   "startMs": 262820,
+   "endMs": 263080
+  },
+  {
+   "text": "हैं।",
+   "startMs": 263080,
+   "endMs": 263281
+  },
+  {
+   "text": "झगड़ा",
+   "startMs": 263757,
+   "endMs": 264160
+  },
+  {
+   "text": "ख़त्म?",
+   "startMs": 264160,
+   "endMs": 264575
+  },
+  {
+   "text": "इतनी",
+   "startMs": 265265,
+   "endMs": 265510
+  },
+  {
+   "text": "जल्दी",
+   "startMs": 265620,
+   "endMs": 265980
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 265980,
+   "endMs": 266336
+  },
+  {
+   "text": "दावे",
+   "startMs": 267369,
+   "endMs": 267690
+  },
+  {
+   "text": "जम",
+   "startMs": 267690,
+   "endMs": 267870
+  },
+  {
+   "text": "गए",
+   "startMs": 267870,
+   "endMs": 268070
+  },
+  {
+   "text": "थे।",
+   "startMs": 268070,
+   "endMs": 268342
+  },
+  {
+   "text": "पर",
+   "startMs": 268913,
+   "endMs": 269030
+  },
+  {
+   "text": "देश",
+   "startMs": 269030,
+   "endMs": 269370
+  },
+  {
+   "text": "उन्हें",
+   "startMs": 269370,
+   "endMs": 269730
+  },
+  {
+   "text": "भूले",
+   "startMs": 269730,
+   "endMs": 270190
+  },
+  {
+   "text": "नहीं",
+   "startMs": 270190,
+   "endMs": 270450
+  },
+  {
+   "text": "थे।",
+   "startMs": 270450,
+   "endMs": 270692
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 271099,
+   "endMs": 271470
+  },
+  {
+   "text": "सौ",
+   "startMs": 271470,
+   "endMs": 271590
+  },
+  {
+   "text": "सतहत्तर",
+   "startMs": 271590,
+   "endMs": 272170
+  },
+  {
+   "text": "के",
+   "startMs": 272170,
+   "endMs": 272350
+  },
+  {
+   "text": "आख़िर",
+   "startMs": 272350,
+   "endMs": 272710
+  },
+  {
+   "text": "में,",
+   "startMs": 272710,
+   "endMs": 273150
+  },
+  {
+   "text": "अर्जेंटीना",
+   "startMs": 273150,
+   "endMs": 273710
+  },
+  {
+   "text": "ने",
+   "startMs": 273710,
+   "endMs": 273850
+  },
+  {
+   "text": "एक",
+   "startMs": 273850,
+   "endMs": 274130
+  },
+  {
+   "text": "औरत",
+   "startMs": 274130,
+   "endMs": 274450
+  },
+  {
+   "text": "को",
+   "startMs": 274450,
+   "endMs": 274610
+  },
+  {
+   "text": "विमान",
+   "startMs": 274610,
+   "endMs": 275010
+  },
+  {
+   "text": "से",
+   "startMs": 275010,
+   "endMs": 275190
+  },
+  {
+   "text": "अपने",
+   "startMs": 275190,
+   "endMs": 275490
+  },
+  {
+   "text": "बेस",
+   "startMs": 275490,
+   "endMs": 275770
+  },
+  {
+   "text": "पर",
+   "startMs": 275770,
+   "endMs": 275930
+  },
+  {
+   "text": "पहुँचाया।",
+   "startMs": 275930,
+   "endMs": 276516
+  },
+  {
+   "text": "वो",
+   "startMs": 277003,
+   "endMs": 277130
+  },
+  {
+   "text": "सात",
+   "startMs": 277130,
+   "endMs": 277470
+  },
+  {
+   "text": "महीने",
+   "startMs": 277470,
+   "endMs": 277890
+  },
+  {
+   "text": "की",
+   "startMs": 277890,
+   "endMs": 278050
+  },
+  {
+   "text": "गर्भवती",
+   "startMs": 278050,
+   "endMs": 278650
+  },
+  {
+   "text": "थीं।",
+   "startMs": 278650,
+   "endMs": 278965
+  },
+  {
+   "text": "सात",
+   "startMs": 279423,
+   "endMs": 279710
+  },
+  {
+   "text": "जनवरी",
+   "startMs": 279710,
+   "endMs": 280170
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 280540,
+   "endMs": 280890
+  },
+  {
+   "text": "सौ",
+   "startMs": 280890,
+   "endMs": 281050
+  },
+  {
+   "text": "अठहत्तर",
+   "startMs": 281050,
+   "endMs": 281570
+  },
+  {
+   "text": "को,",
+   "startMs": 281570,
+   "endMs": 281806
+  },
+  {
+   "text": "एमिलियो",
+   "startMs": 282269,
+   "endMs": 282630
+  },
+  {
+   "text": "पाल्मा",
+   "startMs": 282630,
+   "endMs": 282950
+  },
+  {
+   "text": "पैदा",
+   "startMs": 282950,
+   "endMs": 283290
+  },
+  {
+   "text": "हुए।",
+   "startMs": 283290,
+   "endMs": 283537
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 284183,
+   "endMs": 284810
+  },
+  {
+   "text": "महाद्वीप",
+   "startMs": 284810,
+   "endMs": 285390
+  },
+  {
+   "text": "पर",
+   "startMs": 285390,
+   "endMs": 285510
+  },
+  {
+   "text": "जन्मे,",
+   "startMs": 285510,
+   "endMs": 285930
+  },
+  {
+   "text": "पहले",
+   "startMs": 286232,
+   "endMs": 286510
+  },
+  {
+   "text": "इंसान",
+   "startMs": 286510,
+   "endMs": 286930
+  },
+  {
+   "text": "जिनका",
+   "startMs": 286930,
+   "endMs": 287270
+  },
+  {
+   "text": "रिकॉर्ड",
+   "startMs": 287270,
+   "endMs": 287650
+  },
+  {
+   "text": "है।",
+   "startMs": 287650,
+   "endMs": 287868
+  },
+  {
+   "text": "और",
+   "startMs": 288319,
+   "endMs": 288470
+  },
+  {
+   "text": "ये",
+   "startMs": 288470,
+   "endMs": 288650
+  },
+  {
+   "text": "बेस",
+   "startMs": 288650,
+   "endMs": 288930
+  },
+  {
+   "text": "कहाँ",
+   "startMs": 288930,
+   "endMs": 289250
+  },
+  {
+   "text": "था?",
+   "startMs": 289250,
+   "endMs": 289539
+  },
+  {
+   "text": "उसी",
+   "startMs": 290050,
+   "endMs": 290245
+  },
+  {
+   "text": "होप",
+   "startMs": 290290,
+   "endMs": 290590
+  },
+  {
+   "text": "बे",
+   "startMs": 290590,
+   "endMs": 290730
+  },
+  {
+   "text": "में,",
+   "startMs": 290730,
+   "endMs": 290960
+  },
+  {
+   "text": "जहाँ",
+   "startMs": 291314,
+   "endMs": 291650
+  },
+  {
+   "text": "मशीन",
+   "startMs": 291650,
+   "endMs": 292030
+  },
+  {
+   "text": "गन",
+   "startMs": 292030,
+   "endMs": 292270
+  },
+  {
+   "text": "चली",
+   "startMs": 292270,
+   "endMs": 292590
+  },
+  {
+   "text": "थी।",
+   "startMs": 292590,
+   "endMs": 292867
+  },
+  {
+   "text": "संदेश",
+   "startMs": 293231,
+   "endMs": 293710
+  },
+  {
+   "text": "साफ़",
+   "startMs": 293710,
+   "endMs": 294130
+  },
+  {
+   "text": "था।",
+   "startMs": 294130,
+   "endMs": 294665
+  },
+  {
+   "text": "देखिए,",
+   "startMs": 294770,
+   "endMs": 295288
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 295631,
+   "endMs": 295910
+  },
+  {
+   "text": "हमारे",
+   "startMs": 295910,
+   "endMs": 296250
+  },
+  {
+   "text": "परिवार",
+   "startMs": 296250,
+   "endMs": 296710
+  },
+  {
+   "text": "रहते",
+   "startMs": 296710,
+   "endMs": 297010
+  },
+  {
+   "text": "हैं।",
+   "startMs": 297010,
+   "endMs": 297239
+  },
+  {
+   "text": "ये",
+   "startMs": 297628,
+   "endMs": 297750
+  },
+  {
+   "text": "हमारा",
+   "startMs": 297750,
+   "endMs": 298130
+  },
+  {
+   "text": "घर",
+   "startMs": 298130,
+   "endMs": 298370
+  },
+  {
+   "text": "है।",
+   "startMs": 298370,
+   "endMs": 298607
+  },
+  {
+   "text": "चिली",
+   "startMs": 299089,
+   "endMs": 299370
+  },
+  {
+   "text": "ने",
+   "startMs": 299370,
+   "endMs": 299530
+  },
+  {
+   "text": "भी",
+   "startMs": 299530,
+   "endMs": 299650
+  },
+  {
+   "text": "जवाब",
+   "startMs": 299650,
+   "endMs": 299990
+  },
+  {
+   "text": "दिया।",
+   "startMs": 299990,
+   "endMs": 300263
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 300805,
+   "endMs": 301230
+  },
+  {
+   "text": "सौ",
+   "startMs": 301230,
+   "endMs": 301350
+  },
+  {
+   "text": "चौरासी",
+   "startMs": 301350,
+   "endMs": 301890
+  },
+  {
+   "text": "में",
+   "startMs": 301890,
+   "endMs": 302110
+  },
+  {
+   "text": "उसने",
+   "startMs": 302492,
+   "endMs": 302740
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 302810,
+   "endMs": 303170
+  },
+  {
+   "text": "एक",
+   "startMs": 303170,
+   "endMs": 303390
+  },
+  {
+   "text": "गाँव",
+   "startMs": 303390,
+   "endMs": 303650
+  },
+  {
+   "text": "बसा",
+   "startMs": 303650,
+   "endMs": 303950
+  },
+  {
+   "text": "दिया।",
+   "startMs": 303950,
+   "endMs": 304236
+  },
+  {
+   "text": "स्कूल,",
+   "startMs": 304566,
+   "endMs": 305133
+  },
+  {
+   "text": "बैंक,",
+   "startMs": 305418,
+   "endMs": 305845
+  },
+  {
+   "text": "डाकघर,",
+   "startMs": 306013,
+   "endMs": 306615
+  },
+  {
+   "text": "चर्च,",
+   "startMs": 306855,
+   "endMs": 307364
+  },
+  {
+   "text": "सब",
+   "startMs": 307535,
+   "endMs": 307830
+  },
+  {
+   "text": "कुछ।",
+   "startMs": 307830,
+   "endMs": 308213
+  },
+  {
+   "text": "और",
+   "startMs": 308870,
+   "endMs": 309010
+  },
+  {
+   "text": "उसी",
+   "startMs": 309010,
+   "endMs": 309330
+  },
+  {
+   "text": "साल,",
+   "startMs": 309330,
+   "endMs": 309705
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 309898,
+   "endMs": 310170
+  },
+  {
+   "text": "भी",
+   "startMs": 310170,
+   "endMs": 310310
+  },
+  {
+   "text": "एक",
+   "startMs": 310310,
+   "endMs": 310530
+  },
+  {
+   "text": "बच्चा",
+   "startMs": 310530,
+   "endMs": 310830
+  },
+  {
+   "text": "पैदा",
+   "startMs": 310830,
+   "endMs": 311150
+  },
+  {
+   "text": "हुआ।",
+   "startMs": 311150,
+   "endMs": 311426
+  },
+  {
+   "text": "इस",
+   "startMs": 311906,
+   "endMs": 312070
+  },
+  {
+   "text": "गाँव",
+   "startMs": 312070,
+   "endMs": 312350
+  },
+  {
+   "text": "में",
+   "startMs": 312350,
+   "endMs": 312470
+  },
+  {
+   "text": "रहने",
+   "startMs": 312470,
+   "endMs": 312730
+  },
+  {
+   "text": "का",
+   "startMs": 312730,
+   "endMs": 312870
+  },
+  {
+   "text": "एक",
+   "startMs": 312870,
+   "endMs": 313070
+  },
+  {
+   "text": "अजीब",
+   "startMs": 313070,
+   "endMs": 313350
+  },
+  {
+   "text": "नियम",
+   "startMs": 313350,
+   "endMs": 313610
+  },
+  {
+   "text": "था।",
+   "startMs": 313610,
+   "endMs": 313899
+  },
+  {
+   "text": "अपेंडिक्स",
+   "startMs": 314167,
+   "endMs": 314650
+  },
+  {
+   "text": "निकलवा",
+   "startMs": 314650,
+   "endMs": 315030
+  },
+  {
+   "text": "कर",
+   "startMs": 315030,
+   "endMs": 315210
+  },
+  {
+   "text": "आइए।",
+   "startMs": 315210,
+   "endMs": 315670
+  },
+  {
+   "text": "बच्चों",
+   "startMs": 315670,
+   "endMs": 316050
+  },
+  {
+   "text": "को",
+   "startMs": 316050,
+   "endMs": 316170
+  },
+  {
+   "text": "भी।",
+   "startMs": 316170,
+   "endMs": 316435
+  },
+  {
+   "text": "क्योंकि",
+   "startMs": 316787,
+   "endMs": 317050
+  },
+  {
+   "text": "बड़ा",
+   "startMs": 317050,
+   "endMs": 317310
+  },
+  {
+   "text": "अस्पताल",
+   "startMs": 317310,
+   "endMs": 317790
+  },
+  {
+   "text": "बहुत,",
+   "startMs": 317790,
+   "endMs": 318230
+  },
+  {
+   "text": "बहुत",
+   "startMs": 318230,
+   "endMs": 318450
+  },
+  {
+   "text": "दूर",
+   "startMs": 318450,
+   "endMs": 318690
+  },
+  {
+   "text": "है।",
+   "startMs": 318690,
+   "endMs": 318944
+  },
+  {
+   "text": "पर",
+   "startMs": 319329,
+   "endMs": 319470
+  },
+  {
+   "text": "संधि",
+   "startMs": 319470,
+   "endMs": 319830
+  },
+  {
+   "text": "के",
+   "startMs": 319830,
+   "endMs": 319970
+  },
+  {
+   "text": "हिसाब",
+   "startMs": 319970,
+   "endMs": 320350
+  },
+  {
+   "text": "से,",
+   "startMs": 320350,
+   "endMs": 320647
+  },
+  {
+   "text": "इन",
+   "startMs": 320909,
+   "endMs": 321050
+  },
+  {
+   "text": "बच्चों",
+   "startMs": 321050,
+   "endMs": 321450
+  },
+  {
+   "text": "से",
+   "startMs": 321450,
+   "endMs": 321590
+  },
+  {
+   "text": "किसी",
+   "startMs": 321590,
+   "endMs": 321890
+  },
+  {
+   "text": "का",
+   "startMs": 321890,
+   "endMs": 322050
+  },
+  {
+   "text": "दावा",
+   "startMs": 322050,
+   "endMs": 322370
+  },
+  {
+   "text": "मज़बूत",
+   "startMs": 322370,
+   "endMs": 323170
+  },
+  {
+   "text": "नहीं",
+   "startMs": 323170,
+   "endMs": 323430
+  },
+  {
+   "text": "हुआ।",
+   "startMs": 323430,
+   "endMs": 323766
+  },
+  {
+   "text": "एक",
+   "startMs": 324169,
+   "endMs": 324390
+  },
+  {
+   "text": "इंच",
+   "startMs": 324390,
+   "endMs": 324670
+  },
+  {
+   "text": "भी",
+   "startMs": 324670,
+   "endMs": 324870
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 324870,
+   "endMs": 325233
+  },
+  {
+   "text": "अब",
+   "startMs": 326270,
+   "endMs": 326440
+  },
+  {
+   "text": "आते",
+   "startMs": 326440,
+   "endMs": 326680
+  },
+  {
+   "text": "हैं",
+   "startMs": 326680,
+   "endMs": 326860
+  },
+  {
+   "text": "भारत",
+   "startMs": 326860,
+   "endMs": 327160
+  },
+  {
+   "text": "पर।",
+   "startMs": 327160,
+   "endMs": 327430
+  },
+  {
+   "text": "भारत",
+   "startMs": 328073,
+   "endMs": 328380
+  },
+  {
+   "text": "ने",
+   "startMs": 328380,
+   "endMs": 328636
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 328901,
+   "endMs": 329560
+  },
+  {
+   "text": "में",
+   "startMs": 329560,
+   "endMs": 329760
+  },
+  {
+   "text": "कोई",
+   "startMs": 329760,
+   "endMs": 330000
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 330000,
+   "endMs": 330380
+  },
+  {
+   "text": "नहीं",
+   "startMs": 330380,
+   "endMs": 330600
+  },
+  {
+   "text": "माँगी।",
+   "startMs": 330600,
+   "endMs": 330975
+  },
+  {
+   "text": "पर",
+   "startMs": 331458,
+   "endMs": 331600
+  },
+  {
+   "text": "भारत",
+   "startMs": 331600,
+   "endMs": 332000
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 332000,
+   "endMs": 332300
+  },
+  {
+   "text": "है।",
+   "startMs": 332300,
+   "endMs": 332516
+  },
+  {
+   "text": "पहला",
+   "startMs": 333041,
+   "endMs": 333340
+  },
+  {
+   "text": "अभियान,",
+   "startMs": 333340,
+   "endMs": 333903
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 334087,
+   "endMs": 334540
+  },
+  {
+   "text": "सौ",
+   "startMs": 334540,
+   "endMs": 334740
+  },
+  {
+   "text": "इक्यासी",
+   "startMs": 334740,
+   "endMs": 335260
+  },
+  {
+   "text": "में",
+   "startMs": 335260,
+   "endMs": 335400
+  },
+  {
+   "text": "निकला।",
+   "startMs": 335400,
+   "endMs": 335832
+  },
+  {
+   "text": "और",
+   "startMs": 336217,
+   "endMs": 336380
+  },
+  {
+   "text": "दो",
+   "startMs": 336380,
+   "endMs": 336600
+  },
+  {
+   "text": "ही",
+   "startMs": 336600,
+   "endMs": 336800
+  },
+  {
+   "text": "साल",
+   "startMs": 336800,
+   "endMs": 337080
+  },
+  {
+   "text": "बाद,",
+   "startMs": 337080,
+   "endMs": 337640
+  },
+  {
+   "text": "भारत",
+   "startMs": 337640,
+   "endMs": 338000
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 338000,
+   "endMs": 338320
+  },
+  {
+   "text": "अपना",
+   "startMs": 338320,
+   "endMs": 338700
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 338700,
+   "endMs": 339100
+  },
+  {
+   "text": "बना",
+   "startMs": 339100,
+   "endMs": 339380
+  },
+  {
+   "text": "रहा",
+   "startMs": 339380,
+   "endMs": 339580
+  },
+  {
+   "text": "था।",
+   "startMs": 339580,
+   "endMs": 339900
+  },
+  {
+   "text": "दक्षिण",
+   "startMs": 340331,
+   "endMs": 340660
+  },
+  {
+   "text": "गंगोत्री।",
+   "startMs": 340660,
+   "endMs": 341305
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 341796,
+   "endMs": 342160
+  },
+  {
+   "text": "ने",
+   "startMs": 342160,
+   "endMs": 342300
+  },
+  {
+   "text": "उसे",
+   "startMs": 342300,
+   "endMs": 342580
+  },
+  {
+   "text": "धीरे-धीरे",
+   "startMs": 342580,
+   "endMs": 343260
+  },
+  {
+   "text": "निगल",
+   "startMs": 343260,
+   "endMs": 343600
+  },
+  {
+   "text": "लिया।",
+   "startMs": 343600,
+   "endMs": 343926
+  },
+  {
+   "text": "कुछ",
+   "startMs": 344300,
+   "endMs": 344460
+  },
+  {
+   "text": "ही",
+   "startMs": 344460,
+   "endMs": 344620
+  },
+  {
+   "text": "सालों",
+   "startMs": 344620,
+   "endMs": 345040
+  },
+  {
+   "text": "में,",
+   "startMs": 345040,
+   "endMs": 345245
+  },
+  {
+   "text": "आधा",
+   "startMs": 345425,
+   "endMs": 345740
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 345740,
+   "endMs": 346180
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 346180,
+   "endMs": 346520
+  },
+  {
+   "text": "के",
+   "startMs": 346520,
+   "endMs": 346620
+  },
+  {
+   "text": "नीचे",
+   "startMs": 346620,
+   "endMs": 346920
+  },
+  {
+   "text": "था।",
+   "startMs": 346920,
+   "endMs": 347196
+  },
+  {
+   "text": "फिर",
+   "startMs": 347536,
+   "endMs": 347700
+  },
+  {
+   "text": "बना",
+   "startMs": 347700,
+   "endMs": 348000
+  },
+  {
+   "text": "मैत्री।",
+   "startMs": 348000,
+   "endMs": 348620
+  },
+  {
+   "text": "और",
+   "startMs": 348620,
+   "endMs": 348800
+  },
+  {
+   "text": "दो",
+   "startMs": 348800,
+   "endMs": 348980
+  },
+  {
+   "text": "हज़ार",
+   "startMs": 348980,
+   "endMs": 349420
+  },
+  {
+   "text": "बारह",
+   "startMs": 349420,
+   "endMs": 349680
+  },
+  {
+   "text": "में,",
+   "startMs": 349680,
+   "endMs": 349932
+  },
+  {
+   "text": "भारती।",
+   "startMs": 350103,
+   "endMs": 350573
+  },
+  {
+   "text": "और",
+   "startMs": 351069,
+   "endMs": 351240
+  },
+  {
+   "text": "अब",
+   "startMs": 351240,
+   "endMs": 351460
+  },
+  {
+   "text": "मज़ेदार",
+   "startMs": 351460,
+   "endMs": 351980
+  },
+  {
+   "text": "बात।",
+   "startMs": 351980,
+   "endMs": 352610
+  },
+  {
+   "text": "मैत्री",
+   "startMs": 352960,
+   "endMs": 353440
+  },
+  {
+   "text": "उस",
+   "startMs": 353440,
+   "endMs": 353700
+  },
+  {
+   "text": "इलाक़े",
+   "startMs": 353700,
+   "endMs": 354140
+  },
+  {
+   "text": "में",
+   "startMs": 354140,
+   "endMs": 354280
+  },
+  {
+   "text": "है,",
+   "startMs": 354280,
+   "endMs": 354482
+  },
+  {
+   "text": "जिसे",
+   "startMs": 354937,
+   "endMs": 355200
+  },
+  {
+   "text": "नॉर्वे",
+   "startMs": 355200,
+   "endMs": 355580
+  },
+  {
+   "text": "अपना",
+   "startMs": 355580,
+   "endMs": 355960
+  },
+  {
+   "text": "कहता",
+   "startMs": 355960,
+   "endMs": 356320
+  },
+  {
+   "text": "है।",
+   "startMs": 356320,
+   "endMs": 356487
+  },
+  {
+   "text": "और",
+   "startMs": 356980,
+   "endMs": 357140
+  },
+  {
+   "text": "भारती",
+   "startMs": 357140,
+   "endMs": 357520
+  },
+  {
+   "text": "वहाँ,",
+   "startMs": 357520,
+   "endMs": 357904
+  },
+  {
+   "text": "जिसे",
+   "startMs": 358235,
+   "endMs": 358520
+  },
+  {
+   "text": "ऑस्ट्रेलिया",
+   "startMs": 358520,
+   "endMs": 359140
+  },
+  {
+   "text": "अपना",
+   "startMs": 359140,
+   "endMs": 359500
+  },
+  {
+   "text": "कहता",
+   "startMs": 359500,
+   "endMs": 359840
+  },
+  {
+   "text": "है।",
+   "startMs": 359840,
+   "endMs": 360044
+  },
+  {
+   "text": "फिर",
+   "startMs": 360536,
+   "endMs": 360740
+  },
+  {
+   "text": "भी,",
+   "startMs": 360740,
+   "endMs": 360962
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 361498,
+   "endMs": 361780
+  },
+  {
+   "text": "तिरंगा",
+   "startMs": 361780,
+   "endMs": 362200
+  },
+  {
+   "text": "लहराता",
+   "startMs": 362200,
+   "endMs": 362680
+  },
+  {
+   "text": "है।",
+   "startMs": 362680,
+   "endMs": 362875
+  },
+  {
+   "text": "क्योंकि",
+   "startMs": 363568,
+   "endMs": 363820
+  },
+  {
+   "text": "संधि",
+   "startMs": 363820,
+   "endMs": 364160
+  },
+  {
+   "text": "कहती",
+   "startMs": 364160,
+   "endMs": 364520
+  },
+  {
+   "text": "है,",
+   "startMs": 364520,
+   "endMs": 365055
+  },
+  {
+   "text": "विज्ञान",
+   "startMs": 365240,
+   "endMs": 365780
+  },
+  {
+   "text": "के",
+   "startMs": 365780,
+   "endMs": 365980
+  },
+  {
+   "text": "लिए",
+   "startMs": 365980,
+   "endMs": 366180
+  },
+  {
+   "text": "ये",
+   "startMs": 366455,
+   "endMs": 366620
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 366640,
+   "endMs": 367020
+  },
+  {
+   "text": "सबकी",
+   "startMs": 367020,
+   "endMs": 367440
+  },
+  {
+   "text": "है।",
+   "startMs": 367440,
+   "endMs": 367657
+  },
+  {
+   "text": "यानी",
+   "startMs": 368095,
+   "endMs": 368440
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 368775,
+   "endMs": 369070
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 369080,
+   "endMs": 369420
+  },
+  {
+   "text": "माँगने",
+   "startMs": 369420,
+   "endMs": 369800
+  },
+  {
+   "text": "से",
+   "startMs": 369800,
+   "endMs": 369960
+  },
+  {
+   "text": "नहीं,",
+   "startMs": 369960,
+   "endMs": 370297
+  },
+  {
+   "text": "काम",
+   "startMs": 370535,
+   "endMs": 370800
+  },
+  {
+   "text": "करने",
+   "startMs": 370800,
+   "endMs": 371140
+  },
+  {
+   "text": "से",
+   "startMs": 371140,
+   "endMs": 371300
+  },
+  {
+   "text": "वज़न",
+   "startMs": 371300,
+   "endMs": 371640
+  },
+  {
+   "text": "बढ़ता",
+   "startMs": 371640,
+   "endMs": 372020
+  },
+  {
+   "text": "है।",
+   "startMs": 372020,
+   "endMs": 372254
+  },
+  {
+   "text": "जो",
+   "startMs": 372661,
+   "endMs": 372840
+  },
+  {
+   "text": "देश",
+   "startMs": 372840,
+   "endMs": 373080
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 373080,
+   "endMs": 373340
+  },
+  {
+   "text": "बड़ा",
+   "startMs": 373340,
+   "endMs": 373580
+  },
+  {
+   "text": "रिसर्च",
+   "startMs": 373580,
+   "endMs": 373980
+  },
+  {
+   "text": "करता",
+   "startMs": 373980,
+   "endMs": 374340
+  },
+  {
+   "text": "है,",
+   "startMs": 374340,
+   "endMs": 374575
+  },
+  {
+   "text": "उसे",
+   "startMs": 374837,
+   "endMs": 375060
+  },
+  {
+   "text": "फ़ैसलों",
+   "startMs": 375060,
+   "endMs": 375540
+  },
+  {
+   "text": "में",
+   "startMs": 375540,
+   "endMs": 375680
+  },
+  {
+   "text": "वोट",
+   "startMs": 375680,
+   "endMs": 375920
+  },
+  {
+   "text": "मिलता",
+   "startMs": 375920,
+   "endMs": 376300
+  },
+  {
+   "text": "है।",
+   "startMs": 376300,
+   "endMs": 376498
+  },
+  {
+   "text": "ऐसे",
+   "startMs": 376724,
+   "endMs": 377040
+  },
+  {
+   "text": "सिर्फ़",
+   "startMs": 377040,
+   "endMs": 377460
+  },
+  {
+   "text": "उनतीस",
+   "startMs": 377460,
+   "endMs": 377800
+  },
+  {
+   "text": "देश",
+   "startMs": 377800,
+   "endMs": 378080
+  },
+  {
+   "text": "हैं।",
+   "startMs": 378080,
+   "endMs": 378321
+  },
+  {
+   "text": "भारत",
+   "startMs": 378774,
+   "endMs": 379160
+  },
+  {
+   "text": "उनमें",
+   "startMs": 379160,
+   "endMs": 379520
+  },
+  {
+   "text": "से",
+   "startMs": 379520,
+   "endMs": 379640
+  },
+  {
+   "text": "एक",
+   "startMs": 379640,
+   "endMs": 379900
+  },
+  {
+   "text": "है।",
+   "startMs": 379900,
+   "endMs": 380141
+  },
+  {
+   "text": "पर",
+   "startMs": 380618,
+   "endMs": 380760
+  },
+  {
+   "text": "क्या",
+   "startMs": 380760,
+   "endMs": 381000
+  },
+  {
+   "text": "सब",
+   "startMs": 381000,
+   "endMs": 381240
+  },
+  {
+   "text": "सिर्फ़",
+   "startMs": 381240,
+   "endMs": 381580
+  },
+  {
+   "text": "रिसर्च",
+   "startMs": 381580,
+   "endMs": 381900
+  },
+  {
+   "text": "के",
+   "startMs": 381900,
+   "endMs": 382080
+  },
+  {
+   "text": "लिए",
+   "startMs": 382080,
+   "endMs": 382240
+  },
+  {
+   "text": "आए",
+   "startMs": 382240,
+   "endMs": 382420
+  },
+  {
+   "text": "हैं?",
+   "startMs": 382420,
+   "endMs": 382660
+  },
+  {
+   "text": "बर्फ़",
+   "startMs": 383810,
+   "endMs": 384110
+  },
+  {
+   "text": "के",
+   "startMs": 384110,
+   "endMs": 384250
+  },
+  {
+   "text": "नीचे",
+   "startMs": 384250,
+   "endMs": 384590
+  },
+  {
+   "text": "और",
+   "startMs": 384590,
+   "endMs": 385030
+  },
+  {
+   "text": "आसपास",
+   "startMs": 385110,
+   "endMs": 385670
+  },
+  {
+   "text": "के",
+   "startMs": 385670,
+   "endMs": 385810
+  },
+  {
+   "text": "समुद्र",
+   "startMs": 385810,
+   "endMs": 386250
+  },
+  {
+   "text": "में,",
+   "startMs": 386250,
+   "endMs": 386770
+  },
+  {
+   "text": "खनिज",
+   "startMs": 386770,
+   "endMs": 387190
+  },
+  {
+   "text": "और",
+   "startMs": 387190,
+   "endMs": 387550
+  },
+  {
+   "text": "तेल",
+   "startMs": 387550,
+   "endMs": 387830
+  },
+  {
+   "text": "होने",
+   "startMs": 387830,
+   "endMs": 388130
+  },
+  {
+   "text": "की",
+   "startMs": 388130,
+   "endMs": 388270
+  },
+  {
+   "text": "बात",
+   "startMs": 388270,
+   "endMs": 388570
+  },
+  {
+   "text": "दशकों",
+   "startMs": 388570,
+   "endMs": 389150
+  },
+  {
+   "text": "से",
+   "startMs": 389150,
+   "endMs": 389270
+  },
+  {
+   "text": "चल",
+   "startMs": 389270,
+   "endMs": 389490
+  },
+  {
+   "text": "रही",
+   "startMs": 389490,
+   "endMs": 389730
+  },
+  {
+   "text": "है।",
+   "startMs": 389730,
+   "endMs": 389930
+  },
+  {
+   "text": "आपने",
+   "startMs": 390403,
+   "endMs": 390750
+  },
+  {
+   "text": "शायद",
+   "startMs": 390750,
+   "endMs": 391110
+  },
+  {
+   "text": "ये",
+   "startMs": 391110,
+   "endMs": 391250
+  },
+  {
+   "text": "ख़बर",
+   "startMs": 391250,
+   "endMs": 391570
+  },
+  {
+   "text": "भी",
+   "startMs": 391570,
+   "endMs": 391710
+  },
+  {
+   "text": "देखी",
+   "startMs": 391710,
+   "endMs": 391990
+  },
+  {
+   "text": "होगी,",
+   "startMs": 391990,
+   "endMs": 392436
+  },
+  {
+   "text": "कि",
+   "startMs": 392915,
+   "endMs": 392970
+  },
+  {
+   "text": "रूस",
+   "startMs": 393010,
+   "endMs": 393290
+  },
+  {
+   "text": "को",
+   "startMs": 393290,
+   "endMs": 393470
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 393470,
+   "endMs": 393730
+  },
+  {
+   "text": "पाँच",
+   "startMs": 393730,
+   "endMs": 394130
+  },
+  {
+   "text": "सौ",
+   "startMs": 394130,
+   "endMs": 394230
+  },
+  {
+   "text": "ग्यारह",
+   "startMs": 394230,
+   "endMs": 394610
+  },
+  {
+   "text": "अरब",
+   "startMs": 394610,
+   "endMs": 394990
+  },
+  {
+   "text": "बैरल",
+   "startMs": 394990,
+   "endMs": 395290
+  },
+  {
+   "text": "तेल",
+   "startMs": 395290,
+   "endMs": 395610
+  },
+  {
+   "text": "मिल",
+   "startMs": 395610,
+   "endMs": 395810
+  },
+  {
+   "text": "गया।",
+   "startMs": 395810,
+   "endMs": 396101
+  },
+  {
+   "text": "सच",
+   "startMs": 396544,
+   "endMs": 396830
+  },
+  {
+   "text": "ये",
+   "startMs": 396830,
+   "endMs": 396990
+  },
+  {
+   "text": "है,",
+   "startMs": 396990,
+   "endMs": 397370
+  },
+  {
+   "text": "कि",
+   "startMs": 397370,
+   "endMs": 397710
+  },
+  {
+   "text": "वहाँ",
+   "startMs": 397710,
+   "endMs": 398010
+  },
+  {
+   "text": "तेल",
+   "startMs": 398010,
+   "endMs": 398310
+  },
+  {
+   "text": "का",
+   "startMs": 398310,
+   "endMs": 398530
+  },
+  {
+   "text": "एक",
+   "startMs": 398530,
+   "endMs": 398810
+  },
+  {
+   "text": "भी",
+   "startMs": 398810,
+   "endMs": 399010
+  },
+  {
+   "text": "कुआँ",
+   "startMs": 399010,
+   "endMs": 399330
+  },
+  {
+   "text": "नहीं",
+   "startMs": 399330,
+   "endMs": 399510
+  },
+  {
+   "text": "खोदा",
+   "startMs": 399510,
+   "endMs": 399830
+  },
+  {
+   "text": "गया।",
+   "startMs": 399830,
+   "endMs": 400132
+  },
+  {
+   "text": "वो",
+   "startMs": 400656,
+   "endMs": 400810
+  },
+  {
+   "text": "एक",
+   "startMs": 400810,
+   "endMs": 401050
+  },
+  {
+   "text": "अंदाज़ा",
+   "startMs": 401050,
+   "endMs": 401630
+  },
+  {
+   "text": "है,",
+   "startMs": 401630,
+   "endMs": 401869
+  },
+  {
+   "text": "कोई",
+   "startMs": 402119,
+   "endMs": 402310
+  },
+  {
+   "text": "साबित",
+   "startMs": 402310,
+   "endMs": 402710
+  },
+  {
+   "text": "भंडार",
+   "startMs": 402710,
+   "endMs": 403130
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 403130,
+   "endMs": 403444
+  },
+  {
+   "text": "पर",
+   "startMs": 403928,
+   "endMs": 404090
+  },
+  {
+   "text": "लालच",
+   "startMs": 404090,
+   "endMs": 404510
+  },
+  {
+   "text": "असली",
+   "startMs": 404510,
+   "endMs": 404950
+  },
+  {
+   "text": "था।",
+   "startMs": 404950,
+   "endMs": 405253
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 405650,
+   "endMs": 406070
+  },
+  {
+   "text": "सौ",
+   "startMs": 406070,
+   "endMs": 406210
+  },
+  {
+   "text": "अट्ठासी",
+   "startMs": 406210,
+   "endMs": 406850
+  },
+  {
+   "text": "में,",
+   "startMs": 406850,
+   "endMs": 407250
+  },
+  {
+   "text": "देशों",
+   "startMs": 407250,
+   "endMs": 407750
+  },
+  {
+   "text": "ने",
+   "startMs": 407750,
+   "endMs": 407850
+  },
+  {
+   "text": "खनन",
+   "startMs": 407850,
+   "endMs": 408150
+  },
+  {
+   "text": "के",
+   "startMs": 408150,
+   "endMs": 408350
+  },
+  {
+   "text": "नियम",
+   "startMs": 408350,
+   "endMs": 408630
+  },
+  {
+   "text": "तक",
+   "startMs": 408630,
+   "endMs": 408810
+  },
+  {
+   "text": "लिख",
+   "startMs": 408810,
+   "endMs": 409070
+  },
+  {
+   "text": "लिए",
+   "startMs": 409070,
+   "endMs": 409310
+  },
+  {
+   "text": "थे।",
+   "startMs": 409310,
+   "endMs": 409595
+  },
+  {
+   "text": "यानी",
+   "startMs": 409909,
+   "endMs": 410190
+  },
+  {
+   "text": "दरवाज़ा",
+   "startMs": 410190,
+   "endMs": 410690
+  },
+  {
+   "text": "खुलने",
+   "startMs": 410690,
+   "endMs": 411090
+  },
+  {
+   "text": "ही",
+   "startMs": 411090,
+   "endMs": 411230
+  },
+  {
+   "text": "वाला",
+   "startMs": 411230,
+   "endMs": 411550
+  },
+  {
+   "text": "था।",
+   "startMs": 411550,
+   "endMs": 411811
+  },
+  {
+   "text": "फिर",
+   "startMs": 412304,
+   "endMs": 412490
+  },
+  {
+   "text": "ऑस्ट्रेलिया",
+   "startMs": 412490,
+   "endMs": 413190
+  },
+  {
+   "text": "और",
+   "startMs": 413190,
+   "endMs": 413410
+  },
+  {
+   "text": "फ़्रांस",
+   "startMs": 413410,
+   "endMs": 413770
+  },
+  {
+   "text": "ने",
+   "startMs": 413770,
+   "endMs": 413970
+  },
+  {
+   "text": "दस्तख़त",
+   "startMs": 413970,
+   "endMs": 414470
+  },
+  {
+   "text": "करने",
+   "startMs": 414470,
+   "endMs": 414750
+  },
+  {
+   "text": "से",
+   "startMs": 414750,
+   "endMs": 414930
+  },
+  {
+   "text": "मना",
+   "startMs": 414930,
+   "endMs": 415170
+  },
+  {
+   "text": "कर",
+   "startMs": 415170,
+   "endMs": 415350
+  },
+  {
+   "text": "दिया।",
+   "startMs": 415350,
+   "endMs": 415661
+  },
+  {
+   "text": "और",
+   "startMs": 416231,
+   "endMs": 416390
+  },
+  {
+   "text": "बाज़ी",
+   "startMs": 416390,
+   "endMs": 416790
+  },
+  {
+   "text": "पलट",
+   "startMs": 416790,
+   "endMs": 417130
+  },
+  {
+   "text": "गई।",
+   "startMs": 417130,
+   "endMs": 417440
+  },
+  {
+   "text": "तीन",
+   "startMs": 417928,
+   "endMs": 418130
+  },
+  {
+   "text": "साल",
+   "startMs": 418130,
+   "endMs": 418410
+  },
+  {
+   "text": "बाद,",
+   "startMs": 418410,
+   "endMs": 419040
+  },
+  {
+   "text": "नया",
+   "startMs": 419190,
+   "endMs": 419430
+  },
+  {
+   "text": "समझौता",
+   "startMs": 419430,
+   "endMs": 419950
+  },
+  {
+   "text": "हुआ।",
+   "startMs": 419950,
+   "endMs": 420272
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 420768,
+   "endMs": 421350
+  },
+  {
+   "text": "में",
+   "startMs": 421350,
+   "endMs": 421550
+  },
+  {
+   "text": "खनन",
+   "startMs": 421550,
+   "endMs": 421830
+  },
+  {
+   "text": "पर",
+   "startMs": 421830,
+   "endMs": 422050
+  },
+  {
+   "text": "रोक।",
+   "startMs": 422050,
+   "endMs": 422384
+  },
+  {
+   "text": "छूट,",
+   "startMs": 422818,
+   "endMs": 423340
+  },
+  {
+   "text": "सिर्फ़",
+   "startMs": 423450,
+   "endMs": 423810
+  },
+  {
+   "text": "रिसर्च",
+   "startMs": 423810,
+   "endMs": 424170
+  },
+  {
+   "text": "के",
+   "startMs": 424170,
+   "endMs": 424350
+  },
+  {
+   "text": "लिए।",
+   "startMs": 424350,
+   "endMs": 424603
+  },
+  {
+   "text": "अब",
+   "startMs": 425019,
+   "endMs": 425170
+  },
+  {
+   "text": "इंटरनेट",
+   "startMs": 425170,
+   "endMs": 425590
+  },
+  {
+   "text": "पर",
+   "startMs": 425590,
+   "endMs": 425790
+  },
+  {
+   "text": "एक",
+   "startMs": 425790,
+   "endMs": 426090
+  },
+  {
+   "text": "बात",
+   "startMs": 426090,
+   "endMs": 426350
+  },
+  {
+   "text": "बहुत",
+   "startMs": 426350,
+   "endMs": 426670
+  },
+  {
+   "text": "चलती",
+   "startMs": 426670,
+   "endMs": 427050
+  },
+  {
+   "text": "है।",
+   "startMs": 427050,
+   "endMs": 427261
+  },
+  {
+   "text": "कि",
+   "startMs": 427876,
+   "endMs": 427990
+  },
+  {
+   "text": "दो",
+   "startMs": 427990,
+   "endMs": 428190
+  },
+  {
+   "text": "हज़ार",
+   "startMs": 428190,
+   "endMs": 428610
+  },
+  {
+   "text": "अड़तालीस",
+   "startMs": 428610,
+   "endMs": 429210
+  },
+  {
+   "text": "में",
+   "startMs": 429210,
+   "endMs": 429470
+  },
+  {
+   "text": "ये",
+   "startMs": 429717,
+   "endMs": 429890
+  },
+  {
+   "text": "रोक",
+   "startMs": 429890,
+   "endMs": 430090
+  },
+  {
+   "text": "ख़त्म",
+   "startMs": 430090,
+   "endMs": 430430
+  },
+  {
+   "text": "हो",
+   "startMs": 430430,
+   "endMs": 430570
+  },
+  {
+   "text": "जाएगी,",
+   "startMs": 430570,
+   "endMs": 430984
+  },
+  {
+   "text": "और",
+   "startMs": 431381,
+   "endMs": 431550
+  },
+  {
+   "text": "लूट",
+   "startMs": 431550,
+   "endMs": 431810
+  },
+  {
+   "text": "शुरू।",
+   "startMs": 431810,
+   "endMs": 432145
+  },
+  {
+   "text": "ये",
+   "startMs": 432723,
+   "endMs": 432870
+  },
+  {
+   "text": "सच",
+   "startMs": 432870,
+   "endMs": 433130
+  },
+  {
+   "text": "नहीं",
+   "startMs": 433130,
+   "endMs": 433450
+  },
+  {
+   "text": "है।",
+   "startMs": 433450,
+   "endMs": 433696
+  },
+  {
+   "text": "रोक",
+   "startMs": 434066,
+   "endMs": 434370
+  },
+  {
+   "text": "की",
+   "startMs": 434370,
+   "endMs": 434510
+  },
+  {
+   "text": "कोई",
+   "startMs": 434510,
+   "endMs": 434770
+  },
+  {
+   "text": "आख़िरी",
+   "startMs": 434770,
+   "endMs": 435290
+  },
+  {
+   "text": "तारीख़",
+   "startMs": 435290,
+   "endMs": 435710
+  },
+  {
+   "text": "नहीं",
+   "startMs": 435710,
+   "endMs": 435970
+  },
+  {
+   "text": "है।",
+   "startMs": 435970,
+   "endMs": 436220
+  },
+  {
+   "text": "दो",
+   "startMs": 436600,
+   "endMs": 436810
+  },
+  {
+   "text": "हज़ार",
+   "startMs": 436810,
+   "endMs": 437210
+  },
+  {
+   "text": "अड़तालीस",
+   "startMs": 437210,
+   "endMs": 437810
+  },
+  {
+   "text": "से",
+   "startMs": 437810,
+   "endMs": 437970
+  },
+  {
+   "text": "बस",
+   "startMs": 437970,
+   "endMs": 438170
+  },
+  {
+   "text": "इतना",
+   "startMs": 438170,
+   "endMs": 438630
+  },
+  {
+   "text": "बदलेगा,",
+   "startMs": 438630,
+   "endMs": 439225
+  },
+  {
+   "text": "कि",
+   "startMs": 439576,
+   "endMs": 439670
+  },
+  {
+   "text": "कोई",
+   "startMs": 439670,
+   "endMs": 439990
+  },
+  {
+   "text": "भी",
+   "startMs": 439990,
+   "endMs": 440190
+  },
+  {
+   "text": "वोट",
+   "startMs": 440190,
+   "endMs": 440490
+  },
+  {
+   "text": "वाला",
+   "startMs": 440490,
+   "endMs": 440810
+  },
+  {
+   "text": "देश",
+   "startMs": 440810,
+   "endMs": 441130
+  },
+  {
+   "text": "इस",
+   "startMs": 441130,
+   "endMs": 441570
+  },
+  {
+   "text": "पर",
+   "startMs": 441590,
+   "endMs": 441770
+  },
+  {
+   "text": "दोबारा",
+   "startMs": 441770,
+   "endMs": 442230
+  },
+  {
+   "text": "चर्चा",
+   "startMs": 442230,
+   "endMs": 442630
+  },
+  {
+   "text": "की",
+   "startMs": 442630,
+   "endMs": 442790
+  },
+  {
+   "text": "माँग",
+   "startMs": 442790,
+   "endMs": 443150
+  },
+  {
+   "text": "कर",
+   "startMs": 443150,
+   "endMs": 443310
+  },
+  {
+   "text": "सकता",
+   "startMs": 443310,
+   "endMs": 443670
+  },
+  {
+   "text": "है।",
+   "startMs": 443670,
+   "endMs": 443922
+  },
+  {
+   "text": "रोक",
+   "startMs": 444474,
+   "endMs": 444750
+  },
+  {
+   "text": "हटाना",
+   "startMs": 444750,
+   "endMs": 445250
+  },
+  {
+   "text": "तब",
+   "startMs": 445250,
+   "endMs": 445550
+  },
+  {
+   "text": "भी",
+   "startMs": 445550,
+   "endMs": 445670
+  },
+  {
+   "text": "बहुत",
+   "startMs": 445670,
+   "endMs": 446030
+  },
+  {
+   "text": "मुश्किल",
+   "startMs": 446030,
+   "endMs": 446430
+  },
+  {
+   "text": "होगा।",
+   "startMs": 446430,
+   "endMs": 446789
+  },
+  {
+   "text": "लेकिन",
+   "startMs": 447223,
+   "endMs": 447550
+  },
+  {
+   "text": "कुछ",
+   "startMs": 447550,
+   "endMs": 447810
+  },
+  {
+   "text": "देश,",
+   "startMs": 447810,
+   "endMs": 448390
+  },
+  {
+   "text": "अभी",
+   "startMs": 448640,
+   "endMs": 448890
+  },
+  {
+   "text": "से",
+   "startMs": 448890,
+   "endMs": 449030
+  },
+  {
+   "text": "अपनी",
+   "startMs": 449030,
+   "endMs": 449310
+  },
+  {
+   "text": "जगह",
+   "startMs": 449310,
+   "endMs": 449550
+  },
+  {
+   "text": "बना",
+   "startMs": 449550,
+   "endMs": 449810
+  },
+  {
+   "text": "रहे",
+   "startMs": 449810,
+   "endMs": 450070
+  },
+  {
+   "text": "हैं।",
+   "startMs": 450070,
+   "endMs": 450268
+  },
+  {
+   "text": "और",
+   "startMs": 451090,
+   "endMs": 451330
+  },
+  {
+   "text": "अब",
+   "startMs": 451330,
+   "endMs": 451770
+  },
+  {
+   "text": "हम",
+   "startMs": 452010,
+   "endMs": 452150
+  },
+  {
+   "text": "लौटते",
+   "startMs": 452150,
+   "endMs": 452610
+  },
+  {
+   "text": "हैं,",
+   "startMs": 452610,
+   "endMs": 452876
+  },
+  {
+   "text": "उसी",
+   "startMs": 453115,
+   "endMs": 453370
+  },
+  {
+   "text": "टुकड़े",
+   "startMs": 453370,
+   "endMs": 453730
+  },
+  {
+   "text": "पर।",
+   "startMs": 453730,
+   "endMs": 453982
+  },
+  {
+   "text": "इसका",
+   "startMs": 455017,
+   "endMs": 455380
+  },
+  {
+   "text": "नाम",
+   "startMs": 455380,
+   "endMs": 455680
+  },
+  {
+   "text": "है,",
+   "startMs": 455680,
+   "endMs": 456024
+  },
+  {
+   "text": "मैरी",
+   "startMs": 456216,
+   "endMs": 456660
+  },
+  {
+   "text": "बर्ड",
+   "startMs": 456660,
+   "endMs": 456960
+  },
+  {
+   "text": "लैंड।",
+   "startMs": 456960,
+   "endMs": 457381
+  },
+  {
+   "text": "सोलह",
+   "startMs": 457886,
+   "endMs": 458340
+  },
+  {
+   "text": "लाख",
+   "startMs": 458340,
+   "endMs": 458680
+  },
+  {
+   "text": "वर्ग",
+   "startMs": 458680,
+   "endMs": 459040
+  },
+  {
+   "text": "किलोमीटर।",
+   "startMs": 459040,
+   "endMs": 459812
+  },
+  {
+   "text": "धरती",
+   "startMs": 460288,
+   "endMs": 460680
+  },
+  {
+   "text": "की",
+   "startMs": 460680,
+   "endMs": 460900
+  },
+  {
+   "text": "सबसे",
+   "startMs": 460900,
+   "endMs": 461300
+  },
+  {
+   "text": "बड़ी",
+   "startMs": 461300,
+   "endMs": 461580
+  },
+  {
+   "text": "ज़मीन,",
+   "startMs": 461580,
+   "endMs": 462076
+  },
+  {
+   "text": "जिस",
+   "startMs": 462287,
+   "endMs": 462560
+  },
+  {
+   "text": "पर",
+   "startMs": 462560,
+   "endMs": 462760
+  },
+  {
+   "text": "किसी",
+   "startMs": 462760,
+   "endMs": 463120
+  },
+  {
+   "text": "देश",
+   "startMs": 463120,
+   "endMs": 463400
+  },
+  {
+   "text": "का",
+   "startMs": 463400,
+   "endMs": 463600
+  },
+  {
+   "text": "दावा",
+   "startMs": 463600,
+   "endMs": 463900
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 463900,
+   "endMs": 464251
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 464709,
+   "endMs": 465060
+  },
+  {
+   "text": "सौ",
+   "startMs": 465060,
+   "endMs": 465200
+  },
+  {
+   "text": "उनतीस",
+   "startMs": 465200,
+   "endMs": 465620
+  },
+  {
+   "text": "में,",
+   "startMs": 465620,
+   "endMs": 465918
+  },
+  {
+   "text": "अमेरिकी",
+   "startMs": 466146,
+   "endMs": 466600
+  },
+  {
+   "text": "खोजी",
+   "startMs": 466600,
+   "endMs": 466940
+  },
+  {
+   "text": "रिचर्ड",
+   "startMs": 466940,
+   "endMs": 467300
+  },
+  {
+   "text": "बर्ड",
+   "startMs": 467300,
+   "endMs": 467560
+  },
+  {
+   "text": "इसके",
+   "startMs": 467560,
+   "endMs": 467900
+  },
+  {
+   "text": "ऊपर",
+   "startMs": 467900,
+   "endMs": 468180
+  },
+  {
+   "text": "से",
+   "startMs": 468180,
+   "endMs": 468320
+  },
+  {
+   "text": "उड़े।",
+   "startMs": 468320,
+   "endMs": 468611
+  },
+  {
+   "text": "और",
+   "startMs": 469469,
+   "endMs": 469600
+  },
+  {
+   "text": "इसका",
+   "startMs": 469600,
+   "endMs": 469840
+  },
+  {
+   "text": "नाम",
+   "startMs": 469840,
+   "endMs": 470120
+  },
+  {
+   "text": "रखा,",
+   "startMs": 470120,
+   "endMs": 470540
+  },
+  {
+   "text": "अपनी",
+   "startMs": 470540,
+   "endMs": 470900
+  },
+  {
+   "text": "पत्नी",
+   "startMs": 470900,
+   "endMs": 471240
+  },
+  {
+   "text": "मैरी",
+   "startMs": 471240,
+   "endMs": 471520
+  },
+  {
+   "text": "के",
+   "startMs": 471520,
+   "endMs": 471660
+  },
+  {
+   "text": "नाम",
+   "startMs": 471660,
+   "endMs": 471840
+  },
+  {
+   "text": "पर।",
+   "startMs": 471840,
+   "endMs": 472104
+  },
+  {
+   "text": "उन्होंने",
+   "startMs": 472549,
+   "endMs": 472840
+  },
+  {
+   "text": "कहा,",
+   "startMs": 472840,
+   "endMs": 473186
+  },
+  {
+   "text": "ये",
+   "startMs": 473550,
+   "endMs": 473700
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 473700,
+   "endMs": 474040
+  },
+  {
+   "text": "अमेरिका",
+   "startMs": 474040,
+   "endMs": 474500
+  },
+  {
+   "text": "की",
+   "startMs": 474500,
+   "endMs": 474680
+  },
+  {
+   "text": "है।",
+   "startMs": 474680,
+   "endMs": 474914
+  },
+  {
+   "text": "पर",
+   "startMs": 475407,
+   "endMs": 475500
+  },
+  {
+   "text": "अमेरिकी",
+   "startMs": 475500,
+   "endMs": 475980
+  },
+  {
+   "text": "सरकार",
+   "startMs": 475980,
+   "endMs": 476440
+  },
+  {
+   "text": "ने,",
+   "startMs": 476440,
+   "endMs": 476675
+  },
+  {
+   "text": "इस",
+   "startMs": 477125,
+   "endMs": 477180
+  },
+  {
+   "text": "दावे",
+   "startMs": 477300,
+   "endMs": 477660
+  },
+  {
+   "text": "को",
+   "startMs": 477660,
+   "endMs": 477820
+  },
+  {
+   "text": "कभी",
+   "startMs": 477820,
+   "endMs": 478100
+  },
+  {
+   "text": "आधिकारिक",
+   "startMs": 478100,
+   "endMs": 478720
+  },
+  {
+   "text": "नहीं",
+   "startMs": 478720,
+   "endMs": 478920
+  },
+  {
+   "text": "बनाया।",
+   "startMs": 478920,
+   "endMs": 479361
+  },
+  {
+   "text": "और",
+   "startMs": 479809,
+   "endMs": 479960
+  },
+  {
+   "text": "बाक़ी",
+   "startMs": 479960,
+   "endMs": 480400
+  },
+  {
+   "text": "देश?",
+   "startMs": 480400,
+   "endMs": 480920
+  },
+  {
+   "text": "ये",
+   "startMs": 480920,
+   "endMs": 481360
+  },
+  {
+   "text": "इलाक़ा",
+   "startMs": 481520,
+   "endMs": 481960
+  },
+  {
+   "text": "इतना",
+   "startMs": 481960,
+   "endMs": 482340
+  },
+  {
+   "text": "दूर",
+   "startMs": 482340,
+   "endMs": 482600
+  },
+  {
+   "text": "है,",
+   "startMs": 482600,
+   "endMs": 482847
+  },
+  {
+   "text": "कि",
+   "startMs": 483206,
+   "endMs": 483320
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 483320,
+   "endMs": 484100
+  },
+  {
+   "text": "के",
+   "startMs": 484100,
+   "endMs": 484260
+  },
+  {
+   "text": "हिसाब",
+   "startMs": 484260,
+   "endMs": 484640
+  },
+  {
+   "text": "से",
+   "startMs": 484640,
+   "endMs": 484820
+  },
+  {
+   "text": "भी",
+   "startMs": 484820,
+   "endMs": 484980
+  },
+  {
+   "text": "दूर",
+   "startMs": 484980,
+   "endMs": 485440
+  },
+  {
+   "text": "माना",
+   "startMs": 485440,
+   "endMs": 485720
+  },
+  {
+   "text": "जाता",
+   "startMs": 485720,
+   "endMs": 486020
+  },
+  {
+   "text": "है।",
+   "startMs": 486020,
+   "endMs": 486188
+  },
+  {
+   "text": "फिर",
+   "startMs": 486614,
+   "endMs": 486820
+  },
+  {
+   "text": "उन्नीस",
+   "startMs": 486820,
+   "endMs": 487320
+  },
+  {
+   "text": "सौ",
+   "startMs": 487320,
+   "endMs": 487480
+  },
+  {
+   "text": "उनसठ",
+   "startMs": 487480,
+   "endMs": 487940
+  },
+  {
+   "text": "की",
+   "startMs": 487940,
+   "endMs": 488100
+  },
+  {
+   "text": "संधि",
+   "startMs": 488100,
+   "endMs": 488440
+  },
+  {
+   "text": "आ",
+   "startMs": 488440,
+   "endMs": 488560
+  },
+  {
+   "text": "गई।",
+   "startMs": 488560,
+   "endMs": 488826
+  },
+  {
+   "text": "और",
+   "startMs": 489538,
+   "endMs": 489680
+  },
+  {
+   "text": "नए",
+   "startMs": 489680,
+   "endMs": 489940
+  },
+  {
+   "text": "दावों",
+   "startMs": 489940,
+   "endMs": 490340
+  },
+  {
+   "text": "का",
+   "startMs": 490340,
+   "endMs": 490520
+  },
+  {
+   "text": "दरवाज़ा",
+   "startMs": 490520,
+   "endMs": 491020
+  },
+  {
+   "text": "बंद",
+   "startMs": 491020,
+   "endMs": 491300
+  },
+  {
+   "text": "हो",
+   "startMs": 491300,
+   "endMs": 491440
+  },
+  {
+   "text": "गया।",
+   "startMs": 491440,
+   "endMs": 491700
+  },
+  {
+   "text": "तो",
+   "startMs": 492493,
+   "endMs": 492580
+  },
+  {
+   "text": "ये",
+   "startMs": 492580,
+   "endMs": 492740
+  },
+  {
+   "text": "टुकड़ा",
+   "startMs": 492740,
+   "endMs": 493100
+  },
+  {
+   "text": "छूट",
+   "startMs": 493100,
+   "endMs": 493440
+  },
+  {
+   "text": "गया।",
+   "startMs": 493440,
+   "endMs": 494070
+  },
+  {
+   "text": "दशकों",
+   "startMs": 494240,
+   "endMs": 494680
+  },
+  {
+   "text": "तक,",
+   "startMs": 494680,
+   "endMs": 494991
+  },
+  {
+   "text": "लगभग",
+   "startMs": 495178,
+   "endMs": 495600
+  },
+  {
+   "text": "ख़ाली।",
+   "startMs": 495600,
+   "endMs": 496036
+  },
+  {
+   "text": "लेकिन",
+   "startMs": 496416,
+   "endMs": 496700
+  },
+  {
+   "text": "अब,",
+   "startMs": 496700,
+   "endMs": 497235
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 497280,
+   "endMs": 497580
+  },
+  {
+   "text": "कोई",
+   "startMs": 497580,
+   "endMs": 497820
+  },
+  {
+   "text": "आ",
+   "startMs": 497820,
+   "endMs": 497960
+  },
+  {
+   "text": "रहा",
+   "startMs": 497960,
+   "endMs": 498220
+  },
+  {
+   "text": "है।",
+   "startMs": 498220,
+   "endMs": 498475
+  },
+  {
+   "text": "मार्च",
+   "startMs": 498953,
+   "endMs": 499300
+  },
+  {
+   "text": "दो",
+   "startMs": 499300,
+   "endMs": 499740
+  },
+  {
+   "text": "हज़ार",
+   "startMs": 499840,
+   "endMs": 500160
+  },
+  {
+   "text": "पच्चीस",
+   "startMs": 500160,
+   "endMs": 500580
+  },
+  {
+   "text": "में,",
+   "startMs": 500580,
+   "endMs": 501200
+  },
+  {
+   "text": "चीन",
+   "startMs": 501200,
+   "endMs": 501420
+  },
+  {
+   "text": "ने",
+   "startMs": 501420,
+   "endMs": 501600
+  },
+  {
+   "text": "बताया",
+   "startMs": 501600,
+   "endMs": 502060
+  },
+  {
+   "text": "कि",
+   "startMs": 502307,
+   "endMs": 502440
+  },
+  {
+   "text": "वो",
+   "startMs": 502440,
+   "endMs": 502620
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 502620,
+   "endMs": 502940
+  },
+  {
+   "text": "अपना",
+   "startMs": 502940,
+   "endMs": 503260
+  },
+  {
+   "text": "नया",
+   "startMs": 503260,
+   "endMs": 503580
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 503580,
+   "endMs": 503960
+  },
+  {
+   "text": "बनाएगा।",
+   "startMs": 503960,
+   "endMs": 504541
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 504874,
+   "endMs": 505500
+  },
+  {
+   "text": "में",
+   "startMs": 505500,
+   "endMs": 505680
+  },
+  {
+   "text": "उसका",
+   "startMs": 505680,
+   "endMs": 506020
+  },
+  {
+   "text": "छठा।",
+   "startMs": 506020,
+   "endMs": 506494
+  },
+  {
+   "text": "ख़बरों",
+   "startMs": 506797,
+   "endMs": 507200
+  },
+  {
+   "text": "के",
+   "startMs": 507200,
+   "endMs": 507320
+  },
+  {
+   "text": "मुताबिक़,",
+   "startMs": 507320,
+   "endMs": 507904
+  },
+  {
+   "text": "ये",
+   "startMs": 508129,
+   "endMs": 508260
+  },
+  {
+   "text": "अगले",
+   "startMs": 508260,
+   "endMs": 508560
+  },
+  {
+   "text": "कुछ",
+   "startMs": 508560,
+   "endMs": 508780
+  },
+  {
+   "text": "सालों",
+   "startMs": 508780,
+   "endMs": 509140
+  },
+  {
+   "text": "में",
+   "startMs": 509140,
+   "endMs": 509240
+  },
+  {
+   "text": "खुल",
+   "startMs": 509240,
+   "endMs": 509440
+  },
+  {
+   "text": "सकता",
+   "startMs": 509440,
+   "endMs": 509780
+  },
+  {
+   "text": "है।",
+   "startMs": 509780,
+   "endMs": 510035
+  },
+  {
+   "text": "रूस",
+   "startMs": 510492,
+   "endMs": 510760
+  },
+  {
+   "text": "भी,",
+   "startMs": 510760,
+   "endMs": 511093
+  },
+  {
+   "text": "इसी",
+   "startMs": 511495,
+   "endMs": 511720
+  },
+  {
+   "text": "इलाक़े",
+   "startMs": 511720,
+   "endMs": 512140
+  },
+  {
+   "text": "में",
+   "startMs": 512140,
+   "endMs": 512280
+  },
+  {
+   "text": "अपना",
+   "startMs": 512280,
+   "endMs": 512580
+  },
+  {
+   "text": "पुराना",
+   "startMs": 512580,
+   "endMs": 513040
+  },
+  {
+   "text": "बंद",
+   "startMs": 513040,
+   "endMs": 513300
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 513300,
+   "endMs": 513660
+  },
+  {
+   "text": "फिर",
+   "startMs": 513660,
+   "endMs": 513880
+  },
+  {
+   "text": "से",
+   "startMs": 513880,
+   "endMs": 514040
+  },
+  {
+   "text": "खोलना",
+   "startMs": 514040,
+   "endMs": 514420
+  },
+  {
+   "text": "चाहता",
+   "startMs": 514420,
+   "endMs": 514720
+  },
+  {
+   "text": "है।",
+   "startMs": 514720,
+   "endMs": 514935
+  },
+  {
+   "text": "क्या",
+   "startMs": 515356,
+   "endMs": 515500
+  },
+  {
+   "text": "ये",
+   "startMs": 515500,
+   "endMs": 515680
+  },
+  {
+   "text": "ग़लत",
+   "startMs": 515680,
+   "endMs": 515960
+  },
+  {
+   "text": "है?",
+   "startMs": 515960,
+   "endMs": 516200
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 516652,
+   "endMs": 517007
+  },
+  {
+   "text": "संधि",
+   "startMs": 517361,
+   "endMs": 517740
+  },
+  {
+   "text": "इसकी",
+   "startMs": 517740,
+   "endMs": 518100
+  },
+  {
+   "text": "इजाज़त",
+   "startMs": 518100,
+   "endMs": 518640
+  },
+  {
+   "text": "देती",
+   "startMs": 518640,
+   "endMs": 518960
+  },
+  {
+   "text": "है।",
+   "startMs": 518960,
+   "endMs": 519170
+  },
+  {
+   "text": "और",
+   "startMs": 520106,
+   "endMs": 520280
+  },
+  {
+   "text": "स्टेशन",
+   "startMs": 520280,
+   "endMs": 520680
+  },
+  {
+   "text": "बनाने",
+   "startMs": 520680,
+   "endMs": 521100
+  },
+  {
+   "text": "से,",
+   "startMs": 521100,
+   "endMs": 521379
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 521708,
+   "endMs": 522120
+  },
+  {
+   "text": "किसी",
+   "startMs": 522120,
+   "endMs": 522460
+  },
+  {
+   "text": "की",
+   "startMs": 522460,
+   "endMs": 522620
+  },
+  {
+   "text": "नहीं",
+   "startMs": 522620,
+   "endMs": 522860
+  },
+  {
+   "text": "हो",
+   "startMs": 522860,
+   "endMs": 523020
+  },
+  {
+   "text": "जाती।",
+   "startMs": 523020,
+   "endMs": 523403
+  },
+  {
+   "text": "पर",
+   "startMs": 523899,
+   "endMs": 524040
+  },
+  {
+   "text": "कई",
+   "startMs": 524040,
+   "endMs": 524280
+  },
+  {
+   "text": "जानकार",
+   "startMs": 524280,
+   "endMs": 524800
+  },
+  {
+   "text": "पूछ",
+   "startMs": 524800,
+   "endMs": 525060
+  },
+  {
+   "text": "रहे",
+   "startMs": 525060,
+   "endMs": 525320
+  },
+  {
+   "text": "हैं,",
+   "startMs": 525320,
+   "endMs": 525740
+  },
+  {
+   "text": "इतनी",
+   "startMs": 525740,
+   "endMs": 526020
+  },
+  {
+   "text": "दूर,",
+   "startMs": 526020,
+   "endMs": 526440
+  },
+  {
+   "text": "ठीक",
+   "startMs": 526440,
+   "endMs": 526720
+  },
+  {
+   "text": "उसी",
+   "startMs": 526720,
+   "endMs": 527040
+  },
+  {
+   "text": "जगह",
+   "startMs": 527040,
+   "endMs": 527300
+  },
+  {
+   "text": "क्यों,",
+   "startMs": 527300,
+   "endMs": 527680
+  },
+  {
+   "text": "जिसे",
+   "startMs": 527680,
+   "endMs": 527980
+  },
+  {
+   "text": "किसी",
+   "startMs": 527980,
+   "endMs": 528280
+  },
+  {
+   "text": "ने",
+   "startMs": 528280,
+   "endMs": 528440
+  },
+  {
+   "text": "नहीं",
+   "startMs": 528440,
+   "endMs": 528700
+  },
+  {
+   "text": "माँगा?",
+   "startMs": 528700,
+   "endMs": 529080
+  },
+  {
+   "text": "तो,",
+   "startMs": 530128,
+   "endMs": 530391
+  },
+  {
+   "text": "अंटार्कटिका",
+   "startMs": 530853,
+   "endMs": 531430
+  },
+  {
+   "text": "किसका",
+   "startMs": 531430,
+   "endMs": 531770
+  },
+  {
+   "text": "है?",
+   "startMs": 531770,
+   "endMs": 532009
+  },
+  {
+   "text": "सात",
+   "startMs": 532426,
+   "endMs": 532725
+  },
+  {
+   "text": "देश",
+   "startMs": 532790,
+   "endMs": 533090
+  },
+  {
+   "text": "कहते",
+   "startMs": 533090,
+   "endMs": 533410
+  },
+  {
+   "text": "हैं,",
+   "startMs": 533410,
+   "endMs": 533668
+  },
+  {
+   "text": "हमारा।",
+   "startMs": 533999,
+   "endMs": 534465
+  },
+  {
+   "text": "दो",
+   "startMs": 534899,
+   "endMs": 535090
+  },
+  {
+   "text": "बड़े",
+   "startMs": 535090,
+   "endMs": 535350
+  },
+  {
+   "text": "देश",
+   "startMs": 535350,
+   "endMs": 535630
+  },
+  {
+   "text": "कहते",
+   "startMs": 535630,
+   "endMs": 535930
+  },
+  {
+   "text": "हैं,",
+   "startMs": 535930,
+   "endMs": 536560
+  },
+  {
+   "text": "शायद",
+   "startMs": 536570,
+   "endMs": 536930
+  },
+  {
+   "text": "कल",
+   "startMs": 536930,
+   "endMs": 537110
+  },
+  {
+   "text": "हमारा।",
+   "startMs": 537110,
+   "endMs": 537595
+  },
+  {
+   "text": "और",
+   "startMs": 538029,
+   "endMs": 538210
+  },
+  {
+   "text": "संधि",
+   "startMs": 538210,
+   "endMs": 538550
+  },
+  {
+   "text": "कहती",
+   "startMs": 538550,
+   "endMs": 538870
+  },
+  {
+   "text": "है,",
+   "startMs": 538870,
+   "endMs": 539123
+  },
+  {
+   "text": "ये",
+   "startMs": 539418,
+   "endMs": 539550
+  },
+  {
+   "text": "सवाल",
+   "startMs": 539550,
+   "endMs": 539930
+  },
+  {
+   "text": "आज",
+   "startMs": 539930,
+   "endMs": 540230
+  },
+  {
+   "text": "नहीं।",
+   "startMs": 540230,
+   "endMs": 540604
+  },
+  {
+   "text": "ये",
+   "startMs": 541065,
+   "endMs": 541230
+  },
+  {
+   "text": "जवाब",
+   "startMs": 541230,
+   "endMs": 541610
+  },
+  {
+   "text": "अधूरा",
+   "startMs": 541610,
+   "endMs": 542090
+  },
+  {
+   "text": "लगता",
+   "startMs": 542090,
+   "endMs": 542410
+  },
+  {
+   "text": "है।",
+   "startMs": 542410,
+   "endMs": 542601
+  },
+  {
+   "text": "पर",
+   "startMs": 543080,
+   "endMs": 543210
+  },
+  {
+   "text": "इसी",
+   "startMs": 543210,
+   "endMs": 543570
+  },
+  {
+   "text": "अधूरे",
+   "startMs": 543570,
+   "endMs": 544010
+  },
+  {
+   "text": "जवाब",
+   "startMs": 544010,
+   "endMs": 544370
+  },
+  {
+   "text": "के",
+   "startMs": 544370,
+   "endMs": 544530
+  },
+  {
+   "text": "साथ,",
+   "startMs": 544530,
+   "endMs": 544943
+  },
+  {
+   "text": "यहाँ",
+   "startMs": 545278,
+   "endMs": 545590
+  },
+  {
+   "text": "साठ",
+   "startMs": 545590,
+   "endMs": 545950
+  },
+  {
+   "text": "साल",
+   "startMs": 545950,
+   "endMs": 546290
+  },
+  {
+   "text": "से",
+   "startMs": 546290,
+   "endMs": 546470
+  },
+  {
+   "text": "ज़्यादा",
+   "startMs": 546470,
+   "endMs": 546850
+  },
+  {
+   "text": "शांति",
+   "startMs": 546850,
+   "endMs": 547310
+  },
+  {
+   "text": "रही",
+   "startMs": 547310,
+   "endMs": 547570
+  },
+  {
+   "text": "है।",
+   "startMs": 547570,
+   "endMs": 547766
+  },
+  {
+   "text": "न",
+   "startMs": 548236,
+   "endMs": 548370
+  },
+  {
+   "text": "कोई",
+   "startMs": 548370,
+   "endMs": 548610
+  },
+  {
+   "text": "सरहद",
+   "startMs": 548610,
+   "endMs": 549090
+  },
+  {
+   "text": "की",
+   "startMs": 549090,
+   "endMs": 549250
+  },
+  {
+   "text": "बाड़।",
+   "startMs": 549250,
+   "endMs": 549613
+  },
+  {
+   "text": "न",
+   "startMs": 550042,
+   "endMs": 550190
+  },
+  {
+   "text": "कोई",
+   "startMs": 550190,
+   "endMs": 550410
+  },
+  {
+   "text": "सेना",
+   "startMs": 550410,
+   "endMs": 550850
+  },
+  {
+   "text": "का",
+   "startMs": 550850,
+   "endMs": 550990
+  },
+  {
+   "text": "अड्डा।",
+   "startMs": 550990,
+   "endMs": 551810
+  },
+  {
+   "text": "न",
+   "startMs": 551810,
+   "endMs": 551950
+  },
+  {
+   "text": "कोई",
+   "startMs": 551950,
+   "endMs": 552170
+  },
+  {
+   "text": "खदान।",
+   "startMs": 552170,
+   "endMs": 552685
+  },
+  {
+   "text": "बाक़ी",
+   "startMs": 553189,
+   "endMs": 553530
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 553530,
+   "endMs": 553870
+  },
+  {
+   "text": "में,",
+   "startMs": 553870,
+   "endMs": 554125
+  },
+  {
+   "text": "हर",
+   "startMs": 554298,
+   "endMs": 554530
+  },
+  {
+   "text": "ज़मीन",
+   "startMs": 554530,
+   "endMs": 554910
+  },
+  {
+   "text": "का",
+   "startMs": 554910,
+   "endMs": 555090
+  },
+  {
+   "text": "एक",
+   "startMs": 555090,
+   "endMs": 555350
+  },
+  {
+   "text": "मालिक",
+   "startMs": 555350,
+   "endMs": 555690
+  },
+  {
+   "text": "है।",
+   "startMs": 555690,
+   "endMs": 555902
+  },
+  {
+   "text": "और",
+   "startMs": 556750,
+   "endMs": 556910
+  },
+  {
+   "text": "हर",
+   "startMs": 556910,
+   "endMs": 557150
+  },
+  {
+   "text": "मालिक",
+   "startMs": 557150,
+   "endMs": 557550
+  },
+  {
+   "text": "का,",
+   "startMs": 557550,
+   "endMs": 557830
+  },
+  {
+   "text": "एक",
+   "startMs": 557830,
+   "endMs": 558130
+  },
+  {
+   "text": "झगड़ा।",
+   "startMs": 558130,
+   "endMs": 558580
+  },
+  {
+   "text": "और",
+   "startMs": 559508,
+   "endMs": 559690
+  },
+  {
+   "text": "यहाँ,",
+   "startMs": 559690,
+   "endMs": 560088
+  },
+  {
+   "text": "एक",
+   "startMs": 560336,
+   "endMs": 560530
+  },
+  {
+   "text": "पूरा",
+   "startMs": 560530,
+   "endMs": 560830
+  },
+  {
+   "text": "महाद्वीप",
+   "startMs": 560830,
+   "endMs": 561430
+  },
+  {
+   "text": "है,",
+   "startMs": 561430,
+   "endMs": 561629
+  },
+  {
+   "text": "जो",
+   "startMs": 561950,
+   "endMs": 562110
+  },
+  {
+   "text": "किसी",
+   "startMs": 562110,
+   "endMs": 562450
+  },
+  {
+   "text": "का",
+   "startMs": 562450,
+   "endMs": 562610
+  },
+  {
+   "text": "नहीं",
+   "startMs": 562610,
+   "endMs": 562870
+  },
+  {
+   "text": "है।",
+   "startMs": 562870,
+   "endMs": 563090
+  },
+  {
+   "text": "शायद",
+   "startMs": 563564,
+   "endMs": 563930
+  },
+  {
+   "text": "इसीलिए,",
+   "startMs": 563930,
+   "endMs": 564608
+  },
+  {
+   "text": "वो",
+   "startMs": 564863,
+   "endMs": 565030
+  },
+  {
+   "text": "अब",
+   "startMs": 565030,
+   "endMs": 565290
+  },
+  {
+   "text": "तक",
+   "startMs": 565290,
+   "endMs": 565470
+  },
+  {
+   "text": "बचा",
+   "startMs": 565470,
+   "endMs": 565850
+  },
+  {
+   "text": "हुआ",
+   "startMs": 565850,
+   "endMs": 566090
+  },
+  {
+   "text": "है।",
+   "startMs": 566090,
+   "endMs": 566350
+  }
+ ]
+}
