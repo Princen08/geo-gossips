@@ -4,6 +4,7 @@ export type LngLat = [number, number];
 /**
  * When something happens inside a beat.
  *  - number: seconds after the beat starts
+ *  - "1:word": that word in the next beat, "2:word" in the one after, "1:" the start of the next beat
  *  - string: the moment that word (or phrase) is spoken, e.g. "crater". Follows the voiceover automatically.
  */
 export type Cue = number | string;
@@ -83,11 +84,11 @@ export type ScreenElement =
    * The signature map name: bold, pops in letter by letter, tilts and scales with the map, so it rushes in huge during a pull-back.
    * **word** turns yellow. plate: solid name tag. glow: light behind the name, or only behind the **word** if there is one (it stays white). \n: stepped lines, for a hook. swap: strike a word out and replace it after some seconds.
    */
-  | (Base & {type: 'label'; text: string; sub?: string; center: LngLat; size?: number; color?: string; plate?: string; glow?: string; italic?: boolean; dx?: number; dy?: number; swap?: {word: string; to: string; after: number}})
+  | (Base & Riding & {type: 'label'; text: string; sub?: string; center: LngLat; size?: number; color?: string; plate?: string; glow?: string; italic?: boolean; dx?: number; dy?: number; swap?: {word: string; to: string; after: number}})
   | (Base & {type: 'pin'; text: string; sub?: string; center: LngLat; color?: string; side?: 'left' | 'right'})
   /** The same lettering with a thick curved arrow swinging down to the place. dx, dy: label offset in pixels. */
-  | (Base & {type: 'callout'; text: string; sub?: string; center: LngLat; dx?: number; dy?: number; bend?: number; size?: number; italic?: boolean; color?: string})
-  | (Base & {type: 'radar'; center: LngLat; color?: string})
+  | (Base & Riding & {type: 'callout'; text: string; sub?: string; center: LngLat; dx?: number; dy?: number; bend?: number; size?: number; italic?: boolean; color?: string})
+  | (Base & Riding & {type: 'radar'; center: LngLat; color?: string})
   /** Hand-drawn double ellipse around a place. width, height in pixels where the camera rests. */
   | (Base & {type: 'ring'; center: LngLat; width: number; height: number; rotate?: number; color?: string})
   /** Blueprint table that covers the map, for objects, animals and comparisons. List it before the stickers that stand on it. Never for a map. */
@@ -119,9 +120,9 @@ export type ScreenElement =
   | (Base & {type: 'counter'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: string; caption?: string; color?: string; x?: number; y?: number; /** Pins the number to the map; dx, dy in pixels. */ center?: LngLat; dx?: number; dy?: number})
   | (Base & {type: 'hook'; text: string; accent?: string; y?: number})
   | (Base & {type: 'year'; text: string; y?: number})
-  | (Base & {type: 'x'; center: LngLat})
+  | (Base & Riding & {type: 'x'; center: LngLat})
   | (Base & {type: 'swarm'; center: LngLat; icon?: IconName; count?: number; radius?: number})
-  | (Base & {type: 'icons'; icon: IconName; points: LngLat[]; size?: number})
+  | (Base & Riding & {type: 'icons'; icon: IconName; points: LngLat[]; size?: number})
   | (Base & {type: 'laser'; from: LngLat; to: LngLat; color?: string})
   /** Photo or video from public/footage: hexagon, card, or full screen with a flash cut. */
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
@@ -173,8 +174,22 @@ export type ScreenElement =
       compare?: {metres: number; text: string; sub?: string; at: Cue; tunnel?: boolean}; slide?: Slide})
   /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
   | (Base & {type: 'film'; text?: string; color?: string})
+  /**
+   * The globe of any age: today's satellite picture cut along the published plate polygons, every plate turned back by the rotation model (scripts/drift).
+   * Fills the picture. Drawn beforehand by scripts/drift/render.py into public/drift/<video>/<name>.mp4. Lettering on it: `rides` on a label or callout.
+   */
+  | (Base & {type: 'drift'; name: string; keys: DriftKey[]})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
+
+/**
+ * A state of the drifting globe, reached `duration` seconds after `at`. What is left out stays as it was.
+ * age: millions of years ago. lat, lon: middle of the view. R: radius of the planet in pixels. x, y: its place on screen. flag: strength of India's flag (0-1).
+ * lava: glow of the Deccan lavas. margin: India's drowned northern edge (size debated).
+ */
+export type DriftKey = {at?: Cue; duration?: number; ease?: 'glide' | 'linear' | 'soft'; age?: number; lat?: number; lon?: number; R?: number; x?: number; y?: number; flag?: number; lava?: number; margin?: number};
+/** On a drift globe: the plate this place rides on (501 India, 702 Madagascar, 704 Seychelles, 802 Antarctica, 801 Australia, 701 Africa, 201 South America, 302 Eurasia; 0 = fixed to the globe). center stays today's coordinate. */
+type Riding = {rides?: number};
 
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};

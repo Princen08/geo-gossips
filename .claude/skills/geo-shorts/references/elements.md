@@ -114,6 +114,17 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - Full-screen cards in `components/greenlandCards.tsx`: filled stadium, stacked towers, sea level, squeezed tunnel, survey people, steps, money bars, art with a "not to scale" note.
 - Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
 
+### The Earth of the past (`drift`)
+
+`src/videos/india-island.ts` (built from `drafts/india-island/`) shows a globe on which the continents travel. It uses a published plate model, so it is not a drawing.
+
+- `{type: 'drift', name: 'a', keys: [{age: 84, lat: -24, lon: 57, R: 900, flag: 0.6}, {at: 0, duration: 7, age: 66}]}`: `age` in million years, `R` the globe's radius in pixels, `flag`, `lava` and `margin` 0-1. A key holds what it does not name.
+- Lettering that rides on a plate: `rides: 501` (India), 701 Africa, 802 Antarctica, 801 Australia, 702 Madagascar, 704 Seychelles, 201 South America, 0 = fixed to the globe.
+- Cues may point ahead: `'1:word'` is that word in the next beat, `'2:'` the start of the one after.
+- Clips are drawn before the storyboard: `prepare.py <model>` once, then `npx tsx scripts/drift/plan.ts <id>` and `render.py <id> <model>` (`--small` for the storyboard). After any change of timing run plan and render again; unchanged clips are kept.
+- The model is `bundle_data/reconstruction/Z22` of the PyPI package `pybacktrack` (Zahirovic et al. 2022, EarthByte): credit it. Python packages: pygplates numpy numba pillow scipy pyshp cairosvg.
+- A camera move to a far place goes into the beat before, under a full-screen card or globe: a jump of half a second fails `npm test`.
+
 ## Things that go wrong
 
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.

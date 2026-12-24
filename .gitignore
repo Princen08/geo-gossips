@@ -9,3 +9,4 @@ public/flags
 # made by npm run setup from sounds/ and music/
 public/sfx/library
 public/music
+public/drift/

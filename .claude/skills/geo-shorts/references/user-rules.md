@@ -8,6 +8,7 @@ Add a line here whenever the user corrects something, so the same correction is 
 - The user records the voiceover. Never generate a voice, not even as a stand-in.
   Exception for the long Greenland video, approved on 24 December 2026 ("Perfect. Let's create full voiceover"): the open-source voice VoxCPM2, made with
   `scripts/voice/record.py` and cleaned with `scripts/voice/clean.sh`. Before it the user heard Kokoro ("AI generated, no emotions"), Svara and Piper. What they asked of the voice: male, emotional, a bit soft and smooth, no background noise. No ElevenLabs.
+  Second exception, 24 December 2026: "When India was an island" (`india-island`), long and in Hindi, same voice. For that video the user also said "Go ahead without my approvals and don't use caption in video": no gates, `captions: false`.
   Other videos go back to the user's recording unless they ask for this voice again. Transcribe it back with Whisper and redo misread sentences (numbers above all: 1953 came out as 1903); `scripts/voice/patch.ts` swaps one sentence without a new transcription.
   Exception, only when the user asks for it in that video: Sarvam AI (`.mcp.json`), voice `aditya`, `bulbul:v3`, pace 1.15, pitch 0.1, temperature 0.4 (chosen for Majuli).
   Generate two or three lines at a time and transcribe each piece back: given the whole script at once it skipped a line. Ask before using it for another video.

@@ -169,10 +169,13 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   }));
   beats.forEach((b, k) => (b.to = beats[k + 1]?.from ?? frames));
 
-  const cue = (c: Cue | undefined, k: number, fallback: number) => {
+  const cue = (c: Cue | undefined, k: number, fallback: number): number => {
     if (c === undefined) return fallback;
     if (typeof c === 'number') return beats[k].from + f(c);
     if (/^\+\d+$/.test(c)) return beats[Math.min(beats.length - 1, k + Number(c))].to;
+    // "2:word": that word in the beat after the next. "2:" alone: the start of that beat.
+    const later = c.match(/^(\d+):(.*)$/);
+    if (later) return cue(later[2] || undefined, k + Number(later[1]), beats[k + Number(later[1])].from);
     const want = c.split(/\s+/).map(key);
     const at = words[k].findIndex((_, s) => want.every((q, d) => words[k][s + d] && key(words[k][s + d].text) === q));
     if (at < 0) throw new Error(`Beat ${k + 1} of "${v.id}": cue "${c}" is not in the narration "${v.beats[k].say}"`);
@@ -205,6 +208,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'drift' ? Object.fromEntries(el.keys.map((q, i) => [`key${i}`, cue(q.at, k, from)]))
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -273,6 +277,10 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   }
   return {wanted, voice: takes, fps, frames, draft: !voice, audio: voice?.audio ?? null, beats, elements, moves, sfx: placeSounds(sfx, fps, frames)};
 };
+
+/** True while a full-screen picture hides the map completely, so the map need not be drawn. */
+export const mapHidden = (frame: number, t: Timeline) => t.elements.some(({el, from, to}) =>
+  (el.type === 'drift' || (el.type === 'card' && el.full)) && frame >= from + 0.55 * t.fps && (frame < to - 0.35 * t.fps || to >= t.frames));
 
 const m80 = (m: TMove) => m.from + (m.to - m.from) * 0.8;
 

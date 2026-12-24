@@ -15,6 +15,7 @@ import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum
 import {Letters, halo, mapText} from './Lettering.tsx';
 import {Depth, Film, Scene} from './Stages.tsx';
 import {custom} from './custom.tsx';
+import {Drift, driftAt} from './Drift.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
 /** Keeps anything readable out of the Shorts interface. */
@@ -36,7 +37,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
   const end = to >= timeline.frames ? undefined : to;
   const out = end === undefined ? 1 : leaving(frame, to, fps);
-  const at = (c: LngLat) => project(c);
+  
+  const at = (c: LngLat) => { const rides = 'rides' in el ? el.rides : undefined; return rides === undefined ? project(c) : driftAt(video.id, id, c, frame - from, fps); };
 
   /** Lettering belongs to the map: it grows, shrinks and tilts with the camera. */
   const onMap = () => {
@@ -81,6 +83,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     </>} />;
     case 'smoke': return <Smoke el={el} c={c} full={full!} />;
     case 'page': return <Page el={el} c={c} cues={page!} />;
+    case 'drift': return <Drift video={video.id} name={el.name} from={from} opacity={ramp(frame, from, 30 * s, 'glide') * (to >= timeline.frames ? 1 : out)} />;
     case 'board': return <Board c={c} />;
     case 'bubble': return <Bubble el={el} c={c} />;
     case 'swap': return <Swap el={el} c={c} />;

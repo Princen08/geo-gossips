@@ -6,7 +6,7 @@ import {createMapElements, type Areas} from './mapLayers.ts';
 import {cameraAt, ramp} from './motion.ts';
 import {C, H, MAP_PADDING, W} from './theme.ts';
 import {fontsReady} from './fonts.ts';
-import type {Timeline} from './timeline.ts';
+import {mapHidden, type Timeline} from './timeline.ts';
 import type {LngLat, VideoConfig} from './types.ts';
 
 type Projected = {x: number; y: number; visible: boolean};
@@ -139,6 +139,10 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
   useLayoutEffect(() => {
     if (!stage) return;
     const {map, gate, update, rasters, demFrom} = stage;
+    if (rendering && mapHidden(frame, timeline)) {
+      if (loading.current !== null) { continueRender(loading.current); loading.current = null; }
+      return;
+    }
     const pose = cameraAt(frame, video, timeline);
     if (demFrom !== undefined) {
       // 3D terrain is by far the most expensive layer, and invisible from high above.
