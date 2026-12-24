@@ -6,6 +6,8 @@ Add a line here whenever the user corrects something, so the same correction is 
 ## Voice, words, length
 
 - The user records the voiceover. Never generate a voice, not even as a stand-in.
+  Exception, asked for on 24 December 2026: the next video (a long one) uses the open-source Kokoro voice `hm_omega` (Apache 2.0, runs locally with `kokoro-onnx`, `lang='hi'`, speed 1.1). Later videos go back to the recording unless the user asks again.
+  Kokoro says some names oddly: check the result with Whisper and let the user hear it before the storyboard.
   Exception, only when the user asks for it in that video: Sarvam AI (`.mcp.json`), voice `aditya`, `bulbul:v3`, pace 1.15, pitch 0.1, temperature 0.4 (chosen for Majuli).
   Generate two or three lines at a time and transcribe each piece back: given the whole script at once it skipped a line. Ask before using it for another video.
 - 45-60 seconds. English, Hindi or Hinglish, as the topic asks.

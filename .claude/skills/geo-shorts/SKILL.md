@@ -9,7 +9,7 @@ A map Short is one camera over one satellite map. The voice asks a question that
 sentence the moment it is spoken, and the last line answers the first. The look here was measured from four
 GeoGlobeTales videos (`references/style.md`). Copy the grammar, never their footage, music, wording or story.
 
-The user records the voice. Do not generate one: the project is built around their recording, and it re-times itself to it.
+The user records the voice. Do not generate one, unless `references/user-rules.md` lists an exception the user asked for: the project is built around their recording, and it re-times itself to it.
 
 ## Read when
 

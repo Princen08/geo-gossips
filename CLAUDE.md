@@ -1,7 +1,7 @@
 # Geo Shorts: how to make a video here
 
 Vertical 1080x1920, 60 fps map documentaries: Remotion + MapLibre, driven by the user's own voiceover through Whisper.
-Never generate a voice: the user records it.
+The user records the voice. Generate one only where `user-rules.md` lists an exception the user asked for.
 
 Start with `.claude/skills/geo-shorts/references/user-rules.md` (what the user has decided) and `.claude/skills/geo-shorts/SKILL.md` (workflow, style, review list).
 When the user corrects something, add it to `user-rules.md`.
