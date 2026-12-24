@@ -64,14 +64,14 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'और इस दरवाज़े की चाबी, रूस के पास नहीं है।', hero: 'the door belongs to Turkey',
       camera: [{center: [32.5, 41.8], zoom: 5.6, duration: 2, ease: 'glide'}],
-      elements: [flag('tur', 'tr', 'चाबी'), {type: 'label', text: "Not Russia's **key**", center: [34.5, 43.6], at: 'चाबी', size: 104}, door(BOSPH, 'दरवाज़े')],
+      elements: [flag('tur', 'tr', 0.4), {type: 'label', text: "Not Russia's **key**", center: [34.5, 43.6], at: 0.8, size: 104}, door(BOSPH, 'दरवाज़े')],
     },
     {
       say: 'तीन सौ साल से ज़्यादा समय से, रूस खुले समुद्र का रास्ता ढूँढ रहा है। इसके लिए शहर बसे, युद्ध हुए, और लगभग एक पूरा बेड़ा तबाह हो गया।', hero: 'three hundred years in three pictures', grade: 'data',
       camera: [{center: [70, 57], zoom: 3.35, duration: 1.9}],
       elements: [{type: 'label', text: '**300+** years', center: [75, 73], at: 'तीन', until: 'इसके', size: 120}, {type: 'label', text: 'New cities', center: [30, 63], at: 'शहर', size: 84}, {type: 'label', text: 'Wars', center: [58, 44], at: 'युद्ध', size: 84}, {type: 'label', text: 'A **lost** fleet', center: [122, 41], at: 'लगभग', size: 84}],
     },
-    {say: 'आख़िर इतने बड़े देश को, समुद्र तक पहुँचने में दिक़्क़त क्या है?', hero: 'one question', elements: [R(0.2), {type: 'label', text: "**Why** can't it reach the sea?", center: [84, 45], at: 'आख़िर', size: 104}]},
+    {say: 'आख़िर इतने बड़े देश को, समुद्र तक पहुँचने में दिक़्क़त क्या है?', hero: 'one question', elements: [R(0.2), {type: 'border', area: 'rus', color: WATER, draw: 2, at: 'समुद्र', sfx: 'ratchet'}, {type: 'label', text: "**Why** can't it reach the sea?", center: [84, 45], at: 'आख़िर', size: 104}]},
     {
       chapter: 'सबसे लंबा किनारा', say: 'पहले, रूस का आकार समझते हैं। इसके अंदर पाँच भारत समा जाएँ, तो भी थोड़ी जगह बचेगी।', hero: 'India slides into Russia',
       camera: [{center: [92, 50], zoom: 3.3, duration: 1.7}],
@@ -127,8 +127,8 @@ export const russiaOcean: VideoConfig = {
     {say: 'रूस को यूरोप की खिड़की मिल गई। पर खिड़की, दरवाज़ा नहीं होती।', hero: 'a window is not a door', camera: [{center: [26, 59.6], zoom: 6.3, duration: 1.8}], elements: [{type: 'label', text: 'A **window** to Europe', center: [23.5, 62.5], at: 'खिड़की', size: 92}, {type: 'label', text: 'Not a **door**', center: [26.5, 58.4], at: 'पर', size: 104}]},
     {
       say: 'बाल्टिक से बाहर निकलने का रास्ता, डेनमार्क के बगल से जाता है। एक जगह तो, ये सिर्फ़ चार किलोमीटर चौड़ा है।', hero: 'the narrow way out past Denmark',
-      camera: [{center: [12.4, 56.3], zoom: 6.3, duration: 1.6}, {at: 'बगल', center: [12.66, 56.04], zoom: 10.7, duration: 2.4, ease: 'dive'}],
-      elements: [flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Denmark', center: [9.2, 57.9], at: 'डेनमार्क', until: 'से जाता', size: 84}, {type: 'measure', from: [12.622, 56.041], to: [12.689, 56.042], text: '4 km / 2.5 mi', at: 'एक जगह', size: 76}],
+      camera: [{center: [12.4, 56.3], zoom: 6.3, duration: 1.6}, {at: 'जाता', center: [12.66, 56.04], zoom: 10.7, duration: 2.4, ease: 'dive'}],
+      elements: [flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Denmark', center: [9.2, 57.9], at: 'डेनमार्क', until: 'एक जगह', size: 84}, {type: 'measure', from: [12.622, 56.041], to: [12.689, 56.042], text: '4 km / 2.5 mi', at: 'एक जगह', size: 76}],
     },
     {
       say: 'और आज? फ़िनलैंड और स्वीडन भी नेटो में आ चुके हैं। यानी बाल्टिक के किनारे, रूस को छोड़कर हर देश नेटो में है।', hero: 'flag after flag round the Baltic',
@@ -157,14 +157,14 @@ export const russiaOcean: VideoConfig = {
     {
       chapter: 'काला सागर का ताला', say: 'काला सागर। यहाँ का पानी गर्म है, और रूस के बड़े बंदरगाह सर्दियों में भी चलते हैं।', hero: 'warm water at last',
       camera: [{center: [35, 43.8], zoom: 5.6, duration: 1.8}],
-      elements: [{type: 'label', text: '**Black Sea**', center: [34, 42.9], at: 0.1, size: 110}, {type: 'pin', text: 'Novorossiysk', center: NOVO, at: 'बंदरगाह', side: 'right'}, {type: 'label', text: 'Open in **winter**', center: [44, 48.6], at: 'सर्दियों', size: 78}],
+      elements: [{type: 'label', text: '**Black Sea**', center: [34, 42.9], at: 0.1, size: 110}, {type: 'pin', text: 'Novorossiysk', center: NOVO, at: 'बंदरगाह', side: 'right'}, {type: 'label', text: 'Open in **winter**', center: [44, 48.6], at: 'बड़े', size: 78}],
     },
     {
       say: 'सत्रह सौ तिरासी में, रानी कैथरीन ने क्रीमिया पर क़ब्ज़ा किया। और सेवास्तोपोल में नौसेना का अड्डा बनाया।', hero: 'Catherine takes Crimea',
       camera: [{center: [34.2, 45], zoom: 6.3, duration: 1.6}],
       elements: [{type: 'film', text: '1783', at: 'तिरासी'}, {type: 'sticker', src: 'library/queen.png', center: [38, 44.4], width: 280, at: 'रानी', enter: 'rise'}, {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.6, at: 'क्रीमिया'}, {type: 'label', text: 'Crimea', center: [34.3, 46.5], at: 'क्रीमिया', size: 92}, {type: 'pin', text: 'Sevastopol', center: SEV, at: 'सेवास्तोपोल', side: 'left'}],
     },
-    {say: 'लगा कि समस्या हल हो गई। पर नक़्शे को थोड़ा दूर से देखिए।', hero: 'zoom out and look again', camera: [{at: 'पर', center: [31, 42.2], zoom: 5.7, duration: 2}], elements: [{type: 'label', text: 'Problem **solved?**', center: [34.2, 43.3], at: 0.2, size: 100}]},
+    {say: 'लगा कि समस्या हल हो गई। पर नक़्शे को थोड़ा दूर से देखिए।', hero: 'zoom out and look again', camera: [{at: 'पर', center: [31, 42.2], zoom: 5.7, duration: 1.3}], elements: [{type: 'label', text: 'Problem **solved?**', center: [34.2, 43.3], at: 0.2, size: 100}]},
     {
       say: 'काला सागर से निकलने का, समुद्र का एक ही रास्ता है। वो इस्तांबुल शहर के बीच से जाता है। बॉस्फ़ोरस।', hero: 'the only way out runs through a city',
       camera: [{center: [29.06, 41.11], zoom: 9.9, duration: 2.5, ease: 'dive'}],
@@ -172,17 +172,17 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'सबसे पतली जगह पर, सिर्फ़ सात सौ मीटर। हर साल यहाँ से चालीस हज़ार जहाज़ निकलते हैं।', hero: 'ships squeeze through 700 metres',
-      camera: [{center: BOSPH, zoom: 13.6, duration: 2}],
+      camera: [{center: BOSPH, zoom: 13.6, duration: 1.6}],
       elements: [{type: 'measure', from: [29.0578, 41.0901], to: [29.0648, 41.0901], text: '700 m / 2,300 ft', at: 'सबसे', until: 'हर', size: 72}, {type: 'travel', points: SAIL, src: 'library/cargo-ship.png', width: 180, flip: true, duration: 3, at: 'हर'}, {type: 'counter', value: 40000, caption: 'ships a year', x: 420, y: 330, at: 'चालीस'}],
     },
     {
       say: 'इसके बाद एक और पतला रास्ता, डार्डनेल्स। दोनों तुर्की के अंदर हैं।', hero: 'two straits, both inside Turkey',
       camera: [{center: [28, 40.6], zoom: 7.4, duration: 1.8}],
-      elements: [flag('tur', 'tr', 'तुर्की', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: -200, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
+      elements: [flag('tur', 'tr', 'डार्डनेल्स', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: -200, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
     },
     {
       say: 'उन्नीस सौ छत्तीस के एक समझौते ने, इसकी चाबी तुर्की को दे दी। व्यापारी जहाज़ जा सकते हैं। पर युद्ध में, तुर्की लड़ने वाले देशों के युद्धपोत रोक सकता है।', hero: 'who may pass: trade yes, warships maybe',
-      elements: [{type: 'film', text: '1936', at: 'छत्तीस'}, {type: 'blur', at: 'व्यापारी'}, {type: 'sticker', src: 'library/cargo-ship.png', x: 560, y: 520, width: 380, at: 'व्यापारी'}, {type: 'counter', value: 1, prefix: 'Rule ', caption: 'trade ships may pass', x: 560, y: 180, at: 'व्यापारी', color: GOOD}, {type: 'sticker', src: 'library/warship.png', x: 1360, y: 520, width: 380, at: 'पर युद्ध'}, {type: 'counter', value: 2, prefix: 'Rule ', caption: 'at war: warships can be stopped', x: 1360, y: 180, at: 'पर युद्ध', color: RED}],
+      elements: [{type: 'film', text: '1936', at: 'छत्तीस'}, door(BOSPH, 'चाबी', 'व्यापारी'), {type: 'blur', at: 'व्यापारी'}, {type: 'sticker', src: 'library/cargo-ship.png', x: 560, y: 520, width: 380, at: 'व्यापारी'}, {type: 'counter', value: 1, prefix: 'Rule ', caption: 'trade ships may pass', x: 560, y: 180, at: 'व्यापारी', color: GOOD}, {type: 'sticker', src: 'library/warship.png', x: 1360, y: 520, width: 380, at: 'पर युद्ध'}, {type: 'counter', value: 2, prefix: 'Rule ', caption: 'at war: warships can be stopped', x: 1360, y: 180, at: 'पर युद्ध', color: RED}],
     },
     {
       say: 'और दो हज़ार बाईस में, यही हुआ। रूस ने यूक्रेन पर हमला किया, और तुर्की ने ये दरवाज़ा युद्धपोतों के लिए बंद कर दिया।', hero: 'the door closes',
@@ -192,7 +192,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'क्रीमिया पर रूस ने दो हज़ार चौदह में फिर क़ब्ज़ा किया था। पर संयुक्त राष्ट्र की महासभा, इसे आज भी यूक्रेन का हिस्सा मानती है।', hero: 'Crimea, taken but not recognised',
       camera: [{center: [34.2, 46], zoom: 6.2, duration: 1.6}],
-      elements: [flag('ukr', 'ua', 0.2, undefined, 0.5), {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.7, at: 'क्रीमिया'}, {type: 'label', text: '**2014**', center: [39.6, 44.4], at: 'चौदह', size: 110}, {type: 'label', text: 'UN: part of **Ukraine**', center: [32, 49], at: 'संयुक्त', size: 88}],
+      elements: [flag('ukr', 'ua', 0.2, undefined, 0.5), {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.7, at: 'क्रीमिया'}, {type: 'label', text: '**2014**', center: [39.6, 44.4], at: 'चौदह', size: 110}, {type: 'label', text: 'UN: part of **Ukraine**', center: [32, 49], at: 'पर संयुक्त', size: 88}],
     },
     {
       say: 'और मान लो जहाज़ निकल भी गया। तो आगे भूमध्य सागर है। उसके दोनों सिरों पर भी, पतले रास्ते हैं। एक दरवाज़े के बाद, दूसरा दरवाज़ा।', hero: 'the next sea has doors too',
@@ -222,7 +222,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'कुछ ही दिन बाद, रात के अँधेरे में, उसने ब्रिटेन के मछुआरों की नावों पर गोले चला दिए। उन्हें लगा, ये जापानी जहाज़ हैं।', hero: 'shots at fishing boats in the dark', grade: 'data',
       camera: [{center: [2.4, 54.7], zoom: 6.9, duration: 1.5}],
-      elements: [{type: 'sticker', src: 'library/warship.png', center: [5.2, 54.5], width: 300, at: 0.4}, {type: 'sticker', src: 'library/fishing-boat.png', center: [0.7, 55.0], width: 190, at: 'मछुआरों'}, {type: 'sticker', src: 'library/fishing-boat.png', center: [1.6, 54.3], width: 190, at: 'नावों'}, {type: 'laser', from: [4.4, 54.65], to: [1.6, 54.6], color: RED, at: 'गोले', until: 'उन्हें'}, {type: 'label', text: '**Fishing** boats!', center: [1.2, 56], at: 'नावों', size: 92}, {type: 'label', text: 'Mistaken for Japan', center: [2.4, 53.2], at: 'उन्हें', size: 72}],
+      elements: [{type: 'sticker', src: 'library/warship.png', center: [5.2, 54.5], width: 300, at: 0.4}, {type: 'sticker', src: 'library/fishing-boat.png', center: [0.7, 55.0], width: 190, at: 'मछुआरों'}, {type: 'sticker', src: 'library/fishing-boat.png', center: [1.6, 54.3], width: 190, at: 'नावों'}, {type: 'laser', from: [4.4, 54.65], to: [1.6, 54.6], color: RED, at: 'गोले', until: 'उन्हें'}, {type: 'label', text: '**Fishing** boats!', center: [1.2, 56], at: 'नावों', size: 92}, flag('gbr', 'gb', 'ब्रिटेन'), {type: 'label', text: 'Mistaken for Japan', center: [2.4, 53.2], at: 'उन्हें', size: 72}],
     },
     {
       say: 'ब्रिटेन भड़क गया। और बड़े युद्धपोत, स्वेज़ नहर के बजाय पूरे अफ़्रीका का चक्कर लगाकर गए। तैंतीस हज़ार किलोमीटर। सात महीने।', hero: 'round all of Africa',
@@ -307,7 +307,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'वजह है, अटलांटिक से आती एक गर्म धारा। वो नॉर्वे के किनारे-किनारे, यहाँ तक पहुँचती है।', hero: 'a warm river in the sea',
       camera: [{center: [4, 62.5], zoom: 4.3, duration: 2}],
-      elements: [...WARM.map((points, i): Element => ({type: 'route', points, color: '#FF6B00', glow: true, arrow: true, draw: 2.6, at: 'अटलांटिक', sfx: i ? false : 'ratchet'})), {type: 'label', text: 'Warm **current**', center: [-18, 63.5], at: 'गर्म', size: 100}, flag('nor', 'no', 'नॉर्वे'), {type: 'pin', text: 'Murmansk', center: MURM, at: 'यहाँ', side: 'right'}],
+      elements: [...WARM.map((points, i): Element => ({type: 'route', points, color: '#FF6B00', glow: true, arrow: true, draw: 2.6, at: 'अटलांटिक', sfx: i ? false : 'ratchet'})), {type: 'label', text: 'Warm **current**', center: [-18, 63.5], at: 'गर्म', size: 100}, flag('nor', 'no', 'नॉर्वे'), {type: 'pin', text: 'Murmansk', center: MURM, at: 'नॉर्वे', side: 'right'}],
     },
     {
       say: 'उन्नीस सौ सोलह में, पहले विश्व युद्ध के बीच, ये शहर इसीलिए बसाया गया। ताकि दोस्त देशों का सामान सर्दियों में भी आ सके।', hero: 'a city built for winter supplies',
@@ -320,7 +320,7 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'असली दिक़्क़त पानी की नहीं, रास्ते की है।', hero: 'not water, the way out',
-      camera: [{center: [6, 65], zoom: 4.3, duration: 1.3}],
+      camera: [{center: [6, 65], zoom: 4.3, duration: 0.8}],
       elements: [{type: 'label', text: 'Not water. The **way out**', center: [2, 69], at: 0.3, size: 104}],
     },
     {
@@ -361,7 +361,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'और सबसे मज़ेदार बात? इस रास्ते के आख़िर में भी, एक दरवाज़ा है। बेरिंग जलडमरूमध्य। और उसके दूसरे किनारे पर, अमेरिका।', hero: 'the last door, with America behind it',
       camera: [{at: 'इस', center: [-169, 65.6], zoom: 6.3, duration: 2.6, ease: 'dive'}],
-      elements: [{type: 'label', text: 'One more **door**', center: [-169, 68.4], at: 'दरवाज़ा', size: 100}, {type: 'label', text: 'Bering Strait', center: [-169.5, 63.6], at: 'बेरिंग', size: 80}, R('बेरिंग'), flag('usa', 'us', 'किनारे'), {type: 'measure', from: [-169.66, 66.08], to: [-168.1, 65.64], text: '~85 km / ~53 mi', at: 'जलडमरूमध्य', size: 60}],
+      elements: [{type: 'route', points: ARCTIC, color: WATER, glow: true, draw: 2.4, at: 0.3, sfx: 'ratchet'}, {type: 'label', text: 'One more **door**', center: [-169, 68.4], at: 'दरवाज़ा', size: 100}, {type: 'label', text: 'Bering Strait', center: [-169.5, 63.6], at: 'बेरिंग', size: 80}, R('बेरिंग'), flag('usa', 'us', 'किनारे'), {type: 'measure', from: [-169.66, 66.08], to: [-168.1, 65.64], text: '~85 km / ~53 mi', at: 'जलडमरूमध्य', size: 60}],
     },
     {chapter: 'अंत', say: 'तो इतने बड़े देश को, समुद्र तक पहुँचने में दिक़्क़त क्या है?', hero: 'back to the first question', camera: [{center: [84, 57], zoom: 3.0, duration: 2.2}], elements: [R(0.2, '+3', 0.55), {type: 'label', text: 'So, what is the **problem?**', center: [86, 38], at: 0.4, size: 104}]},
     {
