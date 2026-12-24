@@ -1,5 +1,5 @@
 import React from 'react';
-import {Img, random, staticFile} from 'remotion';
+import {Img, OffthreadVideo, random, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {C} from '../core/theme.ts';
 import type {CardProps} from './custom.tsx';
@@ -38,7 +38,7 @@ export const LavaLayers: React.FC<CardProps> = ({frame, fps, marks}) => {
     })}
     <T x={960} y={130} size={86} k={ramp(frame, 6 * s, 22 * s)}>Lava, <Y>layer on layer</Y></T>
     <g opacity={ramp(frame, marks[0] - 20 * s, 24 * s)}><path d={`M585 ${G}V${G - total}M558 ${G}H612M558 ${G - total}H612`} stroke={C.yellowHot} strokeWidth={8} fill="none" /></g>
-    <T x={545} y={G - total / 2 - 130} size={104} k={ramp(frame, marks[0] - 14 * s, 24 * s)} anchor="end" fill={C.yellowHot}>about 2 km</T>
+    <T x={545} y={G - total / 2 - 130} size={84} k={ramp(frame, marks[0] - 14 * s, 24 * s)} anchor="end" fill={C.yellowHot}>about 2 km</T>
     <T x={330} y={G + 70} size={42} k={ramp(frame, 30 * s, 24 * s)}>Burj Khalifa, 828 m</T>
     <Note>Heights to scale</Note>
   </Sheet>;
@@ -69,9 +69,9 @@ export const Speeds: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, rows: [string, string, number, string, string][] = [['India', '65 million years ago', 15, '#FF6B00', '15'], ['Your hair', 'grows', 15, '#c9a27c', 'about 15'], ['India', 'today', 5, C.cyan, '5']];
   return <Sheet>
     <T x={960} y={150} size={86} k={ramp(frame, 8 * s, 22 * s)}>In <Y>one year</Y></T>
-    {rows.map(([a, b, cm, color, n], i) => { const on = marks[i], k = ramp(frame, on, 90 * s, 'glide'), y = 340 + i * 235, w = cm * 62 * k, seen = ramp(frame, on - 8 * s, 22 * s); return <g key={i} opacity={seen}>
+    {rows.map(([a, b, cm, color, n], i) => { const on = marks[i], k = ramp(frame, on, 90 * s, 'glide'), y = 340 + i * 235, w = cm * 52 * k, seen = ramp(frame, on - 8 * s, 22 * s); return <g key={i} opacity={seen}>
       <T x={470} y={y + 4} size={70} anchor="end">{a}</T><T x={470} y={y + 62} size={40} anchor="end" fill="#c9d8e4">{b}</T>
-      <rect x={520} y={y - 44} width={15 * 62} height={92} rx={8} fill="#17395e" />
+      <rect x={520} y={y - 44} width={15 * 52} height={92} rx={8} fill="#17395e" />
       {i === 1 ? Array.from({length: 7}, (_, j) => <path key={j} d={`M520 ${y - 34 + j * 12}Q${520 + w * 0.4} ${y - 42 + j * 12 + Math.sin(frame / (20 * s) + j) * 5} ${520 + w} ${y - 34 + j * 12}`} stroke={j % 2 ? '#8a5e3c' : '#5b3b25'} strokeWidth={9} fill="none" strokeLinecap="round" opacity={k > 0.01 ? 1 : 0} />) : <rect x={520} y={y - 44} width={w} height={92} rx={8} fill={color} />}
       <T x={520 + w + 34} y={y + 26} size={78} anchor="start" fill={C.yellowHot} k={ramp(frame, on + 30 * s, 24 * s)}>{n} cm</T>
     </g>; })}
@@ -91,8 +91,8 @@ export const Engine: React.FC<CardProps> = ({frame, fps, marks}) => {
     <path d="M1390 474Q1420 400 1480 384H1920V640H1600Q1540 560 1390 474Z" fill="url(#ic-asia)" stroke="#2b1c10" strokeWidth={4} /><path d="M1430 424Q1460 388 1480 384H1920V402H1486Q1460 408 1430 424Z" fill="#5d9340" />
     <T x={600 + x} y={530} size={72}>India</T><T x={1740} y={510} size={72}>Asia</T><T x={1150} y={455} size={46} fill="#cdeefa">Sea</T>
     <Arrow x={470} y={860} r={-55} k={hot} beat={beat} len={200} /><Arrow x={330} y={330} r={0} k={hot} beat={beat} len={230} color="#ff9a35" />
-    <T x={620} y={960} size={66} k={hot} anchor="start"><Y>Heat</Y> pushes</T>
-    <Arrow x={1500} y={700} r={68} k={pull} beat={beat} len={190} color={C.cyan} /><T x={1380} y={900} size={66} k={pull} anchor="end">Sinking floor <tspan fill={C.cyan}>pulls</tspan></T>
+    <T x={600} y={1010} size={66} k={hot} anchor="start"><Y>Heat</Y> pushes</T>
+    <Arrow x={1500} y={700} r={68} k={pull} beat={beat} len={190} color={C.cyan} /><T x={1420} y={800} size={66} k={pull} anchor="end">Sinking floor <tspan fill={C.cyan}>pulls</tspan></T>
     <T x={960} y={150} size={92} k={ramp(frame, 8 * s, 22 * s) * (1 - ask)}>Why so <Y>fast?</Y></T><T x={960} y={150} size={92} k={ask}>Nobody knows <Y>for sure</Y></T>
     <Note>Drawing, not to scale</Note>
   </Sheet>;
@@ -103,9 +103,9 @@ export const Crash: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, near = ramp(frame, marks[0] - 30 * s, Math.max(60 * s, marks[2] - marks[0]), 'glide'), fold = ramp(frame, marks[2], Math.max(80 * s, marks[3] - marks[2] + 130 * s), 'glide'), up = ramp(frame, marks[3], 70 * s, 'glide'), beat = Math.sin(frame / (12 * s)) * 8;
   const L = 560, front = mix(500, 930, near) + fold * 40, asia = 1180 - fold * 60, sea = 1 - ramp(near, 0.62, 0.38, 'soft');
   // Heights of the ground: flat land, then the crumpled zone grows between the two continents.
-  const height = (x: number) => { const u = (x - 1040) / 330, m = Math.exp(-u * u * 1.6), jag = 0.72 + 0.28 * Math.abs(Math.sin(x / 41) * Math.cos(x / 67 + 1)); return fold * m * jag * 330 + (x > 1100 ? fold * 105 * (1 - Math.exp(-(((x - 1100) / 240) ** 2))) : 0); };
+  const height = (x: number) => { const edge = Math.min(1, Math.max(0, (x - front + 170) / 260)), rise = edge * edge * (3 - 2 * edge), u = (x - 1040) / 330, m = Math.exp(-u * u * 1.6), jag = 0.72 + 0.28 * Math.abs(Math.sin(x / 41) * Math.cos(x / 67 + 1)); return rise * fold * m * jag * 330 + (x > 1100 ? fold * 105 * (1 - Math.exp(-(((x - 1100) / 240) ** 2))) : 0); };
   const ground = pts(110, (u) => [front - 170 + u * (1920 - front + 170), L - height(front - 170 + u * (1920 - front + 170))]);
-  const band = (dy: number, w: number, c: string) => <polyline points={pts(80, (u) => { const x = front - 60 + u * (asia + 210 - front), v = (x - 1040) / 300; return [x, L + dy - fold * Math.exp(-v * v * 1.6) * (255 - dy) * (0.72 + 0.28 * Math.sin(x / 44 + dy / 30)) + (1 - fold) * (34 + dy * 0.2)]; })} fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" />;
+  const band = (dy: number, w: number, c: string) => <polyline points={pts(80, (u) => { const x0 = front + 24 - 130 * fold, x = x0 + u * (asia + 14 + 170 * fold - x0), v = (x - 1040) / 300; return [x, L + dy - fold * Math.exp(-v * v * 1.6) * (255 - dy) * (0.72 + 0.28 * Math.sin(x / 44 + dy / 30)) + (1 - fold) * (34 + dy * 0.2)]; })} fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" />;
   return <Sheet><Defs />
     <rect width={1920} height={1080} fill="url(#ic-sky)" /><rect y={L + 80} width={1920} height={600} fill="url(#ic-mantle)" />
     <rect x={0} y={L - 6} width={1920} height={110} fill="url(#ic-water)" opacity={sea} />
@@ -113,12 +113,12 @@ export const Crash: React.FC<CardProps> = ({frame, fps, marks}) => {
     <path d={`M${asia - 40} ${L + 96}Q${asia} ${L} ${asia + 90} ${L}H1920V${L + 260}H${asia + 260}Q${asia + 130} ${L + 150} ${asia - 40} ${L + 96}Z`} fill="url(#ic-asia)" stroke="#2b1c10" strokeWidth={4} />
     <path d={`M-20 ${L}H${front - 30}Q${front + 10} ${L + 16} ${front + 40} ${L + 80}Q${front + 160 * fold} ${L + 130 + 40 * fold} ${front + 40 + 430 * fold} ${L + 190 + 130 * fold}L${front + 380 * fold} ${L + 250 + 120 * fold}H-20Z`} fill="url(#ic-crust)" stroke="#2b1c10" strokeWidth={4} />
     <rect x={-20} y={L} width={front - 20} height={16} fill="#5d9340" />
-    {fold > 0.01 ? <g><polygon points={`${ground} 1920,${L + 130} ${front - 170},${L + 130}`} fill="url(#ic-snow)" opacity={Math.min(1, fold * 5)} /></g> : null}
+    {fold > 0.01 ? <g><polygon points={`${ground} ${pts(110, (u) => { const x = 1920 - u * (1920 - front + 170); return [x, L + 3 + Math.min(120, height(x) * 0.9)]; })}`} fill="url(#ic-snow)" opacity={Math.min(1, fold * 5)} /></g> : null}
     <g opacity={0.95}>{band(0, 17, '#d9cfa6')}{band(24, 17, '#7fb4c4')}{band(48, 17, '#bda97a')}</g>
     {up > 0 ? [0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${905 + i * 88} ${L - fold * (235 + [0, 52, 46, 4][i])}) scale(${up})`}><circle r={21} fill="#3d5c68" stroke="#fff" strokeWidth={4} /><path d="M9 0A9 9 0 1 1 0 -9A5 5 0 1 1 -3 0" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" /></g>) : null}
     <T x={330} y={L + 130} size={80}>India</T><T x={1680} y={L + 130} size={80}>Asia</T>
     <Arrow x={110} y={L + 210} r={0} k={ramp(frame, 10 * s, 30 * s)} beat={beat} len={260} color="#fff" />
-    <T x={(front + asia) / 2} y={L - 40} size={56} k={ramp(frame, 12 * s, 22 * s) * sea} fill="#d8f2fb">Tethys Sea</T>
+    <T x={(front + asia) / 2} y={L - 40} size={56} k={ramp(frame, 12 * s, 22 * s) * sea * (1 - ramp(frame, marks[1], 30 * s))} fill="#d8f2fb">Tethys Sea</T>
     <T x={960} y={130} size={84} k={ramp(frame, marks[0], 22 * s) * (1 - ramp(frame, marks[1] - 8 * s, 16 * s))}>Sea floor: <Y>heavy, it sinks</Y></T>
     <T x={960} y={130} size={84} k={ramp(frame, marks[1] + 8 * s, 22 * s) * (1 - ramp(frame, marks[2] - 8 * s, 16 * s))}>Continents: <Y>light, they float</Y></T>
     <T x={960} y={130} size={84} k={ramp(frame, marks[3], 22 * s)}>The sea floor <Y>goes up</Y></T>
@@ -130,15 +130,15 @@ export const Crash: React.FC<CardProps> = ({frame, fps, marks}) => {
 export const Trough: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, bend = ramp(frame, marks[0], 80 * s, 'glide'), fill = ramp(frame, marks[1], Math.max(80 * s, marks[2] - marks[1]), 'soft'), plain = ramp(frame, marks[2], 34 * s), deep = ramp(frame, marks[3], 34 * s), G = 600, beat = Math.sin(frame / (12 * s)) * 8;
   const base = (x: number) => G + bend * 250 * Math.max(0, Math.min(1, (x - 420) / 760)) ** 1.7, top = (x: number) => mix(base(x), G + 6, fill);
-  const X = (u: number) => 380 + u * 900;
+  const X = (u: number) => 380 + u * 780;
   const peaks = '1180,640 1230,560 1275,590 1330,440 1375,480 1440,300 1490,380 1550,220 1610,330 1680,250 1740,360 1800,310 1930,400';
   return <Sheet><Defs />
     <rect width={1920} height={1080} fill="url(#ic-sky)" />
-    <polygon points={`${peaks} 1930,1080 1180,1080`} fill="url(#ic-snow)" stroke="#3a2a1b" strokeWidth={4} strokeLinejoin="round" />
+    <polygon points={`${peaks} 1930,1080 1010,1080 1085,800`} fill="url(#ic-snow)" stroke="#3a2a1b" strokeWidth={4} strokeLinejoin="round" />
     <polygon points={`-10,${G} ${pts(60, (u) => [380 + u * 960, base(380 + u * 960)])} 1930,${G + 330} 1930,1090 -10,1090`} fill="url(#ic-crust)" stroke="#2b1c10" strokeWidth={4} />
     <clipPath id="ic-basin"><polygon points={`${pts(50, (u) => [X(u), top(X(u))])} ${pts(50, (u) => [X(1 - u), base(X(1 - u)) + 2])}`} /></clipPath>
     <g clipPath="url(#ic-basin)">{Array.from({length: 14}, (_, i) => <rect key={i} x={360} y={G + i * 21} width={940} height={21} fill={['#c9ad78', '#b89861', '#d6bd8a', '#a98a58'][i % 4]} />)}</g>
-    <rect x={X(0)} y={G - 8} width={900 * plain} height={18} fill="#5fae3e" />
+    <rect x={X(0)} y={G - 8} width={800 * plain} height={18} fill="#5fae3e" />
     <path d="M1435 330Q1400 470 1330 520T1215 596" fill="none" stroke="#5fd0f0" strokeWidth={13} strokeLinecap="round" strokeDasharray="30 18" strokeDashoffset={-frame * 3 / s} opacity={ramp(frame, marks[1], 24 * s)} />
     <path d="M1650 300Q1560 420 1470 500T1260 600" fill="none" stroke="#5fd0f0" strokeWidth={13} strokeLinecap="round" strokeDasharray="30 18" strokeDashoffset={-frame * 3 / s} opacity={ramp(frame, marks[1] + 14 * s, 24 * s)} />
     <Arrow x={1560} y={470} r={90} k={bend * (1 - fill)} beat={beat} len={220} color={C.danger} />
@@ -146,8 +146,8 @@ export const Trough: React.FC<CardProps> = ({frame, fps, marks}) => {
     <T x={760} y={150} size={84} k={ramp(frame, marks[0], 22 * s) * (1 - ramp(frame, marks[1] - 6 * s, 16 * s))}>The ground <Y>bends</Y></T>
     <T x={760} y={150} size={84} k={ramp(frame, marks[1] + 12 * s, 22 * s) * (1 - ramp(frame, marks[2] - 6 * s, 16 * s))}>Rivers <Y>fill it</Y> with mud</T>
     <T x={760} y={150} size={92} k={plain}>The <Y>Ganga plain</Y></T>
-    <g opacity={deep}><path d={`M1090 ${G + 14}V${mix(G + 14, base(1090) - 8, deep)}M1064 ${G + 14}H1116M1064 ${base(1090) - 8}H1116`} stroke={C.yellowHot} strokeWidth={8} /></g>
-    <T x={1050} y={G + 140} size={58} k={deep} anchor="end" fill="#2a1a0c"><tspan style={{filter: 'none'}}>several km of mud</tspan></T>
+    <g opacity={deep}><path d={`M1050 ${G + 14}V${mix(G + 14, base(1050) - 8, deep)}M1024 ${G + 14}H1076M1024 ${base(1050) - 8}H1076`} stroke={C.yellowHot} strokeWidth={8} /></g>
+    <T x={1000} y={G + 110} size={64} k={deep} anchor="end"><Y>Kilometres</Y> of mud</T>
     <Note>Drawing, not to scale</Note>
   </Sheet>;
 };
@@ -179,7 +179,8 @@ export const Leaf: React.FC<CardProps> = ({frame, fps, marks}) => {
     <g transform={`translate(620 555) scale(${1.12 + t * 0.008})`}>{[[0, 12, 1], [-205, -22, 0.72], [215, 40, 0.66]].map(([x, r, z], i) => <g key={i} transform={`translate(${x} ${i ? 110 : 0}) rotate(${r}) scale(${z})`} opacity={ramp(frame, (8 + i * 16) * s, 44 * s, 'glide')}>
       <path d={leaf} fill="#2a2420" /><path d={leaf} fill="#6b5238" transform="translate(4 -5)" opacity={0.9} />
       <path d="M2 330V-360" stroke="#1d1713" strokeWidth={9} /><path d="M-3 330V-360" stroke="#9a7c58" strokeWidth={3} />
-      {Array.from({length: 26}, (_, j) => { const y = 250 - j * 23, w = 138 * Math.sin(Math.max(0.05, Math.min(1, (j + 1.5) / 27)) * Math.PI) ** 0.62; return <g key={j} stroke="#241c16" strokeWidth={3.4} fill="none" opacity={k}><path d={`M0 ${y}Q${w * 0.5} ${y - 34} ${w} ${y - 74}`} /><path d={`M0 ${y}Q${-w * 0.5} ${y - 34} ${-w} ${y - 74}`} /></g>; })}
+      <clipPath id={`leaf${i}`}><path d={leaf} transform="translate(4 -5)" /></clipPath>
+      <g clipPath={`url(#leaf${i})`}>{Array.from({length: 26}, (_, j) => { const y = 250 - j * 23, w = 138 * Math.sin(Math.max(0.05, Math.min(1, (j + 1.5) / 27)) * Math.PI) ** 0.62; return <g key={j} stroke="#241c16" strokeWidth={3.4} fill="none" opacity={k}><path d={`M0 ${y}Q${w * 0.5} ${y - 34} ${w} ${y - 74}`} /><path d={`M0 ${y}Q${-w * 0.5} ${y - 34} ${-w} ${y - 74}`} /></g>; })}</g>
     </g>)}</g>
     <T x={1390} y={500} size={104} k={ramp(frame, marks[0], 24 * s)}><Y>Glossopteris</Y></T><T x={1390} y={590} size={52} k={ramp(frame, marks[0] + 20 * s, 24 * s)}>a tree of the lost land</T>
     <Note>Drawing of a fossil</Note>
@@ -189,7 +190,7 @@ export const Leaf: React.FC<CardProps> = ({frame, fps, marks}) => {
 /** A shaligram: black river stone with an ammonite. marks: [the stone, the spiral, the animal]. */
 export const Shaligram: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, t = frame / fps, trace = ramp(frame, marks[1], 80 * s, 'glide'), alive = ramp(frame, marks[2], 60 * s, 'glide');
-  const spiral = (u: number, w = 0): [number, number] => { const a = u * Math.PI * 2 * 3.4 + 0.6, r = 16 * Math.exp(a * 0.127) * 1.02 + w; return [Math.cos(a) * r * 1.12, Math.sin(a) * r * 1.12]; };
+  const spiral = (u: number, w = 0): [number, number] => { const a = u * Math.PI * 2 * 3.4 + 0.6, r = 11 * Math.exp(a * 0.127) * 1.02 + w; return [Math.cos(a) * r * 1.12, Math.sin(a) * r * 1.12]; };
   return <Sheet>
     <g transform={`translate(${mix(960, 620, ramp(frame, marks[1] - 10 * s, 60 * s, 'glide'))} 590) scale(${1.25 + t * 0.006})`}>
       <ellipse cy={300} rx={330} ry={34} fill="#000" opacity={0.35} />
@@ -230,3 +231,7 @@ export const PurpleFrog: React.FC<CardProps> = ({frame, fps, marks}) => {
     <Note>Drawing</Note>
   </Sheet>;
 };
+
+/** Flights around Everest, drawn from real heights by scripts/drift/everest.py. */
+const flight = (name: string): React.FC<CardProps> => () => <OffthreadVideo muted src={staticFile(`drift/india-island/${name}.mp4`)} style={{position: 'absolute', inset: 0, width: 1920, height: 1080}} />;
+export const Everest1 = flight('ev1'), Everest2 = flight('ev2'), Everest3 = flight('ev3');

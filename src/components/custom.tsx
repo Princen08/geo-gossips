@@ -2,7 +2,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {CampArt, CampTease, CanyonArt, IceTowers, Money, PollFree, PollUsa, SeaRise, Stadium, Steps, TunnelSqueeze} from './greenlandCards.tsx';
-import {Crash, Engine, LavaLayersFull, Leaf, Nests, PurpleFrog, Shaligram, Speeds, Spring, Trough} from './indiaCards.tsx';
+import {Crash, Engine, Everest1, Everest2, Everest3, LavaLayersFull, Leaf, Nests, PurpleFrog, Shaligram, Speeds, Spring, Trough} from './indiaCards.tsx';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
 
 export type CardProps = {frame: number; fps: number; marks: number[]};
@@ -185,4 +185,4 @@ const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 export const custom: Record<string, React.FC<CardProps>> = {
-  Crash, Engine, LavaLayers: LavaLayersFull, Leaf, Nests, PurpleFrog, Shaligram, Speeds, Spring, Trough,CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};
+  Crash, Engine, Everest1, Everest2, Everest3, LavaLayers: LavaLayersFull, Leaf, Nests, PurpleFrog, Shaligram, Speeds, Spring, Trough,CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};

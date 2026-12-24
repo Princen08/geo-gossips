@@ -123,6 +123,8 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - Cues may point ahead: `'1:word'` is that word in the next beat, `'2:'` the start of the one after.
 - Clips are drawn before the storyboard: `prepare.py <model>` once, then `npx tsx scripts/drift/plan.ts <id>` and `render.py <id> <model>` (`--small` for the storyboard). After any change of timing run plan and render again; unchanged clips are kept.
 - The model is `bundle_data/reconstruction/Z22` of the PyPI package `pybacktrack` (Zahirovic et al. 2022, EarthByte): credit it. Python packages: pygplates numpy numba pillow scipy pyshp cairosvg.
+- `prepare.py <model> .cache/drift/now <land with ice shelves>` makes the picture for globes of today (age 0); render.py uses it by itself.
+- Satellite photos of high snow mountains are washed out and have seams. `scripts/drift/everest.py` flies around Everest instead: real heights, computed snow, rock and light, shown as a full card (`Everest1`...). Labels stand 400 px above the centre, in the sky.
 - A camera move to a far place goes into the beat before, under a full-screen card or globe: a jump of half a second fails `npm test`.
 
 ## Things that go wrong

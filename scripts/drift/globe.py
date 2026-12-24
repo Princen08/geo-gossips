@@ -5,7 +5,7 @@ import numba as nb
 import pygplates as pg
 root = os.path.abspath(__file__).rsplit('/scripts/', 1)[0]
 D = root + '/.cache/drift'
-_r = np.load(D + '/rasters.npz')
+_r = np.load(D + ('/now/rasters.npz' if os.environ.get('DRIFT_NOW') else '/rasters.npz'))  # now: with the floating ice shelves, for globes of today
 # colour + land share one array: one memory access per sample
 TEX = np.dstack([_r['colour'], _r['land']]); INDEX, AGE, INDIA, SHELF, IDS = _r['index'], _r['age'], _r['india'], _r['shelf'], _r['ids']
 H, W = INDEX.shape

@@ -45,8 +45,11 @@ json.dump(tracks, open(tfile, 'w'), separators=(',', ':'))
 if '--tracks' in sys.argv: sys.exit()
 
 began = time.time()
+now = {c['name'] for c in plan['clips'] if all(k.get('age', 0) == 0 for k in c['keys'])} if os.path.exists(D + '/now/rasters.npz') else set()
+if now and not os.environ.get('DRIFT_NOW') and (not only or now & set(only)):   # globes of today only: drawn with the ice shelves
+    subprocess.run([sys.executable, __file__, *sys.argv[1:]], env={**os.environ, 'DRIFT_NOW': '1'}, check=True)
 for c in plan['clips']:
-    if only and c['name'] not in only: continue
+    if only and c['name'] not in only or (c['name'] in now) != bool(os.environ.get('DRIFT_NOW')): continue
     code = open(root + '/scripts/drift/globe.py').read()
     sign = hashlib.md5(json.dumps([c['seconds'], c['keys'], small, code]).encode()).hexdigest(); note = f"{D}/{vid}-{c['name']}.sign"; file = f"{folder}/{c['name']}.mp4"
     if os.path.exists(file) and os.path.exists(note) and open(note).read() == sign: continue
