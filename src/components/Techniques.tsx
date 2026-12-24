@@ -85,7 +85,7 @@ export const Footage: React.FC<{el: Of<'footage'>; c: Ctx}> = ({el, c}) => {
       <div style={{position: 'absolute', inset: 0, transform: `scale(${1.16 - 0.08 * ramp(c.frame, c.from, c.fps * 0.9) + ((c.frame - c.from) / c.fps) * 0.012})`}}>{media}</div>
     </div>;
   }
-  const p = pop(c.frame, c.from, c.to, c.fps), w = el.width ?? 560, hex = el.shape !== 'card', h = hex ? w * 0.92 : w * 0.75;
+  const p = pop(c.frame, c.from, c.to, c.fps), w = el.width ?? 560, hex = el.shape !== 'card', h = hex ? w * 0.92 : w * (el.ratio ?? 0.75);
   const clip = hex ? 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' : 'inset(0 round 18px)';
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 720};
   const tied = el.center && (el.dx !== undefined || el.dy !== undefined), x = q.x + (tied ? el.dx ?? 0 : 0), y = q.y + (tied ? el.dy ?? -420 : 0), stem = ramp(c.frame, c.from, c.fps / 4);

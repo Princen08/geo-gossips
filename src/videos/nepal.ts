@@ -45,6 +45,7 @@ export const nepal: VideoConfig = {
     'Marches, voyages and the wool road are rough courses. Soldiers, king, tiger and other figures are drawings',
     'Makwanpur: "thirty miles from the capital" (John Whelpton). The straight line on the map is shorter',
     'Gillespie engraving: George Henry Thompson, Cassell\'s Illustrated History of India, 1890, made long after the event. Public domain',
+    'Portraits: Prithvi Narayan Shah, 19th-century portrait in a modern reproduction, and Jung Bahadur Rana by Bhajuman Chitrakar, 1849. Both supplied by the user, listed as public domain on Wikimedia Commons',
     'Troops picture: described on Commons as Gorkha troops (right) at Hetauda, Makwanpur, in 1816, painted later, public domain (Wikimedia Commons, Sugauli treaty.jpg)',
   ],
   beats: [
@@ -91,7 +92,7 @@ export const nepal: VideoConfig = {
     {
       say: '**गोरखा** का राजा था, पृथ्वी नारायण शाह। और उसकी नज़र थी, काठमांडू घाटी पर।', hero: 'a king and the valley he wants',
       camera: [{center: [85.0, 27.85], zoom: 9.1, duration: 1.7}],
-      elements: [{type: 'footage', src: 'prithvi.jpg', shape: 'card', x: 420, y: 430, width: 360, at: 'राजा'}, {type: 'label', text: 'Prithvi Narayan **Shah**', center: [84.45, 27.42], at: 'पृथ्वी', size: 70}, {type: 'route', points: [GORKHA, KTM], color: SUBJ, arrow: true, draw: 1.1, at: 'नज़र', sfx: 'ratchet'}, {type: 'pin', text: 'Kathmandu Valley', center: KTM, at: 'काठमांडू', side: 'right'}],
+      elements: [{type: 'footage', src: 'prithvi.jpg', shape: 'card', ratio: 1.386, x: 420, y: 430, width: 330, at: 'राजा'}, {type: 'label', text: 'Prithvi Narayan **Shah**', center: [84.45, 27.42], at: 'पृथ्वी', size: 70}, {type: 'route', points: [GORKHA, KTM], color: SUBJ, arrow: true, draw: 1.1, at: 'नज़र', sfx: 'ratchet'}, {type: 'pin', text: 'Kathmandu Valley', center: KTM, at: 'काठमांडू', side: 'right'}],
     },
     {
       say: 'घाटी के राजा घबरा गए। उन्होंने मदद माँगी, **ईस्ट इंडिया कंपनी** से।', hero: 'a call for help goes south',
@@ -317,7 +318,7 @@ export const nepal: VideoConfig = {
     {
       say: 'नेपाल में तब सत्ता एक आदमी के हाथ में थी। **जंग बहादुर राणा।**', hero: 'the man who holds Nepal',
       camera: [{center: KTM, zoom: 9.6, duration: 2.2, ease: 'dive'}],
-      elements: [{type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', x: 560, y: 470, width: 420, at: 'आदमी'}, {type: 'label', text: 'Jung Bahadur **Rana**', center: [85.55, 27.72], at: 'आदमी', size: 84}],
+      elements: [{type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 560, y: 480, width: 440, at: 'आदमी'}, {type: 'label', text: 'Jung Bahadur **Rana**', center: [85.55, 27.72], at: 'आदमी', size: 84}],
     },
     {
       say: 'अठारह सौ पचास में, वो समुद्र पार करके **लंदन** गया। और महारानी विक्टोरिया से मिला।', hero: 'the ship to London',
