@@ -115,6 +115,18 @@ export const roundness = (frame: number, t: Timeline) => {
   return old === at(i) ? old : old + (at(i) - old) * ramp(frame, t.beats[i].from, 1.6 * t.fps, 'glide');
 };
 
+type Flat = {point: {x: number; y: number}; signedDistanceFromCamera: number; isOccluded: boolean};
+type Inner = {projectTileCoordinates(x: number, y: number, tile: unknown): Flat};
+const WHOLE = {wrap: 0, key: '000', canonical: {x: 0, y: 0, z: 0, key: '000'}};
+/** Where a place is on the picture. While the sheet bends, MapLibre itself only answers for the finished ball; this mixes both shapes as the shader does. */
+const spot = (map: GLMap, p: LngLat, round: number): Projected => {
+  if (round <= 0 || round >= 1) return {...map.project(p), visible: !map.transform.isLocationOccluded(new maplibregl.LngLat(...p))};
+  const tr = map.transform as unknown as {_mercatorTransform: Inner; _verticalPerspectiveTransform: Inner; width: number; height: number};
+  const m = maplibregl.MercatorCoordinate.fromLngLat(p), [a, b] = [tr._mercatorTransform, tr._verticalPerspectiveTransform].map((t) => t.projectTileCoordinates(m.x * 8192, m.y * 8192, WHOLE));
+  const wa = a.signedDistanceFromCamera * (1 - round), wb = b.signedDistanceFromCamera * round, at = (k: 'x' | 'y') => (a.point[k] * wa + b.point[k] * wb) / (wa + wb);
+  return {x: (at('x') * 0.5 + 0.5) * tr.width, y: (0.5 - at('y') * 0.5) * tr.height, visible: round < 0.5 || !b.isOccluded};
+};
+
 export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
   const frame = useCurrentFrame();
   const box = useRef<HTMLDivElement>(null);
@@ -148,10 +160,22 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       if (map.terrain) map.terrain.exaggeration = (video.terrainExaggeration ?? 1.5) * lift;
     }
     const round = roundness(frame, timeline);
-    map.setProjection({type: round === 0 ? 'mercator' : round === 1 ? 'globe' : ['mercator', 'vertical-perspective', round]});
-    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', 1 - round);
+    const zoom = pose.zoom + round * Math.log2(Math.max(0.02, Math.cos((pose.center[1] * Math.PI) / 180))), bending = round > 0 && round < 1;
+    // The half-bent shape has to be an expression: the plain list ['mercator', 'vertical-perspective', 0.5] is silently drawn as a finished ball.
+    // And 'globe' is ignored while such an expression is set, so it goes through 'mercator'.
+    if (round === 1 && typeof map.getProjection()?.type !== 'string') map.setProjection({type: 'mercator'});
+    map.setProjection({type: round === 0 ? 'mercator' : round === 1 ? 'globe' : ['interpolate', ['linear'], ['zoom'], zoom - round * 4, 'mercator', zoom + (1 - round) * 4, 'vertical-perspective'] as never});
+    if (bending && zoom < 3.8) {
+      // MapLibre only fetches the tiles of the finished ball's near side, but the open sheet still shows the others.
+      const whole = {intersectsFrustum: () => 2, intersectsPlane: () => 2, distanceX: () => 0, distanceY: () => 0};
+      const all = {allowVariableZoom: () => false, allowWorldCopies: () => false, getWrap: () => 0, distanceToTile2d: () => 0, getTileBoundingVolume: () => whole, prepareNextFrame: () => {}};
+      (map.transform as unknown as {getCoveringTilesDetailsProvider(): unknown}).getCoveringTilesDetailsProvider = () => all;
+    }
+    // The air belongs to the finished ball only; round a half-open sheet it would hang there as a loose arc.
+    if (timeline.beats.some((b) => b.projection !== 'globe')) map.setSky({'atmosphere-blend': Math.min(1, Math.max(0, 3.6 - zoom)) * Math.max(0, (round - 0.85) / 0.15)});
+    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', Math.max(0, 1 - 2 * round));
     // On the globe `zoom` sets the size of the planet, whatever the latitude, so flights towards a pole do not swell it.
-    map.jumpTo({...pose, zoom: pose.zoom + round * Math.log2(Math.max(0.02, Math.cos((pose.center[1] * Math.PI) / 180)))});
+    map.jumpTo({...pose, zoom});
     // MapLibre would choose this frame's tiles with the ground height of the frame before, which leaves holes at
     // the horizon while the camera moves. So the height is set first.
     if (map.terrain) {
@@ -218,13 +242,12 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     }
   }, [settled, frame]);
 
+  const round = roundness(frame, timeline);
   const project = useMemo(() => (p: LngLat): Projected => {
     if (!stage) return {x: 0, y: 0, visible: false};
-    const {x, y} = stage.map.project(p);
-    return {x, y, visible: !stage.map.transform.isLocationOccluded(new maplibregl.LngLat(...p))};
-  }, [stage, settled]);
+    return spot(stage.map, p, round);
+  }, [stage, settled, round]);
 
-  const round = roundness(frame, timeline);
   // Directional blur for whip-pans: how far the old centre travels across the screen in 1/60 s.
   let blur = [0, 0];
   if (stage && frame > 0) {
@@ -237,7 +260,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
   // The table under the sheet: navy with a faint graticule that moves with the map.
   let table: React.ReactNode = null;
   if (stage && round < 1 && stage.map.getZoom() < 4.5) {
-    const a = stage.map.project([0, 0]), b = stage.map.project([45, 0]), cell = Math.max(60, Math.hypot(b.x - a.x, b.y - a.y));
+    const a = spot(stage.map, [0, 0], round), b = spot(stage.map, [45, 0], round), cell = Math.max(60, Math.hypot(b.x - a.x, b.y - a.y));
     const line = 'rgba(255,255,255,.13) 0 2px, transparent 2px';
     table = <div style={{opacity: 1 - round, position: 'absolute', left: a.x - 40 * cell, top: a.y - 40 * cell, width: 80 * cell, height: 80 * cell, transform: `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`,
       background: `linear-gradient(90deg, ${line}), linear-gradient(${line}), #1d4c86`, backgroundSize: `${cell}px ${cell}px`}} />;

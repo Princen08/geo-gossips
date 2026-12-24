@@ -108,7 +108,7 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - `format: 'wide'` on the video: 1920x1080. Safe area x 96-1824, y 90-900, captions at y 985.
 - Every map element is switched off outside its own time (`mapLayers.ts`), and the map draws once per frame, when all tiles are in (`MapStage.tsx`). Keep both: without them a long video needs eight times as long. New map elements must be fully invisible outside `from`-`to`.
 - `chapter: 'Name'` on a beat starts a chapter; `check` writes `out/<id>/chapters.txt` for the YouTube description.
-- `projection: 'globe'` or `'mercator'` on a beat holds from there on and bends over in 1.6 s. On the globe `zoom` is the size of the planet: 2.5-3 fills the height, whatever the latitude.
+- `projection: 'globe'` or `'mercator'` on a beat holds from there on and bends over in 1.6 s. On the globe `zoom` is the size of the planet: 2.5-3 fills the height, whatever the latitude. The bend is real (sheet, barrel, ball) and labels ride on it. After changing `MapStage.tsx`, draw stills in the middle of a bend: a switch in one frame means MapLibre dropped the in-between shape.
 - `until: '+1'` keeps an element to the end of the next beat, `'+2'` one further.
 - `flip: true` turns a ship or sled that travels left: library figures face right.
 - Full-screen cards in `components/greenlandCards.tsx`: filled stadium, stacked towers, sea level, squeezed tunnel, survey people, steps, money bars, art with a "not to scale" note.

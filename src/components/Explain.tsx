@@ -79,8 +79,8 @@ export const Flows: React.FC<{el: Of<'flows'>; c: Ctx}> = ({el, c}) => {
 
 export const Light: React.FC<{el: Of<'light'>; c: Ctx} & OnMap> = ({el, c, k}) => {
   const q = c.at(el.center), r = (el.radius ?? 300) * k;
-  if (!q.visible) return null;
-  return <div style={{position: 'absolute', inset: 0, opacity: (el.strength ?? 0.62) * ramp(c.frame, c.from, c.fps * 0.4) * leave(c), background: `radial-gradient(circle at ${q.x}px ${q.y}px, transparent ${r * 0.55}px, #04090f ${r * 1.25}px)`}} />;
+  // While the place is still behind the globe there is no light yet, but it is already dark: otherwise the night would switch on in one frame.
+  return <div style={{position: 'absolute', inset: 0, opacity: (el.strength ?? 0.62) * ramp(c.frame, c.from, c.fps * 0.4) * leave(c), background: !q.visible ? '#04090f' : `radial-gradient(circle at ${q.x}px ${q.y}px, transparent ${r * 0.55}px, #04090f ${r * 1.25}px)`}} />;
 };
 
 /** Rounds the corners of a course with way-points; it still passes through every point. */
