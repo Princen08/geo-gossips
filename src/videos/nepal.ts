@@ -67,7 +67,7 @@ export const nepal: VideoConfig = {
     {
       say: 'दिल्ली गई। बंगाल गया। पंजाब गया। बर्मा तक चला गया।', hero: 'one after another they turn blue',
       camera: [{center: [83.5, 24], zoom: 4.45, duration: 1.5}],
-      elements: [{type: 'fill', area: 'ind', color: RIVAL, opacity: 0.5, at: 0, until: '+1', flash: false, sfx: false}, {type: 'pin', text: 'Delhi', center: [77.21, 28.61], at: 'दिल्ली', side: 'left'}, {type: 'fill', area: 'bgd', color: RIVAL, opacity: 0.5, at: 'बंगाल', until: '+1'}, {type: 'pin', text: 'Bengal', center: [88.36, 22.57], at: 'बंगाल', side: 'left'}, {type: 'fill', area: 'pak', color: RIVAL, opacity: 0.5, at: 'पंजाब', until: '+1'}, {type: 'pin', text: 'Punjab', center: [74.34, 31.55], at: 'पंजाब', side: 'left'}, {type: 'fill', area: 'mmr', color: RIVAL, opacity: 0.5, at: 'बर्मा', until: '+1'}, {type: 'label', text: 'Burma', center: [96.2, 19], at: 'बर्मा', size: 72}],
+      elements: [{type: 'fill', area: 'ind', color: RIVAL, opacity: 0.5, at: 0, until: '+1', flash: false, sfx: false}, {type: 'pin', text: 'Delhi', center: [77.21, 28.61], at: 'दिल्ली', side: 'right'}, {type: 'fill', area: 'bgd', color: RIVAL, opacity: 0.5, at: 'बंगाल', until: '+1'}, {type: 'pin', text: 'Bengal', center: [88.36, 22.57], at: 'बंगाल', side: 'left'}, {type: 'fill', area: 'pak', color: RIVAL, opacity: 0.5, at: 'पंजाब', until: '+1'}, {type: 'pin', text: 'Punjab', center: [74.34, 31.55], at: 'पंजाब', side: 'left'}, {type: 'fill', area: 'mmr', color: RIVAL, opacity: 0.5, at: 'बर्मा', until: '+1'}, {type: 'label', text: 'Burma', center: [96.2, 19], at: 'बर्मा', size: 72}],
     },
     {
       say: 'पर इनके बीच की ये पतली सी पट्टी, कभी ब्रिटिश राज का हिस्सा नहीं बनी।', hero: 'one thin strip stays out',
@@ -102,12 +102,12 @@ export const nepal: VideoConfig = {
     },
     {
       say: 'सत्रह सौ सड़सठ में, कंपनी ने कैप्टन किनलॉक को भेजा। साथ में, क़रीब **ढाई हज़ार** सैनिक।', hero: 'redcoats march north',
-      elements: [{type: 'film', text: '1767', at: 'सड़सठ'}, {type: 'travel', points: [PATNA, [85.5, 26.4], SINDHULI], src: 'library/soldier.png', width: 200, duration: 3, at: 'कंपनी'}, {type: 'counter', value: 2400, prefix: 'about ', caption: 'soldiers with Captain Kinloch', x: 1450, y: 300, at: 'भेजा'}],
+      elements: [{type: 'film', text: '1767', at: 'सड़सठ'}, {type: 'travel', points: [PATNA, [85.5, 26.4], SINDHULI], src: 'library/soldier.png', width: 200, duration: 3, at: 'कंपनी'}, {type: 'counter', value: 2400, prefix: 'about ', caption: 'soldiers with Captain Kinloch', x: 1430, y: 640, at: 'भेजा'}],
     },
     {
       say: 'पर वो काठमांडू तक पहुँच ही नहीं पाए। **सिंधुली** की पहाड़ियों में, गोरखाओं ने उन्हें हरा दिया।', hero: 'stopped in the hills of Sindhuli',
       camera: [{center: [85.85, 27.42], zoom: 9.2, duration: 1.8}],
-      elements: [{type: 'pin', text: 'Kathmandu', center: KTM, at: 0.3, side: 'left'}, {type: 'x', center: SINDHULI, at: 'सिंधुली'}, {type: 'label', text: '**Sindhuli**', center: [86.35, 27.42], at: 'सिंधुली', size: 100}, {type: 'sticker', src: 'library/gurkha.png', center: [85.65, 27.5], width: 230, at: 'गोरखाओं'}, {type: 'label', text: 'Company **beaten**', center: [86.35, 27.18], at: 'पहाड़ियों', size: 84}],
+      elements: [{type: 'pin', text: 'Kathmandu', center: KTM, at: 0.3, side: 'left'}, {type: 'x', center: SINDHULI, at: 'सिंधुली'}, {type: 'label', text: '**Sindhuli**', center: [86.35, 27.42], at: 'सिंधुली', size: 100}, {type: 'sticker', src: 'library/gurkha.png', center: [85.65, 27.5], width: 230, at: 'गोरखाओं'}, {type: 'label', text: 'Company **beaten**', center: [86.45, 27.1], at: 'पहाड़ियों', size: 84}],
     },
     {
       say: 'पृथ्वी नारायण शाह ने घाटी जीत ली। और कहा जाता है, उन्होंने अपने वारिसों को एक चेतावनी दी।', hero: 'the valley becomes the capital',
@@ -235,7 +235,7 @@ export const nepal: VideoConfig = {
     },
     {
       say: 'तीन दिन की प्यास के बाद, कप्तान बलभद्र कुँवर बाहर निकले। उनके साथ बचे थे, सिर्फ़ **सत्तर** लोग।', hero: 'seventy walk out',
-      elements: [{type: 'sticker', src: 'library/castle.png', center: NALAPANI, width: 300, at: 0, sfx: false}, {type: 'sticker', src: 'library/gurkha.png', center: [78.12, 30.325], width: 260, at: 'बलभद्र'}, {type: 'label', text: 'Balbhadra **Kunwar**', center: [78.085, 30.42], at: 'बलभद्र', until: 'उनके', size: 88}, {type: 'counter', value: 70, from: 600, caption: 'left alive with him', x: 1470, y: 300, at: 'उनके', until: '+1'}],
+      elements: [{type: 'sticker', src: 'library/castle.png', center: NALAPANI, width: 300, at: 0, sfx: false}, {type: 'sticker', src: 'library/gurkha.png', center: [78.12, 30.325], width: 260, at: 'बलभद्र'}, {type: 'label', text: 'Balbhadra **Kunwar**', center: [78.085, 30.42], at: 'बलभद्र', until: 'उनके', size: 88}, {type: 'counter', value: 70, from: 600, caption: 'left alive with him', x: 1470, y: 760, at: 'उनके', until: '+1'}],
     },
     {
       say: 'उन्होंने हथियार नहीं डाले। वो घेरा तोड़कर, पहाड़ों में निकल गए।', hero: 'through the ring into the hills',
@@ -266,7 +266,7 @@ export const nepal: VideoConfig = {
     },
     {
       say: 'पश्चिम में कुमाऊँ और गढ़वाल गए। पूरब में सिक्किम वाला इलाक़ा। और दक्षिण में, **तराई** का बड़ा हिस्सा।', hero: 'west, east and south turn blue',
-      elements: [west('कुमाऊँ', '+1', RIVAL), {type: 'label', text: 'West', center: [78.6, 31.6], at: 'पश्चिम', size: 72}, east('सिक्किम', '+1', RIVAL), {type: 'label', text: 'East', center: [88.5, 28.8], at: 'पूरब', size: 72}, {type: 'route', points: [[80.4, 28.6], [81.6, 28.0], [83.1, 27.45], [84.6, 27.0], [86.0, 26.65], [87.8, 26.4]], color: RIVAL, glow: true, draw: 1.3, at: 'दक्षिण', sfx: 'ratchet'}, {type: 'label', text: 'Most of the **Terai**', center: [83.6, 25.6], at: 'दक्षिण', size: 84}, {type: 'sticker', src: 'library/wheat.png', center: [82.4, 28.0], width: 200, at: 'हिस्सा'}],
+      elements: [west('कुमाऊँ', '+1', RIVAL), {type: 'label', text: 'West', center: [78.6, 31.6], at: 'पश्चिम', size: 72}, east('सिक्किम', '+1', RIVAL), {type: 'label', text: 'East', center: [88.5, 28.8], at: 'पूरब', size: 72}, {type: 'route', points: [[80.4, 28.6], [81.6, 28.0], [83.1, 27.45], [84.6, 27.0], [86.0, 26.65], [87.8, 26.4]], color: RIVAL, glow: true, draw: 1.3, at: 'दक्षिण', sfx: 'ratchet'}, {type: 'label', text: 'Most of the **Terai**', center: [83.6, 25.6], at: 'दक्षिण', size: 84}, {type: 'sticker', src: 'library/wheat.png', center: [88.9, 25.4], width: 170, at: 'हिस्सा'}],
     },
     {
       say: 'आज के नेपाल की पूर्वी और पश्चिमी सरहद, मेची और महाकाली नदी, यहीं से आई।', hero: 'two rivers become borders',
@@ -304,7 +304,7 @@ export const nepal: VideoConfig = {
     {
       say: 'और चौथी वजह? ख़ुद **गोरखा** सैनिक। अंग्रेज़ों ने उन्हें लड़ते देखा था। और जंग ख़त्म होने से पहले ही, उन्हें अपनी फ़ौज में **भर्ती** करना शुरू कर दिया।', hero: 'the enemy is hired',
       camera: [{center: [80.6, 29.6], zoom: 7.0, duration: 1.8}],
-      elements: [{type: 'counter', value: 4, prefix: 'Reason ', caption: 'the soldiers', x: 960, y: 170, at: 0.1, until: 'अंग्रेज़ों'}, {type: 'sticker', src: 'library/gurkha.png', center: [80.0, 29.4], width: 290, at: 'गोरखा', enter: 'rise'}, {type: 'sticker', src: 'library/soldier.png', center: [82.0, 29.4], width: 270, at: 'अंग्रेज़ों'}, {type: 'label', text: '**1815:** hired by the British', center: [81.0, 31.2], at: 'जंग', size: 88}, {type: 'route', points: [[80.4, 29.1], [81.6, 29.1]], color: KEY, arrow: true, draw: 0.9, at: 'भर्ती', sfx: 'ratchet'}],
+      elements: [{type: 'counter', value: 4, prefix: 'Reason ', caption: 'the soldiers', x: 960, y: 170, at: 0.1, until: 'अंग्रेज़ों'}, {type: 'sticker', src: 'library/gurkha.png', center: [79.8, 29.4], width: 350, at: 'गोरखा', enter: 'rise'}, {type: 'sticker', src: 'library/soldier.png', center: [82.0, 29.4], width: 220, at: 'अंग्रेज़ों'}, {type: 'label', text: '**1815:** hired by the British', center: [81.0, 31.2], at: 'जंग', size: 88}, {type: 'route', points: [[80.4, 29.1], [81.6, 29.1]], color: KEY, arrow: true, draw: 0.9, at: 'भर्ती', sfx: 'ratchet'}],
     },
     {
       say: 'जो चाहिए था, वो सब मिल रहा था। तो पूरा देश चलाने का ख़र्चा कौन उठाए?', hero: 'everything but the bill',
@@ -319,12 +319,12 @@ export const nepal: VideoConfig = {
     {
       say: 'नेपाल में तब सत्ता एक आदमी के हाथ में थी। **जंग बहादुर राणा।**', hero: 'the man who holds Nepal',
       camera: [{center: KTM, zoom: 9.6, duration: 2.2, ease: 'dive'}],
-      elements: [{type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 560, y: 480, width: 440, at: 'आदमी'}, {type: 'label', text: 'Jung Bahadur **Rana**', center: [85.55, 27.72], at: 'आदमी', size: 84}],
+      elements: [{type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 560, y: 480, width: 440, at: 'आदमी'}, {type: 'label', text: 'Jung Bahadur **Rana**', center: [85.55, 27.72], dx: 40, at: 'आदमी', size: 84}],
     },
     {
       say: 'अठारह सौ पचास में, वो समुद्र पार करके **लंदन** गया। और महारानी विक्टोरिया से मिला।', hero: 'the ship to London',
       camera: [{center: [42, 33], zoom: 3.2, duration: 2}],
-      elements: [{type: 'film', text: '1850', at: 'पचास'}, {type: 'travel', points: [[88.1, 21.6], [80.5, 5.2], [60, 12], [44, 12], [38, 20], [32.5, 30], [30, 32], [12, 37], [-6, 36], [-10, 43], [-4, 49.5], LONDON], src: 'library/sailing-ship.png', width: 170, flip: true, duration: 3.6, at: 'समुद्र'}, {type: 'pin', text: 'London', center: LONDON, at: 'लंदन', side: 'left'}, {type: 'sticker', src: 'library/queen.png', x: 1000, y: 330, width: 220, at: 'विक्टोरिया'}],
+      elements: [{type: 'film', text: '1850', at: 'पचास'}, {type: 'travel', points: [[88.1, 21.6], [80.5, 5.2], [60, 12], [44, 12], [38, 20], [32.5, 30], [30, 32], [12, 37], [-6, 36], [-10, 43], [-4, 49.5], LONDON], src: 'library/sailing-ship.png', width: 170, flip: true, duration: 3.6, at: 'समुद्र'}, {type: 'pin', text: 'London', center: LONDON, at: 'लंदन', side: 'left'}, {type: 'label', text: 'Meets Queen **Victoria**', center: [38, 45], at: 'विक्टोरिया', size: 84}],
     },
     {
       say: 'उसने अंग्रेज़ों की ताक़त अपनी आँखों से देखी। और तय किया, इनसे लड़ना नहीं है।', hero: 'he counts the factories and the ships',
@@ -355,7 +355,7 @@ export const nepal: VideoConfig = {
     {
       chapter: 'आज़ादी का काग़ज़', say: 'फिर पहला विश्व युद्ध आया। क़रीब एक लाख **गोरखा,** ब्रिटेन की तरफ़ से लड़े। हज़ारों लौटकर नहीं आए।', hero: 'a hundred thousand go to a far war',
       camera: [{center: [43, 37], zoom: 3.2, duration: 2}],
-      elements: [N(0, '+0'), {type: 'route', points: [KTM, [72.8, 19], [44, 12], [32.5, 30], [5.4, 43.3], [2.8, 50.6]], color: SUBJ, glow: true, arrow: true, draw: 2, at: 'गोरखा', sfx: 'ratchet'}, {type: 'counter', value: 100000, prefix: 'about ', caption: 'Gurkhas in the First World War', x: 1000, y: 800, at: 'लाख'}, {type: 'pin', text: 'France', center: [2.8, 50.6], at: 'तरफ़', side: 'left'}],
+      elements: [N(0, '+0'), {type: 'route', points: [KTM, [72.8, 19], [44, 12], [32.5, 30], [5.4, 43.3], [2.8, 50.6]], color: SUBJ, glow: true, arrow: true, draw: 2, at: 'गोरखा', sfx: 'ratchet'}, {type: 'counter', value: 100000, prefix: 'about ', caption: 'Gurkhas in the First World War', x: 1000, y: 880, at: 'लाख'}, {type: 'pin', text: 'France', center: [2.8, 50.6], at: 'तरफ़', side: 'left'}],
     },
     {
       say: 'बदले में, नेपाल ने एक चीज़ माँगी। एक **काग़ज़।**', hero: 'one demand',
@@ -367,26 +367,26 @@ export const nepal: VideoConfig = {
       camera: [{center: [84.1, 28.2], zoom: 6.7, duration: 1.8}],
       elements: [{type: 'film', text: '1923', at: 'तेईस'}, N('नेपाल', '+1'), {type: 'label', text: '**Independent**', center: [84.1, 31.0], dy: 49, at: 'आज़ाद', size: 130}, {type: 'label', text: '“both internal and external”', center: [83.4, 25.9], at: 'साफ़', size: 72}],
     },
-    {say: 'तब भारत की आज़ादी, **चौबीस साल** दूर थी।', hero: 'India still has to wait', camera: [{center: [82, 24.5], zoom: 4.7, duration: 1.7}], elements: [{type: 'fill', area: 'ind', color: RIVAL, opacity: 0.45, at: 'भारत', sfx: false}, {type: 'counter', value: 24, suffix: ' years', caption: 'until India is free', x: 960, y: 780, at: 'तब', until: '+1'}]},
+    {say: 'तब भारत की आज़ादी, **चौबीस साल** दूर थी।', hero: 'India still has to wait', camera: [{center: [82, 24.5], zoom: 4.7, duration: 1.7}], elements: [{type: 'fill', area: 'ind', color: RIVAL, opacity: 0.45, at: 'भारत', sfx: false}, {type: 'counter', value: 24, suffix: ' years', caption: 'until India is free', x: 960, y: 900, at: 'तब', until: '+1'}]},
     {say: 'पर क्या नेपाल सचमुच पूरा **आज़ाद** था? इस पर आज भी बहस होती है।', hero: 'free, but how free?', grade: 'data', camera: [{center: [84.1, 28.2], zoom: 6.6, duration: 1.7}], elements: [N(0.1), {type: 'label', text: '**Fully** free?', center: [84.1, 31.0], dy: 24, at: 'पूरा', size: 120}]},
-    {say: 'सुगौली के बाद, वो अंग्रेज़ों से पूछे बिना, किसी यूरोपीय या अमेरिकी को नौकरी पर भी नहीं रख सकता था।', hero: 'no foreigner hired without permission', camera: [{center: [84.1, 28.4], zoom: 6.9, duration: 1.6}], elements: [{type: 'sticker', src: 'library/man-point.png', center: [84.3, 28.3], width: 230, at: 'नौकरी'}, N(0, undefined, 0.6), {type: 'icons', icon: 'stop', points: [[82.2, 29.0], [84.3, 28.2], [86.6, 27.5]], size: 1.8, at: 'पूछे'}, {type: 'label', text: 'Hiring a European? **Ask first**', center: [84.1, 31.0], dy: 57, at: 'किसी', size: 80}]},
+    {say: 'सुगौली के बाद, वो अंग्रेज़ों से पूछे बिना, किसी यूरोपीय या अमेरिकी को नौकरी पर भी नहीं रख सकता था।', hero: 'no foreigner hired without permission', camera: [{center: [84.1, 28.4], zoom: 6.9, duration: 1.6}], elements: [{type: 'sticker', src: 'library/man-point.png', center: [81.6, 26.75], width: 210, at: 'नौकरी'}, N(0, undefined, 0.6), {type: 'icons', icon: 'stop', points: [[82.2, 29.0], [84.3, 28.2], [86.6, 27.5]], size: 1.8, at: 'पूछे'}, {type: 'label', text: 'Hiring a European? **Ask first**', center: [84.1, 31.0], dy: 57, at: 'किसी', size: 80}]},
     {say: 'और देश के अंदर? एक ही परिवार का राज। राणा। पूरे **एक सौ चार साल।**', hero: 'one family, 104 years', elements: [N(0, '+1', 0.6), {type: 'counter', value: 104, suffix: ' years', caption: 'of Rana rule, 1846 to 1951', x: 960, y: 170, at: 'परिवार'}, {type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 960, y: 640, width: 400, at: 'राणा'}]},
     {say: 'विदेशियों के लिए देश लगभग बंद था। और आम लोगों के लिए, स्कूल बहुत कम।', hero: 'closed doors', elements: [{type: 'sticker', src: 'library/border-post.png', center: [84.1, 28.2], width: 320, at: 'बंद'}, {type: 'label', text: '**Closed** off', center: [84.1, 31.0], dy: 79, at: 0.1, until: 'और', size: 88}, {type: 'label', text: 'Few **schools**', center: [84.1, 31.0], dy: 72, at: 'और', size: 100}]},
-    {say: 'यानी देश **आज़ाद** था। पर उसके लोग? उन्हें उन्नीस सौ इक्यावन तक इंतज़ार करना पड़ा।', hero: 'the people wait until 1951', elements: [N(0), {type: 'label', text: 'Country: **free**', center: [80.6, 31.0], dy: 76, at: 'आज़ाद', size: 80}, {type: 'label', text: 'People: **1951**', center: [88.0, 30.4], at: 'इक्यावन', size: 80}]},
+    {say: 'यानी देश **आज़ाद** था। पर उसके लोग? उन्हें उन्नीस सौ इक्यावन तक इंतज़ार करना पड़ा।', hero: 'the people wait until 1951', elements: [N(0), {type: 'label', text: 'Country: **free**', center: [80.6, 31.0], dy: 76, at: 'आज़ाद', size: 80}, {type: 'label', text: 'People: **1951**', center: [87.4, 30.4], at: 'इक्यावन', size: 80}]},
     {chapter: 'अंत', say: 'तो नेपाल कभी ग़ुलाम क्यों नहीं बना?', hero: 'back to the first question', camera: [{center: [84.1, 28.2], zoom: 6.0, duration: 1.7}], elements: [N(0, '+1', 0.75), {type: 'label', text: 'So, **why?**', center: [84.1, 32.0], at: 'कभी', size: 120}]},
     {say: 'जंगल ने रास्ता मुश्किल किया। पहाड़ों ने जंग महँगी की। **चीन** ने अंग्रेज़ों को सोचने पर मजबूर किया।', hero: 'jungle, mountains, China', elements: [{type: 'label', text: '**Jungle**', center: [82.6, 26.2], at: 'जंगल', size: 84}, {type: 'label', text: '**Mountains**', center: [80.2, 30.9], at: 'पहाड़ों', size: 84}, {type: 'label', text: '**China**', center: [87.6, 31.4], at: 'चीन', size: 84}]},
-    {say: 'गोरखाओं ने इज़्ज़त कमाई। और उसके शासकों ने, सही वक़्त पर सौदा किया।', hero: 'the soldier and the bargain', camera: [{center: [84.4, 28.8], zoom: 6.4, duration: 1.6}], elements: [N(0, undefined, 0.6), {type: 'sticker', src: 'library/gurkha.png', center: [82.4, 28.7], width: 270, at: 'गोरखाओं'}, {type: 'label', text: 'Respect', center: [82.4, 31.6], at: 'इज़्ज़त', size: 84}, {type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 420, y: 560, width: 330, at: 'शासकों'}, {type: 'label', text: 'A **deal** in time', center: [87.4, 31.2], at: 'शासकों', size: 84}]},
+    {say: 'गोरखाओं ने इज़्ज़त कमाई। और उसके शासकों ने, सही वक़्त पर सौदा किया।', hero: 'the soldier and the bargain', camera: [{center: [84.4, 28.8], zoom: 6.4, duration: 1.6}], elements: [N(0, undefined, 0.6), {type: 'sticker', src: 'library/gurkha.png', center: [82.4, 28.7], width: 270, at: 'गोरखाओं'}, {type: 'label', text: 'Respect', center: [82.4, 31.6], at: 'इज़्ज़त', size: 84}, {type: 'footage', src: 'jung-bahadur.jpg', shape: 'card', ratio: 1.593, x: 260, y: 600, width: 320, at: 'शासकों'}, {type: 'label', text: 'A **deal** in time', center: [87.4, 31.2], at: 'शासकों', size: 84}]},
     {say: 'इसकी क़ीमत भी चुकाई। **एक तिहाई** ज़मीन, और हज़ारों जवान।', hero: 'the price', elements: [N(0, undefined, 0.8), west('तिहाई', undefined, RED), east('तिहाई', undefined, RED), {type: 'label', text: 'The **price**', center: [84.1, 32.0], dy: 27, at: 'क़ीमत', size: 110}]},
     {
       say: 'भारत **पंद्रह अगस्त** मनाता है। नेपाल के पास ऐसा कोई दिन नहीं है, जब अंग्रेज़ वहाँ से गए हों।', hero: 'India has a day, Nepal has none',
       camera: [{center: [82, 24.8], zoom: 4.75, duration: 1.8}],
-      elements: [{type: 'flag', area: 'ind', iso2: 'in', at: 'भारत', opacity: 0.75, until: '+1', sfx: false}, {type: 'label', text: '**15 August**', center: [78.5, 21.5], at: 'पंद्रह', size: 92}, N('नेपाल', '+1'), {type: 'label', text: 'Nepal: **no such day**', center: [85, 32.5], at: 'नहीं', size: 88}],
+      elements: [{type: 'flag', area: 'ind', iso2: 'in', at: 'भारत', opacity: 0.75, until: '+1', sfx: false}, {type: 'label', text: '**15 August**', center: [91.2, 16.5], at: 'पंद्रह', size: 92}, N('नेपाल', '+1'), {type: 'label', text: 'Nepal: **no such day**', center: [85, 32.5], at: 'नहीं', size: 88}],
     },
     {say: 'क्योंकि वहाँ उनका राज कभी आया ही नहीं।', hero: 'they never ruled, so they never left', elements: [{type: 'border', area: 'npl', color: KEY, draw: 1.4, at: 'राज', sfx: 'ratchet'}]},
     {
       say: 'दो पत्थर थे। बीच में एक कंद।', hero: 'the yam is still whole',
       camera: [{at: 0.8, center: [84.1, 28.2], zoom: 6.7, duration: 1.5}],
-      elements: [{type: 'board', at: 0}, {type: 'sticker', src: 'library/rock.png', x: 560, y: 480, width: 420, at: 'दो'}, {type: 'sticker', src: 'library/rock.png', x: 1360, y: 480, width: 420, at: 'पत्थर'}, {type: 'sticker', src: 'library/yam.png', x: 960, y: 500, width: 260, at: 'कंद'}],
+      elements: [{type: 'board', at: 0}, {type: 'sticker', src: 'library/rock.png', x: 560, y: 480, width: 420, at: 'दो'}, {type: 'sticker', src: 'library/rock.png', x: 1360, y: 480, width: 420, at: 'पत्थर'}, {type: 'sticker', src: 'library/yam.png', x: 960, y: 520, width: 190, at: 'कंद'}],
     },
     {
       say: 'नेपाल जंग हार गया था। पर **देश नहीं।**', hero: 'the first picture again',
