@@ -96,8 +96,8 @@ const Polder: React.FC<CardProps> = ({frame, fps, marks}) => {
   const pump = ramp(frame, marks[0], 110 * s, 'glide'), green = ramp(frame, marks[1], 50 * s, 'glide'), deep = ramp(frame, marks[2], 34 * s, 'glide');
   const inside = mix(sea, bed + 6, pump), wave = (y: number, from: number, to: number, a: number) => {
     let d = `M${from} ${y}`;
-    for (let x = from; x <= to; x += 12) d += ` L${x} ${(y + Math.sin(x / 46 + frame / (17 * s)) * a).toFixed(1)}`;
-    return `${d} L${to} 1300 L${from} 1300 Z`;
+    for (let x = from; x < to + 12; x += 12) d += ` L${x} ${(y + Math.sin(x / 46 + frame / (17 * s)) * a).toFixed(1)}`;
+    return `${d} L${to + 12} 1300 L${from} 1300 Z`;
   };
   const flowing = pump > 0.01 && pump < 0.99 ? Math.min(1, pump * 8, (1 - pump) * 8) : 0;
   return (
