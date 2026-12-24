@@ -113,6 +113,9 @@ if (stills) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...(keep ? ['-i', file] : ['-f', 'concat', '-safe', '0', '-i', joined]), '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', raw]);
   for (const f of [sound, joined]) fs.rmSync(f, {force: true});
   if (!keep) fs.rmSync(pieces, {recursive: true, force: true});
+  // Pieces that did not come from this very run (cut out of a finished file) may count time in other units; joined, they play at the wrong speed.
+  const seconds = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw], {encoding: 'utf8'}));
+  if (Math.abs(seconds - total / fps) > 1) throw new Error(`The joined picture lasts ${seconds} s instead of ${(total / fps).toFixed(1)} s. It is kept as ${raw}: rebuild its frame times, or render without --resume.`);
   const target = 'loudnorm=I=-14:TP=-1:LRA=11';
   const probe = spawnSync('ffmpeg', ['-hide_banner', '-i', raw, '-af', `${target}:print_format=json`, '-vn', '-f', 'null', '-'], {encoding: 'utf8'}).stderr;
   const m = JSON.parse(probe.slice(probe.lastIndexOf('{'), probe.lastIndexOf('}') + 1));
