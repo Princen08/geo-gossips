@@ -111,6 +111,8 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - `until: '+1'` keeps an element to the end of the next beat, `'+2'` one further.
 - `flip: true` turns a ship or sled that travels left: library figures face right.
 - Full-screen cards in `components/greenlandCards.tsx`: filled stadium, stacked towers, sea level, squeezed tunnel, survey people, steps, money bars, art with a "not to scale" note.
+- Antarctica: `world: 'polar'` on a beat shows Esri's satellite picture of Antarctica from above the pole, until `world: 'earth'`. Places are `polar(lng, lat)` from `core/polar.ts`, areas are `shapes/ant-*.geojson` (`scripts/shapes/antarctica.py`: whole, claim sectors, India at true size). Hide the change under `smoke` and start the beat with a camera move of `duration: 0`. Give `measure` its `text`: distances in these coordinates are not real. Model: `src/videos/antarctica.ts`.
+- AI voice, once the user has asked for it: `scripts/voice/record.py`, `join.py`, `clean.sh`, `words.py`, then `npm run transcribe -- <id> <voice> --heard <folder>/words.json`.
 - Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
 
 ## Things that go wrong

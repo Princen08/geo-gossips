@@ -17,6 +17,8 @@ const VERSION = '1.7.4';
 const video = await getVideo();
 const args = process.argv.slice(3);
 const m = args.indexOf('--model');
+const h = args.indexOf('--heard'); // words already timed: [{text, startMs, endMs}], see scripts/voice/words.py
+const known = h >= 0 ? (JSON.parse(fs.readFileSync(args.splice(h, 2)[1], 'utf8')) as Word[]) : null;
 const model = (m >= 0 ? args.splice(m, 2)[1] : video.language === 'en' ? 'small.en' : 'large-v3-turbo') as WhisperModel;
 
 const dir = path.join(PUBLIC, 'voiceover');
@@ -28,9 +30,9 @@ if (!source || !fs.existsSync(source)) {
 }
 
 const whisper = path.join(ROOT, 'whisper.cpp');
-await installWhisperCpp({to: whisper, version: VERSION, printOutput: true});
+if (!known) await installWhisperCpp({to: whisper, version: VERSION, printOutput: true});
 const modelFile = path.join(whisper, `ggml-${model}.bin`);
-if (!fs.existsSync(modelFile)) {
+if (!known && !fs.existsSync(modelFile)) {
   console.log(`Downloading Whisper model ${model} (once)...`);
   await downloadWhisperModel({model, folder: whisper, printOutput: true});
 }
@@ -50,8 +52,8 @@ while (durationMs / 1000 - cuts.at(-1)! > PIECE * 1.3) {
   const from = cuts.at(-1)!, near = pauses.filter((x) => x.at > from + PIECE * 0.5 && x.at < from + PIECE * 1.3);
   cuts.push(near.length ? near.reduce((x, y) => (y.long > x.long ? y : x)).at : from + PIECE);
 }
-const heard: Word[] = [];
-for (const [i, from] of cuts.entries()) {
+const heard: Word[] = known ?? [];
+for (const [i, from] of known ? [] : cuts.entries()) {
   const piece = path.join(CACHE, `${video.id}-16k-${i}.wav`), to = cuts[i + 1] ?? durationMs / 1000;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-t', String(to - from), '-i', wav, '-c:a', 'pcm_s16le', piece]);
   const result = await transcribe({
