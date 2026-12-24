@@ -114,7 +114,7 @@ export const greenland: VideoConfig = {
     {
       chapter: 'नाम की कहानी', say: 'कहानी एक हज़ार साल से भी ज़्यादा पुरानी है। एक वाइकिंग था, **एरिक द रेड।** उसे आइसलैंड से निकाल दिया गया था।', hero: 'a Viking thrown out of Iceland',
       camera: [{center: [-23, 64.6], zoom: 5.5, duration: 1.7}],
-      elements: [{type: 'film', text: 'c. 985', at: 'साल'}, {type: 'sticker', src: 'library/viking.png', center: [-33, 64.2], width: 270, at: 'वाइकिंग', enter: 'rise'}, {type: 'label', text: 'Erik the **Red**', center: [-18.6, 66.5], at: 'एरिक', size: 96, dy: -20}, {type: 'label', text: 'Banished from Iceland', center: [-18.6, 63.1], at: 'आइसलैंड', size: 66, dy: 20}],
+      elements: [{type: 'film', text: 'c. 985', at: 'साल'}, {type: 'sticker', src: 'library/viking.png', center: [-33, 64.2], width: 270, at: 'वाइकिंग', enter: 'rise'}, {type: 'label', text: 'Erik the **Red**', center: [-16.4, 66.5], at: 'एरिक', size: 96, dy: -20}, {type: 'label', text: 'Banished from Iceland', center: [-16.4, 63.1], at: 'आइसलैंड', size: 66, dy: 20}],
     },
     {
       say: 'वो पश्चिम की तरफ़ निकला, और इस टापू पर पहुँचा।', hero: 'the ship finds the new coast',
