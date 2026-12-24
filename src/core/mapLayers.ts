@@ -64,11 +64,13 @@ const flagCanvas = (flag: HTMLImageElement, polys: Position[][][], band?: [numbe
   }
   ctx.clip('evenodd');
   if (band) {
-    // Plain stripes: the outer ones run on beyond the band.
-    const top = (mercY(n) - mercY(band[1])) * k, foot = (mercY(n) - mercY(band[0])) * k, W = canvas.width, w1 = flag.naturalWidth, h1 = flag.naturalHeight;
-    ctx.drawImage(flag, 0, 0, w1, h1 * 0.1, 0, Math.min(0, top), W, Math.max(0, top) + 2);
-    ctx.drawImage(flag, 0, h1 * 0.9, w1, h1 * 0.1, 0, foot - 2, W, Math.max(2, canvas.height - foot + 2));
-    ctx.drawImage(flag, 0, top, W, foot - top);
+    // Plain stripes: the outer ones run on beyond the band. The flag is drawn small first, because parts of an SVG cannot be picked reliably.
+    const small = document.createElement('canvas'), W = canvas.width, top = (mercY(n) - mercY(band[1])) * k, foot = (mercY(n) - mercY(band[0])) * k;
+    small.width = 8; small.height = 600;
+    small.getContext('2d')!.drawImage(flag, 0, 0, 8, 600);
+    if (top > 0) ctx.drawImage(small, 0, 4, 8, 4, 0, 0, W, top + 1);
+    if (foot < canvas.height) ctx.drawImage(small, 0, 592, 8, 4, 0, foot - 1, W, canvas.height - foot + 1);
+    ctx.drawImage(small, 0, 4, 8, 592, 0, top, W, foot - top);
     return [canvas, [[w, n], [e, n], [e, s], [w, s]]];
   }
   const cover = Math.max(canvas.width / flag.naturalWidth, canvas.height / flag.naturalHeight);

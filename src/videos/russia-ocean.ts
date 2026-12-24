@@ -5,13 +5,13 @@ import {LENA, OB, VOLGA, YENISEI} from './russia-ocean.lines.ts';
 const SPB: LngLat = [30.3, 59.94], ARKH: LngLat = [40.54, 64.54], SEV: LngLat = [33.53, 44.61], NOVO: LngLat = [37.78, 44.7], BOSPH: LngLat = [29.06, 41.085], VLAD: LngLat = [131.9, 43.11], MURM: LngLat = [33.08, 68.97], PETRO: LngLat = [158.65, 53.02], KGD: LngLat = [20.5, 54.71], YOKO: LngLat = [139.8, 35.3], BERING: LngLat = [-168.9, 65.85];
 const RED = '#E62E2D', KEY = '#FFD60A', WATER = '#00E5FF', GOOD = '#32D74B', RIVAL = '#1E6BFF';
 /** Rough course of the fleet of 1904-05: Libau, North Sea, Tangier, round Africa, Madagascar, Malacca, Tsushima. */
-const FLEET: LngLat[] = [[20.8, 56.5], [15, 55.2], [12.5, 56.3], [10.7, 58], [2, 54.6], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-6.5, 35.6], [-12, 31], [-18.5, 21], [-18.2, 14.5], [-13, 6.5], [-2, 2.5], [8.4, 0.2], [10.5, -10], [13.5, -24], [16.5, -34], [20.5, -36], [30, -33.5], [41, -25], [45.5, -26.8], [50.5, -20], [50.5, -12], [55, -6], [75, 1], [94, 6.2], [99, 4.8], [103.5, 1.2], [108, 6], [110, 12], [118, 19], [124, 26], [128.6, 33.4], [129.9, 34.5]];
+const FLEET: LngLat[] = [[20.8, 56.5], [16, 55.1], [12.3, 54.45], [11, 54.7], [10.95, 55.6], [11.3, 56.5], [10.9, 57.6], [9.5, 57.9], [2, 54.6], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-6.5, 35.6], [-12, 31], [-18.5, 21], [-18.2, 14.5], [-13, 6.5], [-2, 2.5], [8.4, 0.2], [10.5, -10], [13.5, -24], [16.5, -34], [20.5, -36], [30, -33.5], [41, -25], [45.5, -26.8], [50.5, -20], [50.5, -12], [55, -6], [75, 1], [94, 6.2], [99, 4.8], [103.5, 1.2], [108, 6], [110, 12], [118, 19], [124, 26], [128.6, 33.4], [129.9, 34.5]];
 /** Rough shipping lines, not a chart. */
 const ARCTIC: LngLat[] = [[34, 69.9], [45, 71.5], [58, 73.5], [70, 76.3], [90, 77], [104.5, 78.3], [125, 76.5], [145, 75], [165, 71.8], [180, 70.4], [189.5, 67.5], [191, 65.8]];
 const SOUTH: LngLat[] = [[191, 65.8], [186, 62.5], [172, 56.5], [160, 48], [147, 39.5], [141.2, 35], YOKO];
 const SUEZ: LngLat[] = [[34, 69.9], [25, 71.8], [12, 69], [3, 62], [2, 54.5], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-5.6, 35.95], [3, 37.6], [11, 37.8], [20, 35.4], [32.3, 31.6], [32.6, 29.7], [36, 24.5], [41, 16.5], [43.4, 12.5], [51.5, 13], [66, 9.5], [80, 5.4], [94, 6.2], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 20], [126, 26.5], [135, 32.5], YOKO];
 const CHENNAI: LngLat[] = [[80.4, 13.1], [88, 9.5], [94.5, 6.4], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 21], [123.5, 28], [128.4, 33.3], [130.3, 35.3], [131.5, 39], VLAD];
-const MUMBAI: LngLat[] = [[72.7, 18.9], [60, 15], [51.5, 13], [43.4, 12.5], [41, 16.5], [36, 24.5], [32.6, 29.7], [32.3, 31.6], [20, 35.4], [11, 37.8], [3, 37.6], [-5.6, 35.95], [-9.8, 37.5], [-10, 43], [-6, 48.5], [1.4, 51], [6, 56], [10.7, 58], [12.4, 56.3], [14.5, 55.1], [19.5, 57], [24, 59.5], [29.5, 60]];
+const MUMBAI: LngLat[] = [[72.7, 18.9], [60, 15], [51.5, 13], [43.4, 12.5], [41, 16.5], [36, 24.5], [32.6, 29.7], [32.3, 31.6], [20, 35.4], [11, 37.8], [3, 37.6], [-5.6, 35.95], [-9.8, 37.5], [-10, 43], [-6, 48.5], [1.4, 51], [6, 56], [10.4, 58], [11.4, 57.2], [12.6, 56.1], [12.8, 55.4], [14.5, 55.1], [19.5, 57], [24, 59.5], [29.5, 60]];
 /** Axis of the strait from the Black Sea to Istanbul, approximate. */
 const STRAIT: LngLat[] = [[29.13, 41.23], [29.09, 41.19], [29.065, 41.16], [29.055, 41.13], [29.07, 41.108], [29.06, 41.085], [29.045, 41.06], [29.03, 41.043], [29.0, 41.025], [28.99, 41.0]];
 /** Middle of the water between the two shores, read off the satellite picture. */
@@ -112,7 +112,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'फिर आया एक राजा, पीटर। उसे यूरोप से व्यापार चाहिए था, और एक नौसेना भी।', hero: 'a king who wants ships',
       camera: [{center: [33, 57.5], zoom: 5.2, duration: 1.7}],
-      elements: [{type: 'sticker', src: 'library/king.png', center: [38, 56.6], width: 290, at: 'राजा', enter: 'rise'}, {type: 'label', text: 'Peter the **Great**', center: [38, 62], at: 'पीटर', size: 96}, {type: 'sticker', src: 'library/sailing-ship.png', center: [20.5, 56.6], width: 230, at: 'नौसेना'}],
+      elements: [{type: 'sticker', src: 'library/king.png', center: [38, 56.6], width: 290, at: 'राजा', enter: 'rise'}, {type: 'label', text: 'Peter the **Great**', center: [38, 64.3], at: 'पीटर', size: 96}, {type: 'sticker', src: 'library/sailing-ship.png', center: [20.5, 56.6], width: 230, at: 'नौसेना'}],
     },
     {
       say: 'पर बाल्टिक के किनारे, स्वीडन का राज था। तो पीटर ने युद्ध छेड़ दिया। वो इक्कीस साल चला।', hero: 'Sweden holds the shore',
@@ -124,7 +124,7 @@ export const russiaOcean: VideoConfig = {
       camera: [{center: [30.2, 59.95], zoom: 9.8, duration: 2.6, ease: 'dive'}],
       elements: [{type: 'film', text: '1703', at: 'सत्रह'}, {type: 'pin', text: 'St Petersburg', center: SPB, at: 'शहर', until: '+1', side: 'right'}, {type: 'label', text: 'Built on a **swamp**', center: [30.2, 60.12], at: 'दलदल', size: 92}],
     },
-    {say: 'रूस को यूरोप की खिड़की मिल गई। पर खिड़की, दरवाज़ा नहीं होती।', hero: 'a window is not a door', camera: [{center: [26, 59.6], zoom: 6.3, duration: 1.8}], elements: [{type: 'label', text: 'A **window** to Europe', center: [26.5, 61.3], at: 'खिड़की', size: 92}, {type: 'label', text: 'Not a **door**', center: [26.5, 58.4], at: 'पर', size: 104}]},
+    {say: 'रूस को यूरोप की खिड़की मिल गई। पर खिड़की, दरवाज़ा नहीं होती।', hero: 'a window is not a door', camera: [{center: [26, 59.6], zoom: 6.3, duration: 1.8}], elements: [{type: 'label', text: 'A **window** to Europe', center: [23.5, 62.5], at: 'खिड़की', size: 92}, {type: 'label', text: 'Not a **door**', center: [26.5, 58.4], at: 'पर', size: 104}]},
     {
       say: 'बाल्टिक से बाहर निकलने का रास्ता, डेनमार्क के बगल से जाता है। एक जगह तो, ये सिर्फ़ चार किलोमीटर चौड़ा है।', hero: 'the narrow way out past Denmark',
       camera: [{center: [12.4, 56.3], zoom: 6.3, duration: 1.6}, {at: 'बगल', center: [12.66, 56.04], zoom: 10.7, duration: 2.4, ease: 'dive'}],
@@ -137,7 +137,7 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'व्यापारी जहाज़ आज भी गुज़रते हैं। पर युद्ध हुआ, तो ये रास्ता बंद हो सकता है।', hero: 'trade sails, a war could stop it',
-      elements: [{type: 'travel', points: [[27.5, 59.8], [21, 58.6], [17.5, 56], [14, 55.1], [12.6, 56.1]], src: 'library/cargo-ship.png', width: 220, flip: true, duration: 2.8, at: 0.2}, {type: 'label', text: 'War: door **shut?**', center: [6, 60.5], at: 'युद्ध', size: 88}, door([12.6, 56], 'बंद', undefined, RED)],
+      elements: [{type: 'travel', points: [[27.5, 59.8], [21, 58.6], [17.5, 56], [14.3, 55.1], [12.8, 55.4], [12.65, 56.05]], src: 'library/cargo-ship.png', width: 160, flip: true, duration: 2.8, at: 0.2}, {type: 'label', text: 'War: door **shut?**', center: [6, 60.5], at: 'युद्ध', size: 88}, door([12.6, 56], 'बंद', undefined, RED)],
     },
     {
       say: 'यहाँ रूस का एक और टुकड़ा है, बाकी देश से कटा हुआ। कैलिनिनग्राद।', hero: 'a piece of Russia on its own',
@@ -157,14 +157,14 @@ export const russiaOcean: VideoConfig = {
     {
       chapter: 'काला सागर का ताला', say: 'काला सागर। यहाँ का पानी गर्म है, और रूस के बड़े बंदरगाह सर्दियों में भी चलते हैं।', hero: 'warm water at last',
       camera: [{center: [35, 43.8], zoom: 5.6, duration: 1.8}],
-      elements: [{type: 'label', text: '**Black Sea**', center: [34, 42.9], at: 0.1, size: 110}, {type: 'pin', text: 'Novorossiysk', center: NOVO, at: 'बंदरगाह', side: 'right'}, {type: 'label', text: 'Open in **winter**', center: [44, 47.5], at: 'सर्दियों', size: 78}],
+      elements: [{type: 'label', text: '**Black Sea**', center: [34, 42.9], at: 0.1, size: 110}, {type: 'pin', text: 'Novorossiysk', center: NOVO, at: 'बंदरगाह', side: 'right'}, {type: 'label', text: 'Open in **winter**', center: [44, 48.6], at: 'सर्दियों', size: 78}],
     },
     {
       say: 'सत्रह सौ तिरासी में, रानी कैथरीन ने क्रीमिया पर क़ब्ज़ा किया। और सेवास्तोपोल में नौसेना का अड्डा बनाया।', hero: 'Catherine takes Crimea',
-      camera: [{center: [34.2, 45], zoom: 7.0, duration: 1.6}],
+      camera: [{center: [34.2, 45], zoom: 6.3, duration: 1.6}],
       elements: [{type: 'film', text: '1783', at: 'तिरासी'}, {type: 'sticker', src: 'library/queen.png', center: [38, 44.4], width: 280, at: 'रानी', enter: 'rise'}, {type: 'fill', area: 'crimea', color: RED, hatch: true, opacity: 0.6, at: 'क्रीमिया'}, {type: 'label', text: 'Crimea', center: [34.3, 46.5], at: 'क्रीमिया', size: 92}, {type: 'pin', text: 'Sevastopol', center: SEV, at: 'सेवास्तोपोल', side: 'left'}],
     },
-    {say: 'लगा कि समस्या हल हो गई। पर नक़्शे को थोड़ा दूर से देखिए।', hero: 'zoom out and look again', camera: [{at: 'पर', center: [30, 41.5], zoom: 5.3, duration: 2}], elements: [{type: 'label', text: 'Problem **solved?**', center: [34.2, 43.3], at: 0.2, size: 100}]},
+    {say: 'लगा कि समस्या हल हो गई। पर नक़्शे को थोड़ा दूर से देखिए।', hero: 'zoom out and look again', camera: [{at: 'पर', center: [31, 42.2], zoom: 5.7, duration: 2}], elements: [{type: 'label', text: 'Problem **solved?**', center: [34.2, 43.3], at: 0.2, size: 100}]},
     {
       say: 'काला सागर से निकलने का, समुद्र का एक ही रास्ता है। वो इस्तांबुल शहर के बीच से जाता है। बॉस्फ़ोरस।', hero: 'the only way out runs through a city',
       camera: [{center: [29.06, 41.11], zoom: 9.9, duration: 2.5, ease: 'dive'}],
@@ -178,7 +178,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'इसके बाद एक और पतला रास्ता, डार्डनेल्स। दोनों तुर्की के अंदर हैं।', hero: 'two straits, both inside Turkey',
       camera: [{center: [28, 40.6], zoom: 7.4, duration: 1.8}],
-      elements: [flag('tur', 'tr', 'तुर्की', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: 190, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
+      elements: [flag('tur', 'tr', 'तुर्की', undefined, 0.55), {type: 'callout', text: 'Dardanelles', center: [26.4, 40.2], at: 'डार्डनेल्स', dx: -230, dy: -200, size: 84}, {type: 'callout', text: 'Bosphorus', center: [29.07, 41.12], at: 'दोनों', dx: 270, dy: -150, size: 84}],
     },
     {
       say: 'उन्नीस सौ छत्तीस के एक समझौते ने, इसकी चाबी तुर्की को दे दी। व्यापारी जहाज़ जा सकते हैं। पर युद्ध में, तुर्की लड़ने वाले देशों के युद्धपोत रोक सकता है।', hero: 'who may pass: trade yes, warships maybe',
@@ -202,7 +202,7 @@ export const russiaOcean: VideoConfig = {
     {
       chapter: 'आधी दुनिया का चक्कर', say: 'इन दरवाज़ों की असली क़ीमत, रूस ने उन्नीस सौ पाँच में चुकाई।', hero: 'the price of the doors', grade: 'data',
       camera: [{center: [85, 48], zoom: 3.0, duration: 1.8}],
-      elements: [{type: 'film', text: '1905', at: 'पाँच'}, {type: 'label', text: 'The **price**', center: [85, 48], at: 'क़ीमत', size: 120}],
+      elements: [{type: 'film', text: '1905', at: 'पाँच'}, {type: 'label', text: 'The **price**', center: [92, 66], at: 'क़ीमत', size: 120}],
     },
     {
       say: 'रूस और जापान का युद्ध चल रहा था। रूस को प्रशांत महासागर में और जहाज़ चाहिए थे।', hero: 'two empires at war',
@@ -217,17 +217,17 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'तो अक्टूबर उन्नीस सौ चार में, एक विशाल बेड़ा निकला।', hero: 'the fleet leaves the Baltic',
       camera: [{center: [13.5, 56.6], zoom: 5.4, duration: 1.8}],
-      elements: [{type: 'film', text: 'Oct 1904', at: 'अक्टूबर'}, {type: 'travel', points: FLEET.slice(0, 5), src: 'library/warship.png', width: 260, flip: true, duration: 3.2, at: 'विशाल', color: RED, until: '+0'}],
+      elements: [{type: 'film', text: 'Oct 1904', at: 'अक्टूबर'}, {type: 'travel', points: FLEET.slice(0, 9), src: 'library/warship.png', width: 260, flip: true, duration: 3.2, at: 'विशाल', color: RED, until: '+0'}],
     },
     {
       say: 'कुछ ही दिन बाद, रात के अँधेरे में, उसने ब्रिटेन के मछुआरों की नावों पर गोले चला दिए। उन्हें लगा, ये जापानी जहाज़ हैं।', hero: 'shots at fishing boats in the dark', grade: 'data',
       camera: [{center: [2.4, 54.7], zoom: 6.9, duration: 1.5}],
-      elements: [{type: 'sticker', src: 'library/warship.png', center: [5.2, 54.5], width: 300, at: 0.4}, {type: 'sticker', src: 'library/fishing-boat.png', center: [-0.6, 54.8], width: 190, at: 'मछुआरों'}, {type: 'sticker', src: 'library/fishing-boat.png', center: [0.8, 54.2], width: 190, at: 'नावों'}, {type: 'laser', from: [4.4, 54.65], to: [0.2, 54.6], color: RED, at: 'गोले', until: 'उन्हें'}, {type: 'label', text: '**Fishing** boats!', center: [0.2, 55.9], at: 'नावों', size: 92}, {type: 'label', text: 'Mistaken for Japan', center: [2.4, 53.2], at: 'उन्हें', size: 72}],
+      elements: [{type: 'sticker', src: 'library/warship.png', center: [5.2, 54.5], width: 300, at: 0.4}, {type: 'sticker', src: 'library/fishing-boat.png', center: [0.7, 55.0], width: 190, at: 'मछुआरों'}, {type: 'sticker', src: 'library/fishing-boat.png', center: [1.6, 54.3], width: 190, at: 'नावों'}, {type: 'laser', from: [4.4, 54.65], to: [1.6, 54.6], color: RED, at: 'गोले', until: 'उन्हें'}, {type: 'label', text: '**Fishing** boats!', center: [1.2, 56], at: 'नावों', size: 92}, {type: 'label', text: 'Mistaken for Japan', center: [2.4, 53.2], at: 'उन्हें', size: 72}],
     },
     {
       say: 'ब्रिटेन भड़क गया। और बड़े युद्धपोत, स्वेज़ नहर के बजाय पूरे अफ़्रीका का चक्कर लगाकर गए। तैंतीस हज़ार किलोमीटर। सात महीने।', hero: 'round all of Africa',
       camera: [{center: [54, 14], zoom: 2.78, duration: 2}],
-      elements: [{type: 'route', points: FLEET, color: RED, glow: true, arrow: true, draw: 6.5, at: 'बड़े', until: '+1', sfx: 'ratchet'}, {type: 'counter', value: 33000, suffix: ' km', caption: 'about 7 months at sea', x: 330, y: 400, at: 'तैंतीस'}],
+      elements: [{type: 'route', points: FLEET, color: RED, glow: true, arrow: true, draw: 6.5, at: 'बड़े', until: '+1', sfx: 'ratchet'}, {type: 'counter', value: 33000, suffix: ' km', caption: 'about 7 months at sea', x: 370, y: 400, at: 'तैंतीस'}],
     },
     {
       say: 'और जब वो पहुँचे, जापान की नौसेना उनका इंतज़ार कर रही थी। सुशिमा की लड़ाई में, लगभग पूरा बेड़ा ख़त्म हो गया।', hero: 'Japan is waiting',
