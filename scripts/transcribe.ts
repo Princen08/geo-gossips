@@ -1,6 +1,7 @@
 /**
  * Voiceover -> word timings, locally with whisper.cpp.
- *   npm run transcribe -- <video-id> [path/to/voice.wav|mp3|m4a] [--model large-v3-turbo]
+ *   npm run transcribe -- <video-id> [path/to/voice.wav|mp3|m4a] [--model large-v3-turbo] [--as-is]
+ * --as-is keeps the sound of the voice (one that is already cleaned): no compressor, no equaliser, only the level.
  * Without a path it uses public/voiceover/<video-id>.<wav|mp3|m4a|aac|flac|ogg>.
  */
 import fs from 'node:fs';
@@ -16,6 +17,8 @@ import {CACHE, PUBLIC, ROOT, getVideo} from './lib/util.ts';
 const VERSION = '1.7.4';
 const video = await getVideo();
 const args = process.argv.slice(3);
+const asIs = args.includes('--as-is');
+if (asIs) args.splice(args.indexOf('--as-is'), 1);
 const m = args.indexOf('--model');
 const model = (m >= 0 ? args.splice(m, 2)[1] : video.language === 'en' ? 'small.en' : 'large-v3-turbo') as WhisperModel;
 
@@ -85,7 +88,7 @@ if (ratio < 0.6) {
 }
 // Broadcast chain: 80 Hz high-pass, 3:1 compression, clarity around 3.5 kHz. None of it changes the timing.
 const audio = path.join(dir, `${video.id}.mix.wav`);
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-af',
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-af', asIs ? 'alimiter=limit=0.84:level=false' :
   'highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=2,equalizer=f=3500:t=q:w=1:g=2.5,loudnorm=I=-16:TP=-2:LRA=9',
   '-ar', '48000', '-c:a', 'pcm_s16le', audio]);
 settleWords(words, pauses);
