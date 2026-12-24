@@ -37,29 +37,32 @@ export const Stadium: React.FC<CardProps> = ({frame, fps, marks}) => {
   </Sheet>;
 };
 
-const LEVEL = 690, PX = 0.165;
-const tower = (x: number, foot: number) => { const h = 828 * PX, w = 30; return `M${x - w} ${foot}V${foot - h * 0.3}H${x - w * 0.72}V${foot - h * 0.52}H${x - w * 0.46}V${foot - h * 0.7}H${x - w * 0.2}V${foot - h * 0.84}L${x} ${foot - h}L${x + w * 0.2} ${foot - h * 0.8}V${foot - h * 0.64}H${x + w * 0.46}V${foot - h * 0.42}H${x + w * 0.72}V${foot - h * 0.2}H${x + w}V${foot}Z`; };
+const LEVEL = 860, PX = 0.225;
 /** Cut through the ice sheet. Heights to scale (3 km of ice, towers of 828 m, bed 300 m below the sea), width not. marks: [tower 1 appears, the ground sinks, the sea level line]. */
 export const IceTowers: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, sink = ramp(frame, marks[1], 70 * s, 'glide'), gone = 1 - ramp(frame, marks[1] - 20 * s, 24 * s), bed = sink * 300 * PX, sea = ramp(frame, marks[2], 40 * s, 'glide');
   const xs = Array.from({length: 61}, (_, i) => 170 + i * 26.33), u = (x: number) => Math.abs(x - 960) / 790;
   const top = (x: number) => LEVEL - 3050 * PX * Math.sqrt(Math.max(0, 1 - u(x) ** 2.4)), low = (x: number) => LEVEL + bed * Math.max(0, 1 - u(x) ** 2) + Math.sin(x / 47) * 4;
   const bottom = xs.map((x) => `${x},${low(x)}`).join(' ');
-  return <Sheet>
+  // One tower large enough to recognise, then it shrinks to its true height beside the ice.
+  const small = ramp(frame, marks[0] + 58 * s, 44 * s, 'glide'), big = 3.3 - 2.3 * small;
+  return <><Sheet>
     <rect y={LEVEL} width={1920} height={400} fill="url(#gc-sea)" />
     <polygon points={`60,1080 90,${LEVEL + 40} 170,${low(170)} ${bottom} 1750,${low(1750)} 1830,${LEVEL + 40} 1860,1080`} fill="url(#gc-rock)" />
     <polygon points={`${xs.map((x) => `${x},${top(x)}`).join(' ')} ${xs.slice().reverse().map((x) => `${x},${low(x)}`).join(' ')}`} fill="url(#gc-ice)" />
     {[0.25, 0.5, 0.75].map((k) => <polyline key={k} points={xs.map((x) => `${x},${mix(top(x), low(x), k)}`).join(' ')} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={3} />)}
-    {[0, 1, 2].map((i) => { const k = ramp(frame, marks[0] + i * 80 * s, 30 * s); return <path key={i} d={tower(960, LEVEL - i * 828 * PX)} fill="url(#gc-steel)" stroke="#22313c" strokeWidth={2.5} opacity={k * gone} transform={`translate(0 ${-(1 - k) * 150})`} />; })}
     <g opacity={gone * ramp(frame, marks[0] + 200 * s, 24 * s)}><path d={`M1064 ${LEVEL}V${LEVEL - 2484 * PX}M1050 ${LEVEL}H1078M1050 ${LEVEL - 2484 * PX}H1078`} stroke={C.yellowHot} strokeWidth={6} fill="none" /></g>
     <T x={1100} y={LEVEL - 200} size={62} k={gone * ramp(frame, marks[0] + 210 * s, 24 * s)} anchor="start" fill="#0d2a40"><tspan style={{filter: 'none'}}>3 × Burj Khalifa</tspan></T>
+    <T x={1090} y={LEVEL - 330} size={62} k={(1 - small) * gone * ramp(frame, marks[0] + 12 * s, 20 * s)} anchor="start" fill="#0d2a40"><tspan style={{filter: 'none'}}>Burj Khalifa: 828 m</tspan></T>
     <T x={960} y={118} size={86} k={gone * ramp(frame, 8 * s, 22 * s)}>Ice over <Y>3 km</Y> thick</T>
     <T x={960} y={118} size={86} k={sink}>The ground is <Y>pressed down</Y></T>
     {[-300, 0, 300].map((d) => <path key={d} d={`M${960 + d} ${300 + sink * 40}v150m-34 -40l34 42l34 -42`} fill="none" stroke={C.danger} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" opacity={sink * (0.7 + 0.3 * Math.sin(frame / (9 * s)))} />)}
     <line x1={90} x2={90 + 1740 * sea} y1={LEVEL} y2={LEVEL} stroke={C.cyan} strokeWidth={6} strokeDasharray="22 14" />
     <T x={960} y={LEVEL + 128} size={60} k={sea}>Below <tspan fill={C.cyan}>sea level</tspan></T>
-    <T x={1890} y={1050} size={26} fill="#c9d8e4" anchor="end" k={0.85}>Heights to scale, width not</T>
-  </Sheet>;
+    <T x={1890} y={1050} size={26} fill="#c9d8e4" anchor="end" k={0.85 * small}>Heights to scale, width not</T>
+  </Sheet>
+    {[0, 1, 2].map((i) => { const k = ramp(frame, marks[0] + (i ? 45 + i * 62 : 0) * s, 30 * s), h = 828 * PX * (i ? 1 : big); return <Img key={i} src={staticFile('stickers/library/burj-khalifa.png')} style={{position: 'absolute', left: 960 - 200, width: 400, height: h, objectFit: 'contain', top: LEVEL - i * 828 * PX - h - (1 - k) * 150, opacity: k * gone, filter: 'drop-shadow(0 3px 5px rgba(8,30,50,.45))'}} />; })}
+  </>;
 };
 
 /** 7.4 m of water beside a person and a house of two floors, all to scale (60 px = 1 m). marks: [the water rises, centuries]. */

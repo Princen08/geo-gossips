@@ -105,7 +105,7 @@ export const greenland: VideoConfig = {
     },
     {
       say: 'जाना है? तो नाव लो, या हवाई जहाज़।', hero: 'a boat along the coast, a plane above it',
-      elements: [{type: 'travel', points: [[-55.2, 66.6], [-55, 67.8], [-53.6, 69]], src: 'library/fishing-boat.png', width: 210, duration: 1.8, at: 0.2}, {type: 'travel', points: [[-50.7, 67.0], [-45, 68.2], [-37.5, 66.4]], src: 'library/plane.png', width: 240, duration: 1.8, at: 'हवाई'}],
+      elements: [{type: 'travel', points: [[-55.2, 66.6], [-55, 67.8], [-53.6, 69]], src: 'library/fishing-boat.png', width: 210, duration: 1.8, at: 0.2}, {type: 'travel', points: [[-50.7, 67.0], [-45, 68.2], [-37.5, 66.4]], src: 'library/propeller-plane.png', width: 300, duration: 1.8, at: 'हवाई'}],
     },
     {
       say: 'पर अगर यहाँ हर तरफ़ बर्फ़ है, तो इसका नाम ग्रीनलैंड किसने रखा?', hero: 'white island, green name',
@@ -170,7 +170,7 @@ export const greenland: VideoConfig = {
     {
       say: 'और दो हज़ार तेरह में, वैज्ञानिकों को रडार से कुछ और मिला। बर्फ़ के नीचे छुपी, एक **विशाल घाटी।**', hero: 'radar draws a canyon nobody knew',
       camera: [{center: [-46, 77.4], zoom: 5.9, duration: 1.7}],
-      elements: [{type: 'travel', points: [[-70, 76.4], [-52, 78.2], [-34, 77]], src: 'library/plane.png', width: 230, duration: 3, at: 'वैज्ञानिकों', until: 'बर्फ़'}, {type: 'route', points: CANYON, color: WATER, glow: true, draw: 1.8, at: 'छुपी', until: '+1', sfx: 'ratchet'}, {type: 'label', text: '**2013**', center: [-36, 80.4], at: 'तेरह', size: 110}, {type: 'label', text: 'A hidden **canyon**', center: [-36, 75.3], at: 'छुपी', size: 88}],
+      elements: [{type: 'travel', points: [[-70, 76.4], [-52, 78.2], [-34, 77]], src: 'library/research-plane.png', width: 320, duration: 3, at: 'वैज्ञानिकों', until: 'बर्फ़'}, {type: 'route', points: CANYON, color: WATER, glow: true, draw: 1.8, at: 'छुपी', until: '+1', sfx: 'ratchet'}, {type: 'label', text: '**2013**', center: [-36, 80.4], at: 'तेरह', size: 110}, {type: 'label', text: 'A hidden **canyon**', center: [-36, 75.3], at: 'छुपी', size: 88}],
     },
     {
       say: 'साढ़े सात सौ किलोमीटर लंबी। अमेरिका के मशहूर ग्रैंड कैन्यन से भी लंबी। और उसे आज तक किसी इंसान ने अपनी आँखों से नहीं देखा।', hero: 'longer than the Grand Canyon, seen by nobody',
@@ -270,7 +270,7 @@ export const greenland: VideoConfig = {
     {
       say: 'तीसरी वजह, ज़मीन के अंदर है। **रेयर अर्थ।** वो धातुएँ, जो फ़ोन, इलेक्ट्रिक गाड़ियों और लड़ाकू विमानों में लगती हैं।', hero: 'metal inside phones, cars and jets',
       camera: [{center: [-45.5, 61.2], zoom: 7.2, duration: 1.7}],
-      elements: [{type: 'sticker', src: 'library/ore.png', center: [-45.98, 61.0], width: 250, at: 'रेयर'}, {type: 'label', text: '**Rare earths**', center: [-45.98, 62.4], at: 'रेयर', size: 110}, {type: 'label', text: 'Phones', center: [-51.5, 61.6], at: 'फ़ोन', size: 84}, {type: 'sticker', src: 'library/car.png', center: [-51.5, 60.5], width: 260, at: 'इलेक्ट्रिक'}, {type: 'label', text: 'Fighter jets', center: [-39.8, 61], at: 'लड़ाकू', size: 84}],
+      elements: [{type: 'sticker', src: 'library/ore.png', center: [-45.98, 61.0], width: 250, at: 'रेयर'}, {type: 'label', text: '**Rare earths**', center: [-45.98, 62.4], at: 'रेयर', size: 110}, {type: 'sticker', src: 'library/smartphone.png', center: [-51.5, 61.9], width: 160, at: 'फ़ोन'}, {type: 'sticker', src: 'library/car.png', center: [-51.5, 60.3], width: 300, at: 'इलेक्ट्रिक'}, {type: 'sticker', src: 'library/fighter-jet.png', center: [-39.8, 61.1], width: 420, at: 'लड़ाकू'}],
     },
     {say: 'ग्रीनलैंड के पास इनका क़रीब पंद्रह लाख टन का भंडार है। दुनिया में **आठवें** नंबर पर।', hero: 'the size of the treasure', elements: [{type: 'counter', value: 1.5, decimals: 1, suffix: ' million t', caption: 'rare earth reserves', x: 960, y: 230, at: 'पंद्रह'}, {type: 'gather', center: [-45.9, 60.9], count: 9, src: 'library/ore.png', size: 140, at: 'टन'}, {type: 'label', text: '**8th** largest', center: [-39.8, 61.3], at: 'दुनिया', size: 88}]},
     {say: 'पर मज़े की बात? यहाँ अब तक **रेयर अर्थ** की एक भी बड़ी खदान चालू नहीं हुई।', hero: 'not one big mine', elements: [{type: 'sticker', src: 'library/excavator.png', center: [-45.9, 61.0], width: 270, at: 'बड़ी'}, {type: 'x', center: [-45.9, 61.0], at: 'नहीं'}, {type: 'counter', value: 0, from: 9, caption: 'rare earth mines running', x: 960, y: 230, at: 'रेयर'}]},
