@@ -10,3 +10,4 @@ public/flags
 public/sfx/library
 public/music
 public/drift/
+__pycache__/
