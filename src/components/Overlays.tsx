@@ -293,15 +293,16 @@ export const Overlays: React.FC<{elements: TElement[]; accent: string; video: Vi
   })}</>;
 };
 
-/** Damped impact shake, as an offset for the whole picture. */
+/** Damped impact shake: an offset for the whole picture, and just enough zoom to keep its edges out of sight. Both grow and fade, so nothing snaps. */
 export const shakeAt = (frame: number, elements: TElement[], fps: number) => {
-  let x = 0, y = 0;
+  let x = 0, y = 0, zoom = 1;
   for (const {el, from} of elements) {
     const t = ((frame - from) * 60) / fps;
     if (el.type !== 'shake' || t < 0 || t > 16) continue;
-    const a = (el.strength ?? 9) * (1 - t / 16) ** 2;
+    const a = (el.strength ?? 9) * (1 - t / 16) ** 2 * Math.min(1, t / 3);
+    zoom += (2.6 * a) / 1080;
     x += Math.sin(t * 2.1) * a;
     y += Math.cos(t * 1.7) * a;
   }
-  return {x, y};
+  return {x, y, zoom};
 };

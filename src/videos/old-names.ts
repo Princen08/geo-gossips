@@ -108,9 +108,9 @@ export const oldNames: VideoConfig = {
       elements: [
         flag('ind', 'in', 'भारत', 'यानी'),
         {type: 'callout', sfx: 'typing', text: 'Sasaram, Bihar', center: [84.03, 24.95], at: 'सम्राट', until: 'में', size: 76, dx: 110, dy: -420, bend: 90},
-        {type: 'card', component: 'AshokaWord', full: true, marks: ['एक', 'जंबूद्वीप'], at: 'शिलालेख', until: 'यानी', sfx: 'whoosh'}, {type: 'shake', at: 'जंबूद्वीप', strength: 0.6},
+        {type: 'card', component: 'AshokaWord', full: true, marks: ['एक', 'जंबूद्वीप'], at: 'शिलालेख', until: 'यानी', sfx: 'whoosh'}, {type: 'shake', at: 'जंबूद्वीप', strength: 5},
         {type: 'gather', center: [79, 20.5], count: 6, src: 'library/tree.png', size: 120, at: 'यानी'}, {type: 'border', area: 'ind', color: '#FFFFFF', draw: 0.8, at: 'यानी', sfx: false},
-        {type: 'label', text: 'Island of\n**jamun trees**', center: [82, 38], at: 'यानी', size: 100},
+        {type: 'label', text: '**Jambudvipa**\njamun tree island', center: [82, 38], at: 'यानी', size: 92},
       ],
     },
     {

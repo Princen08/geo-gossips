@@ -17,10 +17,10 @@ export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 
   if (!timeline) return null;
   const sound = <Sound timeline={timeline} music={video.music ?? 'music/where-maps-end.wav'} />;
   if (soundOnly) return sound;
-  const {x, y} = shakeAt(frame, timeline.elements, timeline.fps);
+  const {x, y, zoom} = shakeAt(frame, timeline.elements, timeline.fps);
   return (
     <AbsoluteFill style={{background: '#040a12'}}>
-      <AbsoluteFill style={{transform: x || y ? `translate(${x}px,${y}px) scale(1.02)` : undefined}}>
+      <AbsoluteFill style={{transform: zoom > 1 ? `translate(${x}px,${y}px) scale(${zoom})` : undefined}}>
         <MapStage soft={blurAt(frame, timeline.elements, timeline.fps)} video={video} timeline={timeline} esriTiles={esriTiles ?? undefined} pixelRatio={density}>
           {video.opening === 'clouds' ? <Clouds /> : null}
           <Overlays video={video} timeline={timeline} elements={timeline.elements} accent={video.accent ?? C.focus} />
