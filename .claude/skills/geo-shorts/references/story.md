@@ -47,7 +47,7 @@ Choose the first shape for "why is it like that", the second for "is it really l
 
 | Voice | Words a second | 50 s is |
 |---|---|---|
-| This user | 2.3-2.5 in older videos, with added pauses (no longer done); about 3 in the recording itself | 115-125 words |
+| This user | 2.3-2.5 in older videos, with added pauses (no longer done); about 3 in the recording itself | about 150 words |
 | Reference channel | 3.0-3.4 | 150-165 words |
 
 The project estimates at `wordsPerSecond` (default 3.1) until a voice is transcribed. Aim for 45-60 s. The recording is never stretched: at this user's

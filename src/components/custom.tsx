@@ -159,4 +159,27 @@ const Polder: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Register one-off explainer graphics here, then use {type: 'card', component: '<name>'}. */
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder};
+/** The word Jambudipasi on Ashoka's Sahasram edict (photo: E. Hultzsch, public domain); each Brahmi letter lights up under its place on the stone. marks: [first letter, modern name]. */
+const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
+  const s = fps / 60, x0 = 64, w = 866, k = w / 982;
+  const signs: [string, string, number][] = [['\u{1101A}\u{11001}', 'jam', 125], ['\u{11029}\u{1103C}', 'bu', 323], ['\u{11024}\u{1103B}', 'dī', 518], ['\u{11027}', 'pa', 667], ['\u{11032}\u{1103A}', 'si', 850]];
+  return (
+    <>
+      <Back>{null}</Back>
+      <Img src={staticFile('footage/ashoka-jambudipasi.jpg')} style={{position: 'absolute', left: x0, top: 400, width: w, transform: `scale(${1 + 0.0004 * frame / s})`, filter: 'sepia(.55) brightness(1.05)'}} />
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+        <text x={497} y={340} style={words(76)}>Ashoka's inscription</text>
+        {signs.map(([sign, sound, x], i) => {
+          const on = ramp(frame, marks[0] + i * 11 * s, 22 * s, 'glide'), cx = x0 + x * k;
+          return <g key={sound} opacity={on} transform={`translate(0 ${(1 - on) * 26})`}>
+            <text x={cx} y={840} style={{...words(150, '#FFD60A'), font: '400 150px "Noto Sans Brahmi"'}}>{sign}</text>
+            <text x={cx} y={940} style={words(56)}>{sound}</text>
+          </g>;
+        })}
+        <text x={497} y={1130} style={words(124, '#FFD60A')} opacity={ramp(frame, marks[1], 20 * s, 'glide')}>Jambudvipa</text>
+      </svg>
+    </>
+  );
+};
+
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord};

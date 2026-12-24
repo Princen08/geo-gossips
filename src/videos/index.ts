@@ -1,4 +1,5 @@
 import type {VideoConfig} from '../core/types.ts';
+import {oldNames} from './old-names.ts';
 import {africaRift} from './africa-rift.ts';
 import {majuli} from './majuli.ts';
 import {birTawil} from './bir-tawil.ts';
@@ -11,4 +12,4 @@ import {singaporeLand} from './singapore-land.ts';
 import {techniques} from './techniques.ts';
 
 // npm run new -- <id> adds entries here.
-export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries, singaporeLand];
+export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries, singaporeLand, oldNames];
