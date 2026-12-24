@@ -178,6 +178,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
   const updaters: Updater[] = [];
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
     const {el, id, from, to} = t;
+    const before = map.getLayersOrder().length;
     const fade = (frame: number, len = 22) =>
       frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * leaving(frame, to, fps, 0.35);
 
@@ -352,6 +353,15 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       addImage(map, id, canvas, [corner(-w, h), corner(w, h), corner(w, -h), corner(-w, -h)]);
       updaters.push((f) => map.setPaintProperty(id, 'raster-opacity', (el.quiet ? 0.78 : 1) * fade(f, 16)));
     }
+
+    // An invisible layer still costs a clipping mask over the whole picture. A long video has hundreds, so each is switched off outside its own time.
+    const own = map.getLayersOrder().slice(before);
+    let on = true;
+    updaters.unshift((f) => {
+      if (on === (f >= from && f < to)) return;
+      on = !on;
+      for (const l of own) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none');
+    });
   }
   return (frame) => updaters.forEach((u) => u(frame));
 };

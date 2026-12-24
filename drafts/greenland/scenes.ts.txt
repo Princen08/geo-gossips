@@ -24,6 +24,7 @@ export const greenland: VideoConfig = {
   language: 'hi',
   worldview: 'ind',
   format: 'wide',
+  captions: false,
   projection: 'globe',
   accent: KEY,
   imagery: 'esri',

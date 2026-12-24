@@ -97,8 +97,16 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   map.on('error', (e) => cancelRender(e.error));
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
+  // While tiles arrive the map redraws after every batch, and without a GPU each drawing is slow. Only the complete one is wanted.
+  const gate = {draw: true}, painter = map.painter as unknown as {render(...a: unknown[]): void}, paint = painter.render.bind(painter);
+  painter.render = (...a) => {
+    if (gate.draw) return paint(...a);
+    // Pictures (flags, ground names) only count as loaded once they are prepared; without this the map would wait for them for ever.
+    const {tileManagers} = map.style as unknown as {tileManagers: Record<string, {used?: boolean; prepare(c: unknown): void}>};
+    for (const m of Object.values(tileManagers)) if (m.used) m.prepare(map.painter.context);
+  };
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, gate, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
 /** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
@@ -130,7 +138,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
 
   useLayoutEffect(() => {
     if (!stage) return;
-    const {map, update, rasters, demFrom} = stage;
+    const {map, gate, update, rasters, demFrom} = stage;
     const pose = cameraAt(frame, video, timeline);
     if (demFrom !== undefined) {
       // 3D terrain is by far the most expensive layer, and invisible from high above.
@@ -178,7 +186,16 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       loading.current = null;
     }
     const onIdle = () => setSettled((p) => ({frame, tick: p.tick + 1}));
-    map.once('idle', onIdle);
+    // Not "idle": the globe asks for redraws until a real drawing has measured its curvature.
+    const onReady = () => {
+      if (!map.style.loaded() || (map as unknown as {_sourcesDirty: boolean})._sourcesDirty) return map.triggerRepaint();
+      map.off('render', onReady);
+      gate.draw = true;
+      map.once('idle', onIdle);
+      map.triggerRepaint();
+    };
+    gate.draw = false;
+    map.on('render', onReady);
     map.triggerRepaint();
     // Rarely the map never says "idle", which would stop a whole render: draw once more after 40 s. Not sooner, a 4K frame takes 7 s without a GPU.
     // Never clear tiles here: the frame would be taken without them, as a blurry flash.
@@ -190,7 +207,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
       map.triggerRepaint();
     }, 40000);
-    return () => { clearInterval(watchdog); map.off('idle', onIdle); continueRender(handle); };
+    return () => { clearInterval(watchdog); map.off('render', onReady); map.off('idle', onIdle); continueRender(handle); };
   }, [frame, stage, timeline, video, rendering]);
 
   // Labels were re-projected with the final terrain height; only now may the frame be captured.

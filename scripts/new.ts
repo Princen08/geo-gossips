@@ -16,6 +16,7 @@ export const ${name}: VideoConfig = {
   id: '${id}',
   title: '${id}',
   language: 'en', // Hindi or Hinglish: 'hi'
+  captions: false,
   worldview: 'ind',
   accent: '#FF6B00',
   start: {center: [78, 18], zoom: 2.6, pitch: 0, bearing: 3},

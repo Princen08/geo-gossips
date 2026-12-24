@@ -227,6 +227,8 @@ export type VideoConfig = {
   sway?: number;
   /** 'clear' (default): the first frame is already the story. 'clouds': fall through clouds for 2.5 s, no borders before that. */
   opening?: 'clear' | 'clouds';
+  /** false: no spoken words at the bottom (the user's default for new videos). */
+  captions?: boolean;
   /** Caption colour: 'emphasis' (only **words**), 'spoken' (every word as it is said) or 'none'. */
   captionHighlight?: 'emphasis' | 'spoken' | 'none';
   /** Speaking rate used only until the voiceover is transcribed. The reference channel speaks 3.0-3.4 words a second. */

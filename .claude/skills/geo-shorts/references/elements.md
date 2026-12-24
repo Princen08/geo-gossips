@@ -106,6 +106,7 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 `src/videos/greenland.ts` is the model: 72 scenes in 9 chapters. It is generated from `drafts/greenland/scenes.ts.txt`; edit that file, then `python3 drafts/greenland/build.py`.
 
 - `format: 'wide'` on the video: 1920x1080. Safe area x 96-1824, y 90-900, captions at y 985.
+- Every map element is switched off outside its own time (`mapLayers.ts`), and the map draws once per frame, when all tiles are in (`MapStage.tsx`). Keep both: without them a long video needs eight times as long. New map elements must be fully invisible outside `from`-`to`.
 - `chapter: 'Name'` on a beat starts a chapter; `check` writes `out/<id>/chapters.txt` for the YouTube description.
 - `projection: 'globe'` or `'mercator'` on a beat holds from there on and bends over in 1.6 s. On the globe `zoom` is the size of the planet: 2.5-3 fills the height, whatever the latitude.
 - `until: '+1'` keeps an element to the end of the next beat, `'+2'` one further.

@@ -30,7 +30,7 @@ is not used for map videos; `scripts/fetch_commons.py` is useful for licensed ph
 - Satellite imagery only. No parchment, no plain-colour maps (the flat satellite sheet is the default look). Objects and animals may stand on the blueprint `board`; maps never do. Dark moments use `grade: 'data'`.
 - Shorts: 45-60 s, 135-165 words. Long videos (`format: 'wide'`, 1920x1080, chapters): see `elements.md`, "Long widescreen videos". Curiosity in the first second; the last beat answers the first.
 - With `opening: 'clouds'`, no borders before 2.5 s. Something changes on screen at least every 2.5 s. At most 2-3 focal elements at once.
-- Readable content stays in x 64-930, y 220-1320. Captions sit at y 1366.
+- Readable content stays in x 64-930, y 220-1320. Captions are off (`captions: false`) unless the user asks for them; then they sit at y 1366.
 - Every featured country gets its real flag (`type: 'flag'`), boundaries only from Natural Earth or a GeoJSON file.
 - Camera: 9+ zoom levels need 2.4 s or more (`npm test` catches faster moves). Vary pitch, bearing and direction.
 - Country colours mean something: danger `#E62E2D`, subject `#FF6B00`, water/distance `#00E5FF`, nature/safe `#32D74B`, rival `#1E6BFF`, key stat `#FFD60A`.

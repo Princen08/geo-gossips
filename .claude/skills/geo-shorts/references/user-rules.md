@@ -41,7 +41,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - GeoGlobeTales lettering: bold white, one yellow key word, letters popping in, lying on the map.
 - No black outline around labels. No rounded badges or pills, for numbers least of all: a width is a white double arrow with yellow numbers along it,
   a depth is a big yellow number with a white unit and the second unit in brackets.
-- No box behind captions.
+- No captions: new videos get `captions: false` (24 December 2026, said about the Greenland video). Only add them when the user asks; then without a box.
 
 ## Sound
 

@@ -28,7 +28,7 @@ export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 
         </MapStage>
       </AbsoluteFill>
       <Finish />
-      <Captions timeline={timeline} accent={C.yellow} mode={video.captionHighlight} />
+      {video.captions === false ? null : <Captions timeline={timeline} accent={C.yellow} mode={video.captionHighlight} />}
       {sound}
     </AbsoluteFill>
   );
