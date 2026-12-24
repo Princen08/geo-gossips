@@ -35,3 +35,14 @@ export const ShipCount: React.FC<CardProps> = ({frame, fps, marks}) => {
     <T x={150} y={920} size={34} anchor="start" fill="#c9d8e4" k={ramp(frame, marks[0] + 30 * s, 22 * s)}>1 dot = 103 ships</T>
   </Sheet>;
 };
+
+/** A well-known claim, then the verdict many historians give it. marks: [the claim, the verdict]. */
+export const WarmMyth: React.FC<CardProps> = ({frame, fps, marks}) => {
+  const s = fps / 60, line = ramp(frame, marks[1], 30 * s, 'glide'), k = ramp(frame, marks[1] + 6 * s, 24 * s);
+  return <Sheet>
+    <T x={960} y={230} size={62} k={ramp(frame, 8 * s, 22 * s)} fill="#cfe0ee">Many historians on an old idea</T>
+    <g opacity={1 - 0.45 * k}><T x={960} y={470} size={104} k={ramp(frame, marks[0], 24 * s)}>“Russia only wants <tspan fill={C.cyan}>warm water</tspan>”</T></g>
+    <path d={`M190 436H${190 + 1540 * line}`} stroke={C.danger} strokeWidth={14} strokeLinecap="round" opacity={line > 0 ? 1 : 0} />
+    <T x={960} y={730} size={190} k={k} fill={C.yellowHot}>A myth</T>
+  </Sheet>;
+};
