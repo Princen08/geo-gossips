@@ -24,7 +24,7 @@ export const singaporeLand: VideoConfig = {
   facts: [
     'Singapore 581.5 km2 at independence (1965); published growth since then 22 to 28 percent; 138 km2 reclaimed between 1965 and 2015 (National Library Board, BiblioAsia). Chandigarh 114 km2',
     'Marina Bay Sands: 16 ha site of reclaimed land (Safdie Architects). Changi Airport: about half of its land is filled sea, the rest swamp and existing land (History of Changi Airport)',
-    'Desert sand: grains rounded by wind; the side by side test is schematic',
+    'Desert sand: grains rounded by wind; the side by side test is schematic, the two close-ups are generated illustrations',
     'Islands: Indonesian government data name 26 small islands lost by 2009 (SCMP), another report says 24. Sand mining is one cause among others, so "according to reports, more than 20". The crowd of islands is a symbol, not a map',
     'Indonesia banned sea sand exports in 2003, land sand in 2007, and allowed sea sand again from 2023',
     'Pulau Tekong polder: about 800 ha, 10 km sea wall, about 1.2 m below mean sea level, finished September 2025 (HDB, PUB). Cross-section not to scale. Used for military training',
@@ -59,16 +59,16 @@ export const singaporeLand: VideoConfig = {
       hero: 'heaps of sand pile up on Singapore',
       camera: [{...ISLAND, pitch: 0, bearing: 0, duration: 1.6}],
       elements: [
-        {type: 'gather', center: [103.82, 1.34], count: 9, src: 'library/sand-heap.png', size: 230, at: 'चाहिए'},
+        {type: 'gather', center: [103.82, 1.34], count: 9, src: 'library/sand-heap.png', size: 215, at: 'चाहिए'},
         {type: 'label', text: '**Millions** of tonnes', center: [103.835, 1.63], at: 'करोड़ों', size: 84},
       ],
     },
     {
       say: '**रेगिस्तान** की रेत क्यों नहीं? उसके दाने गोल और चिकने होते हैं, आपस में ठीक से जमते नहीं।',
-      hero: 'round grains slide apart, angular grains lock',
+      hero: 'close-ups of round and rough grains, then the round ones slide apart and the rough ones lock',
       // The map travels on unseen behind the drawing
       camera: [{at: 'चिकने', center: [104.15, 0.72], zoom: 8.35, pitch: 0, bearing: 0, duration: 1.6}],
-      elements: [{type: 'card', component: 'SandGrains', full: true, marks: ['आपस'], at: 0, sfx: 'whoosh'}],
+      elements: [{type: 'card', component: 'SandGrains', full: true, marks: ['गोल', 'होते', 'ठीक'], at: 0, sfx: 'whoosh'}],
     },
     {
       say: 'इसलिए रेत आई समुद्र से, सबसे ज़्यादा **इंडोनेशिया** से।',

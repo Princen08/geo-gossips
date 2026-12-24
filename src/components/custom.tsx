@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
 
@@ -48,12 +49,38 @@ const Back: React.FC<{children: React.ReactNode}> = ({children}) => (
     {children}
   </svg>
 );
-const words = (size: number, fill = '#fff'): React.CSSProperties => ({font: `800 ${size}px ${MAP_FONT}`, fill, textAnchor: 'middle', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.55))'});
+const words = (size: number, fill = '#fff'): React.CSSProperties => ({font: `800 ${size}px ${MAP_FONT}`, fill, textAnchor: 'middle', filter: 'drop-shadow(0 4px 10px rgba(0,0,0,.7))'});
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** A heap of round desert grains slides flat, a heap of angular sea grains holds. marks: [the heaps are pressed]. Schematic. */
-const SandGrains: React.FC<CardProps> = ({frame, fps, marks}) => {
-  const s = fps / 60, R = 31, floor = 900, press = ramp(frame, marks[0] ?? 60 * s, 80 * s, 'glide');
+/** First two close-ups, then a heap of round desert grains slides flat while angular sea grains hold. marks: [the shapes are named, the heaps build up, they are pressed]. Schematic. */
+const SandGrains: React.FC<CardProps> = ({frame: now, fps, marks}) => {
+  const s = fps / 60, near = 1 - ramp(now, marks[1], 34 * s, 'glide');
+  const shape = ramp(now, marks[0], 26 * s);
+  return (
+    <>
+      {/* Not before the photos cover the picture */}
+      {now > 50 * s ? <GrainHeaps frame={now - marks[1]} fps={fps} marks={[marks[2] - marks[1]]} /> : null}
+      {near > 0 ? <div style={{position: 'absolute', inset: 0, opacity: near}}>
+        {['sand-desert', 'sand-sea'].map((src, i) => {
+          const come = ramp(now, i * 9 * s, 34 * s, 'glide');
+          return <div key={src} style={{position: 'absolute', left: 0, top: i * 960, width: 1080, height: 960, overflow: 'hidden', transform: `translateX(${(1 - come) * (i ? 1080 : -1080)}px)`}}>
+            <Img src={staticFile(`footage/${src}.jpg`)} style={{width: 1080, height: 960, objectFit: 'cover', transform: `scale(${1.02 + 0.0007 * now / s})`, filter: 'brightness(.78)'}} />
+          </div>;
+        })}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 956, height: 8, background: '#fff', opacity: ramp(now, 24 * s, 24 * s)}} />
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+          {[['Desert sand', 'round', 500], ['Sea sand', 'rough', 1130]].map(([a, b, y], i) => <g key={a} opacity={ramp(now, (22 + i * 9) * s, 24 * s)}>
+            <text x={497} y={y as number} style={words(104)}>{a}</text>
+            <text x={497} y={(y as number) + 112} style={words(104, '#FFD60A')} opacity={shape}>{b}</text>
+          </g>)}
+        </svg>
+      </div> : null}
+    </>
+  );
+};
+
+const GrainHeaps: React.FC<CardProps> = ({frame, fps, marks}) => {
+  const s = fps / 60, R = 31, floor = 900, press = ramp(frame, marks[0], 80 * s, 'glide');
   const rows = [5, 4, 3, 2, 1];
   const heap = rows.flatMap((n, r) => Array.from({length: n}, (_, i) => [(i - (n - 1) / 2) * R * 2, -R - r * R * 1.74]));
   const flat = [7, 6, 2].flatMap((n, r) => Array.from({length: n}, (_, i) => [(i - (n - 1) / 2) * R * 2 * 0.98, -R - r * R * 1.74]));
@@ -83,7 +110,7 @@ const SandGrains: React.FC<CardProps> = ({frame, fps, marks}) => {
       <g opacity={name}>
         <text x={cx[0]} y={990} style={words(54)}>Desert sand</text><text x={cx[1]} y={990} style={words(54)}>Sea sand</text>
       </g>
-      <g opacity={ramp(frame, (marks[0] ?? 60 * s) + 30 * s, 24 * s)}>
+      <g opacity={ramp(frame, marks[0] + 30 * s, 24 * s)}>
         <text x={cx[0]} y={1068} style={words(62, '#ff7a6b')}>slides</text><text x={cx[1]} y={1068} style={words(62, '#FFD60A')}>locks</text>
       </g>
     </Back>
