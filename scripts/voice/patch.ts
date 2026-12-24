@@ -20,7 +20,7 @@ const wav = path.join(CACHE, `${video.id}-patch.wav`), next = path.join(CACHE, `
 run('-i', clip, '-ar', '16000', '-ac', '1', '-c:a', 'pcm_s16le', wav);
 const long = (fs.statSync(wav).size - 44) / 32000, shift = Math.round((from + long - to) * 1000);
 const result = await transcribe({model: 'large-v3-turbo', whisperPath: path.join(ROOT, 'whisper.cpp'), whisperCppVersion: '1.7.4', inputPath: wav,
-  tokenLevelTimestamps: true, language: video.language as Language, splitOnWord: true, printOutput: false, additionalArgs: ['-mc', '0']});
+  tokenLevelTimestamps: true, language: video.language as Language, splitOnWord: true, printOutput: false, additionalArgs: ['-t', '2', '-mc', '0']});
 const heard: Word[] = [];
 for (const c of toCaptions({whisperCppOutput: result}).captions) {
   if (!c.text.trim()) continue;

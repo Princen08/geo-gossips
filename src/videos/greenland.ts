@@ -69,13 +69,13 @@ export const greenland: VideoConfig = {
     {say: 'आख़िर बर्फ़ के इस टापू में ऐसा क्या है?', hero: 'the island alone in the dark', camera: [{center: [-40, 71.5], zoom: 4.3, duration: 1.8}], elements: [{type: 'light', center: [-41, 72], radius: 430, at: 0.4}, {type: 'label', text: '**Why** Greenland?', center: [-41, 72], at: 'आख़िर', size: 120}]},
     {
       chapter: 'नक़्शे का धोखा', say: 'सबसे पहले, एक धोखा समझते हैं। आपके स्कूल वाले नक़्शे पर, ग्रीनलैंड लगभग अफ़्रीका जितना बड़ा दिखता है।', hero: 'the school map: two giants of the same size', projection: 'mercator',
-      camera: [{center: [-8, 42], zoom: 1.95, duration: 1.6}],
+      camera: [{center: [-8, 52], zoom: 1.78, duration: 1.6}],
       elements: [{type: 'label', text: 'A **trick**', center: [-120, 20], at: 'धोखा', until: 'आपके', size: 110}, G('ग्रीनलैंड', '+1'), {type: 'fill', area: 'africa', color: '#FF6B00', opacity: 0.6, at: 'अफ़्रीका'}, {type: 'label', text: 'Greenland', center: [-42, 73], at: 'ग्रीनलैंड', size: 72}, {type: 'label', text: 'Africa', center: [19, 5], at: 'अफ़्रीका', size: 80}, {type: 'label', text: '**Same size?**', center: [-100, 5], at: 'जितना', size: 96}],
     },
     {
       say: 'लेकिन असल में, अफ़्रीका इससे **चौदह गुना** बड़ा है।', hero: 'the true Greenland, tiny inside Africa',
       camera: [{center: [2, 28], zoom: 2.2, duration: 1.3}],
-      elements: [{type: 'fill', area: 'africa', color: '#FF6B00', opacity: 0.6, at: 0, sfx: false, flash: false}, {type: 'lift', area: 'grl', to: [22, 6], color: '#FFFFFF', duration: 1.6, at: 0.2}, {type: 'counter', value: 14, prefix: '×', caption: 'Africa is larger', center: [-32, 2], at: 'अफ़्रीका'}],
+      elements: [{type: 'fill', area: 'africa', color: '#FF6B00', opacity: 0.6, at: 0, sfx: false, flash: false}, {type: 'lift', area: 'grl', to: [22, 6], color: '#EAF6FF', opacity: 0.88, duration: 1.6, at: 0.2}, {type: 'counter', value: 14, prefix: '×', caption: 'Africa is larger', center: [-32, 2], at: 'अफ़्रीका'}],
     },
     {
       say: 'वजह? धरती गोल है, और नक़्शा सपाट।', hero: 'the flat sheet bends into the Earth', projection: 'globe',
@@ -84,13 +84,13 @@ export const greenland: VideoConfig = {
     },
     {
       say: 'गोल चीज़ को सपाट करो, तो ध्रुवों के पास की ज़मीन फैल जाती है।', hero: 'the Earth unrolls and Greenland swells', projection: 'mercator',
-      camera: [{center: [-28, 58], zoom: 2.0, duration: 1.8}],
+      camera: [{center: [-28, 52], zoom: 1.78, duration: 1.8}],
       elements: [G(0), {type: 'label', text: 'Flat map: poles **stretch**', center: [-28, 38], at: 'सपाट', size: 92}],
     },
     {
       say: 'अब ग्रीनलैंड को खिसका कर भारत के ऊपर रखते हैं। ये भारत का सिर्फ़ **दो तिहाई** है।', hero: 'Greenland slides over India at true size',
       camera: [{center: [66, 27], zoom: 3.35, duration: 1.8}],
-      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: RED, duration: 1.8, at: 0.1}, {type: 'label', text: '**2/3** of India', center: [54, 9], at: 'ये', size: 88}],
+      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: '#EAF6FF', opacity: 0.88, duration: 1.8, at: 0.1}, {type: 'label', text: '**2/3** of India', center: [54, 9], at: 'ये', size: 88}],
     },
     {
       say: 'फिर भी, ये छोटा नहीं है। उत्तर से दक्षिण तक, क़रीब दो हज़ार छह सौ किलोमीटर।', hero: 'top to bottom in one line', projection: 'globe',
@@ -243,7 +243,7 @@ export const greenland: VideoConfig = {
     },
     {
       chapter: 'असली वजह', say: 'जवाब नक़्शे में नहीं, **ग्लोब** में है। सपाट नक़्शे पर, रूस और अमेरिका एक-दूसरे से बहुत दूर दिखते हैं।', hero: 'on the flat map the rivals look far apart', projection: 'mercator',
-      camera: [{center: [0, 47], zoom: 1.95, duration: 1.2}],
+      camera: [{center: [0, 52], zoom: 1.78, duration: 1.2}],
       elements: [{type: 'label', text: 'Map or **globe?**', center: [-10, 8], at: 'नक़्शे', until: 'सपाट', size: 100}, flag('rus', 'ru', 'रूस', '+1'), flag('usa', 'us', 'अमेरिका', '+1'), {type: 'label', text: 'Russia', center: [95, 50], at: 'रूस', size: 80}, {type: 'label', text: 'USA', center: [-100, 29], at: 'अमेरिका', size: 80}, {type: 'route', points: [[-75, 41], [-30, 45], [28, 53]], color: '#FFFFFF', dashed: true, draw: 1, at: 'एक-दूसरे'}, {type: 'label', text: '**Far apart?**', center: [-22, 33], at: 'एक-दूसरे', size: 88}],
     },
     {

@@ -70,7 +70,7 @@ export type MapElement =
   /** Divides an area along a meridian (lng) or parallel (lat): two colours, two percentages. */
   | (Base & {type: 'split'; area: string; lng?: number; lat?: number; colors?: [string, string]; percents: [number, number]; labels?: [string, string]})
   /** Flies a true-size copy of an area to another place. */
-  | (Base & {type: 'lift'; area: string; to: LngLat; color?: string; duration?: number})
+  | (Base & {type: 'lift'; area: string; to: LngLat; color?: string; opacity?: number; duration?: number})
   /**
    * Name lying flat on the terrain, in perspective with the camera.
    * Written as typed, in white bold. water: paler. italic: only for names of the past (ancient seas, empires). mountain: meant to follow a range with rotate and curve.

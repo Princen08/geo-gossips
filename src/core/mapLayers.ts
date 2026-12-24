@@ -335,7 +335,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       updaters.push((f) => {
         const o = fade(f, 14);
         map.setPaintProperty(`${id}-shadow`, 'fill-opacity', 0.3 * o);
-        map.setPaintProperty(`${id}-fill`, 'fill-opacity', 0.45 * o);
+        map.setPaintProperty(`${id}-fill`, 'fill-opacity', (el.opacity ?? 0.45) * o);
         map.setPaintProperty(`${id}-line`, 'line-opacity', 0.95 * o);
         const p = o > 0 ? ramp(f, from + 14 * s, (el.duration ?? 1.4) * fps, 'glide') : -1;
         if (p === last) return;

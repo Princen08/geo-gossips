@@ -33,7 +33,7 @@ export const Stadium: React.FC<CardProps> = ({frame, fps, marks}) => {
     <rect x={925} y={478} width={70} height={44} rx={3} fill="#d9bf86" />
     {seats.map((q, i) => { const on = q.a < 0.48 * fill; return <circle key={i} cx={q.x} cy={q.y} r={q.r} fill={on ? C.yellow : '#5a7896'} opacity={on ? 1 : 0.55} />; })}
     <T x={960} y={108} size={86} k={ramp(frame, 8 * s, 22 * s)}>All of Greenland in <Y>one stadium</Y></T>
-    <T x={410} y={880} size={62} k={half} anchor="middle" fill="#cfe0ee">Empty seats</T><T x={1420} y={880} size={62} k={ramp(frame, marks[0] + 60 * s, 22 * s)} anchor="middle"><Y>57,000</Y> people</T>
+    <T x={80} y={905} size={58} k={half} anchor="start" fill="#cfe0ee">Empty seats</T><T x={1840} y={905} size={58} k={ramp(frame, marks[0] + 60 * s, 22 * s)} anchor="end"><Y>57,000</Y> people</T>
   </Sheet>;
 };
 
