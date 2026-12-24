@@ -27,8 +27,8 @@ Recheck chapter 9 (China, Russia) just before the final render: it is news.
 | 1988 minerals convention, Australia and France refused in 1989, mining ban 1991, in force 1998 | Australian Antarctic Program, Wikipedia "CRAMRA" (search) |
 | Ban has no end date; from 2048 a voting party may ask for a review | Australian Antarctic Program, JD Supra (search) |
 | Byrd 1929, claim never formalised | Papers Past 1929 (search), Wikipedia "Marie Byrd Land" |
-| China: sixth station, Cox Point 74°57'S 136°41'W, announced March 2025, 2028 | Brussels Signal December 2026, ABC September 2026 (search). Vietnam.vn says building starts 2027 |
-| Russia plans to reopen Russkaya | AARI, Daily Maverick June 2026 (search). Not confirmed as open |
+| China: sixth station, Cox Point 74°57'S 136°41'W, announced March 2025. Opening: sources disagree (Polar Journal, NZ Herald, Maritime India 2027; later reports 2028), so the script gives no year | Searches of 24 December 2026; ABC, Vietnam.vn and NZ Herald pages could not be opened |
+| Russia plans to reopen Russkaya (closed 1990); plans have slipped since 2006, not confirmed as open | AARI, Interfax, Daily Maverick June 2026 (search) |
 
 Why nobody claimed Marie Byrd Land: sources give only its remoteness. The script does not say more than that.
 
@@ -36,3 +36,6 @@ Why nobody claimed Marie Byrd Land: sources give only its remoteness. The script
 
 From the library: icebreaker, warship, sailing-ship, plane, penguin, soldier, scientist, tent, iceberg, oil-rig, hut, compass, explorer.
 Asked of the user: see the message with the script.
+
+
+Rechecked 24 December 2026: 58 parties and 29 with a vote (Japan's Foreign Ministry, January 2026); Australia nearly 5.9 million km², about 42% (Australian Antarctic Division, antarctica.gov.au).

@@ -301,8 +301,8 @@ export const antarctica: VideoConfig = {
       elements: [{type: 'light', center: COX, radius: 320, at: 0.2}, {type: 'radar', center: COX, at: 'कोई', color: RED}, label('**Someone** is coming', p(-134, -77.3), 'यहाँ', 104)],
     },
     {
-      say: 'मार्च दो हज़ार पच्चीस में, चीन ने बताया कि वो यहाँ अपना नया स्टेशन बनाएगा। अंटार्कटिका में उसका छठा। ख़बरों के मुताबिक़, ये दो हज़ार अट्ठाईस में खुल सकता है।', hero: "China's sixth station",
-      elements: [{type: 'pin', text: 'Cox Point', sub: 'planned', center: COX, at: 'नया', side: 'right', color: RED, until: '+1'}, {type: 'flagBuddy', iso2: 'cn', x: 420, y: 420, width: 270, at: 'चीन'}, label('March **2025**', p(-134, -77.3), 'मार्च', 92, 'नया'), {type: 'counter', value: 6, caption: 'Chinese stations', x: 1450, y: 260, at: 'अंटार्कटिका'}, label('Could open in **2028**', p(-134, -77.3), 'ये', 96)],
+      say: 'मार्च दो हज़ार पच्चीस में, चीन ने बताया कि वो यहाँ अपना नया स्टेशन बनाएगा। अंटार्कटिका में उसका छठा। ख़बरों के मुताबिक़, ये अगले कुछ सालों में खुल सकता है।', hero: "China's sixth station",
+      elements: [{type: 'pin', text: 'Cox Point', sub: 'planned', center: COX, at: 'नया', side: 'right', color: RED, until: '+1'}, {type: 'flagBuddy', iso2: 'cn', x: 420, y: 420, width: 270, at: 'चीन'}, label('March **2025**', p(-134, -77.3), 'मार्च', 92, 'नया'), {type: 'counter', value: 6, caption: 'Chinese stations', x: 1450, y: 260, at: 'अंटार्कटिका'}, label('Opening **soon**', p(-134, -77.3), 'ख़बरों', 96)],
     },
     {
       say: 'रूस भी, इसी इलाक़े में अपना पुराना बंद स्टेशन फिर से खोलना चाहता है।', hero: 'the old Soviet station next door',
