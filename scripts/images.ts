@@ -41,7 +41,7 @@ for (const arg of process.argv.slice(3)) {
 
 const missing = imagesOf(v).filter((x) => x.state !== 'ready');
 for (const x of missing.filter((m) => m.state === 'missing')) {
-  const [w, h] = x.cutout ? [800, 800] : x.shape === 'full' ? [1080, 1920] : x.shape === 'page' ? [1080, 1400] : [1200, 900];
+  const [w, h] = x.cutout ? [800, 800] : x.shape === 'full' ? (v.format === 'wide' ? [1920, 1080] : [1080, 1920]) : x.shape === 'page' ? [1080, 1400] : [1200, 900];
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const png = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="28" fill="#5b6672" stroke="#fff" stroke-width="8" stroke-dasharray="34 22"/>
     <text x="50%" y="47%" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="76" fill="#fff">IMAGE NEEDED</text><text x="50%" y="${47 + (80 / h) * 100}%" text-anchor="middle" font-family="sans-serif" font-size="46" fill="#fff">${esc(x.name)}</text></svg>`)).png().toBuffer();

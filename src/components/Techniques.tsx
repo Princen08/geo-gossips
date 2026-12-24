@@ -107,7 +107,7 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
   });
   const inn = ramp(c.frame, c.from, 30 * s), t = (c.frame - c.from) / c.fps;
   return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a4d86', opacity: ramp(c.frame, c.from, 20 * s, 'soft') * leave(c), perspective: 2600}}>
-    <div style={{position: 'absolute', left: SAFE.cx, top: 760 + (1 - inn) * 1300, width: 1080, transformOrigin: `${x * 100}% ${y * 100}%`,
+    <div style={{position: 'absolute', left: SAFE.cx, top: H * 0.4 + (1 - inn) * H * 0.68, width: Math.min(W, 1240), transformOrigin: `${x * 100}% ${y * 100}%`,
       transform: `translate(${-x * 100}%,${-y * 100}%) rotateX(16deg) rotateZ(${-3 + t * 0.35}deg) scale(${zoom * (1 + t * 0.008)})`, boxShadow: '0 30px 70px rgba(0,0,0,.5)'}}>
       <Img src={staticFile(`footage/${el.src}`)} style={{width: '100%', display: 'block'}} />
       {el.marks?.map(({box: [l, top, w, h]}, i) => <div key={i} style={{position: 'absolute', left: `${l * 100}%`, top: `${top * 100}%`, width: `${w * 100}%`, height: `${h * 100}%`,

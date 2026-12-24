@@ -6,7 +6,7 @@ import {pickSound} from './soundRoles.ts';
 export type TWord = {text: string; from: number; to: number; emph: boolean};
 export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
-export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'};
+export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
 export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
 /** One uncut stretch of the recording. */
@@ -165,13 +165,14 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const beats: TBeat[] = words.map((w, k) => ({
     // Cut slightly ahead of the voice, so the picture is moving when the sentence starts.
     from: k === 0 ? 0 : Math.max(0, w[0].from - f(0.12)),
-    to: 0, words: w, grade: v.beats[k].grade ?? 'standard',
+    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator',
   }));
   beats.forEach((b, k) => (b.to = beats[k + 1]?.from ?? frames));
 
   const cue = (c: Cue | undefined, k: number, fallback: number) => {
     if (c === undefined) return fallback;
     if (typeof c === 'number') return beats[k].from + f(c);
+    if (/^\+\d+$/.test(c)) return beats[Math.min(beats.length - 1, k + Number(c))].to;
     const want = c.split(/\s+/).map(key);
     const at = words[k].findIndex((_, s) => want.every((q, d) => words[k][s + d] && key(words[k][s + d].text) === q));
     if (at < 0) throw new Error(`Beat ${k + 1} of "${v.id}": cue "${c}" is not in the narration "${v.beats[k].say}"`);

@@ -21,7 +21,7 @@ const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSPr
 const clampX = (x: number, half = 0) => Math.min(SAFE.right - half, Math.max(SAFE.left + half, x));
 const clampY = (y: number) => Math.min(SAFE.bottom, Math.max(SAFE.top, y));
 const Svg: React.FC<{children: React.ReactNode; opacity?: number}> = ({children, opacity}) => (
-  <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
 
 const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {id, el, from, to, page, cues, full}, accent, video, timeline}) => {
@@ -183,7 +183,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       </>;
     }
     case 'sticker': {
-      const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 760, visible: true};
+      const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? H * 0.4, visible: true};
       if (!q.visible) return null;
       // Library figures have their own dark outline and no white border; photos cut out by hand keep one.
       const line = el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
@@ -300,7 +300,7 @@ export const shakeAt = (frame: number, elements: TElement[], fps: number) => {
     const t = ((frame - from) * 60) / fps;
     if (el.type !== 'shake' || t < 0 || t > 16) continue;
     const a = (el.strength ?? 9) * (1 - t / 16) ** 2 * Math.min(1, t / 3);
-    zoom += (2.6 * a) / 1080;
+    zoom += (2.6 * a) / Math.min(W, H);
     x += Math.sin(t * 2.1) * a;
     y += Math.cos(t * 1.7) * a;
   }

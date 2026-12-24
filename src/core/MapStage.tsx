@@ -52,7 +52,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     borders: {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: borders}},
   };
   const layers: LayerSpecification[] = [{id: 'world', type: 'raster', source: 'world', paint: {'raster-fade-duration': 0}}];
-  if (v.projection !== 'globe') {
+  if (t.beats.some((b) => b.projection !== 'globe')) {
     sources.sheet = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [[[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]]]}}};
     layers.push({id: 'sheet', type: 'line', source: 'sheet', paint: {'line-color': '#fff', 'line-width': 9}});
   }
@@ -86,11 +86,11 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     canvasContextAttributes: {preserveDrawingBuffer: true, antialias: false},
     center: v.start.center, zoom: v.start.zoom,
     // One sheet of the world that may leave the frame, instead of an endless strip.
-    renderWorldCopies: false, minZoom: 0, transformConstrain: (center, zoom) => ({center, zoom}),
+    renderWorldCopies: false, minZoom: -2, transformConstrain: (center, zoom) => ({center, zoom}),
     style: {
       version: 8, sources, layers,
       // Every frame sets final values itself; a transition would only blur them over wall-clock time.
-      transition: {duration: 0, delay: 0}, projection: {type: v.projection ?? 'mercator'},
+      transition: {duration: 0, delay: 0}, projection: {type: t.beats[0]?.projection ?? 'mercator'},
       sky: {'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 2.6, 1, 3.6, 0]},
     },
   });
@@ -99,6 +99,12 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
   return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+};
+
+/** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
+export const roundness = (frame: number, t: Timeline) => {
+  const i = Math.max(0, t.beats.findIndex((b) => frame < b.to)), at = (k: number) => (t.beats[k]?.projection === 'globe' ? 1 : 0), old = at(Math.max(0, i - 1));
+  return old === at(i) ? old : old + (at(i) - old) * ramp(frame, t.beats[i].from, 1.6 * t.fps, 'glide');
 };
 
 export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
@@ -133,7 +139,11 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       if (lift === 0 && map.getTerrain()) map.setTerrain(null);
       if (map.terrain) map.terrain.exaggeration = (video.terrainExaggeration ?? 1.5) * lift;
     }
-    map.jumpTo(pose);
+    const round = roundness(frame, timeline);
+    map.setProjection({type: round === 0 ? 'mercator' : round === 1 ? 'globe' : ['mercator', 'vertical-perspective', round]});
+    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', 1 - round);
+    // On the globe `zoom` sets the size of the planet, whatever the latitude, so flights towards a pole do not swell it.
+    map.jumpTo({...pose, zoom: pose.zoom + round * Math.log2(Math.max(0.02, Math.cos((pose.center[1] * Math.PI) / 180)))});
     // MapLibre would choose this frame's tiles with the ground height of the frame before, which leaves holes at
     // the horizon while the camera moves. So the height is set first.
     if (map.terrain) {
@@ -154,8 +164,8 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       map.setPaintProperty(id, 'raster-saturation', (id.startsWith('esri') ? 0.06 : 0) - 0.78 * d);
       map.setPaintProperty(id, 'raster-contrast', 0.03 + 0.05 * d);
     }
-    // Reference borders stay hidden during the opening glide.
-    map.setPaintProperty('borders', 'line-opacity', 0.26 * ramp(frame, 2.5 * timeline.fps, 40 * s, 'glide'));
+    // Reference borders stay hidden during the opening glide, and close up, where they are coarser than the photo.
+    map.setPaintProperty('borders', 'line-opacity', 0.26 * ramp(frame, 2.5 * timeline.fps, 40 * s, 'glide') * Math.min(1, Math.max(0, 10 - map.getZoom())));
 
     if (!rendering) {
       setSettled((p) => ({frame, tick: p.tick + 1}));
@@ -197,6 +207,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     return {x, y, visible: !stage.map.transform.isLocationOccluded(new maplibregl.LngLat(...p))};
   }, [stage, settled]);
 
+  const round = roundness(frame, timeline);
   // Directional blur for whip-pans: how far the old centre travels across the screen in 1/60 s.
   let blur = [0, 0];
   if (stage && frame > 0) {
@@ -208,15 +219,16 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
 
   // The table under the sheet: navy with a faint graticule that moves with the map.
   let table: React.ReactNode = null;
-  if (stage && video.projection !== 'globe' && stage.map.getZoom() < 4.5) {
+  if (stage && round < 1 && stage.map.getZoom() < 4.5) {
     const a = stage.map.project([0, 0]), b = stage.map.project([45, 0]), cell = Math.max(60, Math.hypot(b.x - a.x, b.y - a.y));
     const line = 'rgba(255,255,255,.13) 0 2px, transparent 2px';
-    table = <div style={{position: 'absolute', left: a.x - 40 * cell, top: a.y - 40 * cell, width: 80 * cell, height: 80 * cell, transform: `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`,
+    table = <div style={{opacity: 1 - round, position: 'absolute', left: a.x - 40 * cell, top: a.y - 40 * cell, width: 80 * cell, height: 80 * cell, transform: `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`,
       background: `linear-gradient(90deg, ${line}), linear-gradient(${line}), #1d4c86`, backgroundSize: `${cell}px ${cell}px`}} />;
   }
 
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: video.projection === 'globe' ? 'radial-gradient(120% 70% at 50% 35%, #0a1c30 0%, #040a12 70%)' : '#1d4c86'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: 'radial-gradient(120% 70% at 50% 35%, #0a1c30 0%, #040a12 70%)'}}>
+      <AbsoluteFill style={{background: '#1d4c86', opacity: 1 - round}} />
       {table}
       <svg width={0} height={0} style={{position: 'absolute'}}><filter id="whip" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation={`${blur[0]} ${blur[1]}`} edgeMode="duplicate" /></filter></svg>
       <div style={{width: W, height: H, position: 'absolute', filter: soft > 0.3 ? `blur(${soft}px) brightness(${1 - soft * 0.012})` : blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined, transform: soft > 0.3 ? `scale(${1 + soft * 0.004})` : undefined}}>

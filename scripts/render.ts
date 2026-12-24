@@ -44,10 +44,10 @@ if (stills) {
   const t = loadTimeline(video);
   const frames = (list ? list.split(',').map((s) => Math.round(Number(s) * fps)) : t.beats.flatMap((b) => [b.from + (b.to - b.from) * 0.4, b.from + (b.to - b.from) * 0.88]))
     .map((f) => Math.min(durationInFrames - 1, Math.round(f)));
-  const [w, h] = [432, 768];
+  const [w, h] = video.format === 'wide' ? [768, 432] : [432, 768];
   const shots: {input: Buffer; left: number; top: number}[] = [];
-  const cols = Math.min(5, frames.length);
-  await pool(frames.map((f, i) => ({f, i})), 2, async ({f, i}) => {
+  const cols = Math.min(video.format === 'wide' ? 4 : 5, frames.length);
+  await pool(frames.map((f, i) => ({f, i})), Number(flag("pages") ?? 2), async ({f, i}) => {
     const {buffer} = await renderStill({serveUrl, composition, inputProps, frame: f, scale: uhd ? 2 : 1, puppeteerInstance, chromiumOptions, output: null, imageFormat: 'jpeg', onBrowserLog: process.env.DEBUG_MAP ? (l) => console.log(l.text) : undefined, jpegQuality: 92, timeoutInMilliseconds: 120000});
     if (list) fs.writeFileSync(path.join(out, `still-${(f / fps).toFixed(1)}s.jpg`), buffer!);
     const tag = Buffer.from(`<svg width="${w}" height="30"><rect width="120" height="30" fill="#000a"/><text x="8" y="21" font-family="sans-serif" font-size="18" fill="#fff">${(f / fps).toFixed(1)}s</text></svg>`);

@@ -4,10 +4,10 @@ import {C, H, SAFE, W} from '../core/theme.ts';
 import type {Element} from '../core/types.ts';
 import type {Ctx} from './Techniques.tsx';
 
-const TOP = 640, BOTTOM = 1230;
 /** Side view through real heights. Height is to scale; width is only stretched to fit the picture. */
 export const Profile: React.FC<{el: Extract<Element, {type: 'profile'}>; c: Ctx; label: React.ReactNode}> = ({el, c, label}) => {
   const s = c.fps / 60, hs = el.heights, low = Math.min(...hs), high = Math.max(...hs, el.deck ?? -Infinity), t = (c.frame - c.from) / c.fps;
+  const TOP = H * 0.333, BOTTOM = H * 0.64;
   const y = (m: number) => BOTTOM - ((m - low) / (high - low || 1)) * (BOTTOM - TOP), px = (i: number) => (i / (hs.length - 1)) * W;
   // Rounded between the given heights, exact at each of them.
   const line = Array.from({length: (hs.length - 1) * 12 + 1}, (_, k) => {

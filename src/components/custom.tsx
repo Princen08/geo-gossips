@@ -1,9 +1,10 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
+import {CampArt, CampTease, CanyonArt, IceTowers, Money, PollFree, PollUsa, SeaRise, Stadium, Steps, TunnelSqueeze} from './greenlandCards.tsx';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
 
-type CardProps = {frame: number; fps: number; marks: number[]};
+export type CardProps = {frame: number; fps: number; marks: number[]};
 
 /** Side profile of a simple impact crater. Schematic: vertical scale is exaggerated. */
 const CraterProfile: React.FC<CardProps> = ({frame, fps}) => {
@@ -182,4 +183,4 @@ const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
   );
 };
 
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord};
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};

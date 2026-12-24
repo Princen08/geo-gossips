@@ -42,7 +42,7 @@ export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person
 
 type Base = {
   at?: Cue;
-  /** Defaults to the end of the beat. "video" keeps it to the end of the video. */
+  /** Defaults to the end of the beat. "+1" keeps it to the end of the next beat, "+2" of the one after. "video" keeps it to the end of the video. */
   until?: Cue | 'video';
   /** Overrides the default sound, false mutes it. */
   sfx?: SfxName | false;
@@ -197,6 +197,10 @@ export type Beat = {
   elements?: Element[];
   /** standard = full colour, data = dimmed satellite for glowing statistics. */
   grade?: 'standard' | 'data';
+  /** Shape of the world from this beat on, instead of the video's. The flat sheet bends into a ball (or unrolls) in the first 1.6 s of the beat. On the globe camera zoom means the size of the planet: 2.5 fills the height of a wide picture. */
+  projection?: 'globe' | 'mercator';
+  /** Long videos: this beat opens a chapter. Printed as a YouTube chapter in out/<id>/chapters.txt. */
+  chapter?: string;
 };
 
 export type VideoConfig = {
@@ -206,6 +210,8 @@ export type VideoConfig = {
   language: 'en' | 'hi';
   /** Natural Earth boundary viewpoint: "ind" draws India's official boundary, "default" the de-facto lines. */
   worldview: 'default' | 'ind' | 'usa' | 'chn' | 'pak' | 'bdg' | 'gbr' | 'deu' | 'fra';
+  /** 'short' (default): 1080x1920. 'wide': 1920x1080, for long videos in chapters. Positions in pixels follow the shape. */
+  format?: 'short' | 'wide';
   fps?: number;
   accent?: string;
   /** Camera at frame 0. */

@@ -101,6 +101,18 @@ Leave 1.5 s or more between its cues. `metres` and `text` must say the same; `ch
 In a `scene` the dialogue is a joke unless a source has it: no invented quotes for real people, and say so in `facts`. A spoken line shown as text stays silent, or the user records it; never generate a voice.
 `network` needs about 330 px on each side, so rest the camera with its place near the middle of the picture.
 
+## Long widescreen videos
+
+`src/videos/greenland.ts` is the model: 72 scenes in 9 chapters. It is generated from `drafts/greenland/scenes.ts.txt`; edit that file, then `python3 drafts/greenland/build.py`.
+
+- `format: 'wide'` on the video: 1920x1080. Safe area x 96-1824, y 90-900, captions at y 985.
+- `chapter: 'Name'` on a beat starts a chapter; `check` writes `out/<id>/chapters.txt` for the YouTube description.
+- `projection: 'globe'` or `'mercator'` on a beat holds from there on and bends over in 1.6 s. On the globe `zoom` is the size of the planet: 2.5-3 fills the height, whatever the latitude.
+- `until: '+1'` keeps an element to the end of the next beat, `'+2'` one further.
+- `flip: true` turns a ship or sled that travels left: library figures face right.
+- Full-screen cards in `components/greenlandCards.tsx`: filled stadium, stacked towers, sea level, squeezed tunnel, survey people, steps, money bars, art with a "not to scale" note.
+- Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
+
 ## Things that go wrong
 
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.

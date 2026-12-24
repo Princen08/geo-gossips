@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, staticFile, type CalculateMetadataFunction} from 'remotion';
 import {Short, type ShortProps} from './Short.tsx';
-import {H, W} from './core/theme.ts';
+import {setFormat} from './core/theme.ts';
 import {buildTimeline} from './core/timeline.ts';
 import type {VoiceFile} from './core/types.ts';
 import {videos} from './videos/index.ts';
@@ -18,7 +18,7 @@ const metadata: CalculateMetadataFunction<ShortProps> = async ({props}) => {
 export const Root: React.FC = () => (
   <>
     {videos.map((v) => (
-      <Composition key={v.id} id={v.id} component={Short} width={W} height={H} fps={v.fps ?? 60} durationInFrames={60}
+      <Composition key={v.id} id={v.id} component={Short} width={setFormat(v.format).W} height={setFormat(v.format).H} fps={v.fps ?? 60} durationInFrames={60}
         defaultProps={{id: v.id, timeline: null} as ShortProps} calculateMetadata={metadata} />
     ))}
   </>

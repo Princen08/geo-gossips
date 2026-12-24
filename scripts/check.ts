@@ -7,11 +7,14 @@ import path from 'node:path';
 import {PUBLIC, ROOT, getVideo} from './lib/util.ts';
 import {boxOf, groupParts, distanceKm} from '../src/core/geo.ts';
 import {loadTimeline} from './lib/load.ts';
+import {SAFE, setFormat} from '../src/core/theme.ts';
 import {appearTime} from '../src/core/timeline.ts';
 import {blueprint} from './lib/blueprint.ts';
 import {imagesOf} from './lib/images.ts';
 
 const v = await getVideo();
+const wide = v.format === 'wide';
+setFormat(v.format);
 const t = loadTimeline(v); // throws on cues that are not in the narration
 const errors: string[] = [], warnings: string[] = [];
 const sec = (f: number) => f / t.fps;
@@ -29,8 +32,8 @@ for (const {el, from} of t.elements) {
   if ('area' in el && el.area && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
   if (el.type === 'flag') need(`flags/${el.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
   if (v.opening === 'clouds' && el.type === 'border' && !el.erase && sec(from) < 2.5) warnings.push(`border "${el.area}" starts at ${sec(from).toFixed(1)}s, inside the borderless opening (2.5 s)`);
-  if ('x' in el && el.x !== undefined && (el.x < 64 || el.x > 930)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (64-930)`);
-  if ('y' in el && el.y !== undefined && (el.y < 220 || el.y > 1320)) warnings.push(`${el.type} at y=${el.y} is outside the safe zone (220-1320)`);
+  if ('x' in el && el.x !== undefined && (el.x < SAFE.left || el.x > SAFE.right)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (${SAFE.left}-${SAFE.right})`);
+  if ('y' in el && el.y !== undefined && (el.y < SAFE.top || el.y > SAFE.bottom)) warnings.push(`${el.type} at y=${el.y} is outside the safe zone (${SAFE.top}-${SAFE.bottom})`);
 }
 for (const x of imagesOf(v)) {
   if (x.state === 'missing') errors.push(`missing picture ${x.name} (run: npm run images -- ${v.id}, then ask the user for it)`);
@@ -40,11 +43,11 @@ for (const x of imagesOf(v)) {
 if (t.elements.filter((e) => e.el.type === 'flag').length === 0) warnings.push('no flag highlight, the signature element of the channel');
 
 const words = t.beats.reduce((n, b) => n + b.words.length, 0), length = sec(t.frames);
-if (length < 40 || length > 60) warnings.push(`runtime ${length.toFixed(1)}s, target is 45-60 s`);
-if (words < 115 || words > 170) warnings.push(`${words} words, target is 135-165`);
+if (!wide && (length < 40 || length > 60)) warnings.push(`runtime ${length.toFixed(1)}s, target is 45-60 s`);
+if (!wide && (words < 115 || words > 170)) warnings.push(`${words} words, target is 135-165`);
 v.beats.forEach((b, i) => {
   const say = t.beats[i].words.map((w) => w.text).join(' ');
-  if (t.beats[i].words.length > 22) warnings.push(`beat ${i + 1}: ${t.beats[i].words.length} words, split it (one idea per beat)`);
+  if (t.beats[i].words.length > (wide ? 34 : 22)) warnings.push(`beat ${i + 1}: ${t.beats[i].words.length} words, split it (one idea per beat)`);
   if (!b.hero.trim()) warnings.push(`beat ${i + 1}: no hero`);
   for (const el of b.elements ?? []) if ('text' in el && el.text && el.type !== 'groundLabel' && el.text.split(/\s+/).length >= 3 && say.toLowerCase().includes(el.text.replace(/\n/g, ' ').toLowerCase()))
     warnings.push(`beat ${i + 1}: "${el.text}" is shown and spoken word for word`);
@@ -54,7 +57,7 @@ v.beats.forEach((b, i) => {
 /** Seconds for which an element keeps changing by itself. */
 const busy = ({el}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'breakaway' ? (el.duration ?? 4) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
 const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, Math.min(t.frames, e.from + Math.round(busy(e) * t.fps)), ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
-events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > 2.5) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
+events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > (wide ? 4 : 2.5)) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
   const active = t.elements.filter((e) => f >= e.from && f < e.to && !['spotlight', 'shake', 'border', 'radar', 'board', 'blur', 'light', 'film', 'smoke'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
   if (active.length > 4) { warnings.push(`${active.length} overlays at ${sec(f).toFixed(1)}s, keep to 2-3 focal elements`); break; }
@@ -117,5 +120,9 @@ console.log(md);
 console.log(`Full production blueprint: out/${v.id}/blueprint.md\n`);
 warnings.forEach((w) => console.log(`warning: ${w}`));
 errors.forEach((e) => console.log(`ERROR: ${e}`));
+if (wide) {
+  const stamp = (f: number) => `${Math.floor(sec(f) / 60)}:${String(Math.floor(sec(f) % 60)).padStart(2, '0')}`;
+  fs.writeFileSync(path.join(out, 'chapters.txt'), v.beats.flatMap((b, i) => (b.chapter ? [`${stamp(t.beats[i].from)} ${b.chapter}`] : [])).join('\n') + '\n');
+}
 if (errors.length) process.exit(1);
 console.log(`check passed, ${warnings.length} warning(s)`);

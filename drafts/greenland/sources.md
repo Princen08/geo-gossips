@@ -25,9 +25,13 @@ Checked 24 December 2026. Recheck chapters 6 to 8 just before the final render: 
 | 85% against joining the US, 56% for independence (497 people, January 2025) | Verian |
 | Independence needs a decision in Greenland, talks and consent of the Danish parliament | Self-Government Act, section 21 |
 | Danish grant about half of government revenue, fish over 90% of exports | Statistics Greenland, seen through a search summary |
+| Burj Khalifa 828 m | Guinness World Records, skyscrapercenter.com |
+| Grand Canyon 277 river miles, about 446 km | National Park Service, park profile |
+| Tunnels of Camp Century closed faster than expected; Project Iceworm cancelled 1966 | Journal of Glaciology (S0022143022001125), History.com |
+| Kalaallit Nunaat = land of the Kalaallit | Wikipedia, Wiktionary |
+| The eight countries: Denmark, Norway, Sweden, France, Germany, UK, Netherlands, Finland | NPR, 17 January 2026 |
 
-From general knowledge, still to be checked against a source before the storyboard: Burj Khalifa 828 m, Grand Canyon 446 km,
-tunnels squeezed by moving ice, "Kalaallit Nunaat" = land of the Kalaallit.
+Check the news chapters once more just before the final render.
 
 ## Pictures
 

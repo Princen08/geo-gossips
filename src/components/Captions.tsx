@@ -1,16 +1,16 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {leaving, ramp} from '../core/motion.ts';
-import {FONT, SAFE, textShadow} from '../core/theme.ts';
+import {FONT, H, SAFE, W, textShadow} from '../core/theme.ts';
 import type {TWord, Timeline} from '../core/timeline.ts';
 
 /** 2-4 words per caption, never across a sentence or beat, never wider than the safe zone. */
 export const paginate = (t: Timeline): TWord[][] => t.beats.flatMap((b) => {
-  const pages: TWord[][] = [];
+  const pages: TWord[][] = [], wide = W > H;
   let page: TWord[] = [];
   const chars = (p: TWord[]) => p.reduce((s, w) => s + w.text.length + 1, 0);
   for (const w of b.words) {
-    if (page.length === 4 || (page.length && chars([...page, w]) > 23)) { pages.push(page); page = []; }
+    if (page.length === (wide ? 7 : 4) || (page.length && chars([...page, w]) > (wide ? 38 : 23))) { pages.push(page); page = []; }
     page.push(w);
     if (/[.?!।,:;]$/.test(w.text)) { pages.push(page); page = []; }
   }

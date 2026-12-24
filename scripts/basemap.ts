@@ -92,6 +92,13 @@ const saveParents = async (dir: string, ext: string, tiles: Set<string>, z: numb
 /** Slight midtone lift: Blue Marble is dark on phones. */
 const TONE = Array.from({length: 256}, (_, i) => (i < 215 ? 1 : 1 - (i - 215) / 1000) * 255 * Math.pow(i / 255, 0.86));
 
+/** Rough outline of the ice sheet, kept inland of the fjords. */
+const GREENLAND_ICE = [[-48.5, 66], [-38, 66.5], [-30, 70], [-27, 74], [-27, 78], [-34, 81], [-50, 81.2], [-57.5, 80.7], [-62.5, 79.2], [-57, 76.5], [-52.5, 72.5], [-49.3, 69]];
+const inGreenlandIce = (lon: number, lat: number) => GREENLAND_ICE.reduce((inside, [x1, y1], i) => {
+  const [x2, y2] = GREENLAND_ICE[(i + 1) % GREENLAND_ICE.length];
+  return (y1 > lat) !== (y2 > lat) && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1 ? !inside : inside;
+}, false);
+
 const world = async () => {
   const src = await cached('bluemarble-8k.jpg', [
     'https://raw.githubusercontent.com/franky-adl/threejs-earth/main/src/assets/Albedo.jpg',
@@ -138,7 +145,8 @@ const world = async () => {
         const silty = h < 0 ? clamp((cb - cr - 15) / 20) * clamp((170 - cr) / 40)
           : clamp((Math.min(cb, cg) - cr - 35) / 25); // bright turquoise is never land: algae and silt in lakes
         // Arctic sea ice: white, but the terrain model has deep sea floor below it. Antarctica keeps its ice shelves.
-        const ice = lat > 50 && h < -4 ? clamp((Math.min(cr, cg, cb) - 70) / 40) : 0;
+        // So does Greenland: under its ice sheet the ground is pressed below sea level, but it is no sea.
+        const ice = lat > 50 && h < -4 && !(lat > 65 && lat < 82 && inGreenlandIce(((x + (px + 0.5) / T) / n) * 360 - 180, lat)) ? clamp((Math.min(cr, cg, cb) - 70) / 40) : 0;
         const lx = Math.min(LW - 2, (sx + 0.5) * (LW / info.width)), ly = Math.min(LH - 2, (sy + 0.5) * (LH / info.height));
         const li = Math.floor(ly) * LW + Math.floor(lx), fx = lx % 1, fy = ly % 1;
         const lake = ((lakes[li] * (1 - fx) + lakes[li + 1] * fx) * (1 - fy) + (lakes[li + LW] * (1 - fx) + lakes[li + LW + 1] * fx) * fy) / 255;

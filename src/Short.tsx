@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {MapStage} from './core/MapStage.tsx';
-import {C} from './core/theme.ts';
+import {C, setFormat} from './core/theme.ts';
 import type {Timeline} from './core/timeline.ts';
 import {Clouds, Finish} from './components/Atmosphere.tsx';
 import {Captions} from './components/Captions.tsx';
@@ -14,6 +14,7 @@ export type ShortProps = {id: string; timeline: Timeline | null; esriTiles?: str
 export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 1, soundOnly}) => {
   const frame = useCurrentFrame();
   const video = videos.find((v) => v.id === id)!;
+  setFormat(video.format);
   if (!timeline) return null;
   const sound = <Sound timeline={timeline} music={video.music ?? 'music/where-maps-end.wav'} />;
   if (soundOnly) return sound;

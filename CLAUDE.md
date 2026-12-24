@@ -28,7 +28,7 @@ hit-on-the-word, self-review and archive-photo rules apply here. Its own rendere
 is not used for map videos; `scripts/fetch_commons.py` is useful for licensed photo stickers. Where the two differ, this file wins:
 
 - Satellite imagery only. No parchment, no plain-colour maps (the flat satellite sheet is the default look). Objects and animals may stand on the blueprint `board`; maps never do. Dark moments use `grade: 'data'`.
-- 45-60 s, 135-165 words. Curiosity in the first second; the last beat answers the first.
+- Shorts: 45-60 s, 135-165 words. Long videos (`format: 'wide'`, 1920x1080, chapters): see `elements.md`, "Long widescreen videos". Curiosity in the first second; the last beat answers the first.
 - With `opening: 'clouds'`, no borders before 2.5 s. Something changes on screen at least every 2.5 s. At most 2-3 focal elements at once.
 - Readable content stays in x 64-930, y 220-1320. Captions sit at y 1366.
 - Every featured country gets its real flag (`type: 'flag'`), boundaries only from Natural Earth or a GeoJSON file.

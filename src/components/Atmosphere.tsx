@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ramp} from '../core/motion.ts';
+import {H, W} from '../core/theme.ts';
 
 /** Fractal value noise. Seeded, so every render worker draws the same sky. */
 export const noiseTexture = (size: number, seed: string, paint: (n: number) => [number, number, number, number], octaves: number, base: number) => {
@@ -45,7 +46,7 @@ export const Clouds: React.FC = () => {
         const p = ramp(frame, 0, end, 'out');
         const fade = 1 - ramp(frame, i * 0.12 * fps, end * (0.62 + i * 0.12), 'linear');
         return <div key={i} style={{
-          position: 'absolute', left: 540 - 1600, top: 960 - 1600, width: 3200, height: 3200, backgroundImage: `url(${src})`, backgroundSize: '3200px 3200px',
+          position: 'absolute', left: W / 2 - 1600, top: H / 2 - 1600, width: 3200, height: 3200, backgroundImage: `url(${src})`, backgroundSize: '3200px 3200px',
           opacity: fade * 0.8, transform: `rotate(${i * 75}deg) scale(${1 + i * 0.25 + p * (0.9 + i * 0.7)})`,
         }} />;
       })}
