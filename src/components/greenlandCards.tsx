@@ -50,9 +50,9 @@ export const IceTowers: React.FC<CardProps> = ({frame, fps, marks}) => {
     <polygon points={`60,1080 90,${LEVEL + 40} 170,${low(170)} ${bottom} 1750,${low(1750)} 1830,${LEVEL + 40} 1860,1080`} fill="url(#gc-rock)" />
     <polygon points={`${xs.map((x) => `${x},${top(x)}`).join(' ')} ${xs.slice().reverse().map((x) => `${x},${low(x)}`).join(' ')}`} fill="url(#gc-ice)" />
     {[0.25, 0.5, 0.75].map((k) => <polyline key={k} points={xs.map((x) => `${x},${mix(top(x), low(x), k)}`).join(' ')} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={3} />)}
-    {[0, 1, 2].map((i) => { const k = ramp(frame, marks[0] + i * 26 * s, 26 * s); return <path key={i} d={tower(960, LEVEL - i * 828 * PX)} fill="url(#gc-steel)" stroke="#22313c" strokeWidth={2.5} opacity={k * gone} transform={`translate(0 ${-(1 - k) * 150})`} />; })}
-    <g opacity={gone * ramp(frame, marks[0] + 60 * s, 20 * s)}><path d={`M1064 ${LEVEL}V${LEVEL - 2484 * PX}M1050 ${LEVEL}H1078M1050 ${LEVEL - 2484 * PX}H1078`} stroke={C.yellowHot} strokeWidth={6} fill="none" /></g>
-    <T x={1100} y={LEVEL - 200} size={62} k={gone * ramp(frame, marks[0] + 70 * s, 20 * s)} anchor="start" fill="#0d2a40"><tspan style={{filter: 'none'}}>3 × Burj Khalifa</tspan></T>
+    {[0, 1, 2].map((i) => { const k = ramp(frame, marks[0] + i * 80 * s, 30 * s); return <path key={i} d={tower(960, LEVEL - i * 828 * PX)} fill="url(#gc-steel)" stroke="#22313c" strokeWidth={2.5} opacity={k * gone} transform={`translate(0 ${-(1 - k) * 150})`} />; })}
+    <g opacity={gone * ramp(frame, marks[0] + 200 * s, 24 * s)}><path d={`M1064 ${LEVEL}V${LEVEL - 2484 * PX}M1050 ${LEVEL}H1078M1050 ${LEVEL - 2484 * PX}H1078`} stroke={C.yellowHot} strokeWidth={6} fill="none" /></g>
+    <T x={1100} y={LEVEL - 200} size={62} k={gone * ramp(frame, marks[0] + 210 * s, 24 * s)} anchor="start" fill="#0d2a40"><tspan style={{filter: 'none'}}>3 × Burj Khalifa</tspan></T>
     <T x={960} y={118} size={86} k={gone * ramp(frame, 8 * s, 22 * s)}>Ice over <Y>3 km</Y> thick</T>
     <T x={960} y={118} size={86} k={sink}>The ground is <Y>pressed down</Y></T>
     {[-300, 0, 300].map((d) => <path key={d} d={`M${960 + d} ${300 + sink * 40}v150m-34 -40l34 42l34 -42`} fill="none" stroke={C.danger} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" opacity={sink * (0.7 + 0.3 * Math.sin(frame / (9 * s)))} />)}

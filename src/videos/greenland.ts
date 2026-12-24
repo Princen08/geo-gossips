@@ -53,13 +53,13 @@ export const greenland: VideoConfig = {
     {
       chapter: 'शुरुआत', say: 'दुनिया का सबसे बड़ा टापू। और यहाँ रहने वाले? सिर्फ़ **सत्तावन हज़ार** लोग।', hero: 'Greenland in its own flag, filling the picture',
       camera: [{at: 'और', center: [-14, 71], zoom: 4.2, duration: 1.6}],
-      elements: [G(), {type: 'label', text: "World's **largest** island", center: [-41, 60.2], at: 0.1, until: 'और', size: 96, dy: 50}, {type: 'counter', value: 57000, caption: 'people live here', x: 1400, y: 470, at: 'सत्तावन'}],
+      elements: [G(), {type: 'label', text: "World's **largest** island", center: [-41, 60.2], at: 0.1, until: 'सत्तावन', size: 96, dy: 50}, {type: 'counter', value: 57000, caption: 'people live here', x: 1400, y: 470, at: 'सत्तावन'}],
     },
     {say: 'इतने कम, कि सब के सब नरेंद्र मोदी स्टेडियम में बैठ जाएँ, तो भी लगभग आधा स्टेडियम ख़ाली रहेगा।', hero: 'a stadium that stays half empty', elements: [{type: 'card', component: 'Stadium', full: true, marks: ['नरेंद्र', 'आधा'], at: 0.3}]},
     {
       say: 'फिर भी, अमेरिका इसे ख़रीदना चाहता था। एक बार नहीं, कई बार।', hero: 'the USA reaches for Greenland',
       camera: [{center: [-66, 56], zoom: 3.35, duration: 1.4}],
-      elements: [G(0, '+0'), flag('usa', 'us', 'अमेरिका'), {type: 'route', points: [[-77, 38.9], NUUK], color: KEY, arrow: true, draw: 1, at: 'अमेरिका', sfx: 'ratchet'}, {type: 'label', text: 'USA wants to **buy** it', center: [-92, 27], at: 'ख़रीदना', size: 92}],
+      elements: [G(0, '+0'), flag('usa', 'us', 'अमेरिका'), {type: 'route', points: [[-77, 38.9], NUUK], color: KEY, arrow: true, draw: 1, at: 'अमेरिका', sfx: 'ratchet'}, {type: 'label', text: 'USA wants to **buy** it', center: [-92, 27], at: 'ख़रीदना', size: 92}, {type: 'label', text: '**Again** and again', center: [-30, 38], at: 'कई', size: 92}],
     },
     {
       say: 'यहाँ बर्फ़ के नीचे एक **गुप्त शहर** बनाया गया था। और दो हज़ार छब्बीस में, इसी टापू को लेकर अमेरिका और यूरोप आमने-सामने आ गए।', hero: 'the hidden city, then two sides on the globe',
@@ -75,12 +75,12 @@ export const greenland: VideoConfig = {
     {
       say: 'लेकिन असल में, अफ़्रीका इससे **चौदह गुना** बड़ा है।', hero: 'the true Greenland, tiny inside Africa',
       camera: [{center: [2, 28], zoom: 2.2, duration: 1.3}],
-      elements: [{type: 'fill', area: 'africa', color: '#FF6B00', opacity: 0.6, at: 0, sfx: false, flash: false}, {type: 'lift', area: 'grl', to: [22, 6], color: '#FFFFFF', duration: 1.6, at: 0.2}, {type: 'counter', value: 14, prefix: '×', caption: 'Africa is larger', center: [-32, 2], at: 'चौदह'}],
+      elements: [{type: 'fill', area: 'africa', color: '#FF6B00', opacity: 0.6, at: 0, sfx: false, flash: false}, {type: 'lift', area: 'grl', to: [22, 6], color: '#FFFFFF', duration: 1.6, at: 0.2}, {type: 'counter', value: 14, prefix: '×', caption: 'Africa is larger', center: [-32, 2], at: 'अफ़्रीका'}],
     },
     {
       say: 'वजह? धरती गोल है, और नक़्शा सपाट।', hero: 'the flat sheet bends into the Earth', projection: 'globe',
-      camera: [{center: [-28, 48], zoom: 2.95, duration: 1.8}],
-      elements: [G(0.2), {type: 'label', text: 'Earth is **round**', center: [-28, 12], at: 'गोल', size: 92}],
+      camera: [{center: [-28, 48], zoom: 2.95, duration: 1.3}],
+      elements: [G(0), {type: 'label', text: 'Earth is **round**', center: [-28, 12], at: 'धरती', size: 92}],
     },
     {
       say: 'गोल चीज़ को सपाट करो, तो ध्रुवों के पास की ज़मीन फैल जाती है।', hero: 'the Earth unrolls and Greenland swells', projection: 'mercator',
@@ -90,7 +90,7 @@ export const greenland: VideoConfig = {
     {
       say: 'अब ग्रीनलैंड को खिसका कर भारत के ऊपर रखते हैं। ये भारत का सिर्फ़ **दो तिहाई** है।', hero: 'Greenland slides over India at true size',
       camera: [{center: [66, 27], zoom: 3.35, duration: 1.8}],
-      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: RED, duration: 1.8, at: 0.1}, {type: 'label', text: 'Greenland = **2/3** of India', center: [54, 9], at: 'दो', size: 88}],
+      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: RED, duration: 1.8, at: 0.1}, {type: 'label', text: '**2/3** of India', center: [54, 9], at: 'ये', size: 88}],
     },
     {
       say: 'फिर भी, ये छोटा नहीं है। उत्तर से दक्षिण तक, क़रीब दो हज़ार छह सौ किलोमीटर।', hero: 'top to bottom in one line', projection: 'globe',
@@ -124,7 +124,7 @@ export const greenland: VideoConfig = {
     {
       say: 'पुरानी कहानियाँ कहती हैं, उसने जान-बूझकर इसका नाम ग्रीनलैंड रखा। क्योंकि नाम अच्छा होगा, तो लोग आएँगे।', hero: 'a name as an advertisement',
       camera: [{center: [-44.5, 62], zoom: 6.6, duration: 1.7}],
-      elements: [{type: 'sticker', src: 'library/viking.png', center: [-51, 61.2], width: 270, at: 'उसने'}, {type: 'label', text: '**Green**land', center: [-42, 63.2], at: 'ग्रीनलैंड', glow: GOOD, size: 130}, {type: 'label', text: 'A good name brings people', center: [-42, 61.6], at: 'नाम अच्छा', size: 66}],
+      elements: [{type: 'sticker', src: 'library/viking.png', center: [-51, 61.2], width: 270, at: 'उसने'}, {type: 'label', text: '**Green**land', center: [-42, 63.2], at: 'ग्रीनलैंड', glow: GOOD, size: 130}, {type: 'label', text: 'Good name, more **people**', center: [-42, 61.6], at: 'क्योंकि', size: 66}],
     },
     {
       say: 'और लोग आए भी। दक्षिण के हरे किनारों पर उन्होंने खेत बनाए, गाय पाली, चर्च बनाए।', hero: 'farm, cow, church on the green shore',
@@ -138,7 +138,7 @@ export const greenland: VideoConfig = {
     {
       say: 'ठंड बढ़ी? व्यापार टूटा? या लोग चुपचाप लौट गए? इतिहासकार आज भी एकमत नहीं हैं।', hero: 'three possible answers, none proven', grade: 'data',
       camera: [{center: [-44, 62.4], zoom: 6.3, duration: 1.5}],
-      elements: [{type: 'label', text: 'Colder?', center: [-53.5, 61.2], at: 'ठंड', size: 84}, {type: 'label', text: 'Trade lost?', center: [-44, 63.4], at: 'व्यापार', size: 84}, {type: 'label', text: 'Left quietly?', center: [-34.5, 61.2], at: 'लोग', size: 84}, {type: 'label', text: '**Nobody** knows for sure', center: [-44, 60.2], at: 'इतिहासकार', size: 88}],
+      elements: [{type: 'label', text: 'Colder?', center: [-53.5, 61.2], at: 'ठंड', size: 84}, {type: 'label', text: 'Trade lost?', center: [-44, 63.4], at: 'व्यापार', size: 84}, {type: 'label', text: 'Left quietly?', center: [-34.5, 61.2], at: 'लोग', size: 84}, {type: 'label', text: '**Nobody** knows', center: [-44, 60.2], at: 'इतिहासकार', size: 88}],
     },
     {
       say: 'लेकिन एक और समाज यहाँ टिका रहा। **इनुइट।** वो बर्फ़ से लड़े नहीं, उन्होंने बर्फ़ के साथ जीना सीखा। आज ग्रीनलैंड के ज़्यादातर लोग उन्हीं के वंशज हैं।', hero: 'the Inuit stay',
@@ -146,26 +146,30 @@ export const greenland: VideoConfig = {
       elements: [{type: 'label', text: '**Inuit**', center: [-43, 72], at: 'इनुइट', size: 130}, {type: 'sticker', src: 'library/inuit-man.png', center: [-48.5, 69], width: 250, at: 'इनुइट', until: 'आज'}, {type: 'sticker', src: 'library/inuit-woman.png', center: [-44, 69], width: 250, at: 'वो', until: 'आज'}, {type: 'travel', points: [[-40, 67.8], [-34.5, 69.2]], src: 'library/dog-sled.png', width: 270, duration: 2, at: 'उन्होंने', until: 'आज'}, G('आज'), {type: 'label', text: 'Ancestors of **most** Greenlanders', center: [-43, 68.6], at: 'ज़्यादातर', size: 70}],
     },
     {
-      say: 'फिर सत्रह सौ इक्कीस में, डेनमार्क के राजा की मंज़ूरी से, एक पादरी यहाँ आया। वो खोए हुए वाइकिंग ढूँढ रहा था। वाइकिंग नहीं मिले, पर डेनमार्क का राज शुरू हो गया।', hero: 'a priest sails in, a kingdom follows',
+      say: 'फिर सत्रह सौ इक्कीस में, डेनमार्क के राजा की मंज़ूरी से, एक पादरी यहाँ आया।', hero: 'a priest sails in',
       camera: [{center: [-24, 62], zoom: 4.2, duration: 1.6}],
-      elements: [{type: 'film', text: '1721', at: 'में'}, flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Denmark-Norway', center: [14, 52.5], at: 'डेनमार्क', until: 'वाइकिंग नहीं', size: 64}, {type: 'travel', points: EGEDE, src: 'library/sailing-ship.png', width: 200, flip: true, duration: 3.4, at: 'पादरी', until: 'वाइकिंग नहीं'}, {type: 'label', text: 'Looking for lost **Vikings**', center: [-24, 54], at: 'खोए', until: 'पर', size: 80}, flag('grl', 'dk', 'पर डेनमार्क'), {type: 'label', text: '**Danish** rule begins', center: [-24, 54], at: 'पर डेनमार्क', size: 92}],
+      elements: [{type: 'film', text: '1721', at: 'में'}, flag('dnk', 'dk', 'डेनमार्क', '+1'), {type: 'label', text: 'Denmark-Norway', center: [14, 52.5], at: 'डेनमार्क', size: 64}, {type: 'travel', points: EGEDE, src: 'library/sailing-ship.png', width: 200, flip: true, duration: 3.4, at: 'पादरी', until: '+1'}],
+    },
+    {
+      say: 'वो खोए हुए वाइकिंग ढूँढ रहा था। वाइकिंग नहीं मिले, पर डेनमार्क का राज शुरू हो गया।', hero: 'he looks for Vikings, and a kingdom stays',
+      elements: [{type: 'label', text: 'Looking for lost **Vikings**', center: [-24, 54], at: 'खोए', until: 'पर', size: 80}, flag('grl', 'dk', 'पर डेनमार्क'), {type: 'label', text: '**Danish** rule', center: [-24, 54], at: 'पर डेनमार्क', size: 92}],
     },
     {
       say: 'अब एक अजीब बात देखिए। ग्रीनलैंड की राजधानी नूक से, डेनमार्क साढ़े तीन हज़ार किलोमीटर दूर है। और **न्यूयॉर्क?** सिर्फ़ तीन हज़ार।', hero: 'two lines: the ruler is farther than the neighbour',
       camera: [{center: [-34, 56], zoom: 3.75, duration: 1.6}],
       elements: [G(0.2, '+1', 0.6), {type: 'pin', text: 'Nuuk', center: NUUK, at: 'नूक', side: 'left'}, {type: 'measure', from: NUUK, to: CPH, at: 'डेनमार्क', size: 68, color: WATER}, {type: 'measure', from: NUUK, to: NYC, at: 'न्यूयॉर्क', size: 68, color: KEY}, {type: 'pin', text: 'New York', center: NYC, at: 'न्यूयॉर्क', side: 'left'}],
     },
-    {say: 'यानी राज यूरोप का, पर पड़ोस अमेरिका का। यही बात, आगे सारी मुसीबत की जड़ बनेगी।', hero: 'ruled from one side, neighbour of the other', elements: [flag('dnk', 'dk', 0.1), {type: 'label', text: 'Ruled from **Europe**', center: [6, 47], at: 'यूरोप', size: 76}, flag('usa', 'us', 'अमेरिका'), {type: 'label', text: 'Next to **America**', center: [-80, 30], at: 'अमेरिका', size: 76}]},
+    {say: 'यानी राज यूरोप का, पर पड़ोस अमेरिका का। यही बात, आगे सारी मुसीबत की जड़ बनेगी।', hero: 'ruled from one side, neighbour of the other', elements: [flag('dnk', 'dk', 0.1), {type: 'label', text: 'Ruled from **Europe**', center: [6, 47], at: 'यूरोप', size: 76}, flag('usa', 'us', 'अमेरिका'), {type: 'label', text: 'Next to **America**', center: [-80, 30], at: 'अमेरिका', size: 76}, {type: 'border', area: 'grl', color: RED, draw: 1.2, at: 'मुसीबत', sfx: 'ratchet'}]},
     {
       chapter: 'बर्फ़ के नीचे', say: 'पर पहले, ज़रा इस बर्फ़ के नीचे झाँकते हैं। ग्रीनलैंड का क़रीब अस्सी प्रतिशत हिस्सा बर्फ़ से ढका है। कहीं-कहीं ये बर्फ़ **तीन किलोमीटर** से भी मोटी है।', hero: 'four fifths of the island are ice',
-      camera: [{center: [-20, 71.5], zoom: 4.35, duration: 1.7}],
+      camera: [{center: [-20, 71.5], zoom: 4.35, duration: 1.7}, {at: 'हिस्सा', zoom: 4.6, duration: 1.8}],
       elements: [{type: 'fill', area: 'grl', color: '#dff1fb', texture: 'ice', at: 'ग्रीनलैंड'}, {type: 'counter', value: 80, suffix: '%', caption: 'covered by ice', x: 1420, y: 400, at: 'अस्सी', until: 'कहीं-कहीं'}, {type: 'counter', value: 3, prefix: 'over ', suffix: ' km', caption: 'thick in places', x: 1420, y: 400, at: 'तीन'}],
     },
     {say: 'इतनी मोटी, कि **बुर्ज ख़लीफ़ा** जैसी तीन इमारतें एक के ऊपर एक रख दो, तो भी बर्फ़ से बाहर नहीं निकलेंगी। इस बर्फ़ का वज़न इतना है, कि नीचे की ज़मीन दब गई है। बीच के कई हिस्से, समुद्र के स्तर से भी नीचे हैं।', hero: 'three towers vanish inside the ice, then the ground sinks', elements: [{type: 'card', component: 'IceTowers', full: true, marks: ['बुर्ज', 'नीचे की', 'बीच के'], at: 0.2}]},
     {
       say: 'और दो हज़ार तेरह में, वैज्ञानिकों को रडार से कुछ और मिला। बर्फ़ के नीचे छुपी, एक **विशाल घाटी।**', hero: 'radar draws a canyon nobody knew',
       camera: [{center: [-46, 77.4], zoom: 5.9, duration: 1.7}],
-      elements: [{type: 'travel', points: [[-70, 76.4], [-52, 78.2], [-34, 77]], src: 'library/plane.png', width: 230, duration: 3, at: 'वैज्ञानिकों', until: 'बर्फ़'}, {type: 'route', points: CANYON, color: WATER, glow: true, draw: 1.8, at: 'छुपी', until: '+1', sfx: 'ratchet'}, {type: 'label', text: '**2013**', center: [-36, 80.4], at: 'तेरह', size: 110}, {type: 'label', text: 'A hidden **canyon**', center: [-36, 75.3], at: 'विशाल', size: 88}],
+      elements: [{type: 'travel', points: [[-70, 76.4], [-52, 78.2], [-34, 77]], src: 'library/plane.png', width: 230, duration: 3, at: 'वैज्ञानिकों', until: 'बर्फ़'}, {type: 'route', points: CANYON, color: WATER, glow: true, draw: 1.8, at: 'छुपी', until: '+1', sfx: 'ratchet'}, {type: 'label', text: '**2013**', center: [-36, 80.4], at: 'तेरह', size: 110}, {type: 'label', text: 'A hidden **canyon**', center: [-36, 75.3], at: 'छुपी', size: 88}],
     },
     {
       say: 'साढ़े सात सौ किलोमीटर लंबी। अमेरिका के मशहूर ग्रैंड कैन्यन से भी लंबी। और उसे आज तक किसी इंसान ने अपनी आँखों से नहीं देखा।', hero: 'longer than the Grand Canyon, seen by nobody',
@@ -173,8 +177,8 @@ export const greenland: VideoConfig = {
     },
     {
       say: 'लेकिन ये बर्फ़ पिघल रही है। लगातार तीस साल से, ग्रीनलैंड हर साल जितनी बर्फ़ पाता है, उससे ज़्यादा खो देता है।', hero: 'the ice front at Ilulissat',
-      camera: [{center: [-49.7, 69.16], zoom: 9.4, duration: 2.2}],
-      elements: [{type: 'callout', text: 'Ilulissat glacier', center: [-49.6, 69.17], at: 'पिघल', until: 'लगातार', dx: 260, dy: -230, size: 72}, {type: 'counter', value: 30, suffix: ' years', caption: 'in a row: more ice lost than gained', x: 960, y: 300, at: 'तीस'}],
+      camera: [{center: [-49.7, 69.16], zoom: 9.4, duration: 1.7}],
+      elements: [{type: 'callout', text: 'Ilulissat glacier', center: [-49.6, 69.17], at: 'पिघल', dx: 260, dy: -230, size: 72}, {type: 'counter', value: 30, suffix: ' years', caption: 'in a row: more ice lost than gained', x: 960, y: 680, at: 'तीस'}],
     },
     {
       say: 'अगर ये सारी बर्फ़ पिघल जाए, तो दुनिया भर का समुद्र **सात मीटर** से ज़्यादा ऊपर उठ जाएगा। इसमें सदियाँ लगेंगी, पर इसका असर मुंबई और कोलकाता तक पहुँचेगा।', hero: 'the water climbs past the first floor',
@@ -189,17 +193,17 @@ export const greenland: VideoConfig = {
     {
       chapter: 'बर्फ़ के नीचे का शहर', say: 'दूसरा विश्व युद्ध। उन्नीस सौ चालीस में, जर्मनी ने डेनमार्क पर क़ब्ज़ा कर लिया।', hero: 'Germany takes Denmark',
       camera: [{center: [10.5, 54.2], zoom: 5.5, duration: 1.7}],
-      elements: [{type: 'film', text: '1940', at: 'चालीस'}, {type: 'fill', area: 'deu', color: RED, at: 'जर्मनी', until: '+0'}, {type: 'label', text: 'Germany', center: [10.3, 51], at: 'जर्मनी', size: 84}, flag('dnk', 'dk', 'डेनमार्क', 'क़ब्ज़ा'), {type: 'fill', area: 'dnk', color: RED, hatch: true, opacity: 0.7, at: 'क़ब्ज़ा'}, {type: 'label', text: '**Occupied**', center: [15.8, 57], at: 'क़ब्ज़ा', size: 88}],
+      elements: [{type: 'film', text: '1940', at: 'चालीस'}, {type: 'fill', area: 'deu', color: RED, at: 'जर्मनी', until: '+0'}, {type: 'label', text: 'Germany', center: [10.3, 51], at: 'जर्मनी', size: 84}, flag('dnk', 'dk', 'युद्ध', 'क़ब्ज़ा'), {type: 'fill', area: 'dnk', color: RED, hatch: true, opacity: 0.7, at: 'क़ब्ज़ा'}, {type: 'label', text: '**Occupied**', center: [15.8, 57], at: 'क़ब्ज़ा', size: 88}],
     },
     {
       say: 'ग्रीनलैंड अकेला पड़ गया। और अमेरिका ने यहाँ अपने अड्डे बना लिए।', hero: 'American bases appear along the coast',
-      camera: [{center: [-46, 66.5], zoom: 4.75, duration: 1.7}],
-      elements: [{type: 'label', text: 'Cut off', center: [-41, 72.5], at: 'अकेला', until: 'और', size: 92}, {type: 'route', points: [[-67, 48], [-60, 56], [-46, 60.9]], color: RIVAL, arrow: true, draw: 0.9, at: 'अमेरिका', sfx: 'ratchet'}, {type: 'icons', icon: 'plane', points: [NARSARSUAQ, [-50.7, 67.0], [-52.8, 68.7], [-37.2, 65.7]], size: 1, at: 'अड्डे'}, {type: 'label', text: 'US **bases**', center: [-14, 69], at: 'अड्डे', size: 100}],
+      camera: [{center: [-46, 66.5], zoom: 4.75, duration: 1.3}],
+      elements: [{type: 'label', text: 'Cut off', center: [-41, 72.5], at: 'ग्रीनलैंड', until: 'अड्डे', size: 92}, {type: 'route', points: [[-67, 48], [-60, 56], [-46, 60.9]], color: RIVAL, arrow: true, draw: 0.9, at: 'अमेरिका', sfx: 'ratchet'}, {type: 'icons', icon: 'plane', points: [NARSARSUAQ, [-50.7, 67.0], [-52.8, 68.7], [-37.2, 65.7]], size: 1, at: 'अड्डे'}, {type: 'label', text: 'US **bases**', center: [-14, 69], at: 'अड्डे', size: 100}],
     },
     {
       say: 'युद्ध ख़त्म हुआ, पर अमेरिका जाना नहीं चाहता था। उन्नीस सौ छियालीस में, उसने डेनमार्क के सामने एक प्रस्ताव रखा। ग्रीनलैंड हमें बेच दो। क़ीमत? **दस करोड़ डॉलर,** वो भी सोने में।', hero: 'a price in gold',
       camera: [{center: [-41, 71], zoom: 4.35, duration: 1.6}],
-      elements: [{type: 'film', text: '1946', at: 'छियालीस'}, {type: 'label', text: 'Sell us **Greenland**', center: [-41, 73], at: 'ग्रीनलैंड', until: 'क़ीमत', size: 96}, {type: 'counter', prefix: '$', value: 100, suffix: ' million', caption: 'offered in 1946', x: 960, y: 270, at: 'दस'}, {type: 'gather', center: [-41, 69.5], count: 9, src: 'library/gold-bars.png', size: 150, at: 'सोने'}],
+      elements: [{type: 'film', text: '1946', at: 'छियालीस'}, flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Sell us **Greenland**', center: [-41, 73], at: 'प्रस्ताव', until: 'क़ीमत', size: 96}, {type: 'counter', prefix: '$', value: 100, suffix: ' million', caption: 'offered in 1946', x: 960, y: 270, at: 'दस'}, {type: 'gather', center: [-41, 69.5], count: 9, src: 'library/gold-bars.png', size: 150, at: 'करोड़'}],
     },
     {say: 'डेनमार्क ने नहीं बेचा। और ये बात दुनिया को, उन्नीस सौ इक्यानवे तक पता ही नहीं चली।', hero: 'the answer is no, and it stays secret', elements: [flag('grl', 'dk', 0), {type: 'label', text: 'Denmark: **No**', center: [-2, 74], at: 'नहीं', size: 120}, {type: 'label', text: 'Secret until **1991**', center: [-8, 66.5], at: 'इक्यानवे', size: 92}]},
     {
@@ -219,7 +223,7 @@ export const greenland: VideoConfig = {
     },
     {
       say: 'दुनिया से कहा गया, ये एक साइंस स्टेशन है। लेकिन असली योजना कुछ और थी।', hero: 'a scientist in front, a missile behind',
-      elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/scientist.png', x: 620, y: 590, width: 290, at: 'साइंस', enter: 'rise'}, {type: 'counter', value: 1, prefix: 'Story ', caption: 'a science station', x: 620, y: 150, at: 'साइंस'}, {type: 'sticker', src: 'library/missile.png', x: 1300, y: 580, width: 190, at: 'लेकिन', enter: 'rise'}, {type: 'counter', value: 2, prefix: 'Story ', caption: 'a military plan', x: 1300, y: 150, at: 'योजना', color: RED}],
+      elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/scientist.png', x: 620, y: 590, width: 290, at: 'साइंस', enter: 'rise'}, {type: 'counter', value: 1, prefix: 'Story ', caption: 'a science station', x: 620, y: 150, at: 'साइंस'}, {type: 'sticker', src: 'library/missile.png', x: 1300, y: 580, width: 190, at: 'लेकिन', enter: 'rise'}, {type: 'counter', value: 2, prefix: 'Story ', caption: 'a military plan', x: 1300, y: 150, at: 'असली', color: RED}],
     },
     {
       say: 'बर्फ़ के नीचे हज़ारों किलोमीटर लंबी सुरंगें, और उनमें **छह सौ परमाणु मिसाइलें।**', hero: 'a net of tunnels and 600 missiles', grade: 'data',
@@ -239,7 +243,7 @@ export const greenland: VideoConfig = {
     },
     {
       chapter: 'असली वजह', say: 'जवाब नक़्शे में नहीं, **ग्लोब** में है। सपाट नक़्शे पर, रूस और अमेरिका एक-दूसरे से बहुत दूर दिखते हैं।', hero: 'on the flat map the rivals look far apart', projection: 'mercator',
-      camera: [{center: [0, 47], zoom: 1.95, duration: 1.6}],
+      camera: [{center: [0, 47], zoom: 1.95, duration: 1.2}],
       elements: [{type: 'label', text: 'Map or **globe?**', center: [-10, 8], at: 'नक़्शे', until: 'सपाट', size: 100}, flag('rus', 'ru', 'रूस', '+1'), flag('usa', 'us', 'अमेरिका', '+1'), {type: 'label', text: 'Russia', center: [95, 50], at: 'रूस', size: 80}, {type: 'label', text: 'USA', center: [-100, 29], at: 'अमेरिका', size: 80}, {type: 'route', points: [[-75, 41], [-30, 45], [28, 53]], color: '#FFFFFF', dashed: true, draw: 1, at: 'एक-दूसरे'}, {type: 'label', text: '**Far apart?**', center: [-22, 33], at: 'एक-दूसरे', size: 88}],
     },
     {
@@ -267,7 +271,7 @@ export const greenland: VideoConfig = {
       camera: [{center: [-45.5, 61.2], zoom: 7.2, duration: 1.7}],
       elements: [{type: 'sticker', src: 'library/ore.png', center: [-45.98, 61.0], width: 250, at: 'रेयर'}, {type: 'label', text: '**Rare earths**', center: [-45.98, 62.4], at: 'रेयर', size: 110}, {type: 'label', text: 'Phones', center: [-51.5, 61.6], at: 'फ़ोन', size: 84}, {type: 'sticker', src: 'library/car.png', center: [-51.5, 60.5], width: 260, at: 'इलेक्ट्रिक'}, {type: 'label', text: 'Fighter jets', center: [-39.8, 61], at: 'लड़ाकू', size: 84}],
     },
-    {say: 'ग्रीनलैंड के पास इनका क़रीब पंद्रह लाख टन का भंडार है। दुनिया में **आठवें** नंबर पर।', hero: 'the size of the treasure', elements: [{type: 'counter', value: 1.5, decimals: 1, suffix: ' million t', caption: 'rare earth reserves', x: 960, y: 230, at: 'पंद्रह'}, {type: 'gather', center: [-45.9, 60.9], count: 9, src: 'library/ore.png', size: 140, at: 'टन'}, {type: 'label', text: '**8th** in the world', center: [-39.8, 61.3], at: 'दुनिया', size: 88}]},
+    {say: 'ग्रीनलैंड के पास इनका क़रीब पंद्रह लाख टन का भंडार है। दुनिया में **आठवें** नंबर पर।', hero: 'the size of the treasure', elements: [{type: 'counter', value: 1.5, decimals: 1, suffix: ' million t', caption: 'rare earth reserves', x: 960, y: 230, at: 'पंद्रह'}, {type: 'gather', center: [-45.9, 60.9], count: 9, src: 'library/ore.png', size: 140, at: 'टन'}, {type: 'label', text: '**8th** largest', center: [-39.8, 61.3], at: 'दुनिया', size: 88}]},
     {say: 'पर मज़े की बात? यहाँ अब तक **रेयर अर्थ** की एक भी बड़ी खदान चालू नहीं हुई।', hero: 'not one big mine', elements: [{type: 'sticker', src: 'library/excavator.png', center: [-45.9, 61.0], width: 270, at: 'बड़ी'}, {type: 'x', center: [-45.9, 61.0], at: 'नहीं'}, {type: 'counter', value: 0, from: 9, caption: 'rare earth mines running', x: 960, y: 230, at: 'रेयर'}]},
     {
       say: 'सड़क नहीं, कड़ाके की ठंड, और बहुत कम मज़दूर। ऊपर से, दो हज़ार इक्कीस के एक क़ानून ने यूरेनियम वाली खदानों पर रोक लगा दी। यानी ख़ज़ाना है, पर ताला बहुत मज़बूत है।', hero: 'four locks on one chest',
@@ -277,25 +281,25 @@ export const greenland: VideoConfig = {
     {
       chapter: 'दो हज़ार छब्बीस', say: 'अब आते हैं दो हज़ार छब्बीस पर। जनवरी में, अमेरिका के राष्ट्रपति ट्रंप ने कहा, उन्हें ग्रीनलैंड चाहिए। और साथ न देने वाले आठ यूरोपीय देशों को **टैरिफ़** की धमकी दी।', hero: 'eight countries under threat',
       camera: [{center: [-28, 56], zoom: 3.35, duration: 1.7}],
-      elements: [{type: 'film', text: '2026', at: 'छब्बीस'}, flag('usa', 'us', 'अमेरिका', '+1'), G('ग्रीनलैंड', '+1'), {type: 'label', text: '“We need **Greenland**”', center: [-92, 25], at: 'ग्रीनलैंड', until: 'और', size: 72}, ...EIGHT.map(([a, i], n) => flag(a, i, n < 4 ? 'आठ' : 'यूरोपीय', '+1')), {type: 'label', text: 'Tariff threat to **8** countries', center: [-20, 32], at: 'आठ', size: 84}],
+      elements: [{type: 'film', text: '2026', at: 'छब्बीस'}, flag('usa', 'us', 'अमेरिका', '+1'), G('ग्रीनलैंड', '+1'), {type: 'label', text: '“We need **Greenland**”', center: [-92, 25], at: 'उन्हें', until: 'आठ', size: 72}, ...EIGHT.map(([a, i], n) => flag(a, i, n < 4 ? 'आठ' : 'यूरोपीय', '+1')), {type: 'label', text: 'Tariff threat to **8** countries', center: [-20, 32], at: 'वाले', size: 84}],
     },
     {say: 'सोचिए। अमेरिका और डेनमार्क, दोनों नेटो में हैं। यानी दोस्त, दोस्त को धमका रहा था।', hero: 'two allies face each other', elements: [{type: 'blur', at: 0}, {type: 'flagBuddy', iso2: 'us', mood: 'angry', x: 620, y: 480, width: 420, at: 'अमेरिका'}, {type: 'flagBuddy', iso2: 'dk', mood: 'shocked', x: 1300, y: 480, width: 360, at: 'डेनमार्क'}, {type: 'counter', value: 2, suffix: ' allies', caption: 'both in NATO', x: 960, y: 790, at: 'नेटो'}]},
     {say: 'कुछ ही दिनों में ट्रंप पीछे हटे। कहा, ताक़त का इस्तेमाल नहीं करेंगे, और **टैरिफ़** भी नहीं लगाएँगे।', hero: 'the threat is dropped', elements: [{type: 'label', text: 'No **force**', center: [-62, 37], at: 'ताक़त', size: 96}, {type: 'label', text: 'No **tariffs**', center: [2, 37], at: 'टैरिफ़', size: 96}]},
     {
       say: 'फिर महीनों बातचीत चली। और सितंबर में, अमेरिका, डेनमार्क और ग्रीनलैंड ने एक **समझौते** पर दस्तख़त किए।', hero: 'three flags, one paper',
-      elements: [{type: 'film', text: 'Sept 2026', at: 'सितंबर'}, flag('usa', 'us', 'अमेरिका'), flag('dnk', 'dk', 'डेनमार्क'), G('ग्रीनलैंड', undefined), {type: 'label', text: 'A **deal** is signed', center: [-28, 34], at: 'समझौते', size: 100}],
+      elements: [{type: 'film', text: 'Sept 2026', at: 'सितंबर'}, flag('usa', 'us', 'अमेरिका'), flag('dnk', 'dk', 'डेनमार्क'), G('ग्रीनलैंड', undefined), {type: 'label', text: 'A **deal**', center: [-28, 34], at: 'समझौते', size: 100}],
     },
     {
       say: 'अमेरिका अपना पुराना अड्डा बढ़ा सकता है। और दो नई जगहों पर सैन्य इलाक़े बना सकता है। एक दक्षिण में, एक पूरब में।', hero: 'three places light up in turn',
       camera: [{center: [-32, 70.5], zoom: 4.35, duration: 1.7}],
-      elements: [G(0, '+1', 0.55), {type: 'callout', text: 'Pituffik', center: THULE, at: 'अड्डा', until: '+1', dx: -330, dy: -40, size: 72}, {type: 'radar', center: THULE, at: 'अड्डा', until: '+1', color: KEY}, {type: 'callout', text: 'Narsarsuaq', center: NARSARSUAQ, at: 'दक्षिण', until: '+1', dx: -340, dy: 10, size: 72}, {type: 'radar', center: NARSARSUAQ, at: 'दक्षिण', until: '+1', color: KEY}, {type: 'callout', text: 'Mestersvig', center: MESTERSVIG, at: 'पूरब', until: '+1', dx: 330, dy: -30, size: 72}, {type: 'radar', center: MESTERSVIG, at: 'पूरब', until: '+1', color: KEY}],
+      elements: [G(0, '+1', 0.55), {type: 'label', text: '+ **2** new places', center: [2, 58], at: 'दो', until: 'पूरब', size: 84}, {type: 'callout', text: 'Pituffik', center: THULE, at: 'अड्डा', until: '+1', dx: -330, dy: -40, size: 72}, {type: 'radar', center: THULE, at: 'अड्डा', until: '+1', color: KEY}, {type: 'callout', text: 'Narsarsuaq', center: NARSARSUAQ, at: 'दक्षिण', until: '+1', dx: -340, dy: 10, size: 72}, {type: 'radar', center: NARSARSUAQ, at: 'दक्षिण', until: '+1', color: KEY}, {type: 'callout', text: 'Mestersvig', center: MESTERSVIG, at: 'पूरब', until: '+1', dx: 330, dy: -30, size: 72}, {type: 'radar', center: MESTERSVIG, at: 'पूरब', until: '+1', color: KEY}],
     },
     {say: 'इस **समझौते** की कोई आख़िरी तारीख़ नहीं है।', hero: 'no last day', elements: [{type: 'label', text: '**No end date**', center: [4, 53], at: 'आख़िरी', size: 96}]},
-    {say: 'पर एक बात साफ़ लिखी गई। ग्रीनलैंड **बिका नहीं** है। वो आज भी डेनमार्क के राज्य का हिस्सा है।', hero: 'the flag stays', elements: [G(0, '+0'), {type: 'border', area: 'grl', color: KEY, draw: 1.2, at: 'ग्रीनलैंड', sfx: 'ratchet'}, {type: 'label', text: '**Not sold**', center: [-41, 73], at: 'बिका', size: 130}, {type: 'label', text: 'Still in the Kingdom of **Denmark**', center: [-41, 59], at: 'डेनमार्क', size: 72, dy: 30}]},
+    {say: 'पर एक बात साफ़ लिखी गई। ग्रीनलैंड **बिका नहीं** है। वो आज भी डेनमार्क के राज्य का हिस्सा है।', hero: 'the flag stays', elements: [G(0, '+0'), {type: 'border', area: 'grl', color: KEY, draw: 1.2, at: 'ग्रीनलैंड', sfx: 'ratchet'}, {type: 'label', text: '**Not sold**', center: [-41, 73], at: 'बिका', size: 130}, {type: 'label', text: 'Still in the **Danish** Kingdom', center: [-41, 59], at: 'वो', size: 72, dy: 30}]},
     {
       say: 'लेकिन इस पूरी कहानी में, एक सवाल सबसे कम पूछा गया। ग्रीनलैंड के लोग क्या चाहते हैं?', hero: 'the people of Nuuk',
       camera: [{center: [-51.69, 64.18], zoom: 13.0, duration: 2.8, ease: 'dive'}],
-      elements: [{type: 'sticker', src: 'library/inuit-man.png', x: 560, y: 560, width: 250, at: 'लोग'}, {type: 'sticker', src: 'library/inuit-woman.png', x: 1360, y: 560, width: 250, at: 'लोग'}, {type: 'label', text: 'What do **they** want?', center: [-51.69, 64.18], dy: -290, at: 'ग्रीनलैंड', size: 110}],
+      elements: [{type: 'sticker', src: 'library/inuit-man.png', x: 560, y: 560, width: 250, at: 'लोग'}, {type: 'sticker', src: 'library/inuit-woman.png', x: 1360, y: 560, width: 250, at: 'लोग'}, {type: 'label', text: 'What do **they** want?', center: [-51.69, 64.18], dy: -290, at: 'कम', size: 110}],
     },
     {chapter: 'लोग क्या चाहते हैं', say: 'जनवरी दो हज़ार पच्चीस में, एक सर्वे हुआ। **पचासी प्रतिशत** लोगों ने कहा, हमें अमेरिका का हिस्सा नहीं बनना।', hero: '85 of 100 say no', elements: [{type: 'label', text: 'January **2025**', center: [-51.69, 64.18], at: 'जनवरी', until: 'पचासी', size: 110}, {type: 'card', component: 'PollUsa', full: true, marks: ['प्रतिशत'], at: 'पचासी'}]},
     {say: 'तो क्या वो डेनमार्क के साथ ख़ुश हैं? इतना आसान भी नहीं है।', hero: 'and Denmark?', camera: [{center: [-26, 62], zoom: 3.9, duration: 1.8}], elements: [flag('dnk', 'dk', 'डेनमार्क'), G(0.4), {type: 'label', text: 'Happy with **Denmark?**', center: [-20, 47], at: 'डेनमार्क', size: 96}]},
@@ -303,7 +307,7 @@ export const greenland: VideoConfig = {
     {say: 'और दो हज़ार नौ का क़ानून उन्हें ये रास्ता देता है। फ़ैसला ग्रीनलैंड के लोग करेंगे। फिर डेनमार्क से बातचीत होगी, और उसकी संसद की मंज़ूरी चाहिए होगी।', hero: 'three steps to a country', elements: [{type: 'card', component: 'Steps', full: true, marks: ['ग्रीनलैंड', 'डेनमार्क', 'संसद'], at: 0.2}]},
     {say: 'तो रुकावट क्या है? **पैसा।** सरकार की क़रीब आधी कमाई, डेनमार्क से आती है। और बाहर बिकने वाले सामान में, **नब्बे प्रतिशत** से ज़्यादा सिर्फ़ मछली और झींगे हैं।', hero: 'half the income, nearly all the exports', elements: [{type: 'card', component: 'Money', full: true, marks: ['आधी', 'नब्बे'], at: 0.2}]},
     {say: 'आज़ादी चाहिए, पर उसका बिल कौन भरेगा?', hero: 'freedom and its bill', camera: [{center: [-41, 71.5], zoom: 4.3, duration: 1.5}], elements: [G(0.1), {type: 'label', text: 'Freedom', center: [-41, 74], at: 'आज़ादी', size: 110}, {type: 'label', text: 'But who **pays?**', center: [-41, 67], at: 'बिल', size: 110}]},
-    {chapter: 'अंत', say: 'तो बर्फ़ के इस टापू में ऐसा क्या है?', hero: 'back to the first question', camera: [{center: [-24, 68], zoom: 3.9, duration: 1.8}], elements: [G(0.1, '+1', 0.7), {type: 'label', text: 'So, **why?**', center: [-24, 55], at: 'क्या', size: 110}]},
+    {chapter: 'अंत', say: 'तो बर्फ़ के इस टापू में ऐसा क्या है?', hero: 'back to the first question', camera: [{center: [-24, 68], zoom: 3.9, duration: 1.2}], elements: [G(0.1, '+1', 0.7), {type: 'label', text: 'So, **why?**', center: [-24, 55], at: 'ऐसा', size: 110}]},
     {say: 'इसके ऊपर, मिसाइलों का रास्ता। इसके बग़ल में, पनडुब्बियों का **दरवाज़ा।** इसके नीचे, धातुओं का ख़ज़ाना।', hero: 'above, beside, below', elements: [missile('मिसाइलों'), {type: 'label', text: 'Above: **missiles**', center: [-84, 66], at: 'मिसाइलों', size: 72}, ...gap('पनडुब्बियों'), {type: 'label', text: 'Beside: **submarines**', center: [6, 57], at: 'पनडुब्बियों', size: 72}, {type: 'sticker', src: 'library/ore.png', center: [-43, 64], width: 190, at: 'धातुओं'}, {type: 'label', text: 'Below: **metals**', center: [-45, 54], at: 'धातुओं', size: 72}]},
     {
       say: 'दुनिया ग्रीनलैंड को एक जगह की तरह देखती है। एक अड्डा, एक खदान, एक नक़्शा।', hero: 'only things to own', grade: 'data',
