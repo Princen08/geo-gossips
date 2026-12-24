@@ -53,7 +53,10 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   };
   const layers: LayerSpecification[] = [{id: 'world', type: 'raster', source: 'world', paint: {'raster-fade-duration': 0}}];
   if (t.beats.some((b) => b.projection !== 'globe')) {
-    sources.sheet = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [[[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]]]}}};
+    // Many points and no simplifying, or the edge stays straight and cuts across the sheet while that bends.
+    const corners = [[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]], n = 120;
+    const edge = corners.slice(1).flatMap((b, i) => Array.from({length: n}, (_, k) => corners[i].map((a, d) => a + ((b[d] - a) * k) / n))).concat([corners[0]]);
+    sources.sheet = {type: 'geojson', tolerance: 0, data: {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: edge}}};
     layers.push({id: 'sheet', type: 'line', source: 'sheet', paint: {'line-color': '#fff', 'line-width': 9}});
   }
   const esri = v.imagery === 'esri';
@@ -120,7 +123,8 @@ type Inner = {projectTileCoordinates(x: number, y: number, tile: unknown): Flat}
 const WHOLE = {wrap: 0, key: '000', canonical: {x: 0, y: 0, z: 0, key: '000'}};
 /** Where a place is on the picture. While the sheet bends, MapLibre itself only answers for the finished ball; this mixes both shapes as the shader does. */
 const spot = (map: GLMap, p: LngLat, round: number): Projected => {
-  if (round <= 0 || round >= 1) return {...map.project(p), visible: !map.transform.isLocationOccluded(new maplibregl.LngLat(...p))};
+  // React asks once before the map has taken the shape of a new frame; that answer is replaced as soon as the map is ready.
+  if (round <= 0 || round >= 1 || !('_mercatorTransform' in map.transform)) return {...map.project(p), visible: !map.transform.isLocationOccluded(new maplibregl.LngLat(...p))};
   const tr = map.transform as unknown as {_mercatorTransform: Inner; _verticalPerspectiveTransform: Inner; width: number; height: number};
   const m = maplibregl.MercatorCoordinate.fromLngLat(p), [a, b] = [tr._mercatorTransform, tr._verticalPerspectiveTransform].map((t) => t.projectTileCoordinates(m.x * 8192, m.y * 8192, WHOLE));
   const wa = a.signedDistanceFromCamera * (1 - round), wb = b.signedDistanceFromCamera * round, at = (k: 'x' | 'y') => (a.point[k] * wa + b.point[k] * wb) / (wa + wb);
@@ -172,8 +176,8 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       (map.transform as unknown as {getCoveringTilesDetailsProvider(): unknown}).getCoveringTilesDetailsProvider = () => all;
     }
     // The air belongs to the finished ball only; round a half-open sheet it would hang there as a loose arc.
-    if (timeline.beats.some((b) => b.projection !== 'globe')) map.setSky({'atmosphere-blend': Math.min(1, Math.max(0, 3.6 - zoom)) * Math.max(0, (round - 0.85) / 0.15)});
-    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', Math.max(0, 1 - 2 * round));
+    if (timeline.beats.some((b) => b.projection !== 'globe')) map.setSky({'atmosphere-blend': Math.min(1, Math.max(0, 3.6 - zoom)) * Math.min(1, Math.max(0, (round - 0.85) / 0.15))});
+    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', Math.max(0, 1 - 3 * round));
     // On the globe `zoom` sets the size of the planet, whatever the latitude, so flights towards a pole do not swell it.
     map.jumpTo({...pose, zoom});
     // MapLibre would choose this frame's tiles with the ground height of the frame before, which leaves holes at
