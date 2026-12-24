@@ -199,3 +199,13 @@ test('words timed inside a pause move behind it and keep a length', () => {
   assert.ok(out.slice(1, 4).every((x) => x.startMs >= 3050));
   assert.ok(out.every((x, i) => x.endMs > x.startMs && (!out[i + 1] || x.endMs <= out[i + 1].startMs)));
 });
+
+test('a flag that goes on in the next scene stays lit', () => {
+  const flag = {type: 'flag' as const, area: 'x', iso2: 'de', at: 0, opacity: 0.8};
+  const base = {...videos[0], images: undefined, areas: {x: {country: 'DEU'}}};
+  const at = (second: object) => buildTimeline({...base, beats: [{say: 'one two three four five.', hero: 'a', elements: [flag]}, {say: 'six seven eight nine ten.', hero: 'b', elements: [{...flag, ...second}]}]}, null);
+  const same = at({}), flags = same.elements.filter((e) => e.el.type === 'flag');
+  assert.equal(flags.length, 1);
+  assert.equal(flags[0].to, same.beats[1].to);
+  assert.equal(at({iso2: 'fr'}).elements.filter((e) => e.el.type === 'flag').length, 2);
+});

@@ -240,6 +240,13 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});
     });
   });
+  // A flag that goes on in the next scene stays lit instead of going out and coming back.
+  for (let n = 0; n < elements.length; n++) {
+    const next = elements[n], {el} = next;
+    if (el.type !== 'flag') continue;
+    const last = elements.slice(0, n).find((x) => x.el.type === 'flag' && x.el.area === el.area && x.el.iso2 === el.iso2 && x.el.opacity === el.opacity && Math.abs(next.from - x.to) <= f(0.5));
+    if (last) { last.to = next.to; elements.splice(n--, 1); }
+  }
   moves.sort((a, b) => a.from - b.from);
   // What is too short, and the word in front of which a breath would help.
   const wanted: Wanted[] = [];
