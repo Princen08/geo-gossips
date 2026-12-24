@@ -145,7 +145,7 @@ export const Film: React.FC<{el: Of<'film'>; c: Ctx; full: number}> = ({el, c, f
         {Array.from({length: 18}, (_, i) => [34, W - 106].map((x) => <rect key={`${i}${x}`} x={x} y={i * 375 - 2360} width={72} height={190} rx={16} fill="url(#hole)" />))}</g>
     </svg>
     {[0, 1, 2].map((i) => { const x = random(`scr${i}${Math.floor(c.frame / (5 * s))}`) * W; return <div key={i} style={{position: 'absolute', left: x, top: 0, width: 2, height: H, background: '#fff', opacity: 0.22 * (1 - open)}} />; })}
-    {el.text && k ? <div style={{position: 'absolute', left: 497, top: 620, transform: `translate(-50%,-50%) scale(${1.15 - 0.15 * k + t * 0.01})`, font: `900 210px/1 ${MAP_FONT}`, letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 30px rgba(255,190,220,.7), 0 5px 10px rgba(0,0,0,.6)', opacity: k * (1 - ramp(c.frame, c.to - 18 * s, 18 * s, 'soft')), whiteSpace: 'nowrap'}}>{el.text}</div> : null}
+    {el.text && k ? <div style={{position: 'absolute', left: Math.max(497, (String(el.text).length * 122 * Math.min(1, (W - 300) / (String(el.text).length * 122))) / 2 + 170), top: 620, transform: `translate(-50%,-50%) scale(${1.15 - 0.15 * k + t * 0.01})`, font: `900 ${Math.round(210 * Math.min(1, (W - 300) / (String(el.text).length * 122)))}px/1 ${MAP_FONT}`, letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 30px rgba(255,190,220,.7), 0 5px 10px rgba(0,0,0,.6)', opacity: k * (1 - ramp(c.frame, c.to - 18 * s, 18 * s, 'soft')), whiteSpace: 'nowrap'}}>{el.text}</div> : null}
     <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 45%, #fff6fa, ${color} 130%)`, opacity: flash}} />
   </div>;
 };

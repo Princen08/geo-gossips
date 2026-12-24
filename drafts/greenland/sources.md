@@ -21,7 +21,7 @@ Checked 24 December 2026. Recheck chapters 6 to 8 just before the final render: 
 | Shortest missile routes cross the region; the GIUK gap | Fortune, 22 January 2026. Own check: Moscow to Washington only clips the south, Kola to Washington crosses it fully |
 | Rare earths 1.5 million tonnes, eighth, no active mine (February 2026) | USGS through NBC and Global Mining Review; 2021 uranium law |
 | January 2026 tariff threat to eight countries, dropped after Davos | NPR and Al Jazeera, 21 January 2026 |
-| September 2026 deal: Pituffik, Narsarsuaq, Mestersvig, no end date, sovereignty reaffirmed | NPR 19 September, CNBC 19 November 2026 |
+| September 2026 deal: Pituffik, Narsarsuaq, Mestersvig, no end date, sovereignty reaffirmed | NPR 19 September, CNBC 19 November 2026. Rechecked 24 December: signed 22 September, ratified by both parliaments; terms and dates for the two new sites still open (Belfer Center, AFP 10 December) |
 | 85% against joining the US, 56% for independence (497 people, January 2025) | Verian |
 | Independence needs a decision in Greenland, talks and consent of the Danish parliament | Self-Government Act, section 21 |
 | Danish grant about half of government revenue, fish over 90% of exports | Statistics Greenland, seen through a search summary |

@@ -90,7 +90,7 @@ export const greenland: VideoConfig = {
     {
       say: 'अब ग्रीनलैंड को खिसका कर भारत के ऊपर रखते हैं। ये भारत का सिर्फ़ **दो तिहाई** है।', hero: 'Greenland slides over India at true size',
       camera: [{center: [66, 27], zoom: 3.35, duration: 1.8}],
-      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: '#EAF6FF', opacity: 0.88, duration: 1.8, at: 0.1}, {type: 'label', text: '**2/3** of India', center: [54, 9], at: 'ये', size: 88}],
+      elements: [flag('ind', 'in', 'भारत'), {type: 'lift', area: 'grl', to: [79, 22.5], color: WATER, opacity: 0.88, duration: 1.8, at: 0.1}, {type: 'label', text: '**2/3** of India', center: [54, 9], at: 'ये', size: 88}],
     },
     {
       say: 'फिर भी, ये छोटा नहीं है। उत्तर से दक्षिण तक, क़रीब दो हज़ार छह सौ किलोमीटर।', hero: 'top to bottom in one line', projection: 'globe',
@@ -203,7 +203,7 @@ export const greenland: VideoConfig = {
     {
       say: 'युद्ध ख़त्म हुआ, पर अमेरिका जाना नहीं चाहता था। उन्नीस सौ छियालीस में, उसने डेनमार्क के सामने एक प्रस्ताव रखा। ग्रीनलैंड हमें बेच दो। क़ीमत? **दस करोड़ डॉलर,** वो भी सोने में।', hero: 'a price in gold',
       camera: [{center: [-41, 71], zoom: 4.35, duration: 1.6}],
-      elements: [{type: 'film', text: '1946', at: 'छियालीस'}, flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Sell us **Greenland**', center: [-41, 73], at: 'प्रस्ताव', until: 'क़ीमत', size: 96}, {type: 'counter', prefix: '$', value: 100, suffix: ' million', caption: 'offered in 1946', x: 960, y: 270, at: 'दस'}, {type: 'gather', center: [-41, 69.5], count: 9, src: 'library/gold-bars.png', size: 150, at: 'करोड़'}],
+      elements: [{type: 'film', text: '1946', at: 'छियालीस'}, flag('dnk', 'dk', 'डेनमार्क'), {type: 'label', text: 'Sell us **Greenland**', center: [-41, 73], at: 'प्रस्ताव', until: 'क़ीमत', size: 96}, {type: 'counter', prefix: '$', value: 100, suffix: ' million', caption: 'offered in 1946', x: 960, y: 270, at: 'दस'}, {type: 'gather', center: [-41, 68.2], count: 9, src: 'library/gold-bars.png', size: 150, at: 'करोड़'}],
     },
     {say: 'डेनमार्क ने नहीं बेचा। और ये बात दुनिया को, उन्नीस सौ इक्यानवे तक पता ही नहीं चली।', hero: 'the answer is no, and it stays secret', elements: [flag('grl', 'dk', 0), {type: 'label', text: 'Denmark: **No**', center: [-2, 74], at: 'नहीं', size: 120}, {type: 'label', text: 'Secret until **1991**', center: [-8, 66.5], at: 'इक्यानवे', size: 92}]},
     {
@@ -228,7 +228,7 @@ export const greenland: VideoConfig = {
     {
       say: 'बर्फ़ के नीचे हज़ारों किलोमीटर लंबी सुरंगें, और उनमें **छह सौ परमाणु मिसाइलें।**', hero: 'a net of tunnels and 600 missiles', grade: 'data',
       camera: [{center: [-50, 77.2], zoom: 5.6, duration: 1.5}],
-      elements: [...[76.3, 77.0, 77.7].map((lat, i): Element => ({type: 'route', points: [[-62, lat], [-53, lat + 0.3], [-44, lat]], color: WATER, glow: true, draw: 1.4, at: 0.3 + i * 0.15, sfx: i ? false : 'ratchet'})), ...[-58, -53, -48].map((lng, i): Element => ({type: 'route', points: [[lng, 76], [lng, 78.1]], color: WATER, glow: true, draw: 1.4, at: 0.8 + i * 0.15, sfx: false})), {type: 'label', text: 'The **secret** plan', center: [-50, 80], at: 0.4, size: 88}, {type: 'gather', center: [-33, 76.4], count: 10, src: 'library/missile.png', size: 130, total: 600, sub: 'nuclear missiles planned', at: 'छह'}],
+      elements: [...[76.3, 77.0, 77.7].map((lat, i): Element => ({type: 'route', points: [[-62, lat], [-53, lat + 0.3], [-44, lat]], color: WATER, glow: true, draw: 1.4, at: 0.3 + i * 0.15, sfx: i ? false : 'ratchet'})), ...[-58, -53, -48].map((lng, i): Element => ({type: 'route', points: [[lng, 76], [lng, 78.1]], color: WATER, glow: true, draw: 1.4, at: 0.8 + i * 0.15, sfx: false})), {type: 'label', text: 'The **secret** plan', center: [-50, 80], at: 0.4, size: 88}, {type: 'gather', center: [-33, 75.6], count: 10, src: 'library/missile.png', size: 130, total: 600, sub: 'nuclear missiles planned', at: 'छह'}],
     },
     {say: 'पर एक चीज़ ने सब बिगाड़ दिया। ख़ुद बर्फ़ ने। बर्फ़ रुकी हुई नहीं होती, वो धीरे-धीरे बहती है। सुरंगें सिकुड़ने लगीं, और योजना बंद करनी पड़ी।', hero: 'the ice squeezes the tunnel shut', elements: [{type: 'card', component: 'TunnelSqueeze', full: true, marks: ['ख़ुद', 'सुरंगें', 'बंद'], at: 0.2}]},
     {
@@ -254,8 +254,8 @@ export const greenland: VideoConfig = {
     {say: 'रूस से अमेरिका की तरफ़ कोई मिसाइल चले, तो उसका **सबसे छोटा रास्ता,** इसी इलाक़े के ऊपर से जा सकता है।', hero: 'the shortest path crosses Greenland', elements: [flag('rus', 'ru', 0, undefined, 0.6), flag('usa', 'us', 0, undefined, 0.6), missile('मिसाइल'), {type: 'label', text: 'Shortest **path**', center: [-40, 58], at: 'सबसे', size: 88, dy: 50}]},
     {
       say: 'इसीलिए उत्तर में आज भी अमेरिकी रडार लगा है, जो चौबीस घंटे आसमान देखता है।', hero: 'the radar that never sleeps',
-      camera: [{center: [-68.3, 76.56], zoom: 9.6, duration: 2.4, ease: 'dive'}],
-      elements: [{type: 'radar', center: [-68.3, 76.57], at: 'रडार', color: GOOD}, {type: 'sticker', src: 'library/radar-dome.png', center: [-68.3, 76.57], width: 260, at: 'रडार'}, {type: 'label', text: 'US radar, **24 hours**', center: [-68.3, 76.76], at: 'रडार', size: 92}],
+      camera: [{center: [-68.3, 76.56], zoom: 8.3, duration: 2.4, ease: 'dive'}],
+      elements: [{type: 'radar', center: [-68.3, 76.57], at: 'रडार', color: GOOD}, {type: 'sticker', src: 'library/radar-dome.png', center: [-68.3, 76.57], width: 260, at: 'रडार'}, {type: 'label', text: 'US radar, **24 hours**', center: [-68.3, 77.0], at: 'रडार', size: 92}],
     },
     {
       say: 'और बात सिर्फ़ आसमान की नहीं है। ग्रीनलैंड, आइसलैंड और ब्रिटेन के बीच समुद्र का एक **दरवाज़ा** है।', hero: 'a door in the sea',
