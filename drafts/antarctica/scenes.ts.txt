@@ -22,6 +22,7 @@ export const antarctica: VideoConfig = {
   title: 'Who owns Antarctica?',
   language: 'hi',
   worldview: 'ind',
+  captions: false,
   format: 'wide',
   projection: 'globe',
   accent: KEY,

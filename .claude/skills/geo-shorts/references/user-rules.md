@@ -42,7 +42,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - GeoGlobeTales lettering: bold white, one yellow key word, letters popping in, lying on the map.
 - No black outline around labels. No rounded badges or pills, for numbers least of all: a width is a white double arrow with yellow numbers along it,
   a depth is a big yellow number with a white unit and the second unit in brackets.
-- No box behind captions.
+- No box behind captions. The Antarctica video has none at all (`captions: false`): the user said "We don't need caption".
 
 ## Sound
 
