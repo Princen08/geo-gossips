@@ -67,15 +67,13 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   }
   if (esri) {
     const fade = (from: number, to: number) => ({'raster-fade-duration': 0, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], from, 0, to, 1] as never});
-    // From level 12 Esri shows other photos, with clouds and seams in a wide view. In 4K they would already replace the calm ones at map zoom 9.5, in one frame.
-    // So wide views stay on level 11, as in Full HD, and the fine photos melt in while the camera descends.
-    const fine = pixelRatio > 1;
-    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 6, maxzoom: fine ? 11 : 18};
+    // From level 12 Esri shows other photos, with clouds and seams in a wide view, and would replace the calm ones in one frame.
+    // So wide views stay on level 11, and the fine photos melt in while the camera descends. Level 12 starts at map zoom 10.5 in Full HD and 9.5 in 4K.
+    const from = pixelRatio > 1 ? 10.2 : 10.5, to = pixelRatio > 1 ? 10.9 : 11.2;
+    sources.esri = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 6, maxzoom: 11};
     layers.push({id: 'esri', type: 'raster', source: 'esri', paint: fade(5.6, 6.8)});
-    if (fine) {
-      sources['esri-fine'] = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 12, maxzoom: 18};
-      layers.push({id: 'esri-fine', type: 'raster', source: 'esri-fine', minzoom: 10.2, paint: fade(10.2, 10.9)});
-    }
+    sources['esri-fine'] = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 12, maxzoom: 18};
+    layers.push({id: 'esri-fine', type: 'raster', source: 'esri-fine', minzoom: from, paint: fade(from, to)});
   }
   const dem = metas.find((m) => m.demMaxZoom);
   if (dem) sources.dem = {type: 'raster-dem', tiles: tiles(`basemap/regions/${dem.id}/dem`, 'png'), tileSize: 256, encoding: 'terrarium', minzoom: dem.minZoom, maxzoom: dem.demMaxZoom, bounds: dem.demBounds};
@@ -100,7 +98,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? (pixelRatio > 1 ? ['esri', 'esri-fine'] : ['esri']) : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
 export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
