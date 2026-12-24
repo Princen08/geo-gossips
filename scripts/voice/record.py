@@ -5,7 +5,7 @@
 script.txt: one sentence per line, "# mood" starts a chapter (tense, warm).
 Writes <folder>/000.wav ... and groups.json. Finished pieces are kept, so it can be stopped and started again.
 With a seed and piece numbers only those pieces are made again. About a minute per piece on 4 cores, 5-6 GB of memory:
-do not draw frames at the same time. Needs: pip install voxcpm soundfile "torch==2.8.0"
+do not draw frames at the same time. Needs: pip install voxcpm soundfile "torch==2.8.0" "torchaudio==2.8.0"
 """
 import json, os, sys, time
 import soundfile as sf
