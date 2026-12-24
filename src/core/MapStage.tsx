@@ -6,6 +6,7 @@ import {createMapElements, type Areas} from './mapLayers.ts';
 import {cameraAt, ramp} from './motion.ts';
 import {C, H, MAP_PADDING, W} from './theme.ts';
 import {fontsReady} from './fonts.ts';
+import {RIM, fromMetres} from './polar.ts';
 import type {Timeline} from './timeline.ts';
 import type {LngLat, VideoConfig} from './types.ts';
 
@@ -27,6 +28,7 @@ const json = async (file: string) => {
 };
 /** Streamed while rendering and never written to disk: Esri's terms do not allow harvesting tiles. */
 const ESRI_TILES = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const POLAR_TILES = 'https://services.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{z}/{y}/{x}';
 /** MapLibre replaces {z}/{x}/{y} itself, so the template must stay unencoded. */
 const tiles = (dir: string, ext: string) => [`${window.location.origin}${staticFile(dir)}/{z}/{x}/{y}.${ext}`];
 
@@ -75,6 +77,13 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     sources['esri-fine'] = {type: 'raster', tiles: [esriTiles], tileSize, minzoom: 12, maxzoom: 18};
     layers.push({id: 'esri-fine', type: 'raster', source: 'esri-fine', minzoom: from, paint: fade(from, to)});
   }
+  const hasPolar = t.beats.some((b) => b.world === 'polar');
+  if (hasPolar) {
+    const rim = Array.from({length: 181}, (_, i) => { const a = (i / 90) * Math.PI; return fromMetres(RIM * Math.sin(a), RIM * Math.cos(a)); });
+    sources.polar = {type: 'raster', tiles: [esriTiles === ESRI_TILES ? POLAR_TILES : esriTiles.replace('/{z}', '/polar/{z}')], tileSize, maxzoom: 13};
+    sources['polar-rim'] = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [[[-90, -70], [130, -70], [130, 60], [-90, 60], [-90, -70]], rim]}}};
+    layers.push({id: 'polar', type: 'raster', source: 'polar', paint: {'raster-fade-duration': 0}}, {id: 'polar-rim', type: 'fill', source: 'polar-rim', paint: {'fill-color': '#020c24'}}, {id: 'polar-soft', type: 'line', source: 'polar-rim', paint: {'line-color': '#020c24', 'line-width': 90, 'line-blur': 70}});
+  }
   const dem = metas.find((m) => m.demMaxZoom);
   if (dem) sources.dem = {type: 'raster-dem', tiles: tiles(`basemap/regions/${dem.id}/dem`, 'png'), tileSize: 256, encoding: 'terrarium', minzoom: dem.minZoom, maxzoom: dem.demMaxZoom, bounds: dem.demBounds};
   layers.push({id: 'borders', type: 'line', source: 'borders', paint: {'line-color': '#fff', 'line-width': 1.4, 'line-opacity': 0}});
@@ -98,13 +107,13 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`)), ...(hasPolar ? ['polar'] : [])], demFrom: dem?.minZoom as number | undefined};
 };
 
 /** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
 export const roundness = (frame: number, t: Timeline) => {
   const i = Math.max(0, t.beats.findIndex((b) => frame < b.to)), at = (k: number) => (t.beats[k]?.projection === 'globe' ? 1 : 0), old = at(Math.max(0, i - 1));
-  return old === at(i) ? old : old + (at(i) - old) * ramp(frame, t.beats[i].from, 1.6 * t.fps, 'glide');
+  return old === at(i) || t.beats[i].world !== t.beats[Math.max(0, i - 1)].world ? at(i) : old + (at(i) - old) * ramp(frame, t.beats[i].from, 1.6 * t.fps, 'glide');
 };
 
 export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; video: VideoConfig; timeline: Timeline; esriTiles?: string; pixelRatio?: number; children: React.ReactNode}> = ({soft = 0, video, timeline, esriTiles, pixelRatio, children}) => {
@@ -158,8 +167,12 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     const level = (i: number) => (timeline.beats[i]?.grade === 'data' ? 1 : 0);
     const mixIn = ramp(frame, timeline.beats[index].from, 40 * s, 'soft');
     const d = level(index - 1) + (level(index) - level(index - 1)) * mixIn;
+    if (map.getLayer('polar')) {
+      const polar = timeline.beats[index].world === 'polar';
+      for (const id of [...rasters, 'sheet', 'borders', 'polar-rim', 'polar-soft']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', id.startsWith('polar') === polar ? 'visible' : 'none');
+    }
     for (const id of rasters) {
-      map.setPaintProperty(id, 'raster-brightness-max', (video.brightness ?? 1) * (1 - 0.42 * d));
+      map.setPaintProperty(id, 'raster-brightness-max', (id === 'polar' ? 0.8 : video.brightness ?? 1) * (1 - 0.42 * d));
       map.setPaintProperty(id, 'raster-brightness-min', id.startsWith('esri') ? 0.05 : 0);
       map.setPaintProperty(id, 'raster-saturation', (id.startsWith('esri') ? 0.06 : 0) - 0.78 * d);
       map.setPaintProperty(id, 'raster-contrast', 0.03 + 0.05 * d);

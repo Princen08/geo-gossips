@@ -1,6 +1,7 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
+import {Ban2048, IceMean, Rules, SeaRise58, Votes} from './antarcticaCards.tsx';
 import {CampArt, CampTease, CanyonArt, IceTowers, Money, PollFree, PollUsa, SeaRise, Stadium, Steps, TunnelSqueeze} from './greenlandCards.tsx';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
 
@@ -183,4 +184,4 @@ const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
   );
 };
 
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt, IceMean, SeaRise58, Rules, Votes, Ban2048};

@@ -36,7 +36,7 @@ export type AreaRef =
   | {country: string} // ISO alpha-3 as used by Natural Earth, e.g. "IND"
   | {state: string} // ISO 3166-2, e.g. "IN-MH"
   | {disputed: string} // Natural Earth disputed area by name, e.g. "Bir Tawil", "Halayib Triangle"
-  | {file: string}; // GeoJSON polygon feature inside /public
+  | {file: string}; // GeoJSON polygon feature inside /public. For the polar map: shapes/ant-*.geojson, made by scripts/shapes/antarctica.py
 
 export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person' | 'question' | 'stop' | 'cross' | 'depth' | 'wind' | 'quake' | 'money' | 'swords' | 'house';
 
@@ -199,6 +199,8 @@ export type Beat = {
   grade?: 'standard' | 'data';
   /** Shape of the world from this beat on, instead of the video's. The flat sheet bends into a ball (or unrolls) in the first 1.6 s of the beat. On the globe camera zoom means the size of the planet: 2.5 fills the height of a wide picture. */
   projection?: 'globe' | 'mercator';
+  /** 'polar' from this beat on: Antarctica from straight above, sharp and undistorted (Esri Antarctic imagery). Write every place as polar(lng, lat) from core/polar.ts; areas are the files shapes/ant-*.geojson. 'earth' goes back. Hide the change with `smoke` and begin the beat with a camera move of duration 0. */
+  world?: 'earth' | 'polar';
   /** Long videos: this beat opens a chapter. Printed as a YouTube chapter in out/<id>/chapters.txt. */
   chapter?: string;
 };

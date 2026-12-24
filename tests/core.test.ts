@@ -143,6 +143,9 @@ test('movement is smooth: no jolt in any camera path, also when a move starts be
     for (let f = 1; f < t.frames; f++) {
       const a = cameraAt(f - 1, v, t), b = cameraAt(f, v, t), k = (512 * 2 ** b.zoom) / 360, turn = (Math.PI / 180) * 960;
       const speed = [(b.center[0] - a.center[0]) * k, ((b.center[1] - a.center[1]) * k) / Math.cos((b.center[1] * Math.PI) / 180), (b.zoom - a.zoom) * Math.LN2 * 960, (b.bearing - a.bearing) * turn, (b.pitch - a.pitch) * turn];
+      // The change between the world and the polar map: a jump is allowed only there, under full smoke.
+      const cut = t.moves.some((m) => m.from === m.to && (m.from === f || m.from === f - 1)) && t.elements.some((e) => e.el.type === 'smoke' && Math.abs(e.full! - f) <= 1);
+      if (cut && t.beats.some((x, i) => i > 0 && Math.abs(x.from - f) <= 1 && x.world !== t.beats[i - 1].world)) { last = null; continue; }
       if (last) worst = Math.max(worst, Math.hypot(...speed.map((x, i) => x - last![i])));
       last = speed;
     }

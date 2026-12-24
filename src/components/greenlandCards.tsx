@@ -6,10 +6,10 @@ import type {CardProps} from './custom.tsx';
 
 /** Full 1920x1080 explainers of the Greenland film. marks: the words on which their steps begin. */
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const T: React.FC<{x: number; y: number; size: number; k?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, size, k = 1, fill = '#fff', anchor = 'middle', children}) =>
+export const T: React.FC<{x: number; y: number; size: number; k?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, size, k = 1, fill = '#fff', anchor = 'middle', children}) =>
   <text x={x} y={y + (1 - k) * 26} opacity={k} style={{font: `800 ${size}px ${MAP_FONT}`, fill, textAnchor: anchor, letterSpacing: -size * 0.02, filter: 'drop-shadow(0 4px 9px rgba(0,0,0,.7))'}}>{children}</text>;
-const Y: React.FC<{children: React.ReactNode}> = ({children}) => <tspan fill={C.yellowHot}>{children}</tspan>;
-const Sheet: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Y: React.FC<{children: React.ReactNode}> = ({children}) => <tspan fill={C.yellowHot}>{children}</tspan>;
+export const Sheet: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{display: 'block'}}>
     <defs>
       <radialGradient id="gc-back" cx="50%" cy="38%" r="80%"><stop offset="0" stopColor="#1d4f86" /><stop offset="1" stopColor="#0a1f3a" /></radialGradient>
@@ -38,7 +38,7 @@ export const Stadium: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 const LEVEL = 690, PX = 0.165;
-const tower = (x: number, foot: number) => { const h = 828 * PX, w = 30; return `M${x - w} ${foot}V${foot - h * 0.3}H${x - w * 0.72}V${foot - h * 0.52}H${x - w * 0.46}V${foot - h * 0.7}H${x - w * 0.2}V${foot - h * 0.84}L${x} ${foot - h}L${x + w * 0.2} ${foot - h * 0.8}V${foot - h * 0.64}H${x + w * 0.46}V${foot - h * 0.42}H${x + w * 0.72}V${foot - h * 0.2}H${x + w}V${foot}Z`; };
+export const tower = (x: number, foot: number) => { const h = 828 * PX, w = 30; return `M${x - w} ${foot}V${foot - h * 0.3}H${x - w * 0.72}V${foot - h * 0.52}H${x - w * 0.46}V${foot - h * 0.7}H${x - w * 0.2}V${foot - h * 0.84}L${x} ${foot - h}L${x + w * 0.2} ${foot - h * 0.8}V${foot - h * 0.64}H${x + w * 0.46}V${foot - h * 0.42}H${x + w * 0.72}V${foot - h * 0.2}H${x + w}V${foot}Z`; };
 /** Cut through the ice sheet. Heights to scale (3 km of ice, towers of 828 m, bed 300 m below the sea), width not. marks: [tower 1 appears, the ground sinks, the sea level line]. */
 export const IceTowers: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, sink = ramp(frame, marks[1], 70 * s, 'glide'), gone = 1 - ramp(frame, marks[1] - 20 * s, 24 * s), bed = sink * 300 * PX, sea = ramp(frame, marks[2], 40 * s, 'glide');

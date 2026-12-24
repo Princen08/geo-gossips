@@ -6,7 +6,12 @@ import {pickSound} from './soundRoles.ts';
 export type TWord = {text: string; from: number; to: number; emph: boolean};
 export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
-export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'};
+export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'; world: 'earth' | 'polar'};
+/** Projection and world hold until a later beat changes them. The polar map is always flat. */
+const worldOf = (v: VideoConfig, k: number): Pick<TBeat, 'projection' | 'world'> => {
+  const past = v.beats.slice(0, k + 1), world = past.findLast((b) => b.world)?.world ?? 'earth';
+  return {world, projection: world === 'polar' ? 'mercator' : past.findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator'};
+};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
 export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
 /** One uncut stretch of the recording. */
@@ -165,7 +170,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const beats: TBeat[] = words.map((w, k) => ({
     // Cut slightly ahead of the voice, so the picture is moving when the sentence starts.
     from: k === 0 ? 0 : Math.max(0, w[0].from - f(0.12)),
-    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator',
+    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', ...worldOf(v, k),
   }));
   beats.forEach((b, k) => (b.to = beats[k + 1]?.from ?? frames));
 
