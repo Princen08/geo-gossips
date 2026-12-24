@@ -7,16 +7,18 @@ const RED = '#E62E2D', KEY = '#FFD60A', WATER = '#00E5FF', GOOD = '#32D74B', RIV
 /** Rough course of the fleet of 1904-05: Libau, North Sea, Tangier, round Africa, Madagascar, Malacca, Tsushima. */
 const FLEET: LngLat[] = [[20.8, 56.5], [15, 55.2], [12.5, 56.3], [10.7, 58], [2, 54.6], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-6.5, 35.6], [-12, 31], [-18.5, 21], [-18.2, 14.5], [-13, 6.5], [-2, 2.5], [8.4, 0.2], [10.5, -10], [13.5, -24], [16.5, -34], [20.5, -36], [30, -33.5], [41, -25], [45.5, -26.8], [50.5, -20], [50.5, -12], [55, -6], [75, 1], [94, 6.2], [99, 4.8], [103.5, 1.2], [108, 6], [110, 12], [118, 19], [124, 26], [128.6, 33.4], [129.9, 34.5]];
 /** Rough shipping lines, not a chart. */
-const ARCTIC: LngLat[] = [[34, 69.9], [45, 71.5], [58, 73.5], [70, 76.3], [90, 77], [104.5, 78.3], [125, 76.5], [145, 75], [165, 71.8], [180, 70.4], [-170.5, 67.5], [-169, 65.8]];
-const SOUTH: LngLat[] = [[-169, 65.8], [-174, 62.5], [172, 56.5], [160, 48], [147, 39.5], [141.2, 35], YOKO];
+const ARCTIC: LngLat[] = [[34, 69.9], [45, 71.5], [58, 73.5], [70, 76.3], [90, 77], [104.5, 78.3], [125, 76.5], [145, 75], [165, 71.8], [180, 70.4], [189.5, 67.5], [191, 65.8]];
+const SOUTH: LngLat[] = [[191, 65.8], [186, 62.5], [172, 56.5], [160, 48], [147, 39.5], [141.2, 35], YOKO];
 const SUEZ: LngLat[] = [[34, 69.9], [25, 71.8], [12, 69], [3, 62], [2, 54.5], [1.4, 51], [-6, 48.5], [-10, 43], [-9.8, 37.5], [-5.6, 35.95], [3, 37.6], [11, 37.8], [20, 35.4], [32.3, 31.6], [32.6, 29.7], [36, 24.5], [41, 16.5], [43.4, 12.5], [51.5, 13], [66, 9.5], [80, 5.4], [94, 6.2], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 20], [126, 26.5], [135, 32.5], YOKO];
 const CHENNAI: LngLat[] = [[80.4, 13.1], [88, 9.5], [94.5, 6.4], [99, 4.8], [103.8, 1.2], [108, 6], [111, 13], [118.5, 21], [123.5, 28], [128.4, 33.3], [130.3, 35.3], [131.5, 39], VLAD];
 const MUMBAI: LngLat[] = [[72.7, 18.9], [60, 15], [51.5, 13], [43.4, 12.5], [41, 16.5], [36, 24.5], [32.6, 29.7], [32.3, 31.6], [20, 35.4], [11, 37.8], [3, 37.6], [-5.6, 35.95], [-9.8, 37.5], [-10, 43], [-6, 48.5], [1.4, 51], [6, 56], [10.7, 58], [12.4, 56.3], [14.5, 55.1], [19.5, 57], [24, 59.5], [29.5, 60]];
 /** Axis of the strait from the Black Sea to Istanbul, approximate. */
 const STRAIT: LngLat[] = [[29.13, 41.23], [29.09, 41.19], [29.065, 41.16], [29.055, 41.13], [29.07, 41.108], [29.06, 41.085], [29.045, 41.06], [29.03, 41.043], [29.0, 41.025], [28.99, 41.0]];
+/** Middle of the water between the two shores, read off the satellite picture. */
+const SAIL: LngLat[] = [[29.0623, 41.1055], [29.0611, 41.0923], [29.0614, 41.0856], [29.0555, 41.0799], [29.0515, 41.0739], [29.047, 41.0637]];
 const WARM: LngLat[][] = [[[-28, 50.5], [-16, 55.5], [-5, 61.5], [5, 65.5], [13, 69.5], [24, 72], [33, 70.6]], [[-32, 46.5], [-19, 52.5], [-9, 59.5], [1, 64], [9, 69], [20, 73]]];
 const flag = (area: string, iso2: string, at: Element['at'] = 0, until?: Element['until'], opacity = 0.6): Element => ({type: 'flag', area, iso2, at, until, opacity, sfx: false});
-const R = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.6) => flag('rus', 'ru', at, until, opacity);
+const R = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.6) => ({...flag('rus', 'ru', at, until, opacity), band: [46, 73]} as Element);
 const door = (center: LngLat, at: Element['at'], until?: Element['until'], color = KEY): Element => ({type: 'radar', center, at, until, color, sfx: false});
 const NATO: [string, string][] = [['fin', 'fi'], ['swe', 'se'], ['dnk', 'dk'], ['deu', 'de'], ['pol', 'pl'], ['ltu', 'lt'], ['lva', 'lv'], ['est', 'ee']];
 
@@ -57,7 +59,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'फिर भी, इसके एक पूरे समुद्री बेड़े का रास्ता, यहाँ से गुज़रता है। सिर्फ़ सात सौ मीटर चौड़ा।', hero: 'dive to a strait 700 metres wide',
       camera: [{center: BOSPH, zoom: 13.6, duration: 3.2, ease: 'dive'}],
-      elements: [{type: 'measure', from: [29.0555, 41.0838], to: [29.0632, 41.0812], text: '700 m / 2,300 ft', at: 'यहाँ', size: 72}, {type: 'travel', points: [[29.069, 41.1], [29.0605, 41.084], [29.053, 41.069]], src: 'library/warship.png', width: 230, flip: true, duration: 2.6, at: 'गुज़रता'}],
+      elements: [{type: 'measure', from: [29.0578, 41.0901], to: [29.0648, 41.0901], text: '700 m / 2,300 ft', at: 'यहाँ', size: 72}, {type: 'travel', points: SAIL, src: 'library/warship.png', width: 170, flip: true, duration: 2.6, at: 'गुज़रता'}],
     },
     {
       say: 'और इस दरवाज़े की चाबी, रूस के पास नहीं है।', hero: 'the door belongs to Turkey',
@@ -83,13 +85,13 @@ export const russiaOcean: VideoConfig = {
     },
     {
       say: 'सर्दियों में यहाँ समुद्र जम जाता है। पानी के ऊपर, बर्फ़ की मोटी चादर।', hero: 'the sea turns to ice',
-      elements: [{type: 'weather', kind: 'snow', center: [95, 80], radius: 620, at: 'सर्दियों'}, {type: 'label', text: 'Winter: **frozen**', center: [95, 84], at: 'जम', size: 104}, {type: 'sticker', src: 'library/iceberg.png', center: [62, 78], width: 190, at: 'पानी'}, {type: 'sticker', src: 'library/iceberg.png', center: [132, 79], width: 190, at: 'मोटी'}],
+      elements: [{type: 'weather', kind: 'snow', center: [95, 80], radius: 620, at: 'सर्दियों'}, {type: 'label', text: 'Winter: **frozen**', center: [95, 84], at: 'जम', size: 104}, {type: 'sticker', src: 'library/iceberg.png', center: [45, 73.5], width: 150, at: 'पानी'}, {type: 'sticker', src: 'library/iceberg.png', center: [150, 74.5], width: 150, at: 'मोटी'}],
     },
     {
       say: 'नदियाँ भी साथ नहीं देतीं। ओब, येनिसेई, लेना। तीनों बड़ी नदियाँ उत्तर की तरफ़ बहती हैं, सीधे बर्फ़ की ओर।', hero: 'three rivers run north into the ice',
       camera: [{center: [98, 63], zoom: 3.95, duration: 1.7}],
       elements: [{type: 'route', points: OB, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'ओब', sfx: 'ratchet'}, {type: 'route', points: YENISEI, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'येनिसेई', sfx: false}, {type: 'route', points: LENA, color: WATER, glow: true, arrow: true, draw: 1.3, at: 'लेना', sfx: false},
-        {type: 'label', text: 'Ob', center: [63, 60], at: 'ओब', size: 78}, {type: 'label', text: 'Yenisei', center: [100, 61.5], at: 'येनिसेई', size: 78}, {type: 'label', text: 'Lena', center: [133, 62], at: 'लेना', size: 78}, {type: 'label', text: '**North**, to the ice', center: [98, 75.5], at: 'उत्तर', size: 88}],
+        {type: 'label', text: 'Ob', center: [58, 59], at: 'ओब', size: 78}, {type: 'label', text: 'Yenisei', center: [103, 59], at: 'येनिसेई', size: 78}, {type: 'label', text: 'Lena', center: [139, 61], at: 'लेना', size: 78}, {type: 'label', text: '**North**, to the ice', center: [98, 75.5], at: 'उत्तर', size: 88}],
     },
     {
       say: 'और यूरोप की सबसे लंबी नदी, वोल्गा? वो कैस्पियन सागर में गिरती है। जो चारों तरफ़ से बंद है।', hero: 'the Volga ends in a closed sea',
@@ -171,7 +173,7 @@ export const russiaOcean: VideoConfig = {
     {
       say: 'सबसे पतली जगह पर, सिर्फ़ सात सौ मीटर। हर साल यहाँ से चालीस हज़ार जहाज़ निकलते हैं।', hero: 'ships squeeze through 700 metres',
       camera: [{center: BOSPH, zoom: 13.6, duration: 2}],
-      elements: [{type: 'measure', from: [29.0555, 41.0838], to: [29.0632, 41.0812], text: '700 m / 2,300 ft', at: 'सबसे', until: 'हर', size: 72}, {type: 'travel', points: [[29.069, 41.1], [29.0605, 41.084], [29.053, 41.069]], src: 'library/cargo-ship.png', width: 260, flip: true, duration: 3, at: 'हर'}, {type: 'counter', value: 40000, caption: 'ships a year', x: 420, y: 330, at: 'चालीस'}],
+      elements: [{type: 'measure', from: [29.0578, 41.0901], to: [29.0648, 41.0901], text: '700 m / 2,300 ft', at: 'सबसे', until: 'हर', size: 72}, {type: 'travel', points: SAIL, src: 'library/cargo-ship.png', width: 180, flip: true, duration: 3, at: 'हर'}, {type: 'counter', value: 40000, caption: 'ships a year', x: 420, y: 330, at: 'चालीस'}],
     },
     {
       say: 'इसके बाद एक और पतला रास्ता, डार्डनेल्स। दोनों तुर्की के अंदर हैं।', hero: 'two straits, both inside Turkey',

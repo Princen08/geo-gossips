@@ -60,7 +60,8 @@ export type MapElement =
   | (Base & {type: 'fill'; area: string; color?: string; opacity?: number; hatch?: boolean; texture?: 'cracked' | 'ice'; blend?: 'normal' | 'multiply'; /** White flash before the colour settles. Default true. */ flash?: boolean; /** Thin white outline. Default true. */ edge?: boolean})
   /** draw: seconds of the trace-on (or erase) animation. */
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
-  | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})
+  /** band: [south, north] latitudes the stripes cover, only for flags of plain horizontal stripes (Russia: its top third lies on Arctic islands otherwise). */
+  | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number; band?: [number, number]})
   | (Base & {type: 'spotlight'; area: string; strength?: number})
   /** glow: a road, tunnel or cable that shines like neon. */
   | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})

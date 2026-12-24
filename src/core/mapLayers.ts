@@ -50,7 +50,7 @@ const addImage = (map: GLMap, id: string, canvas: HTMLCanvasElement, quad: Quad)
 };
 
 /** The real flag, never stretched, clipped to the exact boundary in map coordinates. */
-const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasElement, Quad] => {
+const flagCanvas = (flag: HTMLImageElement, polys: Position[][][], band?: [number, number]): [HTMLCanvasElement, Quad] => {
   const [w, s, e, n] = boxOf(polys.map((p) => p[0]));
   const spanX = e - w, spanY = mercY(n) - mercY(s);
   const k = 1800 / Math.max(spanX, spanY);
@@ -63,6 +63,14 @@ const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasE
     ctx.closePath();
   }
   ctx.clip('evenodd');
+  if (band) {
+    // Plain stripes: the outer ones run on beyond the band.
+    const top = (mercY(n) - mercY(band[1])) * k, foot = (mercY(n) - mercY(band[0])) * k, W = canvas.width, w1 = flag.naturalWidth, h1 = flag.naturalHeight;
+    ctx.drawImage(flag, 0, 0, w1, h1 * 0.1, 0, Math.min(0, top), W, Math.max(0, top) + 2);
+    ctx.drawImage(flag, 0, h1 * 0.9, w1, h1 * 0.1, 0, foot - 2, W, Math.max(2, canvas.height - foot + 2));
+    ctx.drawImage(flag, 0, top, W, foot - top);
+    return [canvas, [[w, n], [e, n], [e, s], [w, s]]];
+  }
   const cover = Math.max(canvas.width / flag.naturalWidth, canvas.height / flag.naturalHeight);
   const [fw, fh] = [flag.naturalWidth * cover, flag.naturalHeight * cover];
   // Emblems sit on the mainland's visual centre, not on the centre of a box widened by islands.
@@ -269,7 +277,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       map.addSource(`${id}-s`, {type: 'geojson', tolerance: 3, data: {type: 'Feature', properties: {}, geometry: areas[el.area]}});
       map.addLayer({id: `${id}-s`, type: 'line', source: `${id}-s`, paint: {'line-color': '#000', 'line-width': 26, 'line-blur': 18, 'line-translate': [0, 8], 'line-opacity': 0}});
       const ids = groupParts(areas[el.area]).map((polys, i) => {
-        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys);
+        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys, el.band);
         addImage(map, `${id}-${i}`, canvas, quad);
         return `${id}-${i}`;
       });
