@@ -14,7 +14,7 @@ export type ShortProps = {id: string; timeline: Timeline | null; esriTiles?: str
 export const Short: React.FC<ShortProps> = ({id, timeline, esriTiles, density = 1, soundOnly}) => {
   const frame = useCurrentFrame();
   const video = videos.find((v) => v.id === id)!;
-  setFormat(video.format);
+  setFormat(video.format, video.captions);
   if (!timeline) return null;
   const sound = <Sound timeline={timeline} music={video.music ?? 'music/where-maps-end.wav'} />;
   if (soundOnly) return sound;

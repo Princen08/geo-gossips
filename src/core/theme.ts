@@ -11,11 +11,13 @@ export const SAFE = {...TALL.SAFE};
 /** The map's optical centre sits in the middle of the safe area, not of the canvas. */
 export const MAP_PADDING = {...TALL.PADDING};
 /** One video is drawn at a time, so its shape is set once, before anything else is drawn. */
-export const setFormat = (format: 'short' | 'wide' = 'short') => {
+export const setFormat = (format: 'short' | 'wide' = 'short', captions = true) => {
   const f = format === 'wide' ? WIDE : TALL;
   W = f.W; H = f.H;
   Object.assign(SAFE, f.SAFE);
   Object.assign(MAP_PADDING, f.PADDING);
+  // Without captions a wide map stands in the middle of the whole picture.
+  if (!captions && format === 'wide') MAP_PADDING.bottom = 0;
   return f;
 };
 /** Names, numbers and hooks on the picture: a heavy Franklin like the reference channel. Captions stay Roboto. */

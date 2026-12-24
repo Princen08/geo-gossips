@@ -14,7 +14,7 @@ import {imagesOf} from './lib/images.ts';
 
 const v = await getVideo();
 const wide = v.format === 'wide';
-setFormat(v.format);
+setFormat(v.format, v.captions);
 const t = loadTimeline(v); // throws on cues that are not in the narration
 const errors: string[] = [], warnings: string[] = [];
 const sec = (f: number) => f / t.fps;

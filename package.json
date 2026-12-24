@@ -41,6 +41,7 @@
     "sfx": "tsx scripts/sfx.ts",
     "transcribe": "tsx scripts/transcribe.ts",
     "check": "tsx scripts/check.ts",
+    "layout": "tsx scripts/layout.ts",
     "storyboard": "tsx scripts/storyboard.ts",
     "stills": "tsx scripts/render.ts",
     "render": "tsx scripts/render.ts",

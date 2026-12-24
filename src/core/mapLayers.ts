@@ -50,7 +50,8 @@ const addImage = (map: GLMap, id: string, canvas: HTMLCanvasElement, quad: Quad)
 };
 
 /** The real flag, never stretched, clipped to the exact boundary in map coordinates. */
-const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasElement, Quad] => {
+const PENNANT: Record<string, string> = {np: '#DC143C'};
+const flagCanvas = (flag: HTMLImageElement, polys: Position[][][], ground?: string): [HTMLCanvasElement, Quad] => {
   const [w, s, e, n] = boxOf(polys.map((p) => p[0]));
   const spanX = e - w, spanY = mercY(n) - mercY(s);
   const k = 1800 / Math.max(spanX, spanY);
@@ -63,6 +64,8 @@ const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasE
     ctx.closePath();
   }
   ctx.clip('evenodd');
+  // A pennant leaves part of its country bare: the flag's own main colour goes on behind it.
+  if (ground) { ctx.fillStyle = ground; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   const cover = Math.max(canvas.width / flag.naturalWidth, canvas.height / flag.naturalHeight);
   const [fw, fh] = [flag.naturalWidth * cover, flag.naturalHeight * cover];
   // Emblems sit on the mainland's visual centre, not on the centre of a box widened by islands.
@@ -268,7 +271,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       map.addSource(`${id}-s`, {type: 'geojson', tolerance: 3, data: {type: 'Feature', properties: {}, geometry: areas[el.area]}});
       map.addLayer({id: `${id}-s`, type: 'line', source: `${id}-s`, paint: {'line-color': '#000', 'line-width': 26, 'line-blur': 18, 'line-translate': [0, 8], 'line-opacity': 0}});
       const ids = groupParts(areas[el.area]).map((polys, i) => {
-        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys);
+        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys, PENNANT[el.iso2.toLowerCase()]);
         addImage(map, `${id}-${i}`, canvas, quad);
         return `${id}-${i}`;
       });
