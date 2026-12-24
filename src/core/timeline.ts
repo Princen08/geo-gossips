@@ -203,6 +203,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
+        : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -245,7 +246,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const wanted: Wanted[] = [];
   const breath = (end: number): number | null => {
     if (end >= frames) return total;
-    const n = flat.findIndex((w) => w.from >= end);
+    // The end of a beat is its own case: after a very short last word, rounding could pick that word instead of the next beat's first.
+    const next = beats.find((b) => b.from === end)?.words[0], n = next ? flat.indexOf(next) : flat.findIndex((w) => w.from >= end);
     return n > 0 && /[.,:;?!।]$/.test(flat[n - 1].text) ? n : null;
   };
   const want = (what: string, from: number, to: number, needs: number) => {

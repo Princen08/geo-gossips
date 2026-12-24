@@ -3,7 +3,7 @@ import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAreas, useProject} from '../core/MapStage.tsx';
 import {distanceKm, greatCircle, slice, splitAnchors} from '../core/geo.ts';
 import {leaving, cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
-import {C, FONT, MAP_FONT, SAFE, SERIF, textShadow} from '../core/theme.ts';
+import {C, FONT, H, MAP_FONT, SAFE, SERIF, W, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
@@ -244,11 +244,12 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'card': {
       const Component = custom[el.component];
       if (!Component) throw new Error(`Unknown card component "${el.component}". Register it in src/components/custom.tsx`);
-      const w = ramp(frame, from, 16 * s);
+      const w = ramp(frame, from, 16 * s), marks = (el.marks ?? []).map((_, i) => cues![`mark${i}`] - from);
+      if (el.full) return <div style={abs(0, 0, {width: W, height: H, opacity: ramp(frame, from, 30 * s, 'glide') * out})}><Component frame={frame - from} fps={fps} marks={marks} /></div>;
       return <div style={abs(SAFE.left + 10, el.y ?? 700, {width: 846, height: el.height ?? 560, borderRadius: 16, overflow: 'hidden', background: 'rgba(9,15,22,.88)', border: '1px solid rgba(255,255,255,.28)',
         boxShadow: '0 18px 50px rgba(0,0,0,.55)', opacity: w * out, transform: `translateY(${(1 - w) * 90}px)`})}>
         {el.title ? <div style={{padding: '22px 28px 0', font: `800 36px ${FONT}`, color: '#fff'}}>{el.title}</div> : null}
-        <Component frame={frame - from} fps={fps} />
+        <Component frame={frame - from} fps={fps} marks={marks} />
       </div>;
     }
     default:

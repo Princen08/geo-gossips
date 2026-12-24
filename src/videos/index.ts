@@ -7,7 +7,8 @@ import {gallery} from './gallery.ts';
 import {lonar} from './lonar.ts';
 import {oldEmpires} from './old-empires.ts';
 import {smallCountries} from './small-countries.ts';
+import {singaporeLand} from './singapore-land.ts';
 import {techniques} from './techniques.ts';
 
 // npm run new -- <id> adds entries here.
-export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries];
+export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries, singaporeLand];
