@@ -36,12 +36,12 @@ export const indiaIsland: VideoConfig = {
     {
       chapter: 'शुरुआत', say: 'दुनिया की सबसे ऊँची चोटी पर, समुद्री जीवों के निशान मिलते हैं।', hero: 'the summit of Everest',
       camera: [{at: 0, zoom: 12.1, bearing: 8, duration: 6}],
-      elements: [{type: 'card', component: 'Everest1', full: true, at: 0, until: '+1'}, {type: 'label', text: '**Sea creatures**\non Mount Everest?', center: EVEREST, at: 0.1, size: 118, dy: -400}],
+      elements: [{type: 'card', component: 'Everest1', full: true, at: 0, until: '2:आसमान'}, {type: 'label', text: '**Sea creatures**\non Mount Everest?', center: EVEREST, at: 0.1, size: 100, dy: -360}],
     },
     {
       say: 'माउंट एवरेस्ट का सबसे ऊपरी पत्थर, कभी समुद्र के नीचे था।', hero: 'the top of the world, once under water',
       camera: [{bearing: 34, zoom: 12.6, duration: 5}],
-      elements: [{type: 'label', text: '**8,849 m**', center: EVEREST, at: 'सबसे', dx: 470, dy: -330, size: 120, until: 'कभी'}, {type: 'label', text: 'Once **under the sea**', center: EVEREST, at: 'कभी', size: 112, dy: -390}],
+      elements: [{type: 'label', text: '**8,849 m**', center: EVEREST, at: 'सबसे', dx: 440, dy: -270, size: 116, until: 'कभी'}, {type: 'label', text: 'Once **under the sea**', center: EVEREST, at: 'कभी', size: 100, dy: -200}],
     },
     {
       say: 'तो उसे आसमान तक किसने पहुँचाया? भारत ने।', hero: 'India lights up under the mountain',
@@ -216,7 +216,7 @@ export const indiaIsland: VideoConfig = {
     },
     {
       say: 'अब समझ आया, एवरेस्ट पर समुद्र के निशान कहाँ से आए? वो चोटी, भारत के किनारे वाले एक पुराने समुद्र के तल से बनी है।', hero: 'Everest again: a piece of sea floor', camera: [{at: 0, bearing: 50, zoom: 12.2, duration: 8}],
-      elements: [{type: 'card', component: 'Everest2', full: true, at: 0}, {type: 'label', text: 'Everest: old **sea floor**', center: EVEREST, at: 'वो', size: 112, dy: -400}],
+      elements: [{type: 'card', component: 'Everest2', full: true, at: 0}, {type: 'label', text: 'Everest: old **sea floor**', center: EVEREST, at: 'वो', size: 100, dy: -300}],
     },
     {say: 'और इसका सबूत, शायद आपके घर के मंदिर में रखा हो।', hero: 'a black stone from the family shrine', camera: [{at: 0.8, center: [84.2, 28.3], zoom: 7.4, pitch: 0, bearing: 0, duration: 3}], elements: [{type: 'card', component: 'Shaligram', full: true, marks: ['1:शालिग्राम।', 90, 90], at: 0, until: '1:नेपाल'}]},
     {
@@ -252,7 +252,7 @@ export const indiaIsland: VideoConfig = {
     },
     {
       say: 'कुछ ही पलों में, ज़मीन के नीचे चट्टानें कई मीटर खिसक गईं। माउंट एवरेस्ट भी, तीन सेंटीमीटर सरक गया।', hero: 'even Everest moved', camera: [{at: 'माउंट', center: EVEREST, zoom: 9.6, duration: 1.7}],
-      elements: [{type: 'label', text: 'Rock slipped by **metres**', center: [85.2, 26.6], at: 'ज़मीन', size: 84, until: 'माउंट'}, {type: 'callout', text: 'Everest: **3 cm** to the side', center: EVEREST, at: 'माउंट', dx: 420, dy: -210, size: 84}],
+      elements: [{type: 'label', text: 'Rock slipped by **metres**', center: [85.2, 26.6], at: 'ज़मीन', size: 84, until: 'माउंट'}, {type: 'callout', text: 'Everest: **3 cm** to the side', center: EVEREST, at: 'माउंट', dx: 350, dy: -210, size: 80}],
     },
     {
       say: 'और ये पहला नहीं था। उन्नीस सौ चौंतीस, बिहार और नेपाल। उन्नीस सौ पचास, असम। दो हज़ार पाँच, कश्मीर।', hero: 'one quake after another along the wall', camera: [{at: 0, center: [84.5, 30.2], zoom: 5.0, duration: 1.6}],
@@ -280,11 +280,11 @@ export const indiaIsland: VideoConfig = {
     },
     {
       say: 'हम सोचते हैं, ज़मीन रुकी हुई है। पर हम सब, एक चलते हुए टापू पर बैठे हैं।', hero: 'India on the turning Earth', camera: [{at: 0.6, center: EVEREST, zoom: 12.4, pitch: 45, bearing: -30, duration: 3.6}],
-      elements: [{type: 'drift', name: 'j', at: 0, keys: [{age: 0, lat: 20, lon: 80, R: 1250, flag: 0.6}, {at: 0, duration: 7, ease: 'soft', lat: 14, lon: 72, R: 470}]}, {type: 'label', text: 'Our **moving** island', rides: 0, center: [79, -28], at: 'चलते', size: 100}],
+      elements: [{type: 'drift', name: 'j', at: 0, keys: [{age: 0, lat: 20, lon: 80, R: 1250, flag: 0.6}, {at: 0, duration: 7, ease: 'soft', lat: 14, lon: 72, R: 470}]}, {type: 'label', text: 'Our **moving** island', rides: 0, center: [79, -8], at: 'चलते', size: 100}],
     },
     {
       say: 'और हिमालय? वो सिर्फ़ एक पहाड़ नहीं है। वो एक टक्कर है। जो आज भी जारी है।', hero: 'Everest, and the crash that never ended', camera: [{at: 0, zoom: 11.5, bearing: 14, duration: 9}],
-      elements: [{type: 'card', component: 'Everest3', full: true, at: 0}, {type: 'label', text: 'Not just a mountain', center: EVEREST, at: 'सिर्फ़', size: 92, dy: -400, until: 'वो एक'}, {type: 'label', text: 'A **collision**,\nstill going on', center: EVEREST, at: 'टक्कर', size: 112, dy: -400, until: 'video'}],
+      elements: [{type: 'card', component: 'Everest3', full: true, at: 0}, {type: 'label', text: 'Not just a mountain', center: EVEREST, at: 'सिर्फ़', size: 78, dy: -165, until: 'वो एक'}, {type: 'label', text: 'A **collision**,\nstill going on', center: EVEREST, at: 'टक्कर', size: 100, dy: -225, until: 'video'}],
     },
   ],
 };
