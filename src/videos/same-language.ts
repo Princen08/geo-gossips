@@ -3,9 +3,9 @@ import type {Element, LngLat, VideoConfig} from '../core/types.ts';
 /** One colour per language team, the same in every scene. */
 const SPANISH = '#E62E2D', PORTUGUESE = '#32D74B', ARABIC = '#FFD60A', ENGLISH = '#1E6BFF', KEY = '#FFD60A';
 const WORLD: {center: LngLat; zoom: number} = {center: [10, 66], zoom: 1.37};
-const flags = (iso2: string, areas: string[], at: Element['at'], opacity = 0.8, until?: string): Element[] => areas.map((area) => ({type: 'flag', area, iso2, at, opacity, sfx: false, ...(until ? {until} : {})}));
+const flags = (iso2: string, areas: string[], at: Element['at'], opacity = 0.8, until?: string | number): Element[] => areas.map((area) => ({type: 'flag', area, iso2, at, opacity, sfx: false, ...(until ? {until} : {})}));
 const name = (text: string, center: LngLat, at: Element['at'], size = 62, more: {dx?: number; dy?: number; until?: string} = {}): Element => ({type: 'label', sfx: 'typing', text, center, at, size, ...more});
-const teams = (at: number, step: number, until?: string): Element[] => ([['spanish', SPANISH], ['portuguese', PORTUGUESE], ['arab', ARABIC], ['english', ENGLISH]] as const)
+const teams = (at: number, step: number, until?: string | number): Element[] => ([['spanish', SPANISH], ['portuguese', PORTUGUESE], ['arab', ARABIC], ['english', ENGLISH]] as const)
   .map(([area, color], i) => ({type: 'fill', area, color, opacity: 0.58, at: at + i * step, flash: false, sfx: step ? undefined : false, ...(until ? {until} : {})}));
 /** Official or most used language of each state, in a colour of its own. */
 const INDIA: [string, string][] = [['hindi', '#FF6B00'], ['tamil', '#E62E2D'], ['bengali', '#32D74B'], ['marathi', '#1E6BFF'], ['telugu', '#FFD60A'], ['gujarati', '#B14CFF'], ['kannada', '#00C2A8'], ['punjabi', '#00B7FF'],
@@ -137,8 +137,9 @@ export const sameLanguage: VideoConfig = {
       say: 'क्योंकि उनकी भाषा किसी और से **मिलती ही नहीं!**',
       hero: 'the finished map of teams, three countries left over',
       elements: [
-        ...teams(0, 0),
-        ...flags('jp', ['jpn'], 0.1, 0.95), ...flags('kr', ['kor'], 0.1, 0.95), ...flags('kp', ['prk'], 0.1, 0.95), ...flags('hu', ['hun'], 0.1, 0.95),
+        // `until` lies behind the last frame: the finished map stays lit to the very end.
+        ...teams(0, 0, 4),
+        ...flags('jp', ['jpn'], 0.1, 0.95, 4), ...flags('kr', ['kor'], 0.1, 0.95, 4), ...flags('kp', ['prk'], 0.1, 0.95, 4), ...flags('hu', ['hun'], 0.1, 0.95, 4),
         {type: 'callout', sfx: 'typing', text: 'Hungary', center: [19.4, 47.2], at: 0.15, size: 62, dx: 100, dy: -190}, {type: 'callout', sfx: 'typing', text: 'Korea', center: [127.4, 38], at: 0.3, size: 62, dx: -170, dy: -150}, name('Japan', [139, 27], 0.45, 62, {dx: -40}),
         {type: 'label', text: 'No **team**', center: [80, 73], at: 'मिलती', size: 124, dy: -80},
       ],
