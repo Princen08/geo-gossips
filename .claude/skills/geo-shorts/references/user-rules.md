@@ -62,6 +62,8 @@ The user found drafts too fast: labels vanished before they could be read and sc
 - Check the user's script for claims that are not strictly true and say so with the storyboard, before the voice is locked in.
 - Bright desert: set `brightness: 0.78` so white and yellow lettering stands out.
 
+- Exception, capital-center (25 December 2026): "don't wait for my approval, go ahead with final video 1080p 60fps". For that video the gates were skipped and every frame was reviewed by Claude. Other videos keep the gates unless the user says it again.
+
 ## Sound effects like GeoGlobeTales
 - "make sure sfx should sound like geoglobetales": measured in four of their videos, nearly every effect is a dry 25 ms click, about 13 dB under the voice, 7-15 per 10 s. Longer names click 2-4 times, 0.13 s apart. Whooshes are low and about 19 dB under the voice. One boom per video, at the turning point (`shake`).
 - The engine does this by itself (`tap`, `whoosh`, `impact` = Map Click / Map Whoosh / Map Boom, shaped from the user's own files). Do not add sparkles, bells, sword slashes, typewriter, cartoon or water sounds, and no boom on coloured areas, unless the user asks.

@@ -44,8 +44,11 @@ export const cameraAt = (frame: number, v: VideoConfig, t: Timeline): Pose => {
     const w = Math.abs(dz) < 1e-3 ? p : (1 - 2 ** (-dz * p)) / (1 - 2 ** -dz);
     const c = m.center ?? from.center;
     let dLng = c[0] - from.center[0];
-    if (dLng > 180) dLng -= 360;
-    if (dLng < -180) dLng += 360;
+    // Only a globe can be crossed the short way round: the flat sheet ends at 180 degrees.
+    if (t.beats.find((b) => m.from < b.to)?.projection === 'globe') {
+      if (dLng > 180) dLng -= 360;
+      if (dLng < -180) dLng += 360;
+    }
     return {
       center: [from.center[0] + dLng * w, from.center[1] + (c[1] - from.center[1]) * w],
       zoom: from.zoom + dz * p,

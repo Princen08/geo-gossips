@@ -56,6 +56,8 @@
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
+| one country is relaxed, "the coolest" | `flagBuddy` with `mood: 'cool'` (sunglasses) over `blur` |
+| a celebration | `fireworks` with `grade: 'data'`, so the sparks show |
 
 ## Copyable beats
 
@@ -115,6 +117,10 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
 
 ## Things that go wrong
+
+- A flag always lies above a `fill`. To light up a state inside a country, end the country's flag on that word.
+- The US flag needs `file: 'shapes/us-48.geojson'`: with Alaska and Hawaii the stars land outside the picture.
+- More than 180 degrees apart on the flat sheet: pull out to zoom 2.3-2.6 between the places first, then dive.
 
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
 - Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.

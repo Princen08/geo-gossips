@@ -122,7 +122,7 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
   const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', cool: 'M-20 6Q4 20 24 -4', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
   return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
@@ -130,7 +130,9 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
         <path d={`M-150 20Q-190 40 -196 ${10 - wave}`} /><path d={`M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`} />
         <path d="M-50 104V150M50 104V150" />
       </g>)}
-      {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
+      {mood === 'cool' ? <g transform={`translate(0 ${-18 - 90 * (1 - ramp(c.frame, c.from + 0.25 * c.fps, 0.5 * c.fps))}) rotate(-3)`} stroke="#0A0E14" strokeWidth={5} strokeLinejoin="round">
+        <path d="M-90-24H90" strokeWidth={11} strokeLinecap="round" />{[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><path d="M8-24H84Q86 28 48 30Q12 30 8-24Z" fill="#11161d" /><path d="M24-12L44-12L30 12Z" fill="#fff" stroke="none" opacity={0.28} /></g>)}
+      </g> : [-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
       {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
       <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
     </svg>
@@ -215,4 +217,19 @@ export const Swap: React.FC<{el: Of<'swap'>; c: Ctx}> = ({el, c}) => {
       })}
     </div>
   </>;
+};
+
+/** Firework bursts as moving sparks: a rising streak, then trails that slow down, sink and fade. */
+export const Fireworks: React.FC<{el: Of<'fireworks'>; c: Ctx}> = ({el, c}) => {
+  const now = (c.frame - c.from) / c.fps, RISE = 0.4, LIFE = 1.5, colors = ['#FFD60A', '#FF6B00', '#FFF4C2', '#FF4B3A'];
+  return <Layer opacity={leave(c)}><g strokeLinecap="round" fill="none" style={{mixBlendMode: 'screen', filter: 'drop-shadow(0 0 7px #ffb52e)'}}>{Array.from({length: el.count ?? 6}, (_, i) => {
+    const t = now - i * (el.every ?? 0.42), x = 497 + (i % 2 ? 1 : -1) * (90 + random(`fx${i}`) * 260), y = 330 + random(`fy${i}`) * 260, size = 190 + random(`fs${i}`) * 90, color = colors[i % colors.length];
+    if (t <= 0 || t > RISE + LIFE) return null;
+    if (t < RISE) { const k = t / RISE, at = (u: number) => y + 620 * (1 - u) ** 2; return <path key={i} d={`M${x} ${at(Math.max(0, k - 0.22))}L${x} ${at(k)}`} stroke={color} strokeWidth={9} opacity={Math.min(1, k * 4)} />; }
+    const u = t - RISE, fade = (1 - u / LIFE) ** 1.4;
+    return <g key={i} opacity={fade} stroke={color}>{Array.from({length: 40}, (_, n) => {
+      const a = (n / 40) * 2 * Math.PI + random(`fa${i}-${n}`) * 0.12, r = size * (0.62 + random(`fr${i}-${n}`) * 0.45) * (n % 3 ? 1 : 0.6), spot = (v: number) => { const d = r * (1 - Math.exp(-3.4 * v)); return `${x + Math.cos(a) * d} ${y + Math.sin(a) * d + 75 * v * v}`; };
+      return <path key={n} d={`M${spot(Math.max(0, u - 0.2))}L${spot(u)}`} stroke={n % 5 ? undefined : '#fff'} strokeWidth={9 * (0.45 + 0.55 * fade)} />;
+    })}</g>;
+  })}</g></Layer>;
 };
