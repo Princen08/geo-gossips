@@ -113,6 +113,13 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - `flip: true` turns a ship or sled that travels left: library figures face right.
 - Full-screen cards in `components/greenlandCards.tsx`: filled stadium, stacked towers, sea level, squeezed tunnel, survey people, steps, money bars, art with a "not to scale" note.
 - Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
+- Joining the voice pieces: `scripts/voice/join.py <pieces> <out.wav>`, then `clean.sh`.
+
+### Moving continents
+`src/components/drift.tsx` draws the Earth with drifting plates (WebGL, satellite land, India's flag on its plate); `driftScenes.ts` is a table of scenes, each a full-screen card. `src/videos/supercontinent.ts` uses all of it.
+- `past: [{at, age, dur}]` in million years; `future: {world: 'novo'|'ultima'|'aurica'|'amasia', steps: [{at, k, dur}]}`, k 0 today to 1 arrived; `quad` shows all four futures.
+- `view` is the camera, `labels` ride on a plate in today's coordinates, times are seconds or `'m0'` (the first word in `marks`).
+- Positions: past from published rotations, future measured on the authors' maps, Aurica only from their text. Keep the `note` on screen.
 
 ## Things that go wrong
 
