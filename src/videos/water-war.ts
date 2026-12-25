@@ -56,11 +56,11 @@ export const waterWar: VideoConfig = {
     {
       say: 'बस हर देश को बाहर जाने वाली नदियां **रोकनी** होंगी।',
       hero: 'a dam rises in front of the blurred world',
-      camera: [{center: [68, 37], zoom: 3.4, pitch: 0, bearing: 0, duration: 2.2}],
+      camera: [{center: [70, 38.5], zoom: 3.55, pitch: 0, bearing: 0, duration: 3.2}],
       elements: [
         ...NAMES.map((r) => flow(r, 0, {draw: 0.1})),
         {type: 'blur', at: 0.2},
-        {type: 'sticker', src: 'library/dam.png', x: 500, y: 800, width: 760, enter: 'rise', at: 0.2},
+        {type: 'sticker', src: 'library/dam.png', center: [67.5, 35], width: 760, enter: 'rise', at: 0.2},
         {type: 'hook', text: 'Rivers stop\nat the border', y: 330, at: 0.45},
       ],
     },
