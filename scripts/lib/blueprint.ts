@@ -19,6 +19,7 @@ const TECH: [string, (v: VideoConfig, el: Element[]) => boolean][] = [
   ['LAND_BREAKS_AWAY', (_, e) => e.some((x) => x.type === 'breakaway')],
   ['SHOCK_RINGS', (_, e) => e.some((x) => x.type === 'quake')],
   ['STREAMS', (_, e) => e.some((x) => x.type === 'flows')],
+  ['DUST_RIVER', (_, e) => e.some((x) => x.type === 'dust')],
   ['LIGHT_CIRCLE', (_, e) => e.some((x) => x.type === 'light')],
   ['TRAVELLER', (_, e) => e.some((x) => x.type === 'travel')],
   ['NAME_NETWORK', (_, e) => e.some((x) => x.type === 'network')],

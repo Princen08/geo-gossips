@@ -8,6 +8,7 @@ import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
+import {Dust} from './Dust.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
@@ -54,6 +55,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
+    case 'dust': return <Dust el={el} c={c} id={id} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;
     case 'travel': return <Travel el={el} c={c} {...onMap()} />;
     case 'network': return <Network el={el} c={c} {...onMap()} link={cues!.link} />;

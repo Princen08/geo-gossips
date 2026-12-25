@@ -145,6 +145,8 @@ export type ScreenElement =
   | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
   /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */
   | (Base & {type: 'flows'; via: LngLat; points: LngLat[]; color?: string})
+  /** A river of dust or smoke along a real course: soft clouds and grains that keep drifting. km: half its width. left: share still in the air at the end. grow: seconds until it has arrived (0: already there). */
+  | (Base & {type: 'dust'; points: LngLat[]; km?: number; color?: string; grain?: string; left?: number; grow?: number})
   /** Darkens everything except a soft circle around a place. radius in pixels where the camera rests. */
   | (Base & {type: 'light'; center: LngLat; radius?: number; strength?: number})
   /** A cut-out (or built-in icon) travels along a great circle and leaves a dashed trail. duration in seconds. flip: mirror a cut-out that faces the wrong way. */
