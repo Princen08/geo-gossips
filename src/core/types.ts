@@ -127,7 +127,7 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; /** sad cries, laugh holds its belly, shrug lifts both hands. */ mood?: 'happy' | 'angry' | 'shocked' | 'sad' | 'laugh' | 'shrug'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
@@ -140,7 +140,9 @@ export type ScreenElement =
    * A piece of the real satellite ground tears off, turns clockwise by `degrees` around `pole` and leaves a new sea behind. duration: seconds until it rests.
    * For continents splitting or land drifting apart. List it first in its beat. What it shows is imagined: say on screen or in `facts` that it is not to scale.
    */
-  | (Base & {type: 'breakaway'; area: string; pole: LngLat; degrees: number; duration?: number; color?: string})
+  | (Base & {type: 'breakaway'; area: string; pole?: LngLat; degrees?: number; duration?: number; color?: string;
+      /** Instead of a turn: the piece floats off until its middle stands here. grow: its size there, 1 = true size. carry: a soap bubble around it, or legs it walks away on. */
+      to?: LngLat; grow?: number; carry?: 'bubble' | 'legs'})
   /** Red shock rings that keep spreading from real epicentres. km: how far they spread. */
   | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
   /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */

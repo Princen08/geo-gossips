@@ -20,3 +20,5 @@ The user attaches `out/library/style-reference.png` (made by `--prompts`) so new
 
 Look at each sheet before naming it: the user may send them in another order than the list (it happened with tools and treasure). The names go with what is in the picture, not with the file number.
 Everything faces right; mirror a picture that came out facing left.
+
+Three objects are drawn in code, not by the user: `clapperboard`, `share-market`, `vada-pav` (`scripts/fx/stickers/make.ts`).

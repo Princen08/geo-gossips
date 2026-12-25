@@ -122,17 +122,24 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
   const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6', sad: 'M-24 18Q0 -12 24 18', laugh: 'M-34 -4Q0 6 34 -4Q26 38 0 38Q-26 38 -34 -4Z', shrug: 'M-18 8Q4 12 24 -2'}[mood];
+  const arms = mood === 'shrug' ? [`M-150 24Q-176 58 -204 ${4 - Math.abs(wave) * 0.6}L-226 ${2 - Math.abs(wave) * 0.6}`, `M150 24Q176 58 204 ${4 - Math.abs(wave) * 0.6}L226 ${2 - Math.abs(wave) * 0.6}`]
+    : mood === 'sad' ? ['M-150 20Q-178 60 -172 96', 'M150 20Q178 60 172 96']
+    : [`M-150 20Q-190 40 -196 ${10 - wave}`, `M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`];
   return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
       {([['#0A0E14', 17], ['#fff', 9]] as const).map(([color, width]) => <g key={color} stroke={color} strokeWidth={width} strokeLinecap="round" fill="none">
-        <path d={`M-150 20Q-190 40 -196 ${10 - wave}`} /><path d={`M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`} />
+        <path d={arms[0]} /><path d={arms[1]} />
         <path d="M-50 104V150M50 104V150" />
       </g>)}
-      {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
+      {mood === 'laugh' ? [-46, 46].map((x) => <path key={x} d={`M${x - 26} -10Q${x} -46 ${x + 26} -10`} fill="none" stroke="#0A0E14" strokeWidth={22} strokeLinecap="round" />) : null}
+      {mood === 'laugh' ? [-46, 46].map((x) => <path key={`w${x}`} d={`M${x - 26} -10Q${x} -46 ${x + 26} -10`} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" />) : null}
+      {mood === 'sad' ? [-42, 42].flatMap((x) => [0, 0.5].map((o) => { const d = (t * 1.1 + o) % 1; return <path key={`${x}${o}`} transform={`translate(${x + Math.sign(x) * 14} ${22 + d * 120}) scale(${0.9 + d * 0.5})`} opacity={Math.min(1, d * 6, (1 - d) * 3)} d="M0 -17Q14 4 0 13Q-14 4 0 -17Z" fill="#6fd3ff" stroke="#0A0E14" strokeWidth={4} />; })) : null}
+      {(mood === 'laugh' ? [] : [-42, 42]).map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${mood === 'shrug' ? blink * 0.62 : blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
+      {mood === 'sad' ? <path d="M-78-50L-24-68M78-50L24-68" stroke="#0A0E14" strokeWidth={9} strokeLinecap="round" /> : null}
       {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
-      <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
+      <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : mood === 'laugh' ? '#7a1420' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
     </svg>
   </div>;
 };

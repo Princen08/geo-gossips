@@ -100,3 +100,8 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## City countries (25 December 2026)
+- The user first asked for the storyboard, then: "don't wait for my approval, go ahead with final video 1080p 60fps". Said for this video; the gates stay for others unless the user says it again.
+- They sent their finished voice (`speech_14.wav`) together with the script. The claims in it were checked anyway, and what is not true is not written on screen.
+- `clapperboard`, `share-market` and `vada-pav` in the library are drawn in code (`scripts/fx/stickers/make.ts`), because nobody was to be waited for. The user may replace them with their own.

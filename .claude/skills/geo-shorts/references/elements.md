@@ -29,6 +29,8 @@
 | "in the middle of nowhere", one place in the dark | `light` on the place, with a `callout` |
 | "the nearest neighbour is N km away", "alone in an area of" | `reach` with `to`: writes the real distance, then the empty disc sweeps round. Then `lift` a known country into it |
 | "it is splitting apart", "it will drift away", land that becomes an island | `breakaway`: a GeoJSON piece of the real satellite ground turns clockwise around `pole` and sea fills the gap. Cut the shape from published plate or coast data and say it is not to scale. Example: `africa-rift.ts` |
+| a city or region leaves its country as a joke | `breakaway` with `to` (where it floats), `grow`, `carry: 'bubble'` or `'legs'`; under it a gold `fill` on the piece and the `flag` on the country without the piece (`scripts/shapes/city-countries.py` cuts both). Example: `city-countries.ts` |
+| a country cries, laughs, shrugs | `flagBuddy` with `mood: 'sad'`, `'laugh'`, `'shrug'` |
 | "volcanoes are active" | `eruption`: the library volcano on the real place with real simulated fire, smoke and sparks, and glowing streams. Put `shake` on the same word |
 | "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
 | "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |

@@ -101,9 +101,9 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
   await new Promise<void>((r) => map.once('load', () => r()));
   map.setPadding(MAP_PADDING);
   // While tiles arrive the map redraws after every batch, and without a GPU each drawing is slow. Only the complete one is wanted.
-  const gate = {draw: true}, painter = map.painter as unknown as {render(...a: unknown[]): void}, paint = painter.render.bind(painter);
+  const gate = {draw: true, drawn: false}, painter = map.painter as unknown as {render(...a: unknown[]): void}, paint = painter.render.bind(painter);
   painter.render = (...a) => {
-    if (gate.draw) return paint(...a);
+    if (gate.draw) { gate.drawn = true; return paint(...a); }
     // Pictures (flags, ground names) only count as loaded once they are prepared; without this the map would wait for them for ever.
     const {tileManagers} = map.style as unknown as {tileManagers: Record<string, {used?: boolean; prepare(c: unknown): void}>};
     for (const m of Object.values(tileManagers)) if (m.used) m.prepare(map.painter.context);
@@ -213,7 +213,13 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       continueRender(loading.current);
       loading.current = null;
     }
-    const onIdle = () => setSettled((p) => ({frame, tick: p.tick + 1}));
+    // MapLibre may say "idle" at the end of the very pass that was skipped above. Then the canvas still holds an older frame,
+    // and whatever copies from it (Breakaway) would carry the wrong ground.
+    const onIdle = () => {
+      if (gate.drawn) return setSettled((p) => ({frame, tick: p.tick + 1}));
+      map.once('idle', onIdle);
+      map.triggerRepaint();
+    };
     // Not "idle": the globe asks for redraws until a real drawing has measured its curvature.
     const onReady = () => {
       if (!map.style.loaded() || (map as unknown as {_sourcesDirty: boolean})._sourcesDirty) return map.triggerRepaint();
@@ -222,7 +228,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       map.once('idle', onIdle);
       map.triggerRepaint();
     };
-    gate.draw = false;
+    gate.draw = gate.drawn = false;
     map.on('render', onReady);
     map.triggerRepaint();
     // Rarely the map never says "idle", which would stop a whole render: draw once more after 40 s. Not sooner, a 4K frame takes 7 s without a GPU.

@@ -36,6 +36,9 @@ export const parseSay = (say: string): Token[] => {
 };
 export const scriptWords = (v: VideoConfig) => v.beats.flatMap((b) => parseSay(b.say).map((t) => t.text));
 
+/** What stays to the last frame stays whole: its exit lies behind the end, so the closing picture never fades. */
+export const heldToEnd = (t: Timeline): Timeline => ({...t, elements: t.elements.map((e) => (e.to >= t.frames ? {...e, to: t.frames + t.fps} : e))});
+
 /** Volumes put clicks about 13 dB and whooshes about 19 dB under the voice, as measured in the reference. */
 const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
