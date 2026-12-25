@@ -40,7 +40,7 @@ export const scriptWords = (v: VideoConfig) => v.beats.flatMap((b) => parseSay(b
 const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
-  flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
+  flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], chimneys: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
@@ -56,7 +56,7 @@ const LASTING: Record<string, {volume: number; loop: number; starts: number[]}> 
 const RUN = 0.135;
 /** Longer lettering and groups click several times while they appear. */
 const clicks = (el: Element): number => {
-  if (el.type === 'icons') return Math.min(5, el.points.length);
+  if (el.type === 'icons' || el.type === 'chimneys') return Math.min(5, el.points.length);
   if (el.type === 'crowd') return Math.min(5, el.count);
   if (el.type === 'stack') return Math.min(5, Math.ceil(el.count));
   if (el.type === 'swarm') return Math.min(6, el.count ?? 6);
@@ -205,6 +205,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'chimneys' ? {stop: cue(el.stop, k, NEVER)}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([

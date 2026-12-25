@@ -176,11 +176,13 @@ const mix = (hex: string, k: number) => `rgb(${[1, 3, 5].map((i) => { const c = 
 export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string): Updater => {
   const s = fps / 60;
   const updaters: Updater[] = [];
+  /** What stays to the last frame does not fade: the ending is a clean picture. */
+  const last = Math.max(...all.map((t) => t.to));
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
     const {el, id, from, to} = t;
     const before = map.getLayersOrder().length;
     const fade = (frame: number, len = 22) =>
-      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * leaving(frame, to, fps, 0.35);
+      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * (to >= last ? 1 : leaving(frame, to, fps, 0.35));
 
     if (el.type === 'spotlight') {
       // Everything but the area is dimmed to about 70%. The cut-out is a blurred mask, so the light falls off softly.

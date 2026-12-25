@@ -9,6 +9,7 @@ import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
+import {Chimneys} from './Chimneys.tsx';
 import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
@@ -31,7 +32,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const areas = useAreas();
   if (frame < from || frame >= to) return null;
   const s = fps / 60;
-  const p = pop(frame, from, to, fps);
+  const whole = to >= timeline.frames ? to + 2 * fps : to, p = pop(frame, from, whole, fps);
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
   const end = to >= timeline.frames ? undefined : to;
@@ -43,7 +44,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     const pose = cameraAt(frame, video, timeline), k = 2 ** (pose.zoom - restZoom(from, video, timeline));
     return {k: Math.min(6, Math.max(0.35, k)), tilt: Math.max(-9, Math.min(9, -pose.bearing))};
   };
-  const c = {frame, fps, from, to, at};
+  const c = {frame, fps, from, to: whole, at};
   switch (el.type) {
     case 'swarm': return <Swarm el={el} c={c} />;
     case 'icons': return <Icons el={el} c={c} />;
@@ -51,6 +52,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'footage': return el.shape === 'pin' ? <PhotoPin el={el} c={c} /> : <Footage el={el} c={c} />;
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
+    case 'chimneys': return <Chimneys el={el} c={c} k={onMap().k} stop={cues!.stop} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
@@ -190,7 +192,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
       const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
       return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
-        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
+        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s)) + (el.wiggle ? Math.sin(((frame - from) / fps) * 13) * 13 * ramp(frame, from, 24 * s, 'soft') : 0)}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
     }
     case 'counter': {
       const start = el.from ?? 0;
