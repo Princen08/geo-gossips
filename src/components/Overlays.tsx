@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Dust} from './Dust.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -51,6 +52,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'footage': return el.shape === 'pin' ? <PhotoPin el={el} c={c} /> : <Footage el={el} c={c} />;
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
+    case 'shrink': return el.dust ? <Dust el={el} c={c} id={id} cues={cues!} /> : null;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;

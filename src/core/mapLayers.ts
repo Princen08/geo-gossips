@@ -3,6 +3,7 @@ import type {MultiPolygon, Position} from 'geojson';
 import {random} from 'remotion';
 import {boxOf, centreOf, centroid, circle, greatCircle, groupParts, mercY, offset, relocate, slice, splitParts} from './geo.ts';
 import {leaving, ramp} from './motion.ts';
+import {addShrink, type Fields} from './shrink.ts';
 import {C, MAP_FONT} from './theme.ts';
 import type {TElement} from './timeline.ts';
 import type {LngLat} from './types.ts';
@@ -14,7 +15,7 @@ type Quad = [LngLat, LngLat, LngLat, LngLat];
 const EMPTY = {type: 'FeatureCollection' as const, features: []};
 const rings = (g: MultiPolygon) => g.coordinates.flat();
 /** Lower rank is drawn first. */
-const RANK: Record<string, number> = {spotlight: 0, fill: 1, split: 1, heatmap: 2, flag: 2, lift: 3, border: 4, circle: 5, route: 6, groundLabel: 7};
+const RANK: Record<string, number> = {spotlight: 0, shrink: 0.5, fill: 1, split: 1, heatmap: 2, flag: 2, lift: 3, border: 4, circle: 5, route: 6, groundLabel: 7};
 export const isMapElement = (t: TElement) => t.el.type in RANK;
 
 const addLine = (map: GLMap, id: string, color: string, o: {dashed?: boolean; width?: number; /** White-hot core with a coloured halo. */ neon?: boolean} = {}) => {
@@ -173,7 +174,7 @@ const texture = (map: GLMap, id: string, kind: 'cracked' | 'ice') => {
 const mix = (hex: string, k: number) => `rgb(${[1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16); return Math.round(c + (255 - c) * k); }).join(',')})`;
 
 /** Creates every map-pinned layer once, and returns one function that sets their state for a given frame. */
-export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string): Updater => {
+export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string, fields: Fields = {}): Updater => {
   const s = fps / 60;
   const updaters: Updater[] = [];
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
@@ -248,6 +249,8 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         if (pattern) map.setPaintProperty(`${id}-h`, 'fill-opacity', (el.texture ? 0.8 : 0.35) * o);
       });
     }
+
+    if (el.type === 'shrink') updaters.push(addShrink(map, t, areas, flags, fields[el.field], fps));
 
     if (el.type === 'flag') {
       // One picture per flag and area, however often the video shows it: a long video would run out of memory otherwise.

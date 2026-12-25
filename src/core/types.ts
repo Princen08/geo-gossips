@@ -61,6 +61,12 @@ export type MapElement =
   /** draw: seconds of the trace-on (or erase) animation. */
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
   | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})
+  /**
+   * Every country on `field` loses a strip along its whole border: a glowing front eats inwards and leaves sea behind, `km` (default 100) wide.
+   * field: a distance picture in public/shapes/shrink, made by scripts/shapes/border-shrink.py. flags: area name (ISO code in small letters) -> flag that covers what is left.
+   * go: when the front starts. show, late: own cue for the flag or for the front of single countries. dust: countries whose flag blows away as dust.
+   */
+  | (Base & {type: 'shrink'; field: string; flags?: Record<string, string>; go: Cue; duration?: number; km?: number; show?: Record<string, Cue>; late?: Record<string, Cue>; dust?: string[]; opacity?: number; /** Which part of a flag, 0 left to 1 right, stands on the middle of a narrow country. */ centre?: Record<string, number>})
   | (Base & {type: 'spotlight'; area: string; strength?: number})
   /** glow: a road, tunnel or cable that shines like neon. */
   | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
@@ -199,6 +205,8 @@ export type Beat = {
   grade?: 'standard' | 'data';
   /** Shape of the world from this beat on, instead of the video's. The flat sheet bends into a ball (or unrolls) in the first 1.6 s of the beat. On the globe camera zoom means the size of the planet: 2.5 fills the height of a wide picture. */
   projection?: 'globe' | 'mercator';
+  /** Seconds the flat sheet takes to bend into the ball at the start of this beat (default 1.6). Shorter when the camera pulls back fast from close up: the ball must be closed before the poles come into view. */
+  bend?: number;
   /** Long videos: this beat opens a chapter. Printed as a YouTube chapter in out/<id>/chapters.txt. */
   chapter?: string;
 };

@@ -4,6 +4,7 @@ import maplibregl, {type LayerSpecification, type Map as GLMap, type SourceSpeci
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {createMapElements, type Areas} from './mapLayers.ts';
 import {cameraAt, ramp} from './motion.ts';
+import {loadFields} from './shrink.ts';
 import {C, H, MAP_PADDING, W} from './theme.ts';
 import {fontsReady} from './fonts.ts';
 import type {Timeline} from './timeline.ts';
@@ -40,12 +41,13 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     Promise.all((v.regions ?? []).map(async (r) => ({...r, ...(await json(`basemap/regions/${r.id}/meta.json`))}))),
   ]);
   const flags: Record<string, HTMLImageElement> = {};
-  for (const {el} of t.elements) if (el.type === 'flag') {
-    const img = new Image();
-    img.src = staticFile(`flags/${el.iso2.toLowerCase()}.svg`);
-    await img.decode();
-    flags[el.iso2.toLowerCase()] = img;
+  const codes = t.elements.flatMap(({el}) => (el.type === 'flag' ? [el.iso2.toLowerCase()] : el.type === 'shrink' ? Object.values(el.flags ?? {}) : []));
+  for (const code of new Set(codes)) {
+    flags[code] = new Image();
+    flags[code].src = staticFile(`flags/${code}.svg`);
+    await flags[code].decode();
   }
+  const fields = await loadFields(t.elements);
 
   const sources: Record<string, SourceSpecification> = {
     world: {type: 'raster', tiles: tiles('basemap/world', 'jpg'), tileSize, maxzoom: 5},
@@ -108,14 +110,14 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     const {tileManagers} = map.style as unknown as {tileManagers: Record<string, {used?: boolean; prepare(c: unknown): void}>};
     for (const m of Object.values(tileManagers)) if (m.used) m.prepare(map.painter.context);
   };
-  const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
+  const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus, fields);
   return {map, gate, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
 /** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
 export const roundness = (frame: number, t: Timeline) => {
   const i = Math.max(0, t.beats.findIndex((b) => frame < b.to)), at = (k: number) => (t.beats[k]?.projection === 'globe' ? 1 : 0), old = at(Math.max(0, i - 1));
-  return old === at(i) ? old : old + (at(i) - old) * ramp(frame, t.beats[i].from, 1.6 * t.fps, 'glide');
+  return old === at(i) ? old : old + (at(i) - old) * ramp(frame, t.beats[i].from, (t.beats[i].bend ?? 1.6) * t.fps, 'glide');
 };
 
 type Flat = {point: {x: number; y: number}; signedDistanceFromCamera: number; isOccluded: boolean};

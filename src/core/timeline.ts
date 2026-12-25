@@ -6,7 +6,7 @@ import {pickSound} from './soundRoles.ts';
 export type TWord = {text: string; from: number; to: number; emph: boolean};
 export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
-export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'};
+export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'; bend?: number};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
 export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
 /** One uncut stretch of the recording. */
@@ -165,7 +165,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const beats: TBeat[] = words.map((w, k) => ({
     // Cut slightly ahead of the voice, so the picture is moving when the sentence starts.
     from: k === 0 ? 0 : Math.max(0, w[0].from - f(0.12)),
-    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator',
+    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator', bend: v.beats[k].bend,
   }));
   beats.forEach((b, k) => (b.to = beats[k + 1]?.from ?? frames));
 
@@ -205,6 +205,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'shrink' ? {go: cue(el.go, k, from), ...Object.fromEntries([...Object.entries(el.show ?? {}).map(([a, c]) => [`show-${a}`, cue(c, k, from)]), ...Object.entries(el.late ?? {}).map(([a, c]) => [`go-${a}`, cue(c, k, from)])])}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -214,6 +215,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'shrink') for (const key of Object.keys(cues)) play(key, key.startsWith('show') ? 'tap' : 'dive', key.startsWith('show') ? CLICK : AIR * 1.3, key.startsWith('show') ? 0 : 0.25);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});
