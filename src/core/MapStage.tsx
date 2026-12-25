@@ -169,10 +169,16 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     // And 'globe' is ignored while such an expression is set, so it goes through 'mercator'.
     if (round === 1 && typeof map.getProjection()?.type !== 'string') map.setProjection({type: 'mercator'});
     map.setProjection({type: round === 0 ? 'mercator' : round === 1 ? 'globe' : ['interpolate', ['linear'], ['zoom'], zoom - round * 4, 'mercator', zoom + (1 - round) * 4, 'vertical-perspective'] as never});
-    if (bending && zoom < 3.8) {
+    if (bending) {
       // MapLibre only fetches the tiles of the finished ball's near side, but the open sheet still shows the others.
-      const whole = {intersectsFrustum: () => 2, intersectsPlane: () => 2, distanceX: () => 0, distanceY: () => 0};
-      const all = {allowVariableZoom: () => false, allowWorldCopies: () => false, getWrap: () => 0, distanceToTile2d: () => 0, getTileBoundingVolume: () => whole, prepareNextFrame: () => {}};
+      // Close up that would be thousands, so there it is every tile within one picture height of the centre.
+      const whole = {intersectsFrustum: () => 2, intersectsPlane: () => 2, distanceX: () => 0, distanceY: () => 0}, none = {...whole, intersectsFrustum: () => 0, intersectsPlane: () => 0};
+      const mid = maplibregl.MercatorCoordinate.fromLngLat(pose.center), reach = zoom < 3.8 ? 2 : H / (512 * 2 ** Math.min(zoom, pose.zoom));
+      const volume = (id: {x: number; y: number; z: number}) => {
+        const n = 2 ** id.z, off = (m: number, i: number) => Math.max(0, i / n - m, m - (i + 1) / n);
+        return Math.max(off(mid.x, id.x), off(mid.y, id.y)) <= reach ? whole : none;
+      };
+      const all = {allowVariableZoom: () => false, allowWorldCopies: () => false, getWrap: () => 0, distanceToTile2d: () => 0, getTileBoundingVolume: volume, prepareNextFrame: () => {}};
       (map.transform as unknown as {getCoveringTilesDetailsProvider(): unknown}).getCoveringTilesDetailsProvider = () => all;
     }
     // The air belongs to the finished ball only; round a half-open sheet it would hang there as a loose arc.
