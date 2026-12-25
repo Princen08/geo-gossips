@@ -211,7 +211,7 @@ export const indiaIsland: VideoConfig = {
       say: 'और भारत का उत्तरी किनारा? वो एशिया के नीचे दब गया। कितना बड़ा था, इस पर वैज्ञानिक आज भी एकमत नहीं हैं।', hero: 'the edge that slid under Asia', camera: [{at: 0.6, center: EVEREST, zoom: 11.9, pitch: 45, bearing: 24, duration: 3.6}],
       elements: [
         {type: 'drift', name: 'h', at: 0, keys: [{age: 54, lat: 14, lon: 76, R: 1200, flag: 0.6, margin: 1}, {at: 1.2, duration: 7, ease: 'soft', age: 24, lat: 24, lon: 80, margin: 1}]},
-        {type: 'callout', text: 'The **lost edge** of India', rides: 501, center: [84, 33], at: 'भारत', dx: 460, dy: 330, size: 84, until: 'कितना'}, {type: 'label', text: 'How big? Still **debated**', rides: 0, center: [97, 3], at: 'कितना', size: 84},
+        {type: 'callout', text: 'The **lost edge** of India', rides: 501, center: [84, 33], at: 'भारत', dx: 460, dy: 330, size: 84, until: 'कितना'}, {type: 'label', text: 'How big? Still **debated**', rides: 0, center: [98, 3], at: 'कितना', size: 80},
       ],
     },
     {

@@ -42,6 +42,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
 
   /** Lettering belongs to the map: it grows, shrinks and tilts with the camera. */
   const onMap = () => {
+    if ('rides' in el && el.rides !== undefined) return {k: 1, tilt: 0}; // on a globe of the past the map camera moves unseen underneath
     const pose = cameraAt(frame, video, timeline), k = 2 ** (pose.zoom - restZoom(from, video, timeline));
     return {k: Math.min(6, Math.max(0.35, k)), tilt: Math.max(-9, Math.min(9, -pose.bearing))};
   };
