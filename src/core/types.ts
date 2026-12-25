@@ -42,7 +42,7 @@ export type IconName = 'warning' | 'ban' | 'hazard' | 'plane' | 'ship' | 'person
 
 type Base = {
   at?: Cue;
-  /** Defaults to the end of the beat. "+1" keeps it to the end of the next beat, "+2" of the one after. "video" keeps it to the end of the video. */
+  /** Defaults to the end of the beat. "+1" keeps it to the end of the next beat, "+2" of the one after. "+0.8s" keeps it 0.8 seconds into the next beat, for a label on the last word. "video" keeps it to the end of the video. */
   until?: Cue | 'video';
   /** Overrides the default sound, false mutes it. */
   sfx?: SfxName | false;

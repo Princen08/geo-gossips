@@ -173,6 +173,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
     if (c === undefined) return fallback;
     if (typeof c === 'number') return beats[k].from + f(c);
     if (/^\+\d+$/.test(c)) return beats[Math.min(beats.length - 1, k + Number(c))].to;
+    if (/^\+\d+(\.\d+)?s$/.test(c)) return Math.min(frames, beats[k].to + f(parseFloat(c.slice(1))));
     const want = c.split(/\s+/).map(key);
     const at = words[k].findIndex((_, s) => want.every((q, d) => words[k][s + d] && key(words[k][s + d].text) === q));
     if (at < 0) throw new Error(`Beat ${k + 1} of "${v.id}": cue "${c}" is not in the narration "${v.beats[k].say}"`);

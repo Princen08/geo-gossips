@@ -32,8 +32,8 @@ USGS = Open-File Report 87-97, the American field team of 1986, read in full whe
 | Nyos to Kivu about 2,280 km | calculated |
 | Kivu: about 2,000 times Nyos, 2 million people nearby | Wikipedia |
 | Kivu: about 300 km3 CO2, 60 km3 methane | Nature 2021, search summary (Wikipedia: 256 and 65) |
-| Kivu: no imminent danger, keep measuring | Boehrer et al. 2019 (HESS), search summary |
+| Kivu: no imminent danger, keep measuring | Boehrer et al. 2019 (HESS); Baerenbold et al. 2020 (PLOS One), Eawag: far from saturation, search summaries. Eawag adds that an eruption under the lake could still release gas |
 | Nyiragongo erupted 22 May 2021 | search summary |
-| About 30% of Rwanda's electricity | News24, 26 January 2022, search summary |
+| About a fifth (21% in 2025) of Rwanda's electricity | New Times / allAfrica, 7 May 2026, Rwanda Development Board, search summary. Older reports say 25 to 30% |
 
 Left out: how far the gas stayed deadly (USGS: deaths up to 10 km; others: 23 to 25 km), the speed of the cloud (USGS could not determine it).
