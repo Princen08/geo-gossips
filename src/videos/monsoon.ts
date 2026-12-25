@@ -73,7 +73,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'तो ये हवा आती कहाँ से है? और इसकी चाबी किसके हाथ में है?', hero: 'the whole ocean, and a question',
       camera: [{center: [66, 4], zoom: 3.05, duration: 1.8}],
-      elements: [I(0, '+0', 0.7), wind(JET, 0.8), label('Where does it **start?**', [80, -14], 'कहाँ', 92, 'चाबी'), label('Who holds the **key?**', [80, -14], 'चाबी', 92)],
+      elements: [I(0, '+0', 0.7), wind(JET, 0.8), label('Who has the **key?**', [80, -14], 'आती', 96)],
     },
     {
       chapter: 'हवा कैसे पलटती है', say: 'भारत की साल भर की बारिश का पचहत्तर प्रतिशत, सिर्फ़ जून से सितंबर के बीच गिरता है।', hero: 'three quarters of the year in four months',
@@ -87,18 +87,18 @@ export const monsoon: VideoConfig = {
     {
       say: 'सर्दियों में, हवा ज़मीन से समुद्र की तरफ़ बहती है। सूखी हवा।', hero: 'winter: dry wind blows out to sea',
       camera: [{center: [76, 15], zoom: 3.9, duration: 1.5}],
-      elements: [wind(WINTER, 0.3, undefined, DRY), wind(WINTER2, 0.3, undefined, DRY), label('**Winter**', [57, 23], 'सर्दियों', 110), label('Dry wind', [57, 17.5], 'सूखी', 72)],
+      elements: [wind(WINTER, 0.3, undefined, DRY), wind(WINTER2, 0.3, undefined, DRY), label('**Winter**', [57, 23], 'सर्दियों', 110), label('Dry wind', [57, 17.5], 'समुद्र', 72)],
     },
     {say: 'फिर गर्मियाँ आती हैं। ज़मीन तवे की तरह तप जाती है, पर समुद्र धीरे-धीरे गरम होता है। गरम ज़मीन के ऊपर हवा हल्की होकर उठती है। और उसकी जगह भरने, समुद्र से नम हवा दौड़ पड़ती है।', hero: 'hot land pulls the sea air in', elements: [card('LandSea', ['तप', 'उठती', 'समुद्र से नम'])]},
     {
       say: 'इसका सफ़र भारत से हज़ारों किलोमीटर दूर शुरू होता है। भूमध्य रेखा के नीचे, मेडागास्कर के पास।', hero: 'far in the south, beside Madagascar',
       camera: [{center: [61, -9], zoom: 3.5, duration: 2.2}],
-      elements: [I(0, undefined, 0.55), {type: 'route', points: [[20, 0], [50, 0], [80, 0], [104, 0]], color: '#FFFFFF', dashed: true, draw: 1, at: 'भूमध्य', sfx: 'ratchet'}, {type: 'groundLabel', text: 'Equator', center: [83, 1.8], widthKm: 1100, at: 'भूमध्य', quiet: true}, wind(SOUTH, 'नीचे'), label('Madagascar', [47, -25], 'मेडागास्कर', 78), label('It **starts** here', [79, -17], 'मेडागास्कर', 92)],
+      elements: [I(0, undefined, 0.55), {type: 'route', points: [[20, 0], [50, 0], [80, 0], [104, 0]], color: '#FFFFFF', dashed: true, draw: 1, at: 'भूमध्य', sfx: 'ratchet'}, {type: 'groundLabel', text: 'Equator', center: [83, 1.8], widthKm: 1100, at: 'भूमध्य', quiet: true}, wind(SOUTH, 'नीचे'), label('Madagascar', [47, -25], 'मेडागास्कर', 78), label('It **starts** here', [79, -17], 'नीचे', 92)],
     },
     {
       say: 'ये हवा अफ़्रीका के किनारे पहुँचती है। वहाँ ऊँचे पहाड़ इसका रास्ता रोकते हैं, और ये एक तेज़ धारा बन जाती है। सोमाली जेट।', hero: 'mountains squeeze the wind into a jet',
       camera: [{center: [48, 2], zoom: 4.35, duration: 1.9}],
-      elements: [wind(COAST, 0.4), {type: 'fill', area: 'som', color: '#FF6B00', at: 'अफ़्रीका', opacity: 0.4, sfx: false}, {type: 'sticker', src: 'library/mountain.png', center: [37.4, -0.6], width: 250, at: 'पहाड़'}, label('**Highlands**', [35, 6.5], 'पहाड़', 72), label('The **Somali Jet**', [58, 1], 'सोमाली', 104)],
+      elements: [wind(COAST, 0.4), {type: 'fill', area: 'som', color: '#FF6B00', at: 'अफ़्रीका', opacity: 0.4, sfx: false}, {type: 'sticker', src: 'library/mountain.png', center: [37.4, -0.6], width: 250, at: 'पहाड़'}, label('**Highlands**', [35, 6.5], 'पहाड़', 72), label('The **Somali Jet**', [58, 1], 'तेज़', 104)],
     },
     {
       say: 'फिर धरती का घूमना, इसे दाईं तरफ़ मोड़ देता है। सीधा भारत की ओर।', hero: 'the turning Earth bends it towards India',
@@ -124,7 +124,7 @@ export const monsoon: VideoConfig = {
     {
       chapter: 'एक देश, दो दुनिया', say: 'महाराष्ट्र का एक ज़िला देखिए। सतारा।', hero: 'dive into one district',
       camera: [{center: [74.25, 17.75], zoom: 9.0, duration: 2.6, ease: 'dive'}],
-      elements: [{type: 'fill', area: 'mh', color: '#FF6B00', opacity: 0.45, at: 0.1, until: 'सतारा'}, label('**Satara**, Maharashtra', [74.25, 18.12], 'सतारा', 104)],
+      elements: [{type: 'fill', area: 'mh', color: '#FF6B00', opacity: 0.45, at: 0.1, until: 'देखिए'}, label('**Satara**, Maharashtra', [74.25, 18.12], 'देखिए', 104)],
     },
     {
       say: 'इसके एक कोने में महाबलेश्वर है। यहाँ साल में साढ़े पाँच हज़ार मिलीमीटर से ज़्यादा बारिश होती है।', hero: 'the wet corner',
@@ -134,12 +134,12 @@ export const monsoon: VideoConfig = {
       say: 'अब पूरब की तरफ़ चलिए। क़रीब सवा सौ किलोमीटर दूर, म्हसवड। यहाँ साल भर में, सिर्फ़ पाँच सौ मिलीमीटर के आसपास।', hero: 'the dry corner of the same district',
       elements: [{type: 'pin', text: 'Mahabaleshwar', center: MAHABAL, at: 0, side: 'left', color: WATER, sfx: false}, {type: 'measure', from: MAHABAL, to: MHASWAD, at: 'सवा', size: 70}, {type: 'pin', text: 'Mhaswad', center: MHASWAD, at: 'म्हसवड', side: 'right', color: DRY}, {type: 'counter', value: 500, prefix: 'about ', suffix: ' mm', caption: 'of rain a year', x: 1330, y: 760, at: 'सिर्फ़'}],
     },
-    {say: 'एक ही ज़िला, और बारिश में लगभग दस गुना का फ़र्क़।', hero: 'ten times the rain', elements: [{type: 'pin', text: '5,500 mm', center: MAHABAL, at: 0.1, side: 'left', color: WATER}, {type: 'pin', text: '500 mm', center: MHASWAD, at: 0.4, side: 'right', color: DRY}, {type: 'counter', value: 10, prefix: '×', caption: 'more rain, same district', x: 960, y: 250, at: 'दस'}]},
+    {say: 'एक ही ज़िला, और बारिश में लगभग दस गुना का फ़र्क़।', hero: 'ten times the rain', elements: [{type: 'pin', text: '5,500 mm', center: MAHABAL, at: 0.1, side: 'left', color: WATER}, {type: 'pin', text: '500 mm', center: MHASWAD, at: 0.4, side: 'right', color: DRY}, {type: 'counter', value: 10, prefix: '×', caption: 'more rain, same district', x: 960, y: 250, at: 'बारिश'}]},
     {say: 'वजह है, पश्चिमी घाट। हवा पहाड़ से टकराकर ऊपर उठती है, ठंडी होती है, और अपना पानी यहीं गिरा देती है। दूसरी तरफ़ पहुँचती है, सूखी हवा।', hero: 'a mountain that wrings out the clouds', elements: [card('RainShadow', ['टकराकर', 'गिरा', 'दूसरी'])]},
     {
       say: 'अब पूर्वोत्तर चलते हैं। मेघालय का एक गाँव, मौसिनराम।', hero: 'dive to a village in the clouds',
-      camera: [{at: 0, center: [84, 22.5], zoom: 5.2, duration: 1.3}, {at: 'मेघालय', center: [91.58, 25.25], zoom: 9.4, duration: 2.5, ease: 'dive'}],
-      elements: [{type: 'fill', area: 'ml', color: RAINY, opacity: 0.5, at: 'पूर्वोत्तर', until: 'गाँव'}, {type: 'pin', text: 'Mawsynram', center: SOHRA, at: 'मौसिनराम', side: 'right', color: WATER}],
+      camera: [{at: 0, center: [84, 22.5], zoom: 5.2, duration: 1.1}, {at: 'मेघालय', center: [91.58, 25.25], zoom: 9.4, duration: 2.5, ease: 'dive'}],
+      elements: [{type: 'fill', area: 'ml', color: RAINY, opacity: 0.5, at: 'पूर्वोत्तर', until: 'गाँव'}, {type: 'pin', text: 'Mawsynram', center: SOHRA, at: 'मेघालय', side: 'right', color: WATER}],
     },
     {say: 'यहाँ साल में औसतन क़रीब बारह मीटर बारिश होती है। मीटर। यानी एक चार मंज़िला इमारत जितना पानी।', hero: 'rain as high as a house of four floors', elements: [card('FourFloors', ['बारह', 'चार'])]},
     {say: 'गिनीज़ बुक इसे दुनिया की सबसे गीली जगह मानती है।', hero: 'the wettest place', elements: [{type: 'pin', text: 'Mawsynram', center: SOHRA, at: 0, side: 'right', color: WATER, sfx: false}, label('**Wettest** place on Earth', [91.58, 25.72], 'दुनिया', 96), {type: 'weather', kind: 'rain', at: 0.2}]},
@@ -178,7 +178,7 @@ export const monsoon: VideoConfig = {
       camera: [{center: [63, 14], zoom: 4.2, duration: 1.8}],
       elements: [label('**mawsim** = season to sail', [63, 18], 'अरबी', 96), label('monsoon', [63, 10.5], 'सफ़र', 130)],
     },
-    {say: 'पर जिसने इस हवा को नहीं समझा, उसने क़ीमत चुकाई।', hero: 'one ship in the dark', grade: 'data', elements: [{type: 'light', center: [63, 13], radius: 260, at: 0.1}, {type: 'sticker', src: 'library/sailing-ship.png', center: [63, 13], width: 240, at: 0.2}, label('The **price**', [63, 5], 'क़ीमत', 100)]},
+    {say: 'पर जिसने इस हवा को नहीं समझा, उसने क़ीमत चुकाई।', hero: 'one ship in the dark', grade: 'data', elements: [{type: 'light', center: [63, 13], radius: 260, at: 0.1}, {type: 'sticker', src: 'library/sailing-ship.png', center: [63, 13], width: 240, at: 0.2}, label('The **price**', [63, 5], 'समझा', 100)]},
     {
       say: 'चौदह सौ अट्ठानवे में, वास्को द गामा इसी हवा के सहारे, सिर्फ़ तेईस दिन में समुद्र पार करके भारत पहुँच गया।', hero: 'Vasco da Gama rides the summer wind',
       camera: [{center: [59, 7], zoom: 4.3, duration: 1.5}],
@@ -186,18 +186,18 @@ export const monsoon: VideoConfig = {
     },
     {
       say: 'पर लौटते समय, उसने सही हवा का इंतज़ार नहीं किया। वही समुद्र पार करने में, क़रीब तीन महीने लग गए।', hero: 'the same sea against the wind',
-      elements: [wind(SEA, 0.2, undefined, RED), {type: 'travel', points: BACK, src: 'library/sailing-ship.png', width: 220, flip: true, duration: 6, at: 'सही'}, label('Wrong **season**', [62, -3], 'इंतज़ार', 88), {type: 'counter', value: 3, prefix: 'about ', suffix: ' months', caption: 'India to Africa', x: 600, y: 330, at: 'तीन'}],
+      elements: [wind(SEA, 0.2, undefined, RED), {type: 'travel', points: BACK, src: 'library/sailing-ship.png', width: 220, flip: true, duration: 6, at: 'सही'}, label('Wrong **season**', [62, -3], 'इंतज़ार', 88), {type: 'counter', value: 3, prefix: 'about ', suffix: ' months', caption: 'India to Africa', x: 600, y: 330, at: 'क़रीब'}],
     },
-    {say: 'रास्ते में, उसके क़रीब तीस आदमी बीमारी से मर गए।', hero: 'the men who did not come home', grade: 'data', elements: [{type: 'light', center: [51, 6], radius: 260, at: 0.1}, {type: 'sticker', src: 'library/sailing-ship.png', center: [51, 6], width: 220, at: 0.1}, {type: 'counter', value: 30, prefix: 'about ', caption: 'men lost to scurvy', x: 1280, y: 420, at: 'तीस'}]},
+    {say: 'रास्ते में, उसके क़रीब तीस आदमी बीमारी से मर गए।', hero: 'the men who did not come home', grade: 'data', elements: [{type: 'light', center: [51, 6], radius: 260, at: 0.1}, {type: 'sticker', src: 'library/sailing-ship.png', center: [51, 6], width: 220, at: 0.1}, {type: 'counter', value: 30, prefix: 'about ', caption: 'men lost to scurvy', x: 1280, y: 420, at: 'क़रीब'}]},
     {
       say: 'पर इस हवा का सबसे डरावना चेहरा, अभी बाक़ी था।', hero: 'back to India, and it gets dark', grade: 'data',
       camera: [{center: [79, 20], zoom: 4.2, duration: 1.8}],
-      elements: [label('And when it does **not** come?', [79, 21], 'डरावना', 100)],
+      elements: [label('When it does **not** come', [79, 21], 0.2, 100)],
     },
     {
       chapter: 'जब हवा नहीं आई', say: 'अठारह सौ छिहत्तर। दक्षिण भारत में, मॉनसून फ़ेल हो गया।', hero: 'the south dries up',
       camera: [{center: [79, 15], zoom: 5.0, duration: 1.6}],
-      elements: [{type: 'film', text: '1876', at: 'छिहत्तर'}, ...fills(SOUTHERN, '#b0702c', 'दक्षिण', '+1', 0.62), label('The rain **failed**', [89.5, 14], 'फ़ेल', 100)],
+      elements: [{type: 'film', text: '1876', at: 'छिहत्तर'}, ...fills(SOUTHERN, '#b0702c', 'दक्षिण', '+1', 0.62), label('The rain **failed**', [89.5, 14], 'मॉनसून', 100)],
     },
     {
       say: 'अगले साल सूखा और फैल गया। खेत फटने लगे, और अनाज ख़त्म होने लगा।', hero: 'the drought spreads over the map',
@@ -209,22 +209,22 @@ export const monsoon: VideoConfig = {
       camera: [{center: [68, 12], zoom: 4.0, duration: 1.6}],
       elements: [{type: 'fill', area: 'ind', color: '#b0702c', texture: 'cracked', at: 0, sfx: false}, label('Under **British** rule', [55, 26], 'अंग्रेज़ों', 80, 'क़रीब'), {type: 'travel', points: EXPORT, src: 'library/sailing-ship.png', width: 220, flip: true, color: RED, duration: 4.5, at: 'बाहर'}, {type: 'counter', value: 320000, suffix: ' t', caption: 'of wheat shipped to England', x: 640, y: 210, at: 'क़रीब'}],
     },
-    {say: 'भूखे लोगों से राहत शिविरों में कड़ी मज़दूरी कराई गई, और उसका मेहनताना भी घटा दिया गया।', hero: 'hard work for less and less', grade: 'data', elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/rock.png', x: 640, y: 560, width: 290, at: 'मज़दूरी'}, {type: 'counter', value: 1, prefix: 'Step ', caption: 'hard labour for relief', x: 640, y: 190, at: 'मज़दूरी'}, {type: 'sticker', src: 'library/coins.png', x: 1290, y: 580, width: 250, at: 'मेहनताना'}, {type: 'counter', value: 2, prefix: 'Step ', caption: 'then the wage was cut', x: 1290, y: 190, at: 'मेहनताना', color: RED}]},
+    {say: 'भूखे लोगों से राहत शिविरों में कड़ी मज़दूरी कराई गई, और उसका मेहनताना भी घटा दिया गया।', hero: 'hard work for less and less', grade: 'data', elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/rock.png', x: 640, y: 560, width: 290, at: 'मज़दूरी'}, {type: 'counter', value: 1, prefix: 'Step ', caption: 'hard labour for relief', x: 640, y: 190, at: 'मज़दूरी'}, {type: 'sticker', src: 'library/coins.png', x: 1290, y: 580, width: 250, at: 'उसका'}, {type: 'counter', value: 2, prefix: 'Step ', caption: 'then the wage was cut', x: 1290, y: 190, at: 'उसका', color: RED}]},
     {
       say: 'अनुमान है, कि छप्पन लाख से छियानवे लाख लोग मारे गए।', hero: 'a number, in silence', grade: 'data',
       camera: [{center: [79, 20.5], zoom: 4.2, duration: 1.8}],
-      elements: [{type: 'fill', area: 'ind', color: RED, opacity: 0.4, at: 0.1, sfx: false}, label('**5.6 to 9.6 million**', [79, 22], 'छप्पन', 130), label('people died (estimates)', [79, 17.4], 'लोग', 72)],
+      elements: [{type: 'fill', area: 'ind', color: RED, opacity: 0.4, at: 0.1, sfx: false}, label('**5.6 to 9.6 million**', [79, 22], 'छप्पन', 130), label('people died (estimates)', [79, 17.4], 'छप्पन', 72)],
     },
-    {say: 'बारिश क़ुदरत ने रोकी थी। पर अकाल को इतना बड़ा, इंसानी फ़ैसलों ने बनाया।', hero: 'nature began it, people made it worse', grade: 'data', elements: [label('Nature stopped the rain', [79, 26], 'क़ुदरत', 80), label('**People** made it a catastrophe', [79, 19], 'इंसानी', 92)]},
+    {say: 'बारिश क़ुदरत ने रोकी थी। पर अकाल को इतना बड़ा, इंसानी फ़ैसलों ने बनाया।', hero: 'nature began it, people made it worse', grade: 'data', elements: [label('Nature stopped the rain', [79, 26], 'क़ुदरत', 80), label('**People** made it a catastrophe', [79, 19], 'अकाल', 92)]},
     {
       say: 'पर बारिश रुकी क्यों? इसका जवाब, भारत में था ही नहीं।', hero: 'away from India, over an empty ocean', grade: 'data',
       camera: [{center: [135, 5], zoom: 3.0, duration: 2.6}],
-      elements: [label('**Why?**', [96, 24], 'क्यों', 130), label('The answer is **not** in India', [140, -8], 'जवाब', 88)],
+      elements: [label('**Why?**', [96, 24], 'क्यों', 130), label('**Not** in India', [140, -8], 'इसका', 104)],
     },
     {
       chapter: 'चाबी किसके पास है', say: 'उन्नीस सौ चार में, एक अंग्रेज़ गणितज्ञ को, भारत के मौसम विभाग का मुखिया बनाया गया। गिल्बर्ट वॉकर।', hero: 'a mathematician reads the sky',
       camera: [{center: [79, 21], zoom: 4.2, duration: 2}],
-      elements: [{type: 'film', text: '1904', at: 'चार'}, I('भारत', undefined, 0.65), {type: 'sticker', src: 'library/scientist.png', x: 480, y: 560, width: 290, at: 'गणितज्ञ', enter: 'rise'}, label('**Gilbert Walker**', [95, 13], 'गिल्बर्ट', 100)],
+      elements: [{type: 'film', text: '1904', at: 'चार'}, I('भारत', undefined, 0.65), {type: 'sticker', src: 'library/scientist.png', x: 480, y: 560, width: 290, at: 'गणितज्ञ', enter: 'rise'}, label('**Gilbert Walker**', [95, 13], 'मुखिया', 100)],
     },
     {
       say: 'उसे मॉनसून की भविष्यवाणी करनी थी। इसलिए उसने, दुनिया भर के मौसम के आँकड़े जमा किए।', hero: 'numbers fly in from the whole world', grade: 'data',
@@ -276,7 +276,7 @@ export const monsoon: VideoConfig = {
     {
       chapter: 'हवा बदल रही है', say: 'पर अब, ये हवा ख़ुद बदल रही है।', hero: 'the stream itself begins to shake',
       camera: [{center: [70, 15], zoom: 4.0, duration: 1.6}],
-      elements: [wind(JET, 0.1, undefined, RED), label('The wind is **changing**', [60, 25], 'बदल', 100)],
+      elements: [wind(JET, 0.1, undefined, RED), label('The wind is **changing**', [60, 25], 'हवा', 100)],
     },
     {
       say: 'छब्बीस जुलाई, दो हज़ार पाँच। मुंबई में, चौबीस घंटे में, नौ सौ चौवालीस मिलीमीटर बारिश हुई।', hero: 'dive to Mumbai in the rain',
@@ -289,7 +289,7 @@ export const monsoon: VideoConfig = {
       camera: [{center: [79, 20.5], zoom: 4.75, duration: 1.8}],
       elements: [...fills(CENTRAL, '#1E6BFF', 'मध्य', '+1', 0.5), {type: 'label', text: '1950 to 2015', center: [79, 28.5], at: 'पचास', size: 80}, {type: 'weather', kind: 'rain', at: 'भारी'}, {type: 'counter', value: 3, prefix: '×', caption: 'widespread extreme rain', x: 960, y: 480, at: 'तीन'}],
     },
-    {say: 'और हैरानी की बात? उसी दौरान, कुल बारिश घट गई।', hero: 'less rain, but harder', elements: [label('Total rain: **down**', [79, 22.5], 'कुल', 112), label('Extreme rain: **up**', [79, 17.5], 'घट', 88)]},
+    {say: 'और हैरानी की बात? उसी दौरान, कुल बारिश घट गई।', hero: 'less rain, but harder', elements: [label('Extreme rain: **up**', [79, 22.5], 0.3, 96), label('Total rain: **down**', [79, 17.5], 'उसी', 96)]},
     {
       say: 'दो हज़ार पच्चीस में, पंजाब ने दशकों की सबसे बुरी बाढ़ देखी। और अगले ही साल, देश में बारिश कम पड़ गई।', hero: 'flood in one year, dry in the next',
       camera: [{center: [77, 26.5], zoom: 4.5, duration: 1.6}],
@@ -298,7 +298,7 @@ export const monsoon: VideoConfig = {
     {
       chapter: 'अंत', say: 'तो इस हवा की चाबी, किसके हाथ में है?', hero: 'back to the first question',
       camera: [{center: [68, 8], zoom: 3.4, duration: 1.8}],
-      elements: [I(0.1, '+1', 0.7), wind(JET, 0.1), label('Who holds the **key?**', [66, -13], 'चाबी', 104)],
+      elements: [I(0.1, '+1', 0.7), wind(JET, 0.1), label('Who has the **key?**', [66, -13], 'हवा', 104)],
     },
     {
       say: 'थोड़ी, तपती ज़मीन के हाथ में। थोड़ी, हिमालय के। और थोड़ी, एक ऐसे महासागर के, जो भारत को छूता तक नहीं।', hero: 'land, mountains, a far ocean',
@@ -308,7 +308,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'हम इसे रोक नहीं सकते। हम इसे बुला भी नहीं सकते।', hero: 'nobody commands the wind',
       camera: [{center: [68, 12], zoom: 3.8, duration: 1.8}],
-      elements: [wind(JET, 0), wind(BAY, 0), I(0.1, undefined, 0.6), label('We cannot **stop** it', [60, 1], 'रोक', 84, 'बुला'), label('We cannot **call** it', [60, 1], 'बुला', 84)],
+      elements: [wind(JET, 0), wind(BAY, 0), I(0.1, undefined, 0.6), label('**Nobody** controls it', [60, 1], 0.3, 92)],
     },
     {
       say: 'पर जब ये आती है, तो उसका पानी सँभालना हमारे हाथ में है। हर तालाब में, हर कुएँ में, हर छत पर।', hero: 'a pond, a well, a roof',
