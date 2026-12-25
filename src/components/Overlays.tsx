@@ -9,6 +9,7 @@ import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
+import {Face, FoodLand, Poke, Steam} from './Food.tsx';
 import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
@@ -52,6 +53,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'foodLand': return <FoodLand el={el} c={c} end={end} />;
+    case 'face': return <Face el={el} c={c} {...onMap()} end={end} />;
+    case 'poke': return <Poke el={el} c={c} end={end} />;
+    case 'steam': return <Steam el={el} c={c} k={onMap().k} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;

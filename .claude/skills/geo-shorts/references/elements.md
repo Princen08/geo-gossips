@@ -25,6 +25,7 @@
 | a photo of an exact place | `footage`, `shape: 'card'`, `center` on the place, `dx`/`dy` for the picture: a white line joins them |
 | "so high above", a valley, canyon, dam, bridge | `profile`: real `heights` in metres, `deck` for a bridge. `check` prints the drawn height, compare it with the text. Never invent the heights; say in `facts` where they come from |
 | "but first", "now look at this", a change of stage | `slide: 'right'` on `board`, `page`, `profile` or full `footage`: it pushes in while the map keeps moving. Two in a row push each other |
+| "Italy becomes a pizza", a country as an object, for a joke | `foodLand`: the real outline filled with a painted dish (pizza, baguette, sushi, taco, thali, turkey; add one in `components/Food.tsx`), flag first. `face` on it, `steam`, `poke`. Pitch 0. Example: `food-countries.ts` |
 | the hook | `label` in three short lines: `'World\'s\n**Highest**\nBridge'` with `glow: '#ff1030'`: lines step to the right, only the key word glows. On the dark map (`grade: 'data'`) for a threat |
 | "in the middle of nowhere", one place in the dark | `light` on the place, with a `callout` |
 | "the nearest neighbour is N km away", "alone in an area of" | `reach` with `to`: writes the real distance, then the empty disc sweeps round. Then `lift` a known country into it |

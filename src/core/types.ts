@@ -173,9 +173,22 @@ export type ScreenElement =
       compare?: {metres: number; text: string; sub?: string; at: Cue; tunnel?: boolean}; slide?: Slide})
   /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
   | (Base & {type: 'film'; text?: string; color?: string})
+  /**
+   * A country turns into a dish: painted food, clipped to its exact boundary, thick like a slice. For jokes. Keep the camera at pitch 0, and show the flag first.
+   * enter: melt (default) flows down from the north, roll spins once and lands, pop. shine: seconds after which a glint runs across.
+   */
+  | (Base & {type: 'foodLand'; area: string; food: FoodName; enter?: 'melt' | 'roll' | 'pop'; shine?: number})
+  /** Eyes and mouth on a country. width in pixels where the camera rests. drops: sweat drops of 'sweat' and 'scared', up to 4. */
+  | (Base & {type: 'face'; center: LngLat; width: number; mood: 'happy' | 'smug' | 'ouch' | 'sweat' | 'scared' | 'shout'; drops?: number})
+  /** A baguette grows out of one place and keeps poking another. jab: seconds until the first poke. */
+  | (Base & {type: 'poke'; from: LngLat; to: LngLat; jab?: number})
+  /** Steam wisps over a place (center, spread, count), or a cloud that drifts from the first point of `path` to the third; the second bends the way. */
+  | (Base & {type: 'steam'; center?: LngLat; path?: [LngLat, LngLat, LngLat]; size?: number; spread?: number; count?: number; duration?: number})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
 
+/** Dishes painted in components/Food.tsx. */
+export type FoodName = 'pizza' | 'baguette' | 'sushi' | 'taco' | 'thali' | 'turkey';
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};
 /** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */

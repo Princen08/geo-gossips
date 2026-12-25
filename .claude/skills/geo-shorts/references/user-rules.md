@@ -100,3 +100,6 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## Food countries (25 December 2026)
+- The user sent script and recording together and said "don't wait for my approval, go ahead with final video 1080p 60fps": for that video the gates were skipped, the stills were still checked. Other videos keep the gates unless the user says it again.
