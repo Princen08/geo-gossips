@@ -17,6 +17,7 @@ const TECH: [string, (v: VideoConfig, el: Element[]) => boolean][] = [
   ['EMPTY_REACH', (_, e) => e.some((x) => x.type === 'reach')],
   ['VOLCANO_ERUPTS', (_, e) => e.some((x) => x.type === 'eruption')],
   ['LAND_BREAKS_AWAY', (_, e) => e.some((x) => x.type === 'breakaway')],
+  ['COUNTRY_BECOMES_OBJECT', (_, e) => e.some((x) => x.type === 'shape')],
   ['SHOCK_RINGS', (_, e) => e.some((x) => x.type === 'quake')],
   ['STREAMS', (_, e) => e.some((x) => x.type === 'flows')],
   ['LIGHT_CIRCLE', (_, e) => e.some((x) => x.type === 'light')],

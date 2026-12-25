@@ -100,3 +100,6 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## Country shapes (25 December 2026)
+- "don't wait for my approval, go ahead with final video 1080p 60fps": said for `country-shapes` only. The gates stay for other videos unless the user says so again.

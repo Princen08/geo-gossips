@@ -141,6 +141,12 @@ export type ScreenElement =
    * For continents splitting or land drifting apart. List it first in its beat. What it shows is imagined: say on screen or in `facts` that it is not to scale.
    */
   | (Base & {type: 'breakaway'; area: string; pole: LngLat; degrees: number; duration?: number; color?: string})
+  /**
+   * A country becomes the thing its real outline looks like (components/Shapes.tsx): boot kicks a ball, chili, burning mouth, boomerang, teardrop, dog and cat, rooster.
+   * marks: the words on which its steps begin, listed at each drawing. sounds: a sound on a word, for these jokes only.
+   * lean: the real ground of the country tips over around `pole` by `degrees`; `face` puts eyes at that place. Needs pitch 0.
+   */
+  | (Base & {type: 'shape'; area: string; as: 'boot' | 'chili' | 'burning' | 'boomerang' | 'tear' | 'dogcat' | 'rooster' | 'lean'; marks?: Cue[]; sounds?: {at: Cue; name: SfxName; volume: number}[]; pole?: LngLat; degrees?: number; face?: LngLat})
   /** Red shock rings that keep spreading from real epicentres. km: how far they spread. */
   | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
   /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */
