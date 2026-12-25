@@ -130,7 +130,7 @@ export const amazonDust: VideoConfig = {
     },
     {say: @22, hero: 'trucks pile up on the forest', elements: [{type: 'gather', center: [-60, -6], count: 10, src: 'library/truck.png', size: 170, total: 1400000, sub: 'trucks of 20 tons', at: 'ट्रकों'}]},
     {say: @23, hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', color: KEY}]},
-    {say: @24+25, hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 11.3}, dust(RIVER, 11.7, '+0', {grow: 0.9, km: 680})]},
+    {say: @24+25, hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 'एक'}, dust(RIVER, 'रेगिस्तान', '+0', {grow: 0.9, km: 680})]},
     {
       say: @26, hero: 'the whole Sahara, and one question',
       camera: [{center: [8, 20], zoom: 3.9, duration: 2}],

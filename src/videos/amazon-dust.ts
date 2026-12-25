@@ -130,7 +130,7 @@ export const amazonDust: VideoConfig = {
     },
     {say: 'इसे बीस टन वाले ट्रकों में भरो, तो चौदह लाख ट्रक लगेंगे।', hero: 'trucks pile up on the forest', elements: [{type: 'gather', center: [-60, -6], count: 10, src: 'library/truck.png', size: 170, total: 1400000, sub: 'trucks of 20 tons', at: 'ट्रकों'}]},
     {say: 'इस धूल में छुपा है, क़रीब बाईस हज़ार टन **फ़ॉस्फ़ोरस।**', hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', color: KEY}]},
-    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 11.3}, dust(RIVER, 11.7, '+0', {grow: 0.9, km: 680})]},
+    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 'एक'}, dust(RIVER, 'रेगिस्तान', '+0', {grow: 0.9, km: 680})]},
     {
       say: 'पर सहारा तो बहुत बड़ा है। ये धूल, ठीक कहाँ से आ रही है?', hero: 'the whole Sahara, and one question',
       camera: [{center: [8, 20], zoom: 3.9, duration: 2}],
