@@ -167,8 +167,14 @@ export const SiltDam: React.FC<CardProps> = ({frame, fps, marks}) => {
 export const WaterShare: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, G = 800, box = (x: number, v: number, k: number, wide: number) => { const h = (v / 2000) * 520 * k; return <g><rect x={x - wide / 2} y={G - 540} width={wide} height={540} rx={10} fill="#fff" fillOpacity={0.06} stroke="#fff" strokeOpacity={0.5} strokeWidth={5} opacity={Math.min(1, k * 4)} /><rect x={x - wide / 2 + 5} y={G - h} width={wide - 10} height={h} fill={v < 600 ? C.danger : C.cyan} opacity={0.88} /></g>; };
   const a = ramp(frame, marks[0], 60 * s, 'glide'), b = ramp(frame, marks[1], 50 * s, 'glide'), line = ramp(frame, marks[1] + 30 * s, 40 * s, 'glide');
+  // Until the first figure is spoken: one person and a drop that keeps shrinking.
+  const on = ramp(frame, 12 * s, 24 * s) * (1 - ramp(frame, marks[0] - 16 * s, 16 * s)), t = Math.max(0, Math.min(1, (frame - 40 * s) / Math.max(1, marks[0] - 56 * s))), drop = mix(3.1, 1.35, t);
+  const wave = (from: number, y: number) => `M${from} ${y}` + Array.from({length: 33}, (_, i) => `L${from + i * 10} ${y - 8 * (1 + Math.sin(i * 0.42 + frame / (11 * s))) * Math.sin((i / 32) * Math.PI)}`).join('') + `V${y}Z`;
   return <Sheet>
     <T x={960} y={150} size={84} k={ramp(frame, 8 * s, 22 * s)}>Water for <Y>one person</Y>, one year</T>
+    <g opacity={on}><Person x={700} y={600} s={4.4} fill="#fff" />
+      <g transform={`translate(1200 ${850 - 72 * drop})`}><path d="M0 -118C0 -118 72 -30 72 20A72 72 0 0 1 -72 20C-72 -30 0 -118 0 -118Z" transform={`scale(${drop + 0.03 * Math.sin(frame / (14 * s))})`} fill={C.cyan} opacity={0.9} /></g></g>
+    {a > 0.98 && <path d={wave(460, G - 520)} fill={C.cyan} opacity={0.88} />}
     {box(620, 2000, a, 330)}{box(1300, 473, b, 330)}
     <T x={620} y={G + 86} size={62} k={ramp(frame, marks[0], 20 * s)}>1960s</T><T x={1300} y={G + 86} size={62} k={ramp(frame, marks[1], 20 * s)}>2026</T>
     <T x={620} y={560} size={70} k={ramp(frame, marks[0] + 20 * s, 22 * s)}>2,000 m³</T><T x={1300} y={600} size={88} fill={C.yellowHot} k={ramp(frame, marks[1] + 14 * s, 22 * s)}>473 m³</T>
