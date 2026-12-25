@@ -169,10 +169,14 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     // And 'globe' is ignored while such an expression is set, so it goes through 'mercator'.
     if (round === 1 && typeof map.getProjection()?.type !== 'string') map.setProjection({type: 'mercator'});
     map.setProjection({type: round === 0 ? 'mercator' : round === 1 ? 'globe' : ['interpolate', ['linear'], ['zoom'], zoom - round * 4, 'mercator', zoom + (1 - round) * 4, 'vertical-perspective'] as never});
-    if (bending && zoom < 3.8) {
+    if (bending) {
       // MapLibre only fetches the tiles of the finished ball's near side, but the open sheet still shows the others.
-      const whole = {intersectsFrustum: () => 2, intersectsPlane: () => 2, distanceX: () => 0, distanceY: () => 0};
-      const all = {allowVariableZoom: () => false, allowWorldCopies: () => false, getWrap: () => 0, distanceToTile2d: () => 0, getTileBoundingVolume: () => whole, prepareNextFrame: () => {}};
+      // Far out that is the whole world; closer in, everything within a wide window round the centre.
+      const reach = zoom < 3.8 ? 1 : 2600 / (512 * 2 ** zoom), mid = maplibregl.MercatorCoordinate.fromLngLat(pose.center);
+      const gap = (c: number, i: number, n: number) => Math.max(0, i / n - c, c - (i + 1) / n);
+      const near = ({x, y, z}: {x: number; y: number; z: number}) => Math.min(...[-1, 0, 1].map((w) => gap(mid.x + w, x, 2 ** z))) < reach && gap(mid.y, y, 2 ** z) < reach;
+      const volume = (tile: {x: number; y: number; z: number}) => ({intersectsFrustum: () => (near(tile) ? 1 : 0), intersectsPlane: () => 2, distanceX: () => 0, distanceY: () => 0});
+      const all = {allowVariableZoom: () => false, allowWorldCopies: () => false, getWrap: () => 0, distanceToTile2d: () => 0, getTileBoundingVolume: volume, prepareNextFrame: () => {}};
       (map.transform as unknown as {getCoveringTilesDetailsProvider(): unknown}).getCoveringTilesDetailsProvider = () => all;
     }
     // The air belongs to the finished ball only; round a half-open sheet it would hang there as a loose arc.
