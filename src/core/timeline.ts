@@ -42,7 +42,7 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
-  reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
+  monument: ['whoosh', AIR * 1.3], wall: ['whoosh', AIR], reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
@@ -179,6 +179,13 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
     return words[k][at].from;
   };
 
+  /** Like cue, but the word may also be spoken in one of the next two beats. */
+  const later = (c: Cue | undefined, k: number, fallback: number) => {
+    if (typeof c !== 'string') return cue(c, k, fallback);
+    for (const n of [k, k + 1, k + 2]) try { return cue(c, n, fallback); } catch { /* not in this beat */ }
+    return cue(c, k, fallback);
+  };
+
   // on: the frame the sound belongs to.
   const sfx: Cued[] = [];
   const elements: TElement[] = [];
@@ -206,6 +213,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
+        : el.type === 'sticker' && el.heat !== undefined ? {heat: later(el.heat, k, NEVER)}
+        : el.type === 'monument' ? {...Object.fromEntries((el.acts ?? []).map((a, i) => [`act${i}`, later(a.at, k, NEVER)])), shade: later(el.shade?.at, k, NEVER), shine: later(el.shine, k, NEVER), fire: later(el.fire?.at, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
           ...el.actors.map((a, i) => [`actor${i}`, cue(a.at, k, from)]), ...(el.lines ?? []).map((l, i) => [`line${i}`, cue(l.at, k, from)]), ...(el.views ?? []).map((x, i) => [`view${i}`, cue(x.at, k, from)])])
@@ -214,6 +223,10 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'monument') {
+          if (el.morph !== 0) sfx.push({on: from + f((el.morph ?? 1) * 0.9), name: 'tap', volume: CLICK});
+          el.acts?.forEach((_, i) => play(`act${i}`, 'whoosh', AIR * 1.3, 0.35)); play('shade', 'whoosh', AIR, 0.4); play('fire', 'whoosh', AIR, 0.2); play('shine', 'tap', CLICK);
+        }
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});

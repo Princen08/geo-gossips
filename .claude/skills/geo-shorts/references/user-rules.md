@@ -100,3 +100,8 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## Skipping the gates
+- monuments, 25 December 2026: "don't wait for my approval, go ahead with final video 1080p 60fps". Said for that video, after the storyboard was asked for. Other videos keep their gates unless the user says it again.
+  Without gates the checking is ours: look at frames in the middle of every change, not only at rest, and at the finished file, before sending it.
+- The seven monuments in `public/stickers/monuments` are drawn by code (`scripts/fx/monuments.ts`), because no pictures were sent. `npm run images -- monuments monuments/taj-mahal.png=/path` puts the user's own in place.

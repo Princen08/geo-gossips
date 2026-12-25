@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Monument, Wall} from './Monument.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -31,7 +32,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const areas = useAreas();
   if (frame < from || frame >= to) return null;
   const s = fps / 60;
-  const p = pop(frame, from, to, fps);
+  // Fades begin before `to`, so for those that stay it lies beyond the end.
+  const p = pop(frame, from, to >= timeline.frames ? to + 2 * fps : to, fps);
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
   const end = to >= timeline.frames ? undefined : to;
@@ -43,7 +45,9 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     const pose = cameraAt(frame, video, timeline), k = 2 ** (pose.zoom - restZoom(from, video, timeline));
     return {k: Math.min(6, Math.max(0.35, k)), tilt: Math.max(-9, Math.min(9, -pose.bearing))};
   };
-  const c = {frame, fps, from, to, at};
+  const c = {frame, fps, from, to: end === undefined ? to + 2 * fps : to, at};
+  /** Pixels per degree of longitude where the camera rests. */
+  const restScale = () => (512 * 2 ** restZoom(from, video, timeline)) / 360;
   switch (el.type) {
     case 'swarm': return <Swarm el={el} c={c} />;
     case 'icons': return <Icons el={el} c={c} />;
@@ -52,6 +56,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'monument': return <Monument el={el} c={c} end={end} cues={cues!} restScale={restScale()} />;
+    case 'wall': return <Wall el={el} c={c} end={end} restScale={restScale()} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;
@@ -65,7 +71,12 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'depth': return <Depth el={el} c={c} cues={cues!} />;
     case 'film': return <Film el={el} c={c} full={full!} />;
     case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
-    case 'weather': return <Weather el={el} c={c} />;
+    case 'weather': {
+      if (!el.center || !el.radius || (el.kind !== 'snow' && el.kind !== 'rain')) return <Weather el={el} c={c} />;
+      // Snow or rain over one place only.
+      const q = at(el.center), mask = `radial-gradient(circle ${el.radius}px at ${q.x}px ${q.y}px, #000 55%, transparent 100%)`;
+      return <div style={{position: 'absolute', inset: 0, maskImage: mask, WebkitMaskImage: mask}}><Weather el={el} c={c} /></div>;
+    }
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>
       <Crowd el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} cues={{mark: cues!.mark, fly: cues!.fly}} />
@@ -187,10 +198,11 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       if (!q.visible) return null;
       // Library figures have their own dark outline and no white border; photos cut out by hand keep one.
       const line = el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
+      const hot = el.heat === undefined ? 0 : ramp(frame, cues!.heat, 0.8 * fps, 'soft');
       const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
       const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
       return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
-        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
+        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} ${hot ? `brightness(${1 - 0.24 * hot}) sepia(${hot}) saturate(${1 + 3.4 * hot}) hue-rotate(${-20 * hot}deg) drop-shadow(0 0 ${26 * hot}px rgba(255,110,20,${0.9 * hot}))` : 'drop-shadow(0 8px 18px rgba(0,0,0,.45))'}`})} />;
     }
     case 'counter': {
       const start = el.from ?? 0;

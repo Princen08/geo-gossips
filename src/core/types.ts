@@ -103,10 +103,20 @@ export type ScreenElement =
   | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
+  /**
+   * A country turns into its monument: the real ground inside its border, with its flag on it, changes shape into the cut-out. Put a `flag` on the area first.
+   * base: where the foot stands. height: pixels where the camera rests. morph: seconds, 0 = it already stands.
+   * acts, in order: lean (degrees, tips over its foot; `fall`: speeds up and lands hard), bend (degrees, the top peeks to one side), grow (times), hug (0-1: outstretched arms grow and close).
+   * shade: thrown on the ground as far as `to`. shine: glints and light. star: size of the main glint in pixels, for a view from space. fire: simulated flame, x, y and width as shares of the picture.
+   * Its cues may also be words of the next two beats, if `until` reaches that far.
+   */
+  | (Base & {type: 'monument'; area: string; src: string; base: LngLat; height: number; morph?: number; lean?: number; acts?: MonumentAct[]; shade?: {to: LngLat; at: Cue}; shine?: Cue; star?: number; fire?: {x: number; y: number; width: number; at: Cue}})
+  /** A brick wall with battlements and watchtowers builds itself along the points. height in pixels where the camera rests. */
+  | (Base & {type: 'wall'; points: LngLat[]; draw?: number; height?: number})
   /** The library volcano on a real place, erupting: simulated fire and smoke, glowing streams. width in pixels, default 430. */
   | (Base & {type: 'eruption'; center: LngLat; width?: number})
   /** enter: pop (default), rise = comes up from below into a close-up, past = starts in front of the lens and shrinks into place. */
-  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'})
+  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'; /** On this word the cut-out begins to glow warm, like something heated. */ heat?: Cue})
   /**
    * An amount shown one by one: `count` discs in a grid. On `mark`, `marked` of them turn red; on `fly` those land inside `area` and the others leave.
    * srcs: cut-outs from public/stickers, used in turn; or a built-in icon. enter 'past': the crowd flies past the lens first. landed: final size in pixels.
@@ -176,6 +186,7 @@ export type ScreenElement =
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
 
+export type MonumentAct = {at: Cue; seconds?: number; lean?: number; bend?: number; grow?: number; hug?: number; fall?: boolean};
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};
 /** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */

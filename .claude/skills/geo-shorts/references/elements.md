@@ -30,6 +30,9 @@
 | "the nearest neighbour is N km away", "alone in an area of" | `reach` with `to`: writes the real distance, then the empty disc sweeps round. Then `lift` a known country into it |
 | "it is splitting apart", "it will drift away", land that becomes an island | `breakaway`: a GeoJSON piece of the real satellite ground turns clockwise around `pole` and sea fills the gap. Cut the shape from published plate or coast data and say it is not to scale. Example: `africa-rift.ts` |
 | "volcanoes are active" | `eruption`: the library volcano on the real place with real simulated fire, smoke and sparks, and glowing streams. Put `shake` on the same word |
+| "this country becomes / turns into ..." | `flag`, then `monument` a moment later: the real flagged ground changes its outline into the cut-out. `acts` make it lean, fall, bend, grow or hug on the word, `shade`, `shine` and `fire` do the rest. Example: `monuments.ts` |
+| "walled in", "locked", a real or imagined wall | `wall` along real coordinates, closing on the word |
+| "it gets hot" about a cloud or thing | `sticker` with `heat` |
 | "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
 | "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |
 | "seven families", "all connected" | `network`, lines on the word in `link` |
@@ -115,6 +118,10 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - Memory: about 8 frames per browser. `storyboard` splits them itself, and `--keep` draws only what is missing. Do not record a voice at the same time.
 
 ## Things that go wrong
+
+- `monument`: draw the cut-out upright and with a flat foot; the element leans it. For `hug` the arms must be level, at about 24% of the height. Fallen things need room: check the frame after the fall for covered names.
+- A fall lands at 74% of its `seconds`. Put `shake` on that moment.
+- Effects that copy the map picture (`breakaway`, `monument`) need the finished drawing of the same frame; `MapStage` waits for it (`gate.painted`).
 
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
 - Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.
