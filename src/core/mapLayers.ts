@@ -357,6 +357,8 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
     }
 
     // An invisible layer still costs a clipping mask over the whole picture. A long video has hundreds, so each is switched off outside its own time.
+    // A flag switches itself, because one picture may go on through several scenes.
+    if (el.type === 'flag') continue;
     const own = map.getLayersOrder().slice(before);
     let on = true;
     updaters.unshift((f) => {
