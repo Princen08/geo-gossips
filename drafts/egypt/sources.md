@@ -34,4 +34,4 @@ Checked 25 December 2026. Chapters 5, 7 and 8 contain news: recheck before publi
 | Its water comes from the Nile | Reuters, Enterprise |
 | Kemet = black land, deshret = red land | Carnegie Museum, ROM, Smithsonian. One paper reads Kemet as "the black community" |
 
-5,150 MW for GERD and "population ×4 since 1960" (about 27 to 109.5 million) are common knowledge figures, not looked up again.
+5,150 MW for GERD: Power Magazine, Wikipedia. "Population x4 since 1960": 1960 census 26.09 million (Wikipedia, "Census in Egypt") to about 109.5 million = x4.2.
