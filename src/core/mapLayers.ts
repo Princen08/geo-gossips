@@ -14,7 +14,7 @@ type Quad = [LngLat, LngLat, LngLat, LngLat];
 const EMPTY = {type: 'FeatureCollection' as const, features: []};
 const rings = (g: MultiPolygon) => g.coordinates.flat();
 /** Lower rank is drawn first. */
-const RANK: Record<string, number> = {spotlight: 0, fill: 1, split: 1, heatmap: 2, flag: 2, lift: 3, border: 4, circle: 5, route: 6, groundLabel: 7};
+const RANK: Record<string, number> = {spotlight: 0, sea: 0.5, fill: 1, split: 1, heatmap: 2, flag: 2, lift: 3, border: 4, circle: 5, route: 6, groundLabel: 7};
 export const isMapElement = (t: TElement) => t.el.type in RANK;
 
 const addLine = (map: GLMap, id: string, color: string, o: {dashed?: boolean; width?: number; /** White-hot core with a coloured halo. */ neon?: boolean} = {}) => {
@@ -169,6 +169,9 @@ const texture = (map: GLMap, id: string, kind: 'cracked' | 'ice') => {
   map.addImage(id, img);
 };
 
+/** Open ocean of the world imagery as the maps show it. */
+const SEA = '#0a3a4c';
+
 /** Colour mixed towards white. */
 const mix = (hex: string, k: number) => `rgb(${[1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16); return Math.round(c + (255 - c) * k); }).join(',')})`;
 
@@ -246,6 +249,19 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         if (deep) map.setPaintProperty(`${id}-m`, 'fill-opacity', Math.min(0.99, max * 1.9) * o);
         map.setPaintProperty(id, 'fill-opacity', Math.max(max * (deep ? 0.3 : el.hatch ? 0.5 : 1), 0.86 * flash) * o);
         if (pattern) map.setPaintProperty(`${id}-h`, 'fill-opacity', (el.texture ? 0.8 : 0.35) * o);
+      });
+    }
+
+    if (el.type === 'sea') {
+      map.addSource(id, {type: 'geojson', tolerance: 0.2, data: {type: 'Feature', properties: {}, geometry: areas[el.area]}});
+      map.addLayer({id, type: 'fill', source: id, paint: {'fill-color': SEA, 'fill-opacity': 0}});
+      map.addLayer({id: `${id}-foam`, type: 'line', source: id, layout: {'line-join': 'round'}, paint: {'line-color': '#c9f1f6', 'line-width': 7, 'line-blur': 5, 'line-opacity': 0}});
+      updaters.push((f) => {
+        // Shallow and bright first, then deep. Never exactly 1, see fill.
+        const wet = ramp(f, from, 44 * s, 'glide'), foam = ramp(f, from, 14 * s, 'soft') * (1 - ramp(f, from + 22 * s, 50 * s, 'soft'));
+        map.setPaintProperty(id, 'fill-color', mix(SEA, 0.38 * (1 - ramp(f, from + 14 * s, 56 * s, 'glide'))));
+        map.setPaintProperty(id, 'fill-opacity', 0.985 * wet * leaving(f, to, fps, 0.35));
+        map.setPaintProperty(`${id}-foam`, 'line-opacity', 0.85 * foam);
       });
     }
 

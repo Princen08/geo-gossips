@@ -56,6 +56,9 @@
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
+| land that vanishes in an imagined world | `sea`: foam runs along the coast, then open sea (say in `facts` that it is imagined) |
+| an emblem of a flag standing on its country | `sticker` with `km` (true width on the ground, grows with the map) and `spin` for a wheel; cut it from the real flag file, see `scripts/shapes/flag-art.ts` |
+| a sun on the ground, the stars of Brazil's flag | `sun`, `stars` with `spread: true` for the globe |
 
 ## Copyable beats
 

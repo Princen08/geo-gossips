@@ -36,6 +36,7 @@ export type Pose = {center: [number, number]; zoom: number; pitch: number; beari
 /** One continuous camera. A move that starts early takes over gently: the one before keeps running underneath, so the camera never freezes in between. */
 export const cameraAt = (frame: number, v: VideoConfig, t: Timeline): Pose => {
   let pose: Pose = {...v.start};
+  const round = t.beats.find((b) => frame < b.to)?.projection === 'globe';
   const poseAt = (from: Pose, m: Timeline['moves'][number], at: number): Pose => {
     const p = ramp(at, m.from, m.to - m.from, m.ease);
     const z1 = m.zoom ?? from.zoom;
@@ -44,8 +45,9 @@ export const cameraAt = (frame: number, v: VideoConfig, t: Timeline): Pose => {
     const w = Math.abs(dz) < 1e-3 ? p : (1 - 2 ** (-dz * p)) / (1 - 2 ** -dz);
     const c = m.center ?? from.center;
     let dLng = c[0] - from.center[0];
-    if (dLng > 180) dLng -= 360;
-    if (dLng < -180) dLng += 360;
+    // Only a ball has a short way across the date line. The flat sheet ends there, and the camera would leave it.
+    if (round && dLng > 180) dLng -= 360;
+    if (round && dLng < -180) dLng += 360;
     return {
       center: [from.center[0] + dLng * w, from.center[1] + (c[1] - from.center[1]) * w],
       zoom: from.zoom + dz * p,

@@ -60,6 +60,8 @@ export type MapElement =
   | (Base & {type: 'fill'; area: string; color?: string; opacity?: number; hatch?: boolean; texture?: 'cracked' | 'ice'; blend?: 'normal' | 'multiply'; /** White flash before the colour settles. Default true. */ flash?: boolean; /** Thin white outline. Default true. */ edge?: boolean})
   /** draw: seconds of the trace-on (or erase) animation. */
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
+  /** The land sinks: foam runs along its edge, then open sea stands where it was. For imagined worlds only. Usually until: 'video'. */
+  | (Base & {type: 'sea'; area: string})
   | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})
   | (Base & {type: 'spotlight'; area: string; strength?: number})
   /** glow: a road, tunnel or cable that shines like neon. */
@@ -103,10 +105,15 @@ export type ScreenElement =
   | (Base & {type: 'bubble'; text: string; center?: LngLat; x?: number; y?: number; size?: number})
   /** Length on the map: white double arrow, yellow numbers along it. text: 'one side / other side', default is the real distance in km and mi. */
   | (Base & {type: 'measure'; from: LngLat; to: LngLat; text?: string; color?: string; size?: number})
+  /** Burning red sun, km across, that heats the air around it. */
+  | (Base & {type: 'sun'; center: LngLat; km: number})
+  /** The 27 stars of the Brazilian flag on a disc km across. spread: they fly out and fill the sky round the globe. */
+  | (Base & {type: 'stars'; center: LngLat; km: number; spread?: boolean})
   /** The library volcano on a real place, erupting: simulated fire and smoke, glowing streams. width in pixels, default 430. */
   | (Base & {type: 'eruption'; center: LngLat; width?: number})
+  /** km: true width on the ground instead of `width`, so it grows with the map (needs center). spin: degrees a second. */
   /** enter: pop (default), rise = comes up from below into a close-up, past = starts in front of the lens and shrinks into place. */
-  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'})
+  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; km?: number; spin?: number; enter?: 'pop' | 'rise' | 'past'})
   /**
    * An amount shown one by one: `count` discs in a grid. On `mark`, `marked` of them turn red; on `fly` those land inside `area` and the others leave.
    * srcs: cut-outs from public/stickers, used in turn; or a built-in icon. enter 'past': the crowd flies past the lens first. landed: final size in pixels.
@@ -127,7 +134,7 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked' | 'sweat'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})

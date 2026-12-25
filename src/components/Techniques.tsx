@@ -122,7 +122,7 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
   const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6', sweat: 'M-28 8Q-19 -6 -9 6T9 6T28 4'}[mood];
   return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
@@ -132,6 +132,10 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
       </g>)}
       {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
       {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
+      {mood === 'sweat' ? [[-118, 0], [-84, 0.45], [96, 0.22], [126, 0.7], [0, 0.85]].map(([x, off], i) => {
+        const k = (t * 0.9 + off) % 1;
+        return <path key={i} d="M0-22C9-8 13-1 13 7A13 13 0 0 1-13 7C-13-1-9-8 0-22Z" fill="#7fdcff" stroke="#0A0E14" strokeWidth={4} opacity={Math.min(1, k * 6, (1 - k) * 4)} transform={`translate(${x} ${-92 + 150 * k * k}) scale(${0.8 + 0.25 * k})`} />;
+      }) : null}
       <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
     </svg>
   </div>;

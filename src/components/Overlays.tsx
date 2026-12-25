@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAreas, useProject} from '../core/MapStage.tsx';
-import {distanceKm, greatCircle, slice, splitAnchors} from '../core/geo.ts';
+import {distanceKm, greatCircle, offset, slice, splitAnchors} from '../core/geo.ts';
 import {leaving, cameraAt, pop, ramp, restZoom} from '../core/motion.ts';
 import {C, FONT, H, MAP_FONT, SAFE, SERIF, W, textShadow} from '../core/theme.ts';
 import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts';
@@ -14,6 +14,7 @@ import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
 import {Depth, Film, Scene} from './Stages.tsx';
+import {Stars, Sun} from './FlagWorld.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
@@ -50,6 +51,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'laser': return <Laser el={el} c={c} />;
     case 'footage': return el.shape === 'pin' ? <PhotoPin el={el} c={c} /> : <Footage el={el} c={c} />;
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
+    case 'sun': return <Sun el={el} c={c} />;
+    case 'stars': return <Stars el={el} c={c} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
@@ -185,12 +188,14 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'sticker': {
       const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? H * 0.4, visible: true};
       if (!q.visible) return null;
+      const wide = el.km && el.center ? at(offset(el.center, el.km / 2, Math.PI / 2)) : null, width = wide ? 2 * Math.hypot(wide.x - q.x, wide.y - q.y) : el.width;
+      const turn = ((el.spin ?? 0) * (frame - from)) / fps;
       // Library figures have their own dark outline and no white border; photos cut out by hand keep one.
-      const line = el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
+      const line = /^(library|flag)\//.test(el.src) ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
       const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
       const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
-      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
-        transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
+      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
+        transform: enter ?? `${popStyle.transform} rotate(${turn - 6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 ${el.spin ? 0 : 8}px 18px rgba(0,0,0,.45))`})} />;
     }
     case 'counter': {
       const start = el.from ?? 0;
