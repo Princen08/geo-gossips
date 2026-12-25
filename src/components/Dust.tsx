@@ -29,15 +29,23 @@ export const Dust: React.FC<{el: Extract<Element, {type: 'dust'}>; c: Ctx; id: s
     const u = (i / n + random(`${kind}u${i}`) / n + t * speed) % 1;
     const side = (random(`${kind}a${i}`) + random(`${kind}b${i}`) + random(`${kind}c${i}`) - 1.5) / 1.1 + Math.sin(u * 9 + i) * 0.08;
     const q = c.at(spot(u, side));
-    // Thin out towards the rim of the globe, so no cloud hangs beside the planet.
-    let rim = q.visible ? 1 : 0;
-    if (kind === 'p' && rim) { const at = spot(u, side); rim = [350, 700, 1050, 1400].filter((d) => c.at(offset(at, d, Math.PI / 2)).visible && c.at(offset(at, d, -Math.PI / 2)).visible).length / 4; }
-    const a = rim * smooth(0, 0.06, u) * (1 - smooth(0.9, 1, u)) * (1 - smooth(front - 0.2, front, u)) * (1 - (1 - left) * u);
+    const a = smooth(0, 0.06, u) * (1 - smooth(0.9, 1, u)) * (1 - smooth(front - 0.2, front, u)) * (1 - (1 - left) * u);
     return q.visible && a > 0.01 && q.x > -400 && q.x < W + 400 && q.y > -400 && q.y < H + 400 ? {q, a, r: random(`${kind}r${i}`)} : null;
   };
+  // The outline of the globe, found from a point in sight: no cloud may hang beside the planet.
+  const base = [mid, spot(0.75, 0), spot(0.25, 0), spot(1, 0), spot(0, 0)].find((p) => c.at(p).visible);
+  const rim = base && Array.from({length: 60}, (_, i) => {
+    const way = (i / 60) * Math.PI * 2; let lo = 0, hi = 15000;
+    if (c.at(offset(base, hi, way)).visible) return null;
+    for (let n = 0; n < 13; n++) { const m = (lo + hi) / 2; if (c.at(offset(base, m, way)).visible) lo = m; else hi = m; }
+    return c.at(offset(base, lo, way));
+  });
+  const cut = rim && rim.every(Boolean) ? rim.map((q) => `${q!.x.toFixed(1)},${q!.y.toFixed(1)}`).join(' ') : null;
   return <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: leaving(c.frame, c.to, c.fps, 0.5), overflow: 'visible'}}>
-    <defs><radialGradient id={gid}><stop offset="0" stopColor={color} stopOpacity={0.62} /><stop offset="0.45" stopColor={color} stopOpacity={0.3} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
+    <defs><radialGradient id={gid}><stop offset="0" stopColor={color} stopOpacity={0.62} /><stop offset="0.45" stopColor={color} stopOpacity={0.3} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient>{cut ? <clipPath id={`${gid}c`}><polygon points={cut} /></clipPath> : null}</defs>
+    <g clipPath={cut ? `url(#${gid}c)` : undefined}>
     {Array.from({length: 120}, (_, i) => { const b = bit('p', i, 120, 0.035); return b ? <circle key={i} cx={b.q.x} cy={b.q.y} r={Math.max(14, px * (0.42 + b.r * 0.5))} fill={`url(#${gid})`} opacity={b.a * 0.85} /> : null; })}
     {Array.from({length: 170}, (_, i) => { const b = bit('g', i, 170, 0.075); return b ? <circle key={i} cx={b.q.x} cy={b.q.y} r={1.8 + b.r * 2.6} fill={el.grain ?? '#fff3d6'} opacity={b.a * 0.95} /> : null; })}
+    </g>
   </svg>;
 };

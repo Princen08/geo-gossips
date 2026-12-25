@@ -130,7 +130,7 @@ export const amazonDust: VideoConfig = {
     },
     {say: 'इसे बीस टन वाले ट्रकों में भरो, तो चौदह लाख ट्रक लगेंगे।', hero: 'trucks pile up on the forest', elements: [{type: 'gather', center: [-60, -6], count: 10, src: 'library/truck.png', size: 170, total: 1400000, sub: 'trucks of 20 tons', at: 'ट्रकों'}]},
     {say: 'इस धूल में छुपा है, क़रीब बाईस हज़ार टन **फ़ॉस्फ़ोरस।**', hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', color: KEY}]},
-    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 11.3}, dust(RIVER, 11, '+0', {grow: 0, km: 680})]},
+    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 11.3}, dust(RIVER, 11.7, '+0', {grow: 0.9, km: 680})]},
     {
       say: 'पर सहारा तो बहुत बड़ा है। ये धूल, ठीक कहाँ से आ रही है?', hero: 'the whole Sahara, and one question',
       camera: [{center: [8, 20], zoom: 3.9, duration: 2}],
@@ -159,7 +159,7 @@ export const amazonDust: VideoConfig = {
     {say: 'उसमें मछलियाँ थीं, और डायटम थे। डायटम, यानी काँच जैसे खोल वाली बहुत ही छोटी एल्गी। वो मरते गए, और उनके खोल नीचे जमा होते गए। हज़ारों साल तक।', hero: 'shells rain down for thousands of years', elements: [{type: 'card', component: 'DiatomLake', full: true, marks: ['मछलियाँ', 'डायटम', 'मरते', 'जमा'], at: 0.1}]},
     {
       say: 'फिर, क़रीब पाँच हज़ार साल पहले, मौसम बदला। बारिश कम हुई, और झील तेज़ी से सिकुड़ने लगी।', hero: 'the lake shrinks away',
-      elements: [{type: 'film', text: '5,000 years ago', at: 'साल'}, still(lake(0, 'सिकुड़ने')), {type: 'label', text: 'The rain **fails**', center: [16, 19.6], at: 'बारिश', size: 110}, {type: 'fill', area: 'mega', color: '#c9a56a', opacity: 0.35, texture: 'cracked', at: 'सिकुड़ने'}],
+      elements: [{type: 'film', text: '5,000 years ago', at: 'साल'}, still(lake(0, 'झील')), {type: 'label', text: 'The rain **fails**', center: [16, 19.6], at: 'बारिश', size: 110}, {type: 'fill', area: 'mega', color: '#c9a56a', opacity: 0.6, texture: 'cracked', at: 'कम'}],
     },
     {
       say: 'आज उसका एक छोटा सा टुकड़ा बचा है। लेक चाड।', hero: 'the last piece of the lake',
