@@ -100,3 +100,6 @@ The user found drafts too fast: labels vanished before they could be read and sc
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
+
+## Going straight to the final
+- "don't wait for my approval, go ahead with final video 1080p 60fps" (25 December 2026, said for same-language): when the user says so for a video, check the stills yourself, render the 1920-high 60 fps final and name the loose claims of the script with it. Other videos keep the gates.
