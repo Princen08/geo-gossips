@@ -104,7 +104,7 @@ export const killerLake: VideoConfig = {
       camera: [{center: SUBUM, zoom: 13.8, duration: 1.8}],
       elements: [{type: 'light', center: SUBUM, radius: 340, at: 0}, {type: 'sticker', src: 'library/hut.png', center: SUBUM, width: 270, at: 0.3}, {type: 'label', text: '**Next** morning', center: [10.361, 6.5205], at: 'अगली', size: 100}],
     },
-    {say: 'वो पड़ोसियों के घर गए। वहाँ भी कोई ज़िंदा नहीं था।', hero: 'silent houses all round', grade: 'data', elements: [{type: 'sticker', src: 'library/hut.png', center: SUBUM, width: 270, at: 0, sfx: false}, {type: 'sticker', src: 'library/hut.png', center: [10.349, 6.507], width: 220, at: 'पड़ोसियों'}, {type: 'sticker', src: 'library/hut.png', center: [10.373, 6.507], width: 220, at: 'पड़ोसियों'}, {type: 'label', text: '**No one** alive', center: [10.361, 6.5205], at: 'ज़िंदा', size: 100, until: '+0.6s'}]},
+    {say: 'वो पड़ोसियों के घर गए। वहाँ भी कोई ज़िंदा नहीं था।', hero: 'silent houses all round', grade: 'data', elements: [{type: 'sticker', src: 'library/hut.png', center: SUBUM, width: 270, at: 0, sfx: false}, {type: 'sticker', src: 'library/hut.png', center: [10.349, 6.507], width: 220, at: 'पड़ोसियों'}, {type: 'sticker', src: 'library/hut.png', center: [10.373, 6.507], width: 220, at: 'पड़ोसियों'}, {type: 'label', text: '**No one** alive', center: [10.361, 6.5205], at: 'कोई', size: 100, until: '+0.6s'}]},
     {
       say: 'फिर वो मोटरसाइकिल लेकर, अपने परिवार के पास, वुम के लिए निकले। रास्ते में नीओस गाँव पड़ा। और उन्हें वहाँ, एक भी ज़िंदा चीज़ नज़र नहीं आई।', hero: 'a motorbike through the valley',
       camera: [{center: [10.22, 6.452], zoom: 11.4, duration: 1.8}],
@@ -143,7 +143,7 @@ export const killerLake: VideoConfig = {
     {
       say: 'गैस ने पहले झील का कटोरा भरा। फिर किनारे से छलकी, और घाटियों में उतर गई।', hero: 'the cloud spills into the valleys', grade: 'data',
       camera: [{center: [10.295, 6.466], zoom: 12.3, duration: 1.4}],
-      elements: [gas(0, 'कटोरा', 'छलकी'), {type: 'label', text: 'The bowl **fills**', center: [10.348, 6.432], at: 'कटोरा', until: 'छलकी', size: 84}, gas(1, 'छलकी', 'घाटियों'), gas(2, 'घाटियों', 'उतर'), gas(3, 'उतर'), {type: 'label', text: 'Down the **valleys**', center: [10.295, 6.51], at: 'घाटियों', size: 100, until: '+0.4s'}],
+      elements: [gas(0, 'कटोरा', 'छलकी'), {type: 'label', text: 'The bowl **fills**', center: [10.348, 6.432], at: 'कटोरा', until: 'छलकी', size: 84}, gas(1, 'छलकी', 'घाटियों'), gas(2, 'घाटियों', 'उतर'), gas(3, 'उतर'), {type: 'label', text: 'Down the **valleys**', center: [10.295, 6.51], at: 'घाटियों', size: 100, until: '+1.2s'}],
     },
     {say: 'सामने थे गाँव। और उनमें, सोते हुए लोग।', hero: 'the villages under the cloud', grade: 'data', elements: [gas(4, 0), {type: 'label', text: 'Cha', center: [10.204, 6.478], at: 'गाँव', size: 84}, {type: 'label', text: 'Nyos', center: [10.27, 6.468], at: 'गाँव', size: 84}, {type: 'label', text: 'Subum', center: [10.39, 6.5104], at: 'गाँव', size: 84}, {type: 'label', text: '**Asleep**', center: [10.345, 6.45], at: 'सोते', size: 110, until: '+0.3s'}]},
     {say: 'पर इतनी सारी गैस, एक झील के अंदर आई कहाँ से?', hero: 'back to the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.4}], elements: [{type: 'light', center: LAKE, radius: 360, at: 0}, {type: 'label', text: 'From **where?**', center: LAKE, at: 'झील', size: 130}]},
@@ -166,12 +166,12 @@ export const killerLake: VideoConfig = {
     {
       say: 'नीओस से सिर्फ़ **पंचानवे किलोमीटर** दूर, एक और झील है। मोनून।', hero: 'a second lake to the south',
       camera: [{center: [10.5, 6.0], zoom: 8.7, duration: 2}],
-      elements: [{type: 'label', text: 'Nyos', center: [9.95, 6.5], at: 0.4, size: 80}, {type: 'measure', from: LAKE, to: MONOUN, text: 'about 95 km', at: 'पंचानवे', size: 78}, {type: 'label', text: 'Lake **Monoun**', center: [11.15, 5.53], at: 'मोनून', size: 92, until: '+0.9s'}],
+      elements: [{type: 'label', text: 'Nyos', center: [9.95, 6.5], at: 0.4, size: 80}, {type: 'measure', from: LAKE, to: MONOUN, text: 'about 95 km', at: 'पंचानवे', size: 78}, {type: 'label', text: 'Lake **Monoun**', center: [11.15, 5.53], at: 'मोनून', size: 92, until: '+1.4s'}],
     },
     {
       say: 'दो साल पहले, अगस्त उन्नीस सौ चौरासी में, वहाँ भी एक रहस्यमयी बादल उठा था। **सैंतीस लोग** मारे गए।', hero: 'August 1984', grade: 'data',
       camera: [{center: MONOUN, zoom: 10.3, duration: 2.2}],
-      elements: [{type: 'film', text: '1984', at: 'चौरासी'}, {type: 'radar', center: MONOUN, color: '#EAF4F7', at: 'बादल'}, {type: 'counter', value: 37, caption: 'people killed', x: 1420, y: 440, at: 'सैंतीस', until: '+0.3s'}],
+      elements: [{type: 'film', text: '1984', at: 'चौरासी'}, {type: 'radar', center: MONOUN, color: '#EAF4F7', at: 'बादल'}, {type: 'counter', value: 37, caption: 'people killed', x: 1420, y: 440, at: 'सैंतीस', until: '+1.1s'}],
     },
     {
       say: 'एक वैज्ञानिक जाँच के लिए पहुँचे। हाराल्डुर सिगुर्डसन। उन्होंने झील की तली से पानी निकाला, और उसमें गैस भरी मिली। वो समझ गए, कि झील ख़ुद जानलेवा हो सकती है।', hero: 'the scientist and the water',
@@ -182,7 +182,7 @@ export const killerLake: VideoConfig = {
     {chapter: 'बोतल का ढक्कन', say: 'अब सवाल था, इसे दोबारा होने से कैसे रोकें? क्योंकि गैस अब भी नीचे थी। और हर दिन बढ़ रही थी।', hero: 'the gas is still there', elements: [{type: 'fill', area: 'lake', color: RED, opacity: 0.45, at: 'गैस'}, {type: 'label', text: 'How to **stop** it?', center: [10.332, 6.438], at: 'कैसे', size: 92}, {type: 'label', text: 'Gas **grows** every day', center: [10.298, 6.421], at: 'हर', size: 88}]},
     {say: 'जवाब निकला, हैरान करने वाला आसान। एक पाइप। दो हज़ार एक में, वैज्ञानिकों ने झील की गहराई तक एक लंबा पाइप उतारा। और पंप से थोड़ा पानी ऊपर खींचा। जैसे ही पानी ऊपर आया, उसमें बुलबुले बने। बुलबुलों ने पानी को और ऊपर धकेला।', hero: 'a pipe into the deep', elements: card('PipePump', 'पाइप', 'पंप', 'बुलबुले', 'धकेला')},
     {say: 'फिर पंप बंद कर दिया गया। पर फ़व्वारा, चलता रहा। झील के ऊपर, क़रीब **चालीस मीटर** ऊँचा। ना बिजली। ना इंजन। जिस ताक़त ने गाँव उजाड़े थे, वही अब झील को ख़ाली कर रही थी।', hero: 'the fountain runs alone', elements: card('PipeFountain', 'बंद', 'चालीस', 'ख़ाली')},
-    {say: 'दो हज़ार ग्यारह में, दो और पाइप लगे। और बाद की एक स्टडी ने कहा, अब सिर्फ़ एक पाइप भी झील को सुरक्षित रख सकता है। बशर्ते, वो चलता रहे।', hero: 'three pipes on the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.6}], elements: [{type: 'fill', area: 'lake', color: GOOD, opacity: 0.35, at: 'सुरक्षित'}, {type: 'label', text: '2011: **3 pipes**', center: [10.329, 6.443], at: 'ग्यारह', size: 92}, {type: 'label', text: '**1** may be enough', center: [10.329, 6.436], at: 'एक पाइप', size: 80}, {type: 'label', text: 'If it **keeps running**', center: [10.329, 6.43], at: 'बशर्ते', size: 80, until: '+0.8s'}]},
+    {say: 'दो हज़ार ग्यारह में, दो और पाइप लगे। और बाद की एक स्टडी ने कहा, अब सिर्फ़ एक पाइप भी झील को सुरक्षित रख सकता है। बशर्ते, वो चलता रहे।', hero: 'three pipes on the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.6}], elements: [{type: 'fill', area: 'lake', color: GOOD, opacity: 0.35, at: 'सुरक्षित'}, {type: 'label', text: '2011: **3 pipes**', center: [10.329, 6.443], at: 'ग्यारह', size: 92}, {type: 'label', text: '**1** may be enough', center: [10.329, 6.436], at: 'एक पाइप', size: 80}, {type: 'label', text: 'If it **keeps running**', center: [10.329, 6.43], at: 'बशर्ते', size: 80, until: '+1.3s'}]},
     {
       say: 'लोग भी लौटने लगे हैं। दो हज़ार छब्बीस में, हादसे के चालीस साल पूरे हुए। पर लौटने वाले आज भी, बुनियादी सुविधाओं का इंतज़ार कर रहे हैं।', hero: 'people come home',
       camera: [{center: NYOS, zoom: 13.4, duration: 1.8}],
@@ -196,7 +196,7 @@ export const killerLake: VideoConfig = {
     {
       say: 'रवांडा और कांगो की सरहद पर, एक विशाल झील। कीवू।', hero: 'Lake Kivu between two flags',
       camera: [{center: [29.15, -2.0], zoom: 8.3, duration: 2.4}],
-      elements: [flag('rwa', 'rw', 'रवांडा', 'झील', 0.7), flag('cod', 'cd', 'कांगो', 'झील', 0.7), {type: 'fill', area: 'kivu', color: WATER, opacity: 0.75, at: 'झील'}, {type: 'label', text: 'Rwanda', center: [30.1, -1.95], at: 'रवांडा', size: 84}, {type: 'label', text: 'DR Congo', center: [27.9, -1.75], at: 'कांगो', size: 84}, {type: 'label', text: 'Lake **Kivu**', center: [29.12, -2.62], at: 'कीवू', size: 96, until: '+1.1s'}],
+      elements: [flag('rwa', 'rw', 0.4, 'कीवू', 0.7), flag('cod', 'cd', 0.4, 'कीवू', 0.7), {type: 'fill', area: 'kivu', color: WATER, opacity: 0.75, at: 'कीवू'}, {type: 'label', text: 'Rwanda', center: [30.1, -1.95], at: 'रवांडा', size: 84}, {type: 'label', text: 'DR Congo', center: [27.9, -1.75], at: 'कांगो', size: 84}, {type: 'label', text: 'Lake **Kivu**', center: [29.12, -2.62], at: 'कीवू', size: 96, until: '+1.4s'}],
     },
     {
       say: 'दुनिया में ऐसी सिर्फ़ तीन झीलें मालूम हैं। मोनून, नीओस, और ये।', hero: 'the only three',
@@ -211,7 +211,7 @@ export const killerLake: VideoConfig = {
     {say: 'वैज्ञानिकों ने गैस नापी है। वो अभी उस हद से नीचे है, जहाँ झील ख़ुद फट पड़े। उनके मुताबिक़, फ़िलहाल कोई तुरंत ख़तरा नहीं है। बस नज़र रखना ज़रूरी है।', hero: 'below the danger line', elements: card('GasLimit', 'नीचे', 'तुरंत', 'नज़र')},
     {say: 'और रवांडा ने तो कमाल ही कर दिया। वो इसी झील से मीथेन निकालता है, और उससे बिजली बनाता है।', hero: 'Rwanda turns the gas into power', elements: [flag('rwa', 'rw', 'रवांडा', undefined, 0.7), {type: 'fill', area: 'kivu', color: WATER, opacity: 0.6, at: 0, flash: false, sfx: false}, {type: 'route', points: [[29.2, -2.05], [29.95, -1.95]], color: '#FFFFFF', glow: true, arrow: true, draw: 1.2, at: 'मीथेन'}, {type: 'label', text: 'Methane', center: [28.72, -1.75], at: 'मीथेन', size: 84}, {type: 'label', text: '**Electricity**', center: [29.75, -2.45], at: 'उससे', size: 100}]},
     {say: 'दो हज़ार पच्चीस में, देश की बिजली का क़रीब **पाँचवाँ हिस्सा,** इसी झील की गैस से आया। जिस गैस से डर है, उसी से घरों में रोशनी है।', hero: 'one home in five is lit', elements: card('KivuPower', 'पाँचवाँ', 'रोशनी')},
-    {chapter: 'अंत', say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the first question again', camera: [{center: LAKE, zoom: 13.4, duration: 2.6}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+0.9s'}]},
+    {chapter: 'अंत', say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the first question again', camera: [{center: LAKE, zoom: 13.4, duration: 2.6}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+1.4s'}]},
     {say: 'ना किसी बम ने। ना आग ने। ना किसी दुश्मन ने।', hero: 'three times no', grade: 'data', elements: [{type: 'label', text: 'No **bomb**', center: [10.268, 6.438], at: 'बम', size: 96}, {type: 'label', text: 'No **fire**', center: [10.298, 6.457], at: 'आग', size: 96}, {type: 'label', text: 'No **enemy**', center: [10.328, 6.438], at: 'दुश्मन', size: 96, until: '+0.6s'}]},
     {say: 'एक ऐसी गैस ने, जो इस वक़्त भी आपकी साँस में है।', hero: 'the gas in your breath', grade: 'data', elements: [gas(0, 'गैस', '+0', 0.55), {type: 'label', text: 'It is in **your breath**', center: [10.298, 6.457], at: 'साँस', size: 110, until: '+1.2s'}]},
     {say: 'नीओस बरसों से, अपनी साँस रोके बैठी थी। और उस रात, उसने बस एक बार, **साँस छोड़** दी।', hero: 'the lake breathes out', grade: 'data', camera: [{at: 'और', center: [10.295, 6.462], zoom: 12.3, duration: 2.2}], elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 0.2, sfx: false}, gas(0, 'बस', 'साँस छोड़'), gas(4, 'साँस छोड़'), {type: 'label', text: 'One **breath**', center: [10.295, 6.51], at: 'बस', size: 120}]},
