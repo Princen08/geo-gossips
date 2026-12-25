@@ -254,7 +254,7 @@ const shineOf = (d: Dish) => { let m = shines.get(d); if (!m) { m = document.cre
 
 /** Eyes, brows and a mouth on a country or a dish. */
 export const Face: React.FC<{el: Of<'face'>; c: Ctx; k: number; tilt: number; end?: number}> = ({el, c, k, tilt, end}) => {
-  const q = c.at(el.center), t = (c.frame - c.from) / c.fps, p = pop(c.frame, c.from, end ?? 1e9, c.fps), {mood} = el, w = (el.width / 300) * k;
+  const q = c.at(el.center), t = (c.frame - c.from) / c.fps, p = pop(c.frame, c.from, end ?? 1e9, c.fps), mood = el.then && t >= el.then.after ? el.then.mood : el.mood, w = (el.width / 300) * k;
   if (!q.visible) return null;
   const shiver = mood === 'scared' ? 1 : mood === 'sweat' ? 0.45 : 0;
   const x = Math.sin(t * 47) * 5 * shiver, y = mood === 'shout' ? 0 : Math.sin(t * 4.4) * 4, blink = t % 1.9 > 1.78 && mood !== 'shout' ? 0.12 : 1;

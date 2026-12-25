@@ -179,7 +179,7 @@ export type ScreenElement =
    */
   | (Base & {type: 'foodLand'; area: string; food: FoodName; enter?: 'melt' | 'roll' | 'pop'; shine?: number})
   /** Eyes and mouth on a country. width in pixels where the camera rests. drops: sweat drops of 'sweat' and 'scared', up to 4. */
-  | (Base & {type: 'face'; center: LngLat; width: number; mood: 'happy' | 'smug' | 'ouch' | 'sweat' | 'scared' | 'shout'; drops?: number})
+  | (Base & {type: 'face'; center: LngLat; width: number; mood: Mood; /** Changes the expression after some seconds, without the face going away. */ then?: {mood: Mood; after: number}; drops?: number})
   /** A baguette grows out of one place and keeps poking another. jab: seconds until the first poke. */
   | (Base & {type: 'poke'; from: LngLat; to: LngLat; jab?: number})
   /** Steam wisps over a place (center, spread, count), or a cloud that drifts from the first point of `path` to the third; the second bends the way. */
@@ -189,6 +189,7 @@ export type ScreenElement =
 
 /** Dishes painted in components/Food.tsx. */
 export type FoodName = 'pizza' | 'baguette' | 'sushi' | 'taco' | 'thali' | 'turkey';
+export type Mood = 'happy' | 'smug' | 'ouch' | 'sweat' | 'scared' | 'shout';
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};
 /** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */

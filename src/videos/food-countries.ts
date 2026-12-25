@@ -29,10 +29,10 @@ export const foodCountries: VideoConfig = {
     {
       say: 'अगर हर देश अपनी सबसे फेमस **डिश** बन जाए, तो इटली **पिज़्ज़ा** बनेगा,',
       hero: 'countries light up with their flags, then Italy pops into a pizza',
-      camera: [{at: 'बन', center: [25.5, 42], zoom: 4.0, pitch: 0, bearing: 0, duration: 1.4}],
+      camera: [{at: 2.2, center: [25.5, 42], zoom: 4.0, pitch: 0, bearing: 0, duration: 1.4}],
       elements: [
         flag('it', 'ita', 0.1), flag('fr', 'fra', 0.25), flag('gb', 'gbr', 0.4), flag('tr', 'tur', 0.55), flag('in', 'ind', 0.7), flag('de', 'deu', 0.85),
-        {type: 'label', text: 'If countries\nwere **food**', center: [38, 40], dy: -400, dx: -40, at: 0.05, until: 'इटली', size: 112},
+        {type: 'label', text: 'If countries\nwere **food**', center: [38, 40], dy: -400, dx: -40, at: 0.05, until: 2.5, size: 112},
         {type: 'foodLand', area: 'ita', food: 'pizza', enter: 'pop', at: 'पिज़्ज़ा', until: '+1'},
       ],
     },
@@ -116,25 +116,18 @@ export const foodCountries: VideoConfig = {
       ],
     },
     {
-      say: 'पर सबसे ज़्यादा टेंशन में आता है **तुर्की,**',
-      hero: 'Turkey knows what is coming',
-      camera: [{at: 0, center: above(TURKEY), zoom: 4.9, duration: 1.3}],
+      say: 'पर सबसे ज़्यादा टेंशन में आता है **तुर्की,** क्योंकि मैप पर वो सीधा एक भुनी हुई **टर्की** बन जाता है',
+      hero: 'Turkey sweats, then turns into a roast turkey',
+      camera: [{at: 0, center: above(TURKEY), zoom: 4.85, duration: 1.3}, {at: 'मैप', center: [35.3, 41], zoom: 4.92, duration: 1.1}],
       elements: [
-        flag('tr', 'tur', 0, '+1'),
-        {type: 'face', mood: 'scared', center: [35.2, 39], width: 330, at: 'ज़्यादा'},
-        name('**Turkey**', TURKEY, -330, 'टेंशन', undefined, {size: 120}),
-      ],
-    },
-    {
-      say: 'क्योंकि मैप पर वो सीधा एक भुनी हुई **टर्की** बन जाता है',
-      hero: 'the country turns into a roast turkey',
-      camera: [{at: 'मैप', center: [35.3, 41], zoom: 4.92, duration: 1.1}],
-      elements: [
-        {type: 'face', mood: 'scared', center: [35.2, 39], width: 330, at: 0, until: 'भुनी', sfx: false},
+        flag('tr', 'tur', 0),
+        {type: 'face', mood: 'scared', center: [35.2, 39], width: 330, at: 'ज़्यादा', until: 'भुनी'},
+        name('**Turkey**', TURKEY, -330, 'टेंशन', 'क्योंकि', {size: 120}),
         {type: 'foodLand', area: 'tur', food: 'turkey', at: 'भुनी', until: 'video'},
         {type: 'shake', at: 'टर्की'},
         {type: 'steam', center: [35.5, 41.2], spread: 300, count: 4, size: 62, at: 'टर्की'},
-        {type: 'face', mood: 'ouch', center: [35.2, 39], width: 300, at: 'टर्की', sfx: false},
+        // He starts to shout as the next sentence begins.
+        {type: 'face', mood: 'ouch', then: {mood: 'shout', after: 1.45}, center: [35.2, 39], width: 345, at: 'टर्की', until: 'video', sfx: false},
         name('Roast **turkey**', [35.3, 39.6], -430, 'भुनी', undefined, {size: 120}),
       ],
     },
@@ -143,7 +136,6 @@ export const foodCountries: VideoConfig = {
       hero: 'the roast shouts, its old name is struck out',
       camera: [{at: 'चिल्लाता', center: [35.6, 40.9], zoom: 4.99, duration: 1.3}],
       elements: [
-        {type: 'face', mood: 'shout', center: [35.2, 39], width: 370, at: 0.05, until: 'video'},
         {type: 'label', text: 'Turkey', center: [35.3, 39.4], dy: -440, size: 140, at: 'मैंने', until: 'video', swap: {word: 'Turkey', to: 'Türkiye', after: 0.5}},
         {type: 'label', text: 'UN name since **2022**', center: [35.3, 39.4], dy: 330, size: 72, at: 'तुर्किये', until: 'video'},
       ],
