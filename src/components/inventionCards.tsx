@@ -55,7 +55,7 @@ export const ZeroCrash: React.FC<CardProps> = ({frame, fps, marks}) => {
           <rect x={64} y={y} width={866} height={330} fill={RED} opacity={0.3 * err} />
           <text x={96} y={y + 66} style={words(50, '#fff', 'start')}>{name}</text>
           <g opacity={1 - err}>
-            {i === 0 ? digits('₹10,00,000', 170, y + 220, 128, 74, marks[0], '#fff') : null}
+            {i === 0 ? digits('₹10,00,000', 150, y + 215, 116, 77, marks[0], '#fff') : null}
             {i === 1 ? digits('10', 690, y + 250, 210, 125, marks[1], '#fff') : null}
             {i === 2 ? [0, 1].map((r) => <g key={r}>{digits(r ? '0110010100' : '1001011010', 160, y + 175 + r * 105, 96, 74, marks[2], '#7df0a0')}</g>) : null}
           </g>
