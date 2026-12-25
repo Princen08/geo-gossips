@@ -66,7 +66,7 @@ export type MapElement =
   | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
   | (Base & {type: 'circle'; center: LngLat; km: number; color?: string; draw?: number})
   /** Glowing density of real points: [lng, lat, weight 0-1]. Best with grade 'data'. */
-  | (Base & {type: 'heatmap'; points: [number, number, number][]; radius?: number})
+  | (Base & {type: 'heatmap'; points: [number, number, number][]; radius?: number; /** Warm city lights instead of the measured colour scale. */ night?: boolean})
   /** Divides an area along a meridian (lng) or parallel (lat): two colours, two percentages. */
   | (Base & {type: 'split'; area: string; lng?: number; lat?: number; colors?: [string, string]; percents: [number, number]; labels?: [string, string]})
   /** Flies a true-size copy of an area to another place. */

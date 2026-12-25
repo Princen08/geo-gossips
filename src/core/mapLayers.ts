@@ -300,7 +300,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
     if (el.type === 'heatmap') {
       map.addSource(id, {type: 'geojson', data: {type: 'FeatureCollection', features: el.points.map(([x, y, w]) => ({type: 'Feature', properties: {w}, geometry: {type: 'Point', coordinates: [x, y]}}))}});
       map.addLayer({id, type: 'heatmap', source: id, paint: {'heatmap-weight': ['get', 'w'], 'heatmap-radius': el.radius ?? 70, 'heatmap-opacity': 0,
-        'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,229,255,0)', 0.2, C.cyan, 0.45, C.yellow, 0.7, C.focus, 1, C.danger]}});
+        'heatmap-color': el.night ? ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,170,70,0)', 0.15, 'rgba(255,170,70,0.45)', 0.45, '#ffcf7a', 0.8, '#fff3d0', 1, '#ffffff'] : ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,229,255,0)', 0.2, C.cyan, 0.45, C.yellow, 0.7, C.focus, 1, C.danger]}});
       updaters.push((f) => {
         map.setPaintProperty(id, 'heatmap-opacity', 0.85 * fade(f));
         map.setPaintProperty(id, 'heatmap-intensity', 0.15 + 0.85 * ramp(f, from, 1.2 * fps));

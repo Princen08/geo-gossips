@@ -172,7 +172,7 @@ export const WaterShare: React.FC<CardProps> = ({frame, fps, marks}) => {
     {box(620, 2000, a, 330)}{box(1300, 473, b, 330)}
     <T x={620} y={G + 86} size={62} k={ramp(frame, marks[0], 20 * s)}>1960s</T><T x={1300} y={G + 86} size={62} k={ramp(frame, marks[1], 20 * s)}>2026</T>
     <T x={620} y={560} size={70} k={ramp(frame, marks[0] + 20 * s, 22 * s)}>2,000 m³</T><T x={1300} y={600} size={88} fill={C.yellowHot} k={ramp(frame, marks[1] + 14 * s, 22 * s)}>473 m³</T>
-    <line x1={1090} x2={1090 + 420 * line} y1={G - 130} y2={G - 130} stroke="#fff" strokeWidth={5} strokeDasharray="16 12" /><T x={1530} y={G - 116} size={42} anchor="start" k={line}>500: absolute scarcity</T>
+    <line x1={1090} x2={1090 + 420 * line} y1={G - 130} y2={G - 130} stroke="#fff" strokeWidth={5} strokeDasharray="16 12" /><T x={1530} y={G - 128} size={42} anchor="start" k={line}>500 m³:</T><T x={1530} y={G - 82} size={36} anchor="start" k={line}>absolute scarcity</T>
   </Sheet>;
 };
 
