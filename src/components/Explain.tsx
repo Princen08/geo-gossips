@@ -89,15 +89,15 @@ const smooth = (p: LngLat[]): LngLat[] => p.length < 3 ? p : p.slice(0, -1).flat
   return Array.from({length: 12}, (_, k) => { const t = k / 12; return [0, 1].map((x) => 0.5 * (2 * b[x] + (d[x] - a[x]) * t + (2 * a[x] - 5 * b[x] + 4 * d[x] - e[x]) * t * t + (3 * b[x] - a[x] - 3 * d[x] + e[x]) * t ** 3)) as LngLat; });
 }).concat([p.at(-1)!]);
 
-export const Travel: React.FC<{el: Of<'travel'>; c: Ctx} & OnMap> = ({el, c, k}) => {
-  const line = useMemo(() => greatCircle(smooth(el.points)), [el.points]), s = c.fps / 60, done = ramp(c.frame, c.from + 8 * s, (el.duration ?? 2) * c.fps, 'glide');
+export const Travel: React.FC<{el: Of<'travel'>; c: Ctx; go?: number} & OnMap> = ({el, c, k, go}) => {
+  const line = useMemo(() => greatCircle(smooth(el.points)), [el.points]), s = c.fps / 60, done = ramp(c.frame, go ?? c.from + 8 * s, (el.duration ?? 2) * c.fps, 'glide');
   const past = slice(line, 0, Math.max(1e-4, done)), tip = c.at(past.at(-1) as LngLat), color = el.color ?? C.cyan, p = pop(c.frame, c.from, c.to, c.fps);
   const seen = past.map((x) => c.at(x as LngLat)).filter((x) => x.visible), w = (el.width ?? 190) * Math.min(1.6, k), t = (c.frame - c.from) / c.fps, moving = done > 0 && done < 1 ? 1 : 0.35;
   if (!tip.visible) return null;
   return <>
     <Layer opacity={leave(c)}>{seen.length > 1 ? <path d={path(seen)} fill="none" stroke={color} strokeWidth={7} strokeDasharray="20 15" style={{filter: 'drop-shadow(0 2px 4px rgba(0,0,0,.6))'}} /> : null}</Layer>
     <div style={{position: 'absolute', left: tip.x, top: tip.y, width: w, height: w, opacity: p.opacity, transformOrigin: '50% 100%', filter: 'drop-shadow(0 10px 12px rgba(0,0,0,.45))',
-      transform: `translate(-50%,-82%) scale(${p.scale}) rotate(${Math.sin(t * 5) * 4 * moving}deg)`}}><Art src={el.src} icon={el.icon ?? 'ship'} flip={el.flip} /></div>
+      transform: `translate(-50%,-82%) scale(${p.scale}) rotate(${Math.sin(t * 5) * 4 * moving}deg)`}}>{el.text ? <div style={{...mapText(w), fontWeight: 900, color: C.yellowHot, textAlign: 'center'}}>{el.text}</div> : <Art src={el.src} icon={el.icon ?? 'ship'} flip={el.flip} />}</div>
   </>;
 };
 

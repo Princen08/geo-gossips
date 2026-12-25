@@ -66,7 +66,7 @@ export type MapElement =
   | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
   | (Base & {type: 'circle'; center: LngLat; km: number; color?: string; draw?: number})
   /** Glowing density of real points: [lng, lat, weight 0-1]. Best with grade 'data'. */
-  | (Base & {type: 'heatmap'; points: [number, number, number][]; radius?: number})
+  | (Base & {type: 'heatmap'; points: [number, number, number][]; radius?: number; /** Warm dots like city lights at night, instead of the heat scale. */ lights?: boolean})
   /** Divides an area along a meridian (lng) or parallel (lat): two colours, two percentages. */
   | (Base & {type: 'split'; area: string; lng?: number; lat?: number; colors?: [string, string]; percents: [number, number]; labels?: [string, string]})
   /** Flies a true-size copy of an area to another place. */
@@ -127,7 +127,7 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; /** Only eyes and mouth, to stand on a filled country. Use it for India: no face on the national flag. */ faceOnly?: boolean; mood?: 'happy' | 'angry' | 'shocked' | 'sad'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
@@ -147,8 +147,8 @@ export type ScreenElement =
   | (Base & {type: 'flows'; via: LngLat; points: LngLat[]; color?: string})
   /** Darkens everything except a soft circle around a place. radius in pixels where the camera rests. */
   | (Base & {type: 'light'; center: LngLat; radius?: number; strength?: number})
-  /** A cut-out (or built-in icon) travels along a great circle and leaves a dashed trail. duration in seconds. flip: mirror a cut-out that faces the wrong way. */
-  | (Base & {type: 'travel'; points: LngLat[]; src?: string; icon?: IconName; width?: number; flip?: boolean; duration?: number; color?: string})
+  /** A cut-out (or built-in icon) travels along a great circle and leaves a dashed trail. duration in seconds. flip: mirror a cut-out that faces the wrong way. text: a big yellow sign instead of a picture. go: word on which it sets off; until then it waits at the first point. */
+  | (Base & {type: 'travel'; points: LngLat[]; src?: string; text?: string; go?: Cue; icon?: IconName; width?: number; flip?: boolean; duration?: number; color?: string})
   /** Names fly out of a place and stand around it; on `link` glowing lines join them. 3 to 8 short names. radius in pixels. */
   | (Base & {type: 'network'; center: LngLat; names: string[]; radius?: number; link?: Cue; color?: string})
   /** Things fall onto a place one by one and pile up. count: how many are drawn (up to 12). total: the real number, counted up below them. */

@@ -173,14 +173,14 @@ const texture = (map: GLMap, id: string, kind: 'cracked' | 'ice') => {
 const mix = (hex: string, k: number) => `rgb(${[1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16); return Math.round(c + (255 - c) * k); }).join(',')})`;
 
 /** Creates every map-pinned layer once, and returns one function that sets their state for a given frame. */
-export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string): Updater => {
+export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string, frames = Infinity): Updater => {
   const s = fps / 60;
   const updaters: Updater[] = [];
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
     const {el, id, from, to} = t;
     const before = map.getLayersOrder().length;
     const fade = (frame: number, len = 22) =>
-      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * leaving(frame, to, fps, 0.35);
+      frame < from || frame >= to ? 0 : ramp(frame, from, len * s, 'glide') * (to >= frames ? 1 : leaving(frame, to, fps, 0.35));
 
     if (el.type === 'spotlight') {
       // Everything but the area is dimmed to about 70%. The cut-out is a blurred mask, so the light falls off softly.
@@ -259,7 +259,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         if (f < x.from || f >= Math.max(x.to, next(i) ? shows[i + 1].from : 0)) return m;
         // A flag that goes on in the next scene stays, without a dip.
         const before = i > 0 && next(i - 1) ? shows[i - 1].max : 0;
-        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) ? 1 : leaving(f, x.to, fps, 0.35)));
+        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) || x.to >= frames ? 1 : leaving(f, x.to, fps, 0.35)));
       }, 0);
       const seen = new Map<string, boolean>();
       const paint = (layer: string, property: 'line-opacity' | 'raster-opacity', o: number) => {
@@ -300,10 +300,10 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
     if (el.type === 'heatmap') {
       map.addSource(id, {type: 'geojson', data: {type: 'FeatureCollection', features: el.points.map(([x, y, w]) => ({type: 'Feature', properties: {w}, geometry: {type: 'Point', coordinates: [x, y]}}))}});
       map.addLayer({id, type: 'heatmap', source: id, paint: {'heatmap-weight': ['get', 'w'], 'heatmap-radius': el.radius ?? 70, 'heatmap-opacity': 0,
-        'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,229,255,0)', 0.2, C.cyan, 0.45, C.yellow, 0.7, C.focus, 1, C.danger]}});
+        'heatmap-color': el.lights ? ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,170,60,0)', 0.12, 'rgba(255,176,70,.75)', 0.4, '#ffd98a', 1, '#fff8e0'] : ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,229,255,0)', 0.2, C.cyan, 0.45, C.yellow, 0.7, C.focus, 1, C.danger]}});
       updaters.push((f) => {
         map.setPaintProperty(id, 'heatmap-opacity', 0.85 * fade(f));
-        map.setPaintProperty(id, 'heatmap-intensity', 0.15 + 0.85 * ramp(f, from, 1.2 * fps));
+        map.setPaintProperty(id, 'heatmap-intensity', (el.lights ? 1.6 : 1) * (0.15 + 0.85 * ramp(f, from, (el.lights ? 0.6 : 1.2) * fps)));
       });
     }
 

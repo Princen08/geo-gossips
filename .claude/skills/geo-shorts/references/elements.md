@@ -55,6 +55,9 @@
 | what people say | `bubble` over a `sticker` or a place |
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
+| everything flies home, "takes back" | several `travel`s to one country; `text: '0'` sends a sign instead of a picture, `go` is the word on which they set off |
+| the lights go out | `heatmap` with `lights: true` and real cities on the `globe`, `grade: 'data'`, ended on the word; `light` with a `center` on the far side of the globe makes all of it dark |
+| a country smiles or sulks | `flagBuddy`; for India `faceOnly: true` over a `fill`: no face on the national flag |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
 ## Copyable beats

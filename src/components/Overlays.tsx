@@ -54,8 +54,8 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
-    case 'light': return <Light el={el} c={c} {...onMap()} />;
-    case 'travel': return <Travel el={el} c={c} {...onMap()} />;
+    case 'light': return <Light el={el} c={end === undefined ? {...c, to: to + fps} : c} {...onMap()} />;
+    case 'travel': return <Travel el={el} c={c} {...onMap()} go={cues?.go} />;
     case 'network': return <Network el={el} c={c} {...onMap()} link={cues!.link} />;
     case 'gather': return <Gather el={el} c={c} {...onMap()} end={end} />;
     case 'sum': return <Sum el={el} c={c} {...onMap()} />;

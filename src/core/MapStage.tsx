@@ -108,7 +108,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     const {tileManagers} = map.style as unknown as {tileManagers: Record<string, {used?: boolean; prepare(c: unknown): void}>};
     for (const m of Object.values(tileManagers)) if (m.used) m.prepare(map.painter.context);
   };
-  const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
+  const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus, t.frames);
   return {map, gate, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 

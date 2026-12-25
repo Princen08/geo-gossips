@@ -11,6 +11,7 @@ import {oldEmpires} from './old-empires.ts';
 import {smallCountries} from './small-countries.ts';
 import {singaporeLand} from './singapore-land.ts';
 import {techniques} from './techniques.ts';
+import {ownInventions} from './own-inventions.ts';
 
 // npm run new -- <id> adds entries here.
-export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries, singaporeLand, oldNames, greenland];
+export const videos: VideoConfig[] = [lonar, gallery, techniques, styleDemo, birTawil, majuli, africaRift, oldEmpires, smallCountries, singaporeLand, oldNames, ownInventions, greenland];
