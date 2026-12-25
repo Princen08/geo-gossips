@@ -3,6 +3,9 @@ import {Img, staticFile} from 'remotion';
 import {ramp} from '../core/motion.ts';
 import {CampArt, CampTease, CanyonArt, IceTowers, Money, PollFree, PollUsa, SeaRise, Stadium, Steps, TunnelSqueeze} from './greenlandCards.tsx';
 import {C, FONT, MAP_FONT} from '../core/theme.ts';
+import {Drift} from './drift.tsx';
+import {DRIFT} from './driftScenes.ts';
+import {Cycle, Fold, Habitable, Speed} from './superCards.tsx';
 
 export type CardProps = {frame: number; fps: number; marks: number[]};
 
@@ -183,4 +186,6 @@ const AshokaWord: React.FC<CardProps> = ({frame, fps, marks}) => {
   );
 };
 
-export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt};
+export const custom: Record<string, React.FC<CardProps>> = {CraterProfile, SandGrains, Polder, AshokaWord, Stadium, IceTowers, SeaRise, TunnelSqueeze, PollUsa, PollFree, Steps, Money, CampTease, CampArt, CanyonArt, Speed, Fold, Habitable, Cycle,
+  // Moving continents: one card per scene in driftScenes.ts
+  ...Object.fromEntries(Object.entries(DRIFT).map(([name, scene]) => [name, (p: CardProps) => React.createElement(Drift, {...p, scene})]))};
