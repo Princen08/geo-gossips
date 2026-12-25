@@ -56,3 +56,16 @@ M=Image.open('mosaic.png').convert('RGB');
 ov=Image.new('RGBA',M.size); d=ImageDraw.Draw(ov); ox,oy=(4328*256-0),(3947*256)
 for p,c in zip(res[::-1],[(255,255,255,70)]*5): d.polygon([(t(*q)[0]-ox,t(*q)[1]-oy) for q in p.exterior.coords],fill=c,outline=(255,220,60,255))
 M.paste(Image.alpha_composite(M.convert('RGBA'),ov).convert('RGB')); M.save('gas.png')
+
+# second step: soft rim
+import json
+from shapely.geometry import shape,mapping,MultiPolygon
+from shapely import affinity
+# metres on a flat local plane, ten nested outlines: drawn over each other they fade out like mist
+K=111320*.99365
+for i in range(5):
+    f=f'nyos-gas-{i}.json'; p=affinity.scale(shape(json.load(open(f))['geometry']),K,110600,origin=(0,0)); p=p.buffer(120).buffer(-200).buffer(80)
+    out=[]
+    for k in range(10):
+        q=p.buffer(230-k*42,quad_segs=10).simplify(6); q=affinity.scale(q,1/K,1/110600,origin=(0,0)); out+=[g for g in (q.geoms if hasattr(q,'geoms') else [q]) if not g.is_empty]
+    json.dump({'type':'Feature','properties':{'note':'illustrative: low ground along the valleys from terrain data, soft rim'},'geometry':mapping(MultiPolygon(out))},open(f'/home/user/geo-gossips/public/shapes/killer-lake/{f}','w')); print(f,len(out))
