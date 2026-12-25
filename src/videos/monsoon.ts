@@ -20,7 +20,7 @@ const wind = (path: LngLat[], at: Element['at'] = 0, until?: Element['until'], c
 const label = (text: string, center: LngLat, at: Element['at'], size = 84, until?: Element['until'], dy = 0): Element => ({type: 'label', text, center, at, size, until, dy});
 const card = (component: string, marks: Element['at'][], at: Element['at'] = 0.15): Element => ({type: 'card', component, full: true, marks: marks as (string | number)[], at});
 /** Unusually warm water along the equator, about 170 W to 85 W. Schematic. */
-const heat = (at: Element['at'], until?: Element['until']): Element => ({type: 'heatmap', points: Array.from({length: 34}, (_, i): [number, number, number] => [-170 + (i >> 1) * 5, i % 2 ? 2 : -2, 0.32]), radius: 46, at, until});
+const heat = (at: Element['at'], until?: Element['until']): Element[] => (['outer', 'mid', 'inner'] as const).map((k, i) => ({type: 'fill', area: `nino-${k}`, color: ['#ff9d3c', '#ff6a1f', '#ff3b12'][i], at, until, opacity: [0.4, 0.55, 0.7][i], sfx: false, flash: false, edge: false}));
 const fills = (names: string[], color: string, at: Element['at'], until?: Element['until'], opacity = 0.6): Element[] => names.map((area) => ({type: 'fill', area, color, at, until, opacity, sfx: false, flash: false, edge: false}));
 /** Usual arrival of the monsoon, state by state, simplified after the IMD map of normal onset dates. */
 const W1 = ['kl'], W2 = ['ka', 'tn', 'ap', 'tg', 'ga'], W3 = ['mh', 'as', 'ml', 'ar', 'nl', 'mn', 'mz', 'tr', 'sk'], W4 = ['or', 'wb', 'jh', 'br', 'ct', 'gj'], W5 = ['mp', 'up', 'ut', 'hp', 'hr', 'dl'], W6 = ['rj', 'pb'];
@@ -42,6 +42,7 @@ export const monsoon: VideoConfig = {
   wordsPerSecond: 2.5,
   start: {center: [72, 15], zoom: 3.75, pitch: 0, bearing: 0},
   areas: {
+    'nino-outer': {file: 'shapes/elnino-outer.geojson'}, 'nino-mid': {file: 'shapes/elnino-mid.geojson'}, 'nino-inner': {file: 'shapes/elnino-inner.geojson'},
     ind: {country: 'IND'}, mdg: {country: 'MDG'}, som: {country: 'SOM'}, prt: {country: 'PRT'}, gbr: {country: 'GBR'}, egy: {country: 'EGY'}, bgd: {country: 'BGD'},
     kl: {state: 'IN-KL'}, ka: {state: 'IN-KA'}, tn: {state: 'IN-TN'}, ap: {state: 'IN-AP'}, tg: {state: 'IN-TG'}, ga: {state: 'IN-GA'}, mh: {state: 'IN-MH'}, as: {state: 'IN-AS'}, ml: {state: 'IN-ML'}, ar: {state: 'IN-AR'}, nl: {state: 'IN-NL'}, mn: {state: 'IN-MN'}, mz: {state: 'IN-MZ'}, tr: {state: 'IN-TR'}, sk: {state: 'IN-SK'},
     or: {state: 'IN-OR'}, wb: {state: 'IN-WB'}, jh: {state: 'IN-JH'}, br: {state: 'IN-BR'}, ct: {state: 'IN-CT'}, gj: {state: 'IN-GJ'}, mp: {state: 'IN-MP'}, up: {state: 'IN-UP'}, ut: {state: 'IN-UT'}, hp: {state: 'IN-HP'}, hr: {state: 'IN-HR'}, dl: {state: 'IN-DL'}, rj: {state: 'IN-RJ'}, pb: {state: 'IN-PB'},
@@ -78,7 +79,7 @@ export const monsoon: VideoConfig = {
     {
       chapter: 'हवा कैसे पलटती है', say: 'भारत की साल भर की बारिश का पचहत्तर प्रतिशत, सिर्फ़ जून से सितंबर के बीच गिरता है।', hero: 'three quarters of the year in four months',
       camera: [{center: [82, 21], zoom: 4.2, duration: 1.6}],
-      elements: [I(0.1, undefined, 0.7), {type: 'counter', value: 75, suffix: '%', caption: 'of the rain, June to September', x: 1420, y: 420, at: 'पचहत्तर'}],
+      elements: [I(0.1, undefined, 0.7), {type: 'counter', value: 75, suffix: '%', caption: 'of rain, June to Sept', x: 1500, y: 420, at: 'पचहत्तर'}],
     },
     {
       say: 'पर मॉनसून असल में बारिश का नाम नहीं है। मॉनसून, हवा के पलटने का नाम है।', hero: 'not rain, a wind that turns',
@@ -92,8 +93,8 @@ export const monsoon: VideoConfig = {
     {say: 'फिर गर्मियाँ आती हैं। ज़मीन तवे की तरह तप जाती है, पर समुद्र धीरे-धीरे गरम होता है। गरम ज़मीन के ऊपर हवा हल्की होकर उठती है। और उसकी जगह भरने, समुद्र से नम हवा दौड़ पड़ती है।', hero: 'hot land pulls the sea air in', elements: [card('LandSea', ['तप', 'उठती', 'समुद्र से नम'])]},
     {
       say: 'इसका सफ़र भारत से हज़ारों किलोमीटर दूर शुरू होता है। भूमध्य रेखा के नीचे, मेडागास्कर के पास।', hero: 'far in the south, beside Madagascar',
-      camera: [{center: [61, -9], zoom: 3.5, duration: 2.2}],
-      elements: [I(0, undefined, 0.55), {type: 'route', points: [[20, 0], [50, 0], [80, 0], [104, 0]], color: '#FFFFFF', dashed: true, draw: 1, at: 'भूमध्य', sfx: 'ratchet'}, {type: 'groundLabel', text: 'Equator', center: [83, 1.8], widthKm: 1100, at: 'भूमध्य', quiet: true}, wind(SOUTH, 'नीचे'), label('Madagascar', [47, -25], 'मेडागास्कर', 78), label('It **starts** here', [79, -17], 'नीचे', 92)],
+      camera: [{center: [63, -4], zoom: 3.45, duration: 2.2}],
+      elements: [I(0, undefined, 0.55), {type: 'route', points: [[20, 0], [50, 0], [80, 0], [104, 0]], color: '#FFFFFF', dashed: true, draw: 1, at: 'भूमध्य', sfx: 'ratchet'}, {type: 'groundLabel', text: 'Equator', center: [83, 1.8], widthKm: 1100, at: 'भूमध्य', quiet: true}, wind(SOUTH, 'नीचे'), label('Madagascar', [43, -28], 'हज़ारों', 78), label('It **starts** here', [86, -21], 'नीचे', 92)],
     },
     {
       say: 'ये हवा अफ़्रीका के किनारे पहुँचती है। वहाँ ऊँचे पहाड़ इसका रास्ता रोकते हैं, और ये एक तेज़ धारा बन जाती है। सोमाली जेट।', hero: 'mountains squeeze the wind into a jet',
@@ -142,7 +143,7 @@ export const monsoon: VideoConfig = {
       elements: [{type: 'fill', area: 'ml', color: RAINY, opacity: 0.5, at: 'पूर्वोत्तर', until: 'गाँव'}, {type: 'pin', text: 'Mawsynram', center: SOHRA, at: 'मेघालय', side: 'right', color: WATER}],
     },
     {say: 'यहाँ साल में औसतन क़रीब बारह मीटर बारिश होती है। मीटर। यानी एक चार मंज़िला इमारत जितना पानी।', hero: 'rain as high as a house of four floors', elements: [card('FourFloors', ['बारह', 'चार'])]},
-    {say: 'गिनीज़ बुक इसे दुनिया की सबसे गीली जगह मानती है।', hero: 'the wettest place', elements: [{type: 'pin', text: 'Mawsynram', center: SOHRA, at: 0, side: 'right', color: WATER, sfx: false}, label('**Wettest** place on Earth', [91.58, 25.72], 'दुनिया', 96), {type: 'weather', kind: 'rain', at: 0.2}]},
+    {say: 'गिनीज़ बुक इसे दुनिया की सबसे गीली जगह मानती है।', hero: 'the wettest place', elements: [{type: 'pin', text: 'Mawsynram', center: SOHRA, at: 0, side: 'right', color: WATER, sfx: false}, label('**Wettest** place on Earth', [91.58, 25.6], 'दुनिया', 92), {type: 'weather', kind: 'rain', at: 0.2}]},
     {
       say: 'बंगाल की खाड़ी से आई हवा, बांग्लादेश के मैदान पार करती है, और अचानक खासी पहाड़ियों से टकराती है।', hero: 'wind over flat land, then a wall of hills',
       camera: [{center: [91, 23], zoom: 6.3, duration: 1.7}],
@@ -156,7 +157,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'यानी ये हवा सबके साथ एक जैसी नहीं है। पर एक ज़माने में, दूर देशों के व्यापारी इसी हवा का इंतज़ार करते थे।', hero: 'ships wait at the edge of the sea',
       camera: [{center: [62, 14], zoom: 3.9, duration: 1.8}],
-      elements: [wind(SEA, 0.3), {type: 'sticker', src: 'library/trader.png', center: [46.5, 12], width: 200, at: 'व्यापारी'}, label('Traders **waited** for it', [62, 3], 'इंतज़ार', 88)],
+      elements: [wind(SEA, 0.3), {type: 'sticker', src: 'library/trader.png', center: [46.5, 12], width: 200, at: 'व्यापारी'}, label('Traders **waited** for it', [66, -1], 'इंतज़ार', 88)],
     },
     {
       chapter: 'हवा का रास्ता', say: 'क़रीब दो हज़ार साल पहले। मिस्र से, रोमन साम्राज्य के जहाज़ निकलते थे।', hero: 'Roman ships leave Egypt',
@@ -235,7 +236,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'बाद में पता चला, कि इस झूले का एक साथी भी है। अल नीनो।', hero: 'the partner in the Pacific', grade: 'data',
       camera: [{center: [-155, 2], zoom: 3.0, duration: 2.4}],
-      elements: [heat('साथी'), label('**El Niño**', [-150, 13], 'अल', 150)],
+      elements: [...heat('साथी'), label('**El Niño**', [-150, 13], 'अल', 150)],
     },
     {say: 'आम सालों में, प्रशांत का गरम पानी एशिया की तरफ़ जमा रहता है। वहाँ हवा उठती है, और ख़ूब बादल बनते हैं।', hero: 'normal: warm water and clouds in the west', elements: [card('WalkerNormal', ['गरम', 'उठती'])]},
     {say: 'अल नीनो में, वो गरम पानी पूरब की तरफ़ खिसक जाता है। साथ में, बादल भी।', hero: 'the warm water slides east', elements: [card('WalkerNino', ['खिसक', 'बादल'])]},
@@ -243,7 +244,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'सोचिए। समुद्र गरम होता है, प्रशांत के बीच में। और बारिश रुकती है, क़रीब पंद्रह हज़ार किलोमीटर दूर, भारत में।', hero: 'one line across half the planet', grade: 'data',
       camera: [{center: [145, 9], zoom: 3.1, duration: 2.2}],
-      elements: [heat('गरम'), I('भारत', undefined, 0.75), {type: 'route', points: [[-155, 1], [-179.9, 6.5]], color: RED, glow: true, draw: 0.6, at: 'बारिश', sfx: 'ratchet'}, {type: 'route', points: [[179.9, 6.5], [135, 15], [80, 20]], color: RED, glow: true, arrow: true, draw: 1.5, at: 'रुकती', sfx: false}, {type: 'counter', value: 15000, prefix: 'about ', suffix: ' km', caption: 'away', x: 960, y: 740, at: 'पंद्रह'}],
+      elements: [...heat('गरम'), I('भारत', undefined, 0.75), {type: 'route', points: [[-155, 1], [-179.9, 6.5]], color: RED, glow: true, draw: 0.6, at: 'बारिश', sfx: 'ratchet'}, {type: 'route', points: [[179.9, 6.5], [135, 15], [80, 20]], color: RED, glow: true, arrow: true, draw: 1.5, at: 'रुकती', sfx: false}, {type: 'counter', value: 15000, prefix: 'about ', suffix: ' km', caption: 'away', x: 960, y: 740, at: 'पंद्रह'}],
     },
     {
       say: 'पर अल नीनो हर बार नहीं जीतता। उन्नीस सौ सत्तानवे में, वो बेहद ताक़तवर था। फिर भी, भारत में बारिश लगभग सामान्य रही।', hero: 'the giant that failed to stop the rain',
@@ -303,7 +304,7 @@ export const monsoon: VideoConfig = {
     {
       say: 'थोड़ी, तपती ज़मीन के हाथ में। थोड़ी, हिमालय के। और थोड़ी, एक ऐसे महासागर के, जो भारत को छूता तक नहीं।', hero: 'land, mountains, a far ocean',
       camera: [{center: [140, 8], zoom: 3.0, duration: 2.2, at: 'थोड़ी एक'}],
-      elements: [label('Hot **land**', [56, 24], 'तपती', 80, 'एक'), label('The **Himalaya**', [92, 37], 'हिमालय', 80, 'एक'), heat('महासागर'), label('A **far ocean**', [160, -16], 'महासागर', 88)],
+      elements: [label('Hot **land**', [56, 24], 'तपती', 80, 'एक'), label('The **Himalaya**', [92, 37], 'हिमालय', 80, 'एक'), ...heat('महासागर'), label('A **far ocean**', [160, -16], 'महासागर', 88)],
     },
     {
       say: 'हम इसे रोक नहीं सकते। हम इसे बुला भी नहीं सकते।', hero: 'nobody commands the wind',

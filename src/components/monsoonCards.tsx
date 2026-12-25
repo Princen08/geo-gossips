@@ -77,7 +77,7 @@ export const RainShadow: React.FC<CardProps> = ({frame, fps, marks}) => {
 export const FourFloors: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, t = frame / fps, G = 880, m = 52, rise = ramp(frame, marks[0], 150 * s, 'glide'), y = G - 11.87 * m * rise, b = ramp(frame, marks[1], 40 * s, 'glide');
   return <><Sheet>
-    <rect y={G} width={1920} height={200} fill="url(#gc-rock)" /><Rain t={t} x0={420} x1={760} y0={-20} y1={mix(G, 262, rise)} n={60} o={0.9} />
+    <rect y={G} width={1920} height={200} fill="url(#gc-rock)" /><Rain t={t} x0={420} x1={760} y0={165} y1={mix(G, 262, rise) + 30} n={60} o={0.9} />
     <rect x={430} y={y} width={320} height={G - y} fill="url(#gc-sea)" /><path d={`M430 ${G - 12.6 * m}V${G}H750V${G - 12.6 * m}`} fill="rgba(255,255,255,.06)" stroke="#dff2fb" strokeWidth={8} strokeLinejoin="round" />
     {Array.from({length: 12}, (_, i) => <line key={i} x1={750} x2={(i + 1) % 3 ? 722 : 700} y1={G - (i + 1) * m} y2={G - (i + 1) * m} stroke="#dff2fb" strokeWidth={5} />)}
     <g opacity={b} transform={`translate(0 ${(1 - b) * 60})`}><rect x={1130} y={G - 12 * m} width={400} height={12 * m} fill="#e9d9bd" stroke="#33261b" strokeWidth={6} /><rect x={1112} y={G - 12 * m - 20} width={436} height={24} fill="#b5482f" stroke="#33261b" strokeWidth={5} />

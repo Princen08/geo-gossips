@@ -11,6 +11,7 @@ Add a line here whenever the user corrects something, so the same correction is 
   Other videos go back to the user's recording unless they ask for this voice again. Transcribe it back with Whisper and redo misread sentences (numbers above all: 1953 came out as 1903); `scripts/voice/patch.ts` swaps one sentence without a new transcription.
   Exception, only when the user asks for it in that video: Sarvam AI (`.mcp.json`), voice `aditya`, `bulbul:v3`, pace 1.15, pitch 0.1, temperature 0.4 (chosen for Majuli).
   Generate two or three lines at a time and transcribe each piece back: given the whole script at once it skipped a line. Ask before using it for another video.
+  Second exception, 25 December 2026: the long Hindi video "How the monsoon decides India's fate" ("Go ahead without any approval. Follow Greenland one"): the same VoxCPM2 voice, and no stops at the approval gates for that video only.
 - Shorts: 45-60 seconds. A long video, only when asked: `format: 'wide'` (1920x1080), chapters, about 8 minutes. English, Hindi or Hinglish, as the topic asks.
 - The first second makes people curious; the end answers the opening. No greeting, logo, intro or "subscribe".
 
