@@ -133,7 +133,7 @@ export const countryShapes: VideoConfig = {
       hero: 'the light returns and Asia wakes up, flag by flag',
       camera: [{center: [98, 29], zoom: 2.5, duration: 1.4}],
       elements: [
-        ...AWAKE.map(([a, i, after]): Element => ({type: 'flag', area: a, iso2: i, at: 0.35 + after, opacity: 0.85})),
+        ...AWAKE.map(([a, i, after]): Element => ({type: 'flag', area: a, iso2: i, at: 0.35 + after, until: 'video', opacity: 0.85})),
         {type: 'label', text: 'Asia **wakes up!**', center: [98, 70.5], at: 'जाग', until: 'video', size: 100},
       ],
     },

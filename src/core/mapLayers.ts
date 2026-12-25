@@ -173,7 +173,7 @@ const texture = (map: GLMap, id: string, kind: 'cracked' | 'ice') => {
 const mix = (hex: string, k: number) => `rgb(${[1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16); return Math.round(c + (255 - c) * k); }).join(',')})`;
 
 /** Creates every map-pinned layer once, and returns one function that sets their state for a given frame. */
-export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string): Updater => {
+export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, flags: Record<string, HTMLImageElement>, fps: number, accent: string, frames = Infinity): Updater => {
   const s = fps / 60;
   const updaters: Updater[] = [];
   for (const t of all.filter(isMapElement).sort((a, b) => RANK[a.el.type] - RANK[b.el.type])) {
@@ -259,7 +259,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         if (f < x.from || f >= Math.max(x.to, next(i) ? shows[i + 1].from : 0)) return m;
         // A flag that goes on in the next scene stays, without a dip.
         const before = i > 0 && next(i - 1) ? shows[i - 1].max : 0;
-        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) ? 1 : leaving(f, x.to, fps, 0.35)));
+        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) || x.to >= frames ? 1 : leaving(f, x.to, fps, 0.35))); // a flag that stays to the last frame stays whole
       }, 0);
       const seen = new Map<string, boolean>();
       const paint = (layer: string, property: 'line-opacity' | 'raster-opacity', o: number) => {
