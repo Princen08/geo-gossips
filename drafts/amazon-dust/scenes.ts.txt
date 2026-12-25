@@ -90,7 +90,7 @@ export const amazonDust: VideoConfig = {
     {
       say: @9, hero: 'sixty percent of the basin',
       camera: [{center: [-60, -6], zoom: 3.95, duration: 2.6}],
-      elements: [green('अमेज़न'), {type: 'counter', value: 60, suffix: '%', caption: 'on soil poor in phosphorus', center: [-61, -5], at: 'साठ'}],
+      elements: [green(1.3), {type: 'counter', value: 60, suffix: '%', caption: 'on soil poor in phosphorus', center: [-61, -5], at: 'साठ'}],
     },
     {say: @10, hero: 'the leaf that is eaten again', elements: [{type: 'card', component: 'ForestCycle', full: true, marks: ['पत्ता', 'सड़ता', 'जड़ें'], at: 'रीसाइक्लिंग'}, {type: 'label', text: 'But **how?**', center: [-61, -5], at: 0.1, until: 'रीसाइक्लिंग', size: 110}]},
     {say: @11+12, hero: 'only one plot grows', elements: [{type: 'card', component: 'PlotTest', full: true, marks: ['अलग-अलग', 'बढ़ी', 'फ़ॉस्फ़ोरस'], at: 0.1}]},
@@ -174,7 +174,7 @@ export const amazonDust: VideoConfig = {
     {
       chapter: 'हवा की मशीन', say: @37+38, hero: 'the wind starts',
       camera: [{at: 'और', center: [19, 18.6], zoom: 6.0, duration: 2.2}],
-      elements: [{type: 'label', text: 'It only needs **wind**', center: [17.55, 16.85], at: 'बस', until: 'और', size: 120}, {type: 'weather', kind: 'wind', path: JET, color: '#ffe6b0', at: 'मशीन'}, {type: 'label', text: 'A natural **machine**', center: [13.8, 20.4], at: 'ऊपर', size: 88}],
+      elements: [{type: 'label', text: 'It only needs **wind**', center: [17.55, 16.85], at: 'बस', until: 'और', size: 120}, {type: 'weather', kind: 'wind', path: JET, color: '#ffe6b0', at: 'मशीन'}, {type: 'label', text: 'A natural **machine**', center: [16.6, 20.2], at: 6.4, size: 88}],
     },
     {
       say: @39, hero: 'a gate between two highlands',
@@ -203,15 +203,15 @@ export const amazonDust: VideoConfig = {
       elements: [{type: 'measure', from: BOD, to: MANAUS, text: 'about 8,800 km', at: 'दूरी', size: 80}, {type: 'lift', area: 'ind', to: [-22, -14], color: SUN, opacity: 0.85, duration: 1.6, at: 'भारत'}, {type: 'label', text: '**2.7** × India', center: [-22, -33], at: 'ढाई', size: 76}],
     },
     {say: @47, hero: 'does it arrive?', elements: [dust(FROM_BOD, 0, undefined, {grow: 2.4, km: 560, left: 0.1}), {type: 'label', text: 'Does it **arrive?**', center: [-22, 28], at: 0.1, size: 110}]},
-    {say: @48, hero: 'three fingerprints side by side', elements: [{type: 'card', component: 'Fingerprint', full: true, marks: ['फ़िंगरप्रिंट', 'पकड़ा', 'मिलाया'], at: 0.1}]},
+    {say: @48, hero: 'three fingerprints side by side', elements: [{type: 'card', component: 'Fingerprint', full: true, marks: ['फ़िंगरप्रिंट', 'पकड़ा', 'मिलाया'], at: 1.5}]},
     {
       say: @49, hero: 'winter 2016: the middle leads',
       camera: [{center: [-18, 9], zoom: 3.1, duration: 1.6}],
-      elements: [{type: 'pin', text: 'French Guiana', center: CAY, at: 0.2, side: 'left', until: '+1'}, dust([...FROM_BOD.slice(0, 5), CAY], 'सोलह', '+0', {grow: 2, km: 330}), {type: 'counter', value: 44, suffix: '%', caption: 'from central North Africa, winter 2016', center: [-22, 29], at: 'सबसे'}, {type: 'radar', center: BOD, at: 'जिसमें', color: KEY}],
+      elements: [{type: 'pin', text: 'French Guiana', center: CAY, at: 0.2, side: 'left', until: '+1'}, dust([...FROM_BOD.slice(0, 5), CAY], 'सोलह', '+0', {grow: 2, km: 330}), {type: 'counter', value: 44, suffix: '%', caption: 'from central North Africa, winter 2016', center: [-14, 37], at: 'सबसे'}, {type: 'radar', center: BOD, at: 'जिसमें', color: KEY}],
     },
     {
       say: @50, hero: 'winter 2014: the west leads',
-      elements: [dust([...FROM_WEST.slice(0, 4), CAY], 'दो', '+0', {grow: 1.6, km: 330}), {type: 'counter', value: 53, suffix: '%', caption: 'from the western side, winter 2014', center: [-22, 29], at: 'आधे'}],
+      elements: [dust([...FROM_WEST.slice(0, 4), CAY], 'दो', '+0', {grow: 1.6, km: 330}), {type: 'counter', value: 53, suffix: '%', caption: 'from the western side, winter 2014', center: [-14, 37], at: 'आधे'}],
     },
     {
       say: @51a|एक हज़ार साल पहले।|, hero: 'the lake bed is too young',
@@ -221,7 +221,7 @@ export const amazonDust: VideoConfig = {
     {
       say: @51b|एक हज़ार साल पहले।|, hero: 'the forest is far older',
       camera: [{center: [-22, 7], zoom: 3.1, duration: 1.4}],
-      elements: [green('अमेज़न', '+0'), {type: 'label', text: '**1,000** years', center: [12, 26], at: 0, until: 3.1, size: 84}, {type: 'label', text: '**Millions** of years', center: [-56, -5], at: 0.1, until: 3.1, size: 84}],
+      elements: [green(1.1, '+0'), {type: 'label', text: '**1,000** years', center: [12, 26], at: 1, until: 3.1, size: 84}, {type: 'label', text: '**Millions** of years', center: [-56, -5], at: 1.1, until: 3.1, size: 84}],
     },
     {
       say: @52, hero: 'no dust from under water',
@@ -266,7 +266,7 @@ export const amazonDust: VideoConfig = {
       say: @65, hero: 'the meal and the top-up',
       elements: [{type: 'blur', at: 0}, {type: 'sticker', src: 'library/jungle-tree.png', x: 600, y: 500, width: 430, at: 'जंगल', enter: 'rise'}, {type: 'sticker', src: 'library/smartphone.png', x: 1330, y: 500, width: 330, at: 'छोटा', enter: 'rise'}, {type: 'label', text: 'Recycling: the **meal**', center: [-62.5, -4.1], dx: -400, dy: 340, at: 'रीसाइकल', size: 72}, {type: 'label', text: 'Dust: a **top-up**', center: [-62.5, -4.1], dx: 400, dy: 340, at: 'छोटा', size: 72}],
     },
-    {say: @66, hero: 'small, but for centuries', camera: [{center: [-60, -4], zoom: 4.4, duration: 1.6}], elements: [green(0.3), {type: 'label', text: 'Over **centuries** it adds up', center: [-60, -4], at: 'सदियों', size: 100}]},
+    {say: @66, hero: 'small, but for centuries', camera: [{center: [-60, -4], zoom: 4.4, duration: 1.6}], elements: [green(1.2), {type: 'label', text: 'Over **centuries** it adds up', center: [-60, -4], at: 1.3, size: 100}]},
     {
       say: @67, hero: 'the river of dust swells and shrinks',
       camera: [{center: [-22, 9], zoom: 3.1, duration: 2}],
@@ -280,7 +280,7 @@ export const amazonDust: VideoConfig = {
     {
       say: @69, hero: 'rain here, change there',
       camera: [{at: 'अफ़्रीका', center: [-22, 7], zoom: 3.05, duration: 1.6}],
-      elements: [{type: 'route', points: [[2, 14], [-26, 9], [-60, -4]], color: WATER, glow: true, arrow: true, draw: 2, at: 'असर', sfx: 'ratchet'}, {type: 'label', text: 'Rain in **Africa**', center: [6, 24], at: 'बारिश', size: 80}, green('साउथ'), {type: 'label', text: 'Only 7 years of data', center: [-22, -18], at: 'सिर्फ़', size: 72}],
+      elements: [{type: 'route', points: [[2, 14], [-26, 9], [-60, -4]], color: WATER, glow: true, arrow: true, draw: 2, at: 'असर', sfx: 'ratchet'}, {type: 'label', text: 'Rain in **Africa**', center: [6, 24], at: 'असर', size: 80}, green('साउथ'), {type: 'label', text: 'Only 7 years of data', center: [-22, -18], at: 'सिर्फ़', size: 72}],
     },
     {
       chapter: 'अंत', say: @70, hero: 'back to the first question',
