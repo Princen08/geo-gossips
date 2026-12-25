@@ -14,8 +14,8 @@ const green = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.42):
 const sand = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.4): Element => ({type: 'fill', area: 'sahara', color: SUN, blend: 'multiply', opacity, at, until});
 const lake = (at: Element['at'] = 0, until?: Element['until'], opacity = 0.72): Element => ({type: 'fill', area: 'mega', color: '#1593d6', opacity, at, until});
 const still = (e: Element): Element => ({...e, sfx: false, ...(e.type === 'fill' ? {flash: false} : {})} as Element);
-/** Regions where savanna and fields burn every year, not single fires. */
-const FIRES: [number, number, number][] = [[16, -11, 0.8], [20, -10, 1], [24, -9, 1], [27, -11, 0.9], [22, -13, 0.8], [18, -7, 0.7], [30, -13, 0.6], [25, -6, 0.6], [34, -14, 0.5], [14, -8, 0.5]];
+/** Belt of southern Africa where savanna and fields burn every year, not single fires. */
+const EMBERS = (at: Element['at']): Element => dust([[13, -9], [22, -11], [33, -13]], at, '+1', {color: '#ff6a1a', grain: '#ffe08a', km: 480, grow: 0.9, left: 0.9});
 
 export const amazonDust: VideoConfig = {
   id: 'amazon-dust',
@@ -27,13 +27,13 @@ export const amazonDust: VideoConfig = {
   projection: 'globe',
   accent: KEY,
   imagery: 'esri',
-  brightness: 0.8,
+  brightness: 0.78,
   sway: 0.45,
   tail: 2.4,
   wordsPerSecond: 2.5,
   start: {center: [-60, -5], zoom: 4.0, pitch: 0, bearing: 0},
   areas: {
-    amazon: {file: 'shapes/amazon-basin.geojson'}, sahara: {file: 'shapes/sahara.geojson'}, mega: {file: 'shapes/mega-chad.geojson'}, bodele: {file: 'shapes/bodele.geojson'},
+    amazon: {file: 'shapes/amazon-basin.geojson'}, sahara: {file: 'shapes/sahara.geojson'}, mega: {file: 'shapes/mega-chad.geojson'}, north: {file: 'shapes/mega-north.geojson'},
     chad: {country: 'TCD'}, ind: {country: 'IND'}, raj: {state: 'IN-RJ'},
   },
   facts: [
@@ -49,8 +49,8 @@ export const amazonDust: VideoConfig = {
   beats: [
     {
       chapter: 'शुरुआत', say: 'दुनिया का सबसे बड़ा रेनफ़ॉरेस्ट, अमेज़न। और उसे खाना कौन भेज रहा है? **एक रेगिस्तान।**', hero: 'from the green forest to the desert that feeds it',
-      camera: [{at: 'और', center: [-22, 7], zoom: 2.85, duration: 2.4}],
-      elements: [green(0, '+0'), {type: 'label', text: 'The **Amazon**', center: [-61, -4], at: 0.1, until: 'और', size: 130}, sand('एक'), {type: 'label', text: 'Fed by a **desert?**', center: [6, 24], at: 'रेगिस्तान', size: 92}],
+      camera: [{at: 'और', center: [-22, 7], zoom: 3.05, duration: 2.4}],
+      elements: [green(0, '+0'), {type: 'label', text: 'The **Amazon**', center: [-61, -4], at: 0.1, until: 'और', size: 130}, sand('एक'), {type: 'label', text: 'Fed by a **desert?**', center: [6, 24], at: 'एक', size: 92}],
     },
     {
       say: 'वो भी पड़ोस वाला नहीं। पूरे अटलांटिक महासागर के उस पार वाला। सहारा।', hero: 'an ocean lies between them',
@@ -58,7 +58,7 @@ export const amazonDust: VideoConfig = {
     },
     {
       say: 'हर साल, **करोड़ों टन** धूल सहारा से उड़ती है, और समंदर पार करके इस जंगल पर गिरती है।', hero: 'a river of dust crosses the ocean',
-      elements: [dust(RIVER, 0.2, '+0', {grow: 3.4, km: 520}), {type: 'label', text: '**Millions** of tons', center: [-22, 27], at: 'करोड़ों', size: 92}, green('जंगल', undefined, 0.4)],
+      elements: [dust(RIVER, 0.2, '+0', {grow: 3.4, km: 680}), {type: 'label', text: '**Millions** of tons', center: [-22, 27], at: 'करोड़ों', size: 92}, green('जंगल', undefined, 0.4)],
     },
     {
       say: 'इंटरनेट पर इसकी एक बहुत मशहूर कहानी है। एक **मरी हुई झील,** जो एक ज़िंदा जंगल को पाल रही है।', hero: 'the famous dead lake, alone in the dark', grade: 'data',
@@ -105,8 +105,8 @@ export const amazonDust: VideoConfig = {
     },
     {
       chapter: 'आसमान की नदी', say: 'जवाब मिला, स्पेस से। नासा का एक सैटेलाइट था, कैलिप्सो। वो लेज़र से हवा को स्कैन करता था, और बता सकता था कि धूल कितनी है, और कितनी ऊँचाई पर।', hero: 'a satellite sweeps over the dust',
-      camera: [{center: [-22, 7], zoom: 2.85, duration: 2.6}],
-      elements: [dust(RIVER, 'नासा', '+5', {grow: 3.2, km: 520}), {type: 'travel', points: [[-30, 36], [-26, 10], [-22, -18]], src: 'library/satellite.png', width: 230, duration: 5, at: 'सैटेलाइट'}, {type: 'label', text: 'NASA: **CALIPSO**', center: [-58, 27], at: 'कैलिप्सो', size: 84}],
+      camera: [{center: [-22, 7], zoom: 3.05, duration: 2.6}],
+      elements: [dust(RIVER, 'नासा', '+5', {grow: 3.2, km: 680}), {type: 'travel', points: [[-30, 36], [-26, 10], [-22, -18]], src: 'library/satellite.png', width: 230, duration: 5, at: 'सैटेलाइट'}, {type: 'label', text: 'NASA: **CALIPSO**', center: [-58, 27], at: 'कैलिप्सो', size: 84}],
     },
     {say: 'दो हज़ार सात से दो हज़ार तेरह तक, उसने सहारा की धूल को ट्रैक किया।', hero: 'seven years of dust', elements: [{type: 'label', text: '**2007–2013**', center: [-22, 30], at: 0.2, size: 120}, still(sand('सहारा', '+1'))]},
     {
@@ -117,7 +117,7 @@ export const amazonDust: VideoConfig = {
     {
       say: 'रास्ते में बहुत सी धूल समंदर में गिर जाती है, या बारिश उसे धो देती है।', hero: 'much of it falls into the sea',
       camera: [{center: [-32, 6], zoom: 3.5, duration: 1.8}],
-      elements: [{type: 'label', text: 'Some **falls**', center: [-32, 18], at: 'समंदर', until: 'या', size: 92}, {type: 'weather', kind: 'rain', at: 'बारिश'}, {type: 'label', text: 'Some is **rained out**', center: [-32, 18], at: 'बारिश', size: 92}],
+      elements: [{type: 'label', text: 'Some **falls**', center: [-32, 18], at: 'समंदर', until: 'या', size: 92}, {type: 'label', text: 'Some is **rained out**', center: [-32, 18], at: 'बारिश', size: 92}],
     },
     {
       say: 'फिर भी, साउथ अमेरिका के पास पहुँचते-पहुँचते, तेरह करोड़ टन धूल हवा में बची रहती है।', hero: 'what is still in the air',
@@ -154,7 +154,7 @@ export const amazonDust: VideoConfig = {
     },
     {
       say: 'इतनी बड़ी, कि पूरा **राजस्थान** उसमें डूब जाए। तब वो दुनिया की सबसे बड़ी झील थी।', hero: 'Rajasthan fits into the lake',
-      elements: [{type: 'lift', area: 'raj', to: [16.2, 13.6], color: SUN, opacity: 0.8, duration: 1.8, at: 0.1}, {type: 'label', text: 'Rajasthan', center: [16.2, 13.6], at: 'राजस्थान', until: 'तब', size: 80}, {type: 'label', text: '**Largest** lake on Earth', center: [16.2, 19.6], at: 'सबसे', size: 92}],
+      elements: [{type: 'lift', area: 'raj', to: [16.2, 13.6], color: SUN, opacity: 0.62, duration: 1.8, at: 0.1}, {type: 'label', text: 'Rajasthan', center: [16.2, 13.6], at: 'राजस्थान', until: 'तब', size: 80}, {type: 'label', text: '**Largest** lake on Earth', center: [16.2, 19.6], at: 'सबसे', size: 92}],
     },
     {say: 'उसमें मछलियाँ थीं, और डायटम थे। डायटम, यानी काँच जैसे खोल वाली बहुत ही छोटी एल्गी। वो मरते गए, और उनके खोल नीचे जमा होते गए। हज़ारों साल तक।', hero: 'shells rain down for thousands of years', elements: [{type: 'card', component: 'DiatomLake', full: true, marks: ['मछलियाँ', 'डायटम', 'मरते', 'जमा'], at: 0.1}]},
     {
@@ -194,15 +194,15 @@ export const amazonDust: VideoConfig = {
     },
     {
       say: 'तो कहानी पूरी हो गई, है ना? **मरी हुई झील,** तेज़ हवा, और भूखा जंगल।', hero: 'the perfect story in three pictures',
-      camera: [{center: [-22, 7], zoom: 2.85, duration: 2.2}],
-      elements: [dust(FROM_BOD, 0.3, '+0', {grow: 2.2, km: 420}), {type: 'label', text: 'Dead **lake**', center: [20, 25], at: 'झील', size: 80}, {type: 'label', text: 'Fast **wind**', center: [-24, 22], at: 'तेज़', size: 80}, {type: 'label', text: 'Hungry **forest**', center: [-64, 9], at: 'भूखा', size: 80}],
+      camera: [{center: [-22, 7], zoom: 3.05, duration: 2.2}],
+      elements: [dust(FROM_BOD, 0.3, '+0', {grow: 2.2, km: 560}), {type: 'label', text: 'Dead **lake**', center: [20, 25], at: 'झील', size: 80}, {type: 'label', text: 'Fast **wind**', center: [-20, -10], at: 'तेज़', size: 80}, {type: 'label', text: 'Hungry **forest**', center: [-54, -24], at: 'भूखा', size: 80}],
     },
-    {say: 'ज़्यादातर वीडियो यहीं ख़त्म हो जाते हैं। पर असली **ट्विस्ट,** अब आता है।', hero: 'the picture goes dark', grade: 'data', elements: [dust(FROM_BOD, 0, '+0', {grow: 0, km: 420}), {type: 'label', text: 'The **end?**', center: [-22, 6], at: 'ख़त्म', until: 'पर', size: 130}, {type: 'shake', at: 'ट्विस्ट'}, {type: 'label', text: '**Not so fast**', center: [-22, 6], at: 'ट्विस्ट', size: 150}]},
+    {say: 'ज़्यादातर वीडियो यहीं ख़त्म हो जाते हैं। पर असली **ट्विस्ट,** अब आता है।', hero: 'the picture goes dark', grade: 'data', elements: [dust(FROM_BOD, 0, '+0', {grow: 0, km: 560}), {type: 'label', text: 'The **end?**', center: [-22, 6], at: 'ख़त्म', until: 'पर', size: 130}, {type: 'shake', at: 'ट्विस्ट'}, {type: 'label', text: '**Not so fast**', center: [-22, 6], at: 'ट्विस्ट', size: 150}]},
     {
       chapter: 'धूल का फ़िंगरप्रिंट', say: '**बोडेले** से बीच अमेज़न की दूरी है, क़रीब आठ हज़ार आठ सौ किलोमीटर। भारत की लंबाई से, ढाई गुना से भी ज़्यादा।', hero: 'the long way, measured in Indias',
       elements: [{type: 'measure', from: BOD, to: MANAUS, text: 'about 8,800 km', at: 'आठ', size: 80}, {type: 'lift', area: 'ind', to: [-22, -14], color: SUN, opacity: 0.85, duration: 1.6, at: 'भारत'}, {type: 'label', text: '**2.7** × India, top to bottom', center: [-22, -33], at: 'ढाई', size: 76}],
     },
-    {say: 'क्या वो धूल सच में इतनी दूर पहुँचती है?', hero: 'does it arrive?', elements: [dust(FROM_BOD, 0, undefined, {grow: 2.4, km: 420, left: 0.1}), {type: 'label', text: 'Does it **get there?**', center: [-22, 28], at: 'इतनी', size: 110}]},
+    {say: 'क्या वो धूल सच में इतनी दूर पहुँचती है?', hero: 'does it arrive?', elements: [dust(FROM_BOD, 0, undefined, {grow: 2.4, km: 560, left: 0.1}), {type: 'label', text: 'Does it **get there?**', center: [-22, 28], at: 'इतनी', size: 110}]},
     {say: 'हर इलाक़े की धूल में एक केमिकल **फ़िंगरप्रिंट** होता है। तो साइंटिस्ट्स ने, अमेज़न पहुँची धूल को पकड़ा और उसका फ़िंगरप्रिंट मिलाया।', hero: 'three fingerprints side by side', elements: [{type: 'card', component: 'Fingerprint', full: true, marks: ['फ़िंगरप्रिंट', 'पकड़ा', 'मिलाया'], at: 0.1}]},
     {
       say: 'फ़्रेंच गयाना में दो सर्दियों की धूल जाँची गई। दो हज़ार सोलह में, सबसे बड़ा हिस्सा सेंट्रल नॉर्थ अफ़्रीका का था। यानी वो इलाक़ा, जिसमें **बोडेले** आता है।', hero: 'winter 2016: the middle leads',
@@ -214,14 +214,19 @@ export const amazonDust: VideoConfig = {
       elements: [dust([...FROM_WEST.slice(0, 4), CAY], 'दो', '+0', {grow: 1.6, km: 330}), {type: 'counter', value: 53, suffix: '%', caption: 'from the western side, winter 2014', center: [-22, 29], at: 'आधे'}],
     },
     {
-      say: 'एक और क्लू झील में ही छुपा था। **बोडेले** वाला हिस्सा पूरी तरह सूखा, सिर्फ़ एक हज़ार साल पहले। पर अमेज़न तो करोड़ों साल पुराना है।', hero: 'the lake bed is too young',
-      camera: [{center: [17.3, 16.8], zoom: 6.2, duration: 2}, {at: 'पर', center: [-61, -5], zoom: 4.0, duration: 2.4}],
-      elements: [{type: 'label', text: 'A **clue** in the lake', center: [17.3, 18.9], at: 'क्लू', until: 'पूरी', size: 92}, {type: 'label', text: 'Dry for only **1,000** years', center: [17.3, 18.9], at: 'पूरी', until: 'पर', size: 100}, green('अमेज़न', '+0'), {type: 'label', text: '**Tens of millions** of years old', center: [-61, -5], at: 'करोड़ों', size: 96}],
+      say: 'एक और क्लू झील में ही छुपा था। बोडेले वाला हिस्सा पूरी तरह सूखा, सिर्फ़ एक हज़ार साल पहले।', hero: 'the lake bed is too young',
+      camera: [{center: [17.3, 16.8], zoom: 6.2, duration: 2}],
+      elements: [{type: 'label', text: 'A **clue** in the lake', center: [17.3, 18.9], at: 0.2, until: 'पूरी', size: 92}, {type: 'label', text: 'Dry for only **1,000** years', center: [17.3, 18.9], at: 'पूरी', size: 100}],
+    },
+    {
+      say: 'पर अमेज़न तो करोड़ों साल पुराना है।', hero: 'the forest is far older',
+      camera: [{center: [-61, -5], zoom: 4.0, duration: 1.8}],
+      elements: [green('अमेज़न', '+0'), {type: 'label', text: '**Tens of millions** of years old', center: [-61, -5], at: 'अमेज़न', size: 96}],
     },
     {
       say: 'यानी उससे पहले, इस जगह से इतनी धूल उड़ ही नहीं सकती थी।', hero: 'no dust from under water',
-      camera: [{center: [16.5, 16], zoom: 5.4, duration: 2.4}],
-      elements: [{type: 'fill', area: 'bodele', color: '#1593d6', opacity: 0.72, at: 'जगह'}, {type: 'label', text: 'Under water: **no dust**', center: [16.5, 20.6], at: 'धूल', size: 100}],
+      camera: [{at: 'इस', center: [16.5, 16], zoom: 5.4, duration: 1.9}],
+      elements: [{type: 'fill', area: 'north', color: '#1593d6', opacity: 0.72, at: 'जगह'}, {type: 'label', text: 'Under water: **no dust**', center: [16.5, 20.6], at: 'धूल', size: 100}],
     },
     {
       say: 'फिर एक मॉडल स्टडी ने कहा, **बोडेले** की ज़्यादातर धूल इतनी दूर जाती ही नहीं। वो पास में ही गिर जाती है।', hero: 'the cloud falls close to home',
@@ -231,8 +236,8 @@ export const amazonDust: VideoConfig = {
     {say: 'और दो हज़ार छब्बीस में, अमेज़न के बीच खड़े एक तीन सौ पच्चीस मीटर ऊँचे टावर की धूल के नतीजे आए।', hero: 'a tower far above the trees', camera: [{center: [-59, -2.1], zoom: 6.6, duration: 2.4}], elements: [{type: 'label', text: '**2026**', center: [-59, -2.1], at: 'छब्बीस', until: 'एक', size: 150}, {type: 'card', component: 'Tower', full: true, marks: ['तीन', 'धूल'], at: 'एक'}]},
     {
       say: 'पचपन से नब्बे प्रतिशत धूल, पश्चिमी अफ़्रीका की। और **बोडेले** का हिस्सा? ना के बराबर।', hero: 'the dust comes from the west of the Sahara',
-      camera: [{center: [-24, 8], zoom: 2.95, duration: 1.9}],
-      elements: [dust(FROM_WEST, 0.2, '+1', {grow: 2.2, km: 420}), {type: 'label', text: '**55–90%** from the west', center: [-20, 29], at: 'पचपन', size: 96}, {type: 'pin', text: 'Bodélé: almost nothing', center: BOD, at: 'ना', side: 'right', color: RED}],
+      camera: [{center: [-24, 8], zoom: 3.1, duration: 1.9}],
+      elements: [dust(FROM_WEST, 0.2, '+1', {grow: 2.2, km: 560}), {type: 'label', text: '**55–90%** from the west', center: [-20, 29], at: 'पचपन', size: 96}, {type: 'label', text: 'Bodélé: almost **nothing**', center: [-14, -20], at: 'बोडेले', size: 84}],
     },
     {
       say: 'ये शुरुआती नतीजे हैं, और बहस अभी चल रही है। पर हमारा सबसे मशहूर सस्पेक्ट, शायद **ग़लत** था।', hero: 'the wrong suspect',
@@ -241,15 +246,15 @@ export const amazonDust: VideoConfig = {
     {chapter: 'एक और सस्पेक्ट', say: 'और कहानी में एक खिलाड़ी और है। **धुआँ।**', hero: 'a second suspect', grade: 'data', camera: [{center: [16, -8], zoom: 3.7, duration: 1.8}], elements: [{type: 'label', text: '**Smoke**', center: [18, -8], at: 'धुआँ', size: 170}]},
     {
       say: 'अफ़्रीका में हर साल, घास के मैदानों और खेतों में बड़े पैमाने पर आग लगती है। उसका **धुआँ** भी अटलांटिक पार करता है।', hero: 'grassland burns and the smoke goes west', grade: 'data',
-      camera: [{at: 'उसका', center: [-18, -3], zoom: 2.95, duration: 2.2}],
-      elements: [{type: 'heatmap', points: FIRES, radius: 60, at: 'आग', until: '+1'}, {type: 'label', text: 'Fires **every year**', center: [20, 3], at: 'हर', until: 'उसका', size: 92}, dust(SMOKY, 'उसका', '+2', {color: SMOKE, grain: '#d8d2cb', grow: 2.6, km: 420}), {type: 'label', text: 'Smoke crosses too', center: [-20, 12], at: 'अटलांटिक', size: 84}],
+      camera: [{at: 'उसका', center: [-18, -3], zoom: 3.1, duration: 2.2}],
+      elements: [EMBERS('आग'), {type: 'label', text: 'Fires **every year**', center: [20, 3], at: 'हर', until: 'उसका', size: 92}, dust(SMOKY, 'उसका', '+2', {color: SMOKE, grain: '#d8d2cb', grow: 2.6, km: 560}), {type: 'label', text: 'Smoke crosses too', center: [-20, 12], at: 'अटलांटिक', size: 84}],
     },
     {say: 'दो हज़ार उन्नीस की एक स्टडी ने बताया, अफ़्रीका से अमेज़न आने वाले **फ़ॉस्फ़ोरस** का, आधा हिस्सा तक इस धुएँ से आ सकता है।', hero: 'half of the phosphorus', elements: [{type: 'counter', value: 50, prefix: 'up to ', suffix: '%', caption: 'of the phosphorus from African air', center: [-20, 16], at: 'आधा'}, green('अमेज़न', '+1', 0.36)]},
     {say: 'और धुएँ वाला **फ़ॉस्फ़ोरस** पानी में आसानी से घुलता है। यानी पौधों के लिए, रेडी टू ईट।', hero: 'easy to eat', elements: [{type: 'label', text: 'Dissolves **easily**', center: [-20, 18], at: 'आसानी', size: 110}, {type: 'label', text: 'Ready to eat', center: [-62, 9], at: 'रेडी', size: 76}]},
     {say: 'धूल का हिसाब भी बदला। दो हज़ार बीस की एक स्टडी के मुताबिक़, अमेज़न पर साल में सिर्फ़ अस्सी लाख से एक करोड़ टन धूल गिरती है। पुराने अनुमान से आधी से भी कम।', hero: 'two estimates, one far smaller', elements: [{type: 'card', component: 'Estimates', full: true, marks: ['अस्सी', 'पुराने'], at: 0.1}]},
     {
       say: 'मतलब, धूल आती है, ये पक्का है। कितनी, और ठीक कहाँ से, इस पर साइंस अभी एकमत नहीं है।', hero: 'what is sure and what is not',
-      elements: [dust(FROM_WEST, 0, '+0', {grow: 0, km: 420}), {type: 'label', text: 'Dust arrives: **yes**', center: [-20, 28], at: 'पक्का', size: 92}, {type: 'label', text: 'How much? From where?', center: [-20, -20], at: 'कितनी', size: 84}],
+      elements: [dust(FROM_WEST, 0, '+0', {grow: 0, km: 560}), {type: 'label', text: 'Dust arrives: **yes**', center: [-20, 28], at: 'पक्का', size: 92}, {type: 'label', text: 'How much? From where?', center: [-20, -20], at: 'कितनी', size: 84}],
     },
     {
       chapter: 'कितना फ़र्क़ पड़ता है', say: 'तो क्या धूल के बिना अमेज़न मर जाएगा? कल नहीं।', hero: 'the forest without dust',
@@ -264,17 +269,17 @@ export const amazonDust: VideoConfig = {
     {say: 'पर दशकों और सदियों में, यही छोटा टॉप-अप बड़ा फ़र्क़ डाल सकता है।', hero: 'small, but for centuries', camera: [{center: [-60, -4], zoom: 4.4, duration: 2.2}], elements: [green(0.3), {type: 'label', text: 'Over **centuries** it adds up', center: [-60, -4], at: 'सदियों', size: 100}]},
     {
       say: 'और ये रिचार्ज फ़िक्स नहीं है। दो हज़ार सात और दो हज़ार ग्यारह के बीच, धूल की मात्रा में **छियासी प्रतिशत** का फ़र्क़ था।', hero: 'the river of dust swells and shrinks',
-      camera: [{center: [-22, 9], zoom: 2.95, duration: 2}],
-      elements: [dust(RIVER, 0.4, '+0', {grow: 2.2, km: 520}), {type: 'counter', value: 86, suffix: '%', caption: 'change between 2007 and 2011', center: [-22, 29], at: 'छियासी'}],
+      camera: [{center: [-22, 9], zoom: 3.1, duration: 2}],
+      elements: [dust(RIVER, 0.4, '+0', {grow: 2.2, km: 680}), {type: 'counter', value: 86, suffix: '%', caption: 'change between 2007 and 2011', center: [-22, 29], at: 'छियासी'}],
     },
     {
       say: 'एक पैटर्न भी दिखा। सहारा के दक्षिण में जिस साल ज़्यादा बारिश हुई, अगले साल धूल कम उड़ी।', hero: 'rain in the Sahel, less dust next year',
-      camera: [{center: [2, 15], zoom: 4.2, duration: 1.8}],
-      elements: [{type: 'weather', kind: 'rain', at: 'बारिश'}, {type: 'label', text: 'Wet year in the **Sahel**', center: [2, 14], at: 'दक्षिण', until: 'अगले', size: 96}, {type: 'label', text: '**Less dust** next year', center: [2, 14], at: 'अगले', size: 100}],
+      camera: [{center: [4, 13.5], zoom: 5.3, duration: 1.8}],
+      elements: [{type: 'weather', kind: 'rain', at: 'बारिश'}, {type: 'label', text: 'Wet year in the **Sahel**', center: [4, 13.5], at: 'दक्षिण', until: 'अगले', size: 96}, {type: 'label', text: '**Less dust** next year', center: [4, 13.5], at: 'अगले', size: 100}],
     },
     {
       say: 'सोचिए। अफ़्रीका में बारिश हुई, और असर साउथ अमेरिका के जंगल तक गया। हालाँकि ये सिर्फ़ सात साल का डेटा था।', hero: 'rain here, change there',
-      camera: [{center: [-22, 7], zoom: 2.85, duration: 2}],
+      camera: [{center: [-22, 7], zoom: 3.05, duration: 2}],
       elements: [{type: 'route', points: [[2, 14], [-26, 9], [-60, -4]], color: WATER, glow: true, arrow: true, draw: 2, at: 'असर', sfx: 'ratchet'}, {type: 'label', text: 'Rain in **Africa**', center: [6, 24], at: 'बारिश', size: 80}, green('साउथ'), {type: 'label', text: 'Only 7 years of data', center: [-22, -18], at: 'सिर्फ़', size: 72}],
     },
     {
@@ -284,14 +289,14 @@ export const amazonDust: VideoConfig = {
     },
     {
       say: 'सिर्फ़ एक **मरी हुई झील** नहीं। शायद पूरा पश्चिमी सहारा। और साथ में, अफ़्रीका की आग का धुआँ।', hero: 'the full answer, piece by piece',
-      camera: [{center: [-20, 5], zoom: 2.85, duration: 2.2}],
-      elements: [{type: 'x', center: BOD, at: 'झील', until: 'शायद'}, dust(FROM_WEST, 'शायद', '+1', {grow: 2, km: 460}), {type: 'label', text: 'Western **Sahara region**', center: [-14, 29], at: 'पश्चिमी', size: 80}, dust(SMOKY, 'साथ', '+1', {color: SMOKE, grain: '#d8d2cb', grow: 1.8, km: 420}), {type: 'label', text: 'and **smoke**', center: [4, -22], at: 'धुआँ', size: 80}],
+      camera: [{center: [-20, 5], zoom: 3.05, duration: 2.2}],
+      elements: [{type: 'x', center: BOD, at: 'झील', until: 'शायद'}, dust(FROM_WEST, 'शायद', '+1', {grow: 2, km: 460}), {type: 'label', text: '**West** of the Sahara', center: [-14, 29], at: 'पश्चिमी', size: 80}, dust(SMOKY, 'साथ', '+1', {color: SMOKE, grain: '#d8d2cb', grow: 1.8, km: 560}), {type: 'label', text: 'and **smoke**', center: [4, -22], at: 'धुआँ', size: 80}],
     },
     {
       say: 'नक़्शे पर, सहारा और अमेज़न दो अलग दुनिया हैं। एक सूखा, एक गीला। एक ख़ाली, एक भरा हुआ।', hero: 'two opposite worlds',
       elements: [sand('सहारा'), green('अमेज़न'), {type: 'label', text: 'Dry', center: [8, 24], at: 'सूखा', until: 'ख़ाली', size: 100}, {type: 'label', text: 'Wet', center: [-62, -4], at: 'गीला', until: 'ख़ाली', size: 100}, {type: 'label', text: '**Empty**', center: [8, 24], at: 'ख़ाली', size: 100}, {type: 'label', text: '**Full**', center: [-62, -4], at: 'भरा', size: 100}],
     },
-    {say: 'पर **हवा नक़्शा** नहीं पढ़ती।', hero: 'the wind ignores the map', elements: [dust(RIVER, 0, 'video', {grow: 2.2, km: 560}), {type: 'label', text: 'Wind reads **no maps**', center: [-22, 30], at: 'नक़्शा', size: 110}]},
+    {say: 'पर **हवा नक़्शा** नहीं पढ़ती।', hero: 'the wind ignores the map', elements: [dust(RIVER, 0, 'video', {grow: 2.2, km: 720}), {type: 'label', text: 'Wind reads **no maps**', center: [-22, 30], at: 'नक़्शा', size: 110}]},
     {
       say: 'अगली बार जब आप रेगिस्तान देखें, तो उसे बंजर मत कहिएगा। हो सकता है, उसकी धूल हज़ारों किलोमीटर दूर, किसी पेड़ का पत्ता बन रही हो।', hero: 'from a grain of sand to a leaf',
       camera: [{at: 'रेगिस्तान', center: [-8, 17], zoom: 3.7, duration: 2.4}, {at: 'हो', center: [-34, 5], zoom: 3.2, duration: 3}, {at: 'किसी', center: [-60, -4], zoom: 4.0, duration: 2.8}],
