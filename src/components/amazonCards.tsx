@@ -16,7 +16,7 @@ const Dot: React.FC<{x: number; y: number; o?: number; r?: number}> = ({x, y, o 
 const Roots: React.FC<{x: number; y: number; k?: number}> = ({x, y, k = 1}) => <g transform={`translate(${x} ${y}) scale(${k})`} fill="none" stroke="#a8764a" strokeWidth={12} strokeLinecap="round"><path d="M0 -10C-10 60 -80 70 -150 150M0 -10C0 70 -20 120 -40 210M0 -10C10 70 40 110 60 190M0 -10C20 50 100 70 170 130M-70 80C-110 80 -150 70 -210 80M90 70C140 60 180 60 230 50" /></g>;
 
 /** A leaf falls, rots, and the roots take its phosphorus back. marks: [leaf falls, it rots, roots take it]. */
-export const ForestCycle: React.FC<CardProps> = ({frame, fps, marks}) => {
+const ForestCycleCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, G = 700, fall = ramp(frame, marks[0], 62 * s, 'glide'), rot = ramp(frame, marks[1], 40 * s, 'glide'), take = ramp(frame, marks[2], 80 * s, 'glide');
   return <><Sheet>
     <rect width={1920} height={G} fill="#1f6d74" /><rect y={G} width={1920} height={400} fill="url(#gc-rock)" />
@@ -29,7 +29,7 @@ export const ForestCycle: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Three plots, three nutrients, one result. marks: [nutrients are poured, only one grows, its name]. */
-export const PlotTest: React.FC<CardProps> = ({frame, fps, marks}) => {
+const PlotTestCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, G = 660, grow = ramp(frame, marks[1], 90 * s, 'glide'), won = ramp(frame, marks[2], 26 * s);
   const plots: [string, string, string][] = [['N', 'Nitrogen', '#8fc7ff'], ['P', 'Phosphorus', P], ['K', 'K, Ca, Mg', '#d9b8ff']];
   return <><Sheet>
@@ -48,7 +48,7 @@ export const PlotTest: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Loss and supply on a scale. marks: [the loss lands, the supply lands, level]. */
-export const Balance: React.FC<CardProps> = ({frame, fps, marks}) => {
+const BalanceCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, a = ramp(frame, marks[0], 50 * s, 'glide'), b = ramp(frame, marks[1], 50 * s, 'glide'), tilt = (-9 * a + 9 * b) * (Math.PI / 180), L = 520, cx = 960, cy = 350;
   const end = (d: number) => ({x: cx + d * L * Math.cos(tilt), y: cy + d * L * Math.sin(tilt)});
   const pan = (d: number, k: number, color: string, big: string, small: string) => { const q = end(d); return <g key={d}>
@@ -63,7 +63,7 @@ export const Balance: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Side view of the lake: diatoms live, die, sink, and pile up white. marks: [fish, diatoms, they die, the layer grows]. */
-export const DiatomLake: React.FC<CardProps> = ({frame, fps, marks}) => {
+const DiatomLakeCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, t = frame / fps, G = 830, W0 = 230, show = ramp(frame, marks[1], 30 * s), die = ramp(frame, marks[2], 40 * s, 'glide'), pile = ramp(frame, marks[3] - 20 * s, 120 * s, 'glide');
   const D = ({x, y, r, k, dead}: {x: number; y: number; r: number; k: number; dead: number}) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><ellipse rx={36} ry={15} fill={dead > 0.5 ? '#f4f1e6' : '#a9e06a'} fillOpacity={0.9} stroke="#fff" strokeWidth={4} /><path d="M-24 -9V9M-12 -13V13M0 -14V14M12 -13V13M24 -9V9" stroke={dead > 0.5 ? '#b9b39d' : '#3f7d2c'} strokeWidth={2.5} /></g>;
   return <><Sheet>
@@ -78,7 +78,7 @@ export const DiatomLake: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Water squeezed in a hose, then wind squeezed between two highlands. marks: [the finger presses, the wind]. */
-export const WindPipe: React.FC<CardProps> = ({frame, fps, marks}) => {
+const WindPipeCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, t = frame / fps, press = ramp(frame, marks[0], 34 * s, 'glide'), sw = ramp(frame, marks[1], 40 * s, 'glide'), gap = mix(mix(150, 62, press), 88, sw), cy = 560;
   const half = (x: number) => gap + (190 - gap) * Math.min(1, ((x - 1020) / 520) ** 2), rock = sw;
   const xs = Array.from({length: 49}, (_, i) => i * 40), edge = (d: number) => xs.map((x) => `${x},${cy + d * half(x)}`).join(' ');
@@ -104,7 +104,7 @@ const Print: React.FC<{x: number; y: number; color: string; seed: string; k: num
     </g></g>;
 };
 /** Dust caught in the Amazon is compared with dust from two places. marks: [each region has a print, dust is caught, compared]. */
-export const Fingerprint: React.FC<CardProps> = ({frame, fps, marks}) => {
+const FingerprintCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, a = ramp(frame, marks[0], 80 * s, 'glide'), b = ramp(frame, marks[1], 80 * s, 'glide'), q = ramp(frame, marks[2], 26 * s), scan = Math.sin((frame - marks[2]) / (24 * s));
   return <Sheet>
     <Print x={380} y={500} color="#ffb35c" seed="west" k={a} /><Print x={1540} y={500} color="#ff7f6b" seed="bod" k={a} /><Print x={960} y={500} color="#7be08a" seed="caught" k={b} />
@@ -117,7 +117,7 @@ export const Fingerprint: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** ATTO tower beside the canopy, heights to scale (2 px = 1 m). marks: [its height, dust arrives]. */
-export const Tower: React.FC<CardProps> = ({frame, fps, marks}) => {
+const TowerCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, t = frame / fps, G = 900, m = 2.05, h = 325 * m * ramp(frame, marks[0] - 10 * s, 70 * s, 'glide'), d = ramp(frame, marks[1], 50 * s, 'glide'), n = Math.floor(h / 28);
   return <><Sheet>
     <rect width={1920} height={G} fill="#2c7f93" /><rect y={G} width={1920} height={200} fill="#23401f" />
@@ -131,7 +131,7 @@ export const Tower: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** Two estimates in million tonnes a year, bars to scale. marks: [the new one, the old one]. */
-export const Estimates: React.FC<CardProps> = ({frame, fps, marks}) => {
+const EstimatesCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, px = 1400 / 50, X = 260, a = ramp(frame, marks[0], 50 * s, 'glide'), b = ramp(frame, marks[1], 60 * s, 'glide');
   return <Sheet>
     <T x={960} y={140} size={84} k={ramp(frame, 8 * s, 22 * s)}>Dust on the Amazon, <Y>per year</Y></T>
@@ -142,7 +142,7 @@ export const Estimates: React.FC<CardProps> = ({frame, fps, marks}) => {
 };
 
 /** 23 grams for a hectare. marks: [the forest plot, 23 g, the cell]. */
-export const Battery: React.FC<CardProps> = ({frame, fps, marks}) => {
+const BatteryCard: React.FC<CardProps> = ({frame, fps, marks}) => {
   const s = fps / 60, a = ramp(frame, marks[0], 40 * s, 'glide'), g = ramp(frame, marks[1], 50 * s, 'glide'), b = ramp(frame, marks[2], 40 * s, 'glide'), q = (i: number, j: number) => ({x: 520 + (i - j) * 62, y: 330 + (i + j) * 33});
   return <><Sheet>
     <path d={`M520 300L${520 + 8 * 62} ${300 + 8 * 33}L520 ${300 + 16 * 33}L${520 - 8 * 62} ${300 + 8 * 33}Z`} fill="#3a6b2e" stroke="#fff" strokeWidth={6} opacity={a} />
@@ -153,3 +153,18 @@ export const Battery: React.FC<CardProps> = ({frame, fps, marks}) => {
     <T x={1890} y={1050} size={26} fill="#c9d8e4" anchor="end">Yu et al. 2015: 23 g, possible range 7 to 39</T>
   </Sheet>{Array.from({length: 49}, (_, n) => { const i = Math.floor(n / 7), j = n % 7, p = q(i + 0.6, j + 0.6); return {p, n}; }).sort((x, y) => x.p.y - y.p.y).map(({p, n}) => <Pic key={n} name="jungle-tree" x={p.x} y={p.y + 14} w={122} o={ramp(frame, marks[0] + n * 0.8 * s, 20 * s)} />)}</>;
 };
+
+/** A slow push in, so a drawing never stands still while the voice goes on. */
+const alive = (Card: React.FC<CardProps>, by = 0.024): React.FC<CardProps> => (p) => {
+  const t = p.frame / p.fps;
+  return <div style={{position: 'absolute', inset: 0, transformOrigin: '88% 96%', transform: `scale(${1 + by * (1 - Math.exp(-t / 9))})`}}><Card {...p} /></div>;
+};
+export const ForestCycle = alive(ForestCycleCard);
+export const PlotTest = alive(PlotTestCard);
+export const Balance = alive(BalanceCard);
+export const DiatomLake = alive(DiatomLakeCard);
+export const WindPipe = alive(WindPipeCard);
+export const Fingerprint = alive(FingerprintCard);
+export const Tower = alive(TowerCard);
+export const Estimates = alive(EstimatesCard);
+export const Battery = alive(BatteryCard, 0.007);

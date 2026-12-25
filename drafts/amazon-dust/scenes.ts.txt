@@ -126,11 +126,11 @@ export const amazonDust: VideoConfig = {
     {
       say: @21, hero: 'what lands on the forest',
       camera: [{center: [-58, -3], zoom: 3.8, duration: 2}],
-      elements: [green('अमेज़न', '+2', 0.36), {type: 'counter', value: 28, suffix: ' million t', caption: 'NASA team estimate, per year', center: [-60, 6], at: 'क़रीब', until: 7.1}],
+      elements: [green('अमेज़न', '+3', 0.36), {type: 'counter', value: 28, suffix: ' million t', caption: 'NASA team estimate, per year', center: [-60, 6], at: 'क़रीब', until: 7.1}],
     },
     {say: @22, hero: 'trucks pile up on the forest', elements: [{type: 'gather', center: [-60, -6], count: 10, src: 'library/truck.png', size: 170, total: 1400000, sub: 'trucks of 20 tons', at: 'ट्रकों'}]},
-    {say: @23, hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', color: KEY}]},
-    {say: @24+25, hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 'एक'}, dust(RIVER, 'रेगिस्तान', '+0', {grow: 0.9, km: 680})]},
+    {say: @23, hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', until: 7.4, color: KEY}]},
+    {say: @24+25, hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['जितना', 'उतना', 'जितना गया'], at: 'अमेज़न', until: 'वापस'}, dust(RIVER, 'वापस', '+0', {grow: 0.9, km: 680})]},
     {
       say: @26, hero: 'the whole Sahara, and one question',
       camera: [{center: [8, 20], zoom: 3.9, duration: 2}],
@@ -251,7 +251,7 @@ export const amazonDust: VideoConfig = {
     },
     {say: @59, hero: 'half of the phosphorus', elements: [{type: 'counter', value: 50, prefix: 'up to ', suffix: '%', caption: 'of the phosphorus from African air', center: [-20, 16], at: 'आधा', until: 9.2}, green('अमेज़न', '+1', 0.36)]},
     {say: @60, hero: 'easy to eat', elements: [{type: 'label', text: 'Dissolves **easily**', center: [-20, 18], at: 'आसानी', size: 110}, {type: 'label', text: 'Ready to eat', center: [-62, 9], at: 'यानी', size: 76}]},
-    {say: @61, hero: 'two estimates, one far smaller', elements: [{type: 'card', component: 'Estimates', full: true, marks: ['अस्सी', 'पुराने'], at: 'दो'}]},
+    {say: @61, hero: 'two estimates, one far smaller', elements: [dust(FROM_WEST, 0.2, 'अमेज़न', {grow: 1.5, km: 560}), {type: 'label', text: 'The numbers **changed too**', center: [-20, 28], at: 'हिसाब', until: 'अमेज़न', size: 92}, {type: 'card', component: 'Estimates', full: true, marks: ['सिर्फ़', 'पुराने'], at: 'अमेज़न'}]},
     {
       say: @62, hero: 'what is sure and what is not',
       elements: [dust(FROM_WEST, 0, '+0', {grow: 0, km: 560}), {type: 'label', text: 'Dust arrives: **yes**', center: [-20, 28], at: 'पक्का', size: 92}, {type: 'label', text: 'How much? From where?', center: [-20, -20], at: 'कितनी', size: 84}],

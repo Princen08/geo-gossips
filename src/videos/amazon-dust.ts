@@ -126,11 +126,11 @@ export const amazonDust: VideoConfig = {
     {
       say: 'और अमेज़न पर कितनी गिरती है? नासा की टीम का अनुमान था, क़रीब **दो करोड़ अस्सी लाख** टन। हर साल।', hero: 'what lands on the forest',
       camera: [{center: [-58, -3], zoom: 3.8, duration: 2}],
-      elements: [green('अमेज़न', '+2', 0.36), {type: 'counter', value: 28, suffix: ' million t', caption: 'NASA team estimate, per year', center: [-60, 6], at: 'क़रीब', until: 7.1}],
+      elements: [green('अमेज़न', '+3', 0.36), {type: 'counter', value: 28, suffix: ' million t', caption: 'NASA team estimate, per year', center: [-60, 6], at: 'क़रीब', until: 7.1}],
     },
     {say: 'इसे बीस टन वाले ट्रकों में भरो, तो चौदह लाख ट्रक लगेंगे।', hero: 'trucks pile up on the forest', elements: [{type: 'gather', center: [-60, -6], count: 10, src: 'library/truck.png', size: 170, total: 1400000, sub: 'trucks of 20 tons', at: 'ट्रकों'}]},
-    {say: 'इस धूल में छुपा है, क़रीब बाईस हज़ार टन **फ़ॉस्फ़ोरस।**', hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', color: KEY}]},
-    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['खोता', 'उतना', 'जितना गया'], at: 0.1, until: 'एक'}, dust(RIVER, 'रेगिस्तान', '+0', {grow: 0.9, km: 680})]},
+    {say: 'इस धूल में छुपा है, क़रीब बाईस हज़ार टन **फ़ॉस्फ़ोरस।**', hero: 'the treasure inside the dust', elements: [{type: 'counter', value: 22000, suffix: ' t', caption: 'of phosphorus', center: [-60, -4], at: 'है', until: 7.4, color: KEY}]},
+    {say: 'और अब सबसे कमाल की बात। अमेज़न हर साल पानी में जितना **फ़ॉस्फ़ोरस** खोता है, ये लगभग उतना ही है। जितना गया, उतना वापस। **एक रेगिस्तान** की तरफ़ से।', hero: 'the scale comes level', elements: [{type: 'card', component: 'Balance', full: true, marks: ['जितना', 'उतना', 'जितना गया'], at: 'अमेज़न', until: 'वापस'}, dust(RIVER, 'वापस', '+0', {grow: 0.9, km: 680})]},
     {
       say: 'पर सहारा तो बहुत बड़ा है। ये धूल, ठीक कहाँ से आ रही है?', hero: 'the whole Sahara, and one question',
       camera: [{center: [8, 20], zoom: 3.9, duration: 2}],
@@ -251,7 +251,7 @@ export const amazonDust: VideoConfig = {
     },
     {say: 'दो हज़ार उन्नीस की एक स्टडी ने बताया, अफ़्रीका से अमेज़न आने वाले **फ़ॉस्फ़ोरस** का, आधा हिस्सा तक इस धुएँ से आ सकता है।', hero: 'half of the phosphorus', elements: [{type: 'counter', value: 50, prefix: 'up to ', suffix: '%', caption: 'of the phosphorus from African air', center: [-20, 16], at: 'आधा', until: 9.2}, green('अमेज़न', '+1', 0.36)]},
     {say: 'और धुएँ वाला **फ़ॉस्फ़ोरस** पानी में आसानी से घुलता है। यानी पौधों के लिए, रेडी टू ईट।', hero: 'easy to eat', elements: [{type: 'label', text: 'Dissolves **easily**', center: [-20, 18], at: 'आसानी', size: 110}, {type: 'label', text: 'Ready to eat', center: [-62, 9], at: 'यानी', size: 76}]},
-    {say: 'धूल का हिसाब भी बदला। दो हज़ार बीस की एक स्टडी के मुताबिक़, अमेज़न पर साल में सिर्फ़ अस्सी लाख से एक करोड़ टन धूल गिरती है। पुराने अनुमान से आधी से भी कम।', hero: 'two estimates, one far smaller', elements: [{type: 'card', component: 'Estimates', full: true, marks: ['अस्सी', 'पुराने'], at: 'दो'}]},
+    {say: 'धूल का हिसाब भी बदला। दो हज़ार बीस की एक स्टडी के मुताबिक़, अमेज़न पर साल में सिर्फ़ अस्सी लाख से एक करोड़ टन धूल गिरती है। पुराने अनुमान से आधी से भी कम।', hero: 'two estimates, one far smaller', elements: [dust(FROM_WEST, 0.2, 'अमेज़न', {grow: 1.5, km: 560}), {type: 'label', text: 'The numbers **changed too**', center: [-20, 28], at: 'हिसाब', until: 'अमेज़न', size: 92}, {type: 'card', component: 'Estimates', full: true, marks: ['सिर्फ़', 'पुराने'], at: 'अमेज़न'}]},
     {
       say: 'मतलब, धूल आती है, ये पक्का है। कितनी, और ठीक कहाँ से, इस पर साइंस अभी एकमत नहीं है।', hero: 'what is sure and what is not',
       elements: [dust(FROM_WEST, 0, '+0', {grow: 0, km: 560}), {type: 'label', text: 'Dust arrives: **yes**', center: [-20, 28], at: 'पक्का', size: 92}, {type: 'label', text: 'How much? From where?', center: [-20, -20], at: 'कितनी', size: 84}],
