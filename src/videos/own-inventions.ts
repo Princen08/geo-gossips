@@ -87,7 +87,7 @@ export const ownInventions: VideoConfig = {
       projection: 'globe',
       camera: [{center: [-97, 38], zoom: 3.4, duration: 1.3}, {at: 'लेता', center: [40, 22], zoom: 2.75, duration: 1.4}],
       elements: [
-        flag('usa', 'us', 0.2), {type: 'label', sfx: 'typing', text: '**USA** unplugs', center: [-97, 58], at: 'अमेरिका', until: 'लेता', size: 108},
+        flag('usa', 'us', 0.2), {type: 'label', sfx: 'typing', text: '**USA** unplugs', center: [-97, 58], at: 'अपने', until: 'लेता', size: 108},
         home('plane', [-70, 18], [-114, 42], 'हवाई', 220, {flip: true, until: 'लेता'}), home('light-bulb', [-108, 14], [-98, 33.5], 'बिजली', 170, {until: 'लेता'}), home('internet-plug', [-64, 28], [-81, 40], 'इंटरनेट', 170, {until: 'लेता', duration: 0.8}),
         {type: 'heatmap', points: CITIES, radius: 12, lights: true, at: 'लेता', until: '+1', sfx: false},
       ],
@@ -121,8 +121,8 @@ export const ownInventions: VideoConfig = {
       hero: 'banknotes and books are swept into China',
       elements: [
         flag('chn', 'cn', 0),
-        {type: 'crowd', count: 12, srcs: [LIB('banknotes'), LIB('book')], at: 0, until: '+1', fly: 'गायब', area: 'chn', cols: 4, y: 480, landed: 70},
-        {type: 'label', text: 'Money & books **gone**', center: [103, 58], at: 'गायब', until: '+1', size: 82},
+        {type: 'crowd', count: 12, srcs: [LIB('banknotes'), LIB('book')], at: 0, fly: 'गायब', area: 'chn', cols: 4, y: 480, landed: 70},
+        {type: 'label', text: 'Money & books **gone**', center: [103, 58], at: 'सारे', size: 82},
       ],
     },
     {
@@ -130,7 +130,7 @@ export const ownInventions: VideoConfig = {
       hero: 'the UK takes its train and TV and sulks in the corner',
       camera: [{center: [-3, 54.2], zoom: 5, duration: 1.4}],
       elements: [
-        flag('gbr', 'gb', 0.3), {type: 'label', sfx: 'typing', text: '**UK**', center: [3.6, 59.5], at: 'यूके', size: 140},
+        flag('gbr', 'gb', 0.3), {type: 'label', sfx: 'typing', text: '**UK**', center: [3.6, 59.5], at: 'ट्रेनें', size: 140},
         home('train', [8, 49.5], [1.6, 52.3], 'ट्रेनें', 240, {flip: true}), home('television', [-13, 50.5], [-7, 55.6], 'टीवी', 190),
         {type: 'flagBuddy', iso2: 'gb', mood: 'sad', x: 230, y: 1190, width: 230, at: 'कोने'},
       ],
@@ -140,7 +140,7 @@ export const ownInventions: VideoConfig = {
       hero: 'India smiles',
       camera: [{...INDIA, duration: 1.5}],
       elements: [
-        {type: 'fill', area: 'ind', color: '#FF6B00', opacity: 0.75, at: 0.3}, {type: 'label', sfx: 'typing', text: 'But **India...**', center: [81, 39.5], at: 'असली', size: 122},
+        {type: 'fill', area: 'ind', color: '#FF6B00', opacity: 0.75, at: 0.3}, {type: 'label', sfx: 'typing', text: 'But **India...**', center: [81, 39.5], at: 'तब', size: 122},
         {type: 'flagBuddy', iso2: 'in', faceOnly: true, mood: 'happy', center: [78.6, 23], width: 330, at: 'आराम'},
       ],
     },
