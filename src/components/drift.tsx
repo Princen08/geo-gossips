@@ -37,7 +37,7 @@ export type DriftScene = {
   leaves?: {plate: Plate; lat: number; lon: number; at: When}[];
   tint?: {kind: 'heat' | 'ice'; at: When};
   /** A picture in front of the Earth, from public/. */
-  photos?: {src: string; x: number; y: number; width: number; height?: number; at: When; until?: When; caption?: string; plain?: boolean}[];
+  photos?: {src: string; x: number; y: number; width: number; height?: number; at: When; until?: When; caption?: string; captionAt?: When; plain?: boolean}[];
   note?: string;
 };
 
@@ -243,7 +243,7 @@ export const Drift: React.FC<CardProps & {scene: DriftScene}> = ({frame, fps, ma
       {scene.photos?.map((f, i) => { const o = life(f.at, f.until), hgt = f.height ?? f.width; return o > 0 ? <g key={i} opacity={o} transform={`translate(${f.x} ${f.y + (1 - ramp(frame, when(f.at), 0.5 * fps)) * 40}) scale(${1 + Math.max(0, frame - when(f.at)) / fps * 0.004})`} style={{filter: 'drop-shadow(0 14px 26px rgba(0,0,0,.6))'}}>
         {f.plain ? null : <rect x={-f.width / 2 - 10} y={-hgt / 2 - 10} width={f.width + 20} height={hgt + 20} fill="#f4efe6" />}
         <image href={staticFile(f.src)} x={-f.width / 2} y={-hgt / 2} width={f.width} height={hgt} preserveAspectRatio={f.plain ? 'xMidYMid meet' : 'xMidYMid slice'} />
-        {f.caption ? <text y={hgt / 2 + 66} style={style(46)}><Letters text={f.caption} /></text> : null}</g> : null; })}
+        {f.caption ? <text y={hgt / 2 + 66} opacity={f.captionAt === undefined ? 1 : life(f.captionAt)} style={style(46)}><Letters text={f.caption} /></text> : null}</g> : null; })}
       {scene.title?.map((l, i) => <text key={i} x={960} y={118 + (1 - ramp(frame, when(l.at), 0.4 * fps)) * 24} opacity={life(l.at, l.until)} style={style(88)}><Letters text={l.text} /></text>)}
       {scene.clock ? <text x={96} y={900} style={{...style(74, C.yellowHot), textAnchor: 'start', fontVariantNumeric: 'tabular-nums'}}>{years === 0 ? 'Today' : scene.future ? `+${years}` : years}{years ? <tspan fill="#fff" fontSize={46}>{scene.future ? ' million years' : ' million years ago'}</tspan> : null}</text> : null}
       {scene.note ? <text x={1880} y={1050} style={{...style(26, '#c9d8e4'), textAnchor: 'end', letterSpacing: 0}}>{scene.note}</text> : null}

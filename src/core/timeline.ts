@@ -271,6 +271,9 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
     const last = elements.slice(0, n).find((x) => x.el.type === 'flag' && x.el.area === el.area && x.el.iso2 === el.iso2 && x.el.opacity === el.opacity && Math.abs(next.from - x.to) <= f(0.5));
     if (last) { last.to = next.to; elements.splice(n--, 1); }
   }
+  // A full-screen card stays under the one that follows it, or the map would flash up between the two.
+  const sheets = elements.filter((t) => t.el.type === 'card' && t.el.full);
+  for (const [i, t] of sheets.entries()) if (sheets[i + 1] && Math.abs(sheets[i + 1].from - t.to) <= 3) t.to = Math.min(frames, t.to + f(1.05));
   return {wanted, voice: takes, fps, frames, draft: !voice, audio: voice?.audio ?? null, beats, elements, moves, sfx: placeSounds(sfx, fps, frames)};
 };
 
