@@ -45,6 +45,8 @@ export const ZeroCrash: React.FC<CardProps> = ({frame, fps, marks}) => {
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{display: 'block'}}>
       <defs><radialGradient id="zc" cx="46%" cy="40%" r="85%"><stop offset="0" stopColor="#1d4f86" /><stop offset="1" stopColor="#0b2340" /></radialGradient></defs>
       <rect width={1080} height={1920} fill="url(#zc)" />
+      {/* A slow push-in: the screens never stand quite still. */}
+      <g transform={`translate(497 775) scale(${0.95 + 0.016 * t}) translate(-497 -775)`}>
       {panels.map(({y, name}, i) => {
         const err = ramp(frame, marks[3] + i * 5 * s, 10 * s, 'soft'), hit = pop(frame, marks[3] + i * 5 * s, 1e9, fps), come = ramp(frame, i * 5 * s, 26 * s, 'glide');
         const jolt = frame > marks[i] ? Math.sin((frame - marks[i]) / s * 0.9) * 9 * Math.max(0, 1 - (frame - marks[i]) / (24 * s)) : 0;
@@ -61,6 +63,7 @@ export const ZeroCrash: React.FC<CardProps> = ({frame, fps, marks}) => {
           {err > 0 ? <text x={497} y={y + 232} style={words(150, '#fff')} opacity={hit.opacity} transform={`translate(${497} ${y + 190}) scale(${hit.scale}) translate(${-(497)} ${-(y + 190)})`}>ERROR</text> : null}
         </g>;
       })}
+      </g>
     </svg>
   );
 };
