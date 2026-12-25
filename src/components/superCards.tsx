@@ -33,6 +33,7 @@ export const Fold: React.FC<CardProps> = ({frame, fps, marks}) => {
   const snow = Array.from({length: 61}, (_, i) => 760 + i * 6.67);
   return <Sheet>
     <rect y={640} width={1920} height={440} fill="#103a5c" /><rect y={860} width={1920} height={220} fill="url(#sc-mantle)" />
+    <path d="M640 860H1280L1130 740H790Z" fill="#5b432c" opacity={up} />
     <g>{slab(-420, 960, -gap)}</g><g>{slab(960, 2340, gap)}</g>
     <polygon points={[...snow.map((x) => `${x},${640 - peak(x)}`), ...snow.slice().reverse().map((x) => `${x},${640 - Math.min(peak(x), Math.max(215 + 22 * Math.sin(x / 11), peak(x) - 90))}`)].join(' ')} fill="#f5fafd" opacity={ramp(frame, marks[1] + 40 * s, 40 * s)} />
     {[[330, 1], [1590, -1]].map(([x, d]) => <path key={x} transform={`translate(${x + push * d} 745) scale(${d} 1)`} d="M-120 0H70M22 -44L74 0L22 44" fill="none" stroke={C.yellowHot} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />)}

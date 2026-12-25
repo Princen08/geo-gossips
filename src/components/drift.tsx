@@ -18,7 +18,7 @@ type World = 'novo' | 'ultima' | 'amasia' | 'aurica';
 export type DriftScene = {
   shape: 'globe' | 'world';
   /** All four future worlds side by side, arrived. names: when they appear. */
-  quad?: {names?: When; ask?: When};
+  quad?: {names?: When; ask?: When; india?: When};
   /** Millions of years ago, moving through time; or a future world, 0 = today, 1 = arrived. */
   past?: {at: When; age: number; dur: number}[];
   future?: {world: World; steps: {at: When; k: number; dur: number}[]};
@@ -178,8 +178,8 @@ export const Drift: React.FC<CardProps & {scene: DriftScene}> = ({frame, fps, ma
   for (const v of scene.view.slice(1)) { const e = ramp(frame, when(v.at ?? 0), (v.dur ?? 2) * fps, 'glide'); cam = {...cam, lat: mix(cam.lat, v.lat, e), lon: mix(cam.lon, v.lon, e), zoom: cam.zoom * (v.zoom / cam.zoom) ** e}; }
   const ball = scene.shape === 'globe', lat = cam.lat, lon = cam.lon + Math.sin(t * 0.33) * (ball ? 2.2 : 0.8), zoom = cam.zoom * (1 + t * 0.0022);
 
-  const project = (w: V3): {x: number; y: number; z: number} => {
-    const l0 = lon * rad, p0 = lat * rad;
+  const project = (w: V3, mid = lon): {x: number; y: number; z: number} => {
+    const l0 = mid * rad, p0 = lat * rad;
     if (ball) { const x1 = w[0] * Math.cos(l0) + w[1] * Math.sin(l0), y1 = -w[0] * Math.sin(l0) + w[1] * Math.cos(l0), R = 475 * zoom; return {x: 960 + y1 * R, y: 540 - (w[2] * Math.cos(p0) - x1 * Math.sin(p0)) * R, z: x1 * Math.cos(p0) + w[2] * Math.sin(p0)}; }
     const la = Math.asin(w[2]); let lo = Math.atan2(w[1], w[0]) - l0; lo = ((lo + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     let th = la; for (let i = 0; i < 9; i++) th -= (2 * th + Math.sin(2 * th) - Math.PI * Math.sin(la)) / Math.max(0.02, 2 + 2 * Math.cos(2 * th));
@@ -227,7 +227,11 @@ export const Drift: React.FC<CardProps & {scene: DriftScene}> = ({frame, fps, ma
     <canvas ref={ref} style={{position: 'absolute', inset: 0, width: 1920, height: 1080}} />
     <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
       {road}
-      {scene.quad ? QUAD.map(([world, name, , i, j]) => <g key={world}>
+      {scene.quad ? QUAD.map(([world, name, mid, i, j], n) => <g key={world}>
+        {scene.quad!.india === undefined || !poses ? null : (() => {
+          const p = project(turn(poses[world][PLATES.indexOf('ind')], unit(22, 79)), mid + Math.sin(t * 0.4 + i + j) * 3), x = 480 + i * 960 + (p.x - 960) * 0.52, y = 270 + j * 540 + (p.y - 540) * 0.52, on = when(scene.quad!.india!) + n * 0.28 * fps, g = ramp(frame, on, 0.5 * fps), beat = ((frame - on) / fps * 0.7) % 1;
+          return <g opacity={g}><circle cx={x} cy={y} r={mix(150, 56, g)} fill="none" stroke={C.yellowHot} strokeWidth={9} /><circle cx={x} cy={y} r={56 + 44 * beat} fill="none" stroke={C.yellowHot} strokeWidth={4} opacity={1 - beat} /></g>;
+        })()}
         <text x={i ? 1884 : 36} y={56 + j * 540} opacity={scene.quad!.names === undefined ? 0 : life(scene.quad!.names)} style={{...style(48), textAnchor: i ? 'end' : 'start'}}>{name}</text>
         {scene.quad!.ask === undefined ? null : <text x={480 + i * 960} y={340 + j * 540} opacity={life(scene.quad!.ask)} style={style(210, C.yellowHot)}>?</text>}</g>) : null}
       {scene.arrows?.map((a, i) => { const p = spot(a.plate, ...a.from), q = spot(a.plate, ...a.to), g = ramp(frame, when(a.at), 0.8 * fps, 'glide'), x = mix(p.x, q.x, g), y = mix(p.y, q.y, g), r = Math.atan2(q.y - p.y, q.x - p.x) / rad;
