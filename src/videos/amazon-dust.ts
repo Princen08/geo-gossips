@@ -229,9 +229,9 @@ export const amazonDust: VideoConfig = {
       elements: [{type: 'fill', area: 'north', color: '#1593d6', opacity: 0.72, at: 'जगह'}, {type: 'label', text: 'Under water: **no dust**', center: [16.5, 20.6], at: 'धूल', size: 100}],
     },
     {
-      say: 'फिर एक मॉडल स्टडी ने कहा, **बोडेले** की ज़्यादातर धूल इतनी दूर जाती ही नहीं। वो पास में ही गिर जाती है।', hero: 'the cloud falls close to home',
-      camera: [{center: [6, 14.5], zoom: 4.6, duration: 1.8}],
-      elements: [dust([[18.5, 17.6], [11, 15.2], [3, 13], [-5, 12]], 'बोडेले', undefined, {grow: 2, km: 330, left: 0}), {type: 'label', text: 'It falls **close by**', center: [6, 23.5], at: 'पास', size: 110}, {type: 'label', text: 'Model study, 2020', center: [6, 5.5], at: 'मॉडल', size: 64}],
+      say: 'फिर एक मॉडल स्टडी ने कहा, **बोडेले** की ज़्यादातर धूल अमेज़न तक पहुँचती ही नहीं। बारिश उसे रास्ते में ही, समंदर पर गिरा देती है।', hero: 'the cloud thins out over the sea',
+      camera: [{center: [0, 8], zoom: 4.1, duration: 1.8}],
+      elements: [dust([[18.5, 17.6], [11, 13.5], [4, 7], [-4, 2], [-14, 0]], 'बोडेले', undefined, {grow: 2.6, km: 380, left: 0}), {type: 'label', text: 'Model study, **2020**', center: [0, 22], at: 'मॉडल', until: 'बारिश', size: 88}, {type: 'label', text: 'Rained out **at sea**', center: [0, 22], at: 'बारिश', size: 104}],
     },
     {say: 'और दो हज़ार छब्बीस में, अमेज़न के बीच खड़े एक तीन सौ पच्चीस मीटर ऊँचे टावर की धूल के नतीजे आए।', hero: 'a tower far above the trees', camera: [{center: [-59, -2.1], zoom: 6.6, duration: 2.4}], elements: [{type: 'label', text: '**2026**', center: [-59, -2.1], at: 'छब्बीस', until: 'एक', size: 150}, {type: 'card', component: 'Tower', full: true, marks: ['तीन', 'धूल'], at: 'एक'}]},
     {

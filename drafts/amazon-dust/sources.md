@@ -17,7 +17,7 @@ Checked 25 December 2026. "Search" = seen only as a search summary or excerpt, n
 | Wind 40% faster (model), about 100 plumes a year, 700,000 t each, about half of Saharan dust | Washington et al. 2009 | read |
 | Bodélé (17 N, 18 E) to Manaus 8,837 km; India 3,214 km north to south | calculated | own |
 | Cayenne: central North Africa 44% in winter 2016, western 53% in winter 2014 | Barkley et al. 2022, GRL | read |
-| Bodélé dust mostly falls near its source | Yu et al. 2020, GRL (model with satellite data) | search |
+| Most dust from the central Sahara (Bodélé) is rained out over the Gulf of Guinea and the tropical Atlantic | Yu et al. 2020, GRL (trajectory model) | read as cited in Barkley et al. 2022 |
 | ATTO tower: 55-90% western African soils, Bodélé negligible; samples Feb-Apr 2016 and 2017 | EGU26-12006, conference abstract; same direction EGU26-13474 | read |
 | ATTO tower 325 m | Wikipedia | read |
 | Smoke up to half of the phosphorus from African aerosol, more soluble | Barkley et al. 2019, PNAS | read |
