@@ -333,10 +333,13 @@ export const KivuPower: React.FC<P> = ({frame, fps, marks}) => {
   </Sheet>;
 };
 
-/** marks: [the herd falls]. The morning after, without a cause. */
+/** marks: [as if asleep, the herd stands there, it falls]. The morning after, without a cause. */
 export const FallenHerd: React.FC<P> = ({frame, fps, marks}) => {
-  const s = fps / 60;
-  return <><Sheet night><rect y={800} width={1920} height={280} fill="#26331f" /><path d="M0 800Q300 640 640 730T1290 690T1920 760V820H0Z" fill="#16241c" /><circle cx={1500} cy={560} r={420} fill="url(#kl-glow)" opacity={0.35} /></Sheet>
-    {[260, 620].map((x, i) => <Pic key={x} src="hut" x={x} y={850} w={300} k={ramp(frame, i * 6 * s, 22 * s)} flip={i === 1} />)}
-    {[960, 1210, 1460, 1710].map((x, i) => { const d = ramp(frame, marks[0] + i * 7 * s, 26 * s, 'glide'); return <Pic key={x} src="cow" x={x} y={900 + (i % 2) * 50} w={225} k={ramp(frame, marks[0] - (50 - i * 6) * s, 22 * s)} flip={i % 2 === 1} turn={d * (i % 2 ? -7 : 7)} down={d} grey={d * 0.8} />; })}</>;
+  const s = fps / 60, slow = 1 + 0.00005 * frame / s, sleep = ramp(frame, marks[0], 26 * s);
+  return <div style={{position: 'absolute', inset: 0, transform: `scale(${slow})`}}><Sheet night><circle cx={1500} cy={690 - 60 * ramp(frame, 0, 600 * s, 'soft')} r={460} fill="url(#kl-glow)" opacity={0.4} /><path d="M0 800Q300 640 640 730T1290 690T1920 760V820H0Z" fill="#16241c" /><rect y={800} width={1920} height={280} fill="#26331f" /></Sheet>
+    {[260, 620].map((x, i) => <Pic key={x} src="hut" x={x} y={850} w={300} k={ramp(frame, i * 9 * s, 22 * s)} flip={i === 1} />)}
+    {[960, 1210, 1460, 1710].map((x, i) => { const d = ramp(frame, marks[2] - 20 * s + i * 7 * s, 26 * s, 'glide'); return <Pic key={x} src="cow" x={x} y={900 + (i % 2) * 50} w={225} k={ramp(frame, marks[1] + i * 7 * s, 22 * s)} flip={i % 2 === 1} turn={d * (i % 2 ? -7 : 7)} down={d} grey={d} />; })}
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <T x={440} y={330} size={92} k={sleep}>As if <Y>asleep</Y></T><T x={1335} y={470} size={92} k={ramp(frame, marks[2] - 10 * s, 24 * s)}>Whole herds: <tspan fill={C.danger}>dead</tspan></T>
+    </svg></div>;
 };

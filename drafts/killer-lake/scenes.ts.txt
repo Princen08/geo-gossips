@@ -48,7 +48,7 @@ export const killerLake: VideoConfig = {
       camera: [{center: NYOS, zoom: 13.6, duration: 1.8}],
       elements: [blue(), {type: 'sticker', src: 'library/hut.png', center: [10.279, 6.456], width: 230, at: 0.2}, {type: 'sticker', src: 'library/hut.png', center: [10.288, 6.459], width: 200, at: 0.5}, {type: 'label', text: 'No **flood**', center: [10.268, 6.466], at: 'बाढ़', size: 96}, {type: 'label', text: 'No **fire**', center: [10.299, 6.466], at: 'आग', size: 96}],
     },
-    {say: @2+3, hero: 'a quiet village, then the herd falls', elements: card('FallenHerd', 'गिरे')},
+    {say: @2+3, hero: 'a quiet village, then the herd falls', elements: card('FallenHerd', 'सो', 'गायों', 'गिरे')},
     {
       say: @4, hero: 'something fills the valley and is gone', grade: 'data',
       camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.6}],
@@ -82,7 +82,7 @@ export const killerLake: VideoConfig = {
       elements: [blue('+3'), {type: 'film', text: '1986', at: 'उन्नीस'}, {type: 'label', text: '21 August **1986**', center: [10.298, 6.46], at: 'गुरुवार', size: 110, until: '+0.6s'}],
     },
     {say: @13, hero: 'rain over the lake, then calm', grade: 'data', elements: [{type: 'weather', kind: 'rain', center: LAKE, radius: 420, at: 'बारिश', until: 'फिर'}, {type: 'label', text: 'Evening **rain**', center: [10.326, 6.438], at: 'शाम', until: 'फिर', size: 92}, {type: 'label', text: 'Then **calm**', center: [10.326, 6.438], at: 'शांत', size: 92, until: '+0.4s'}]},
-    {say: @14, hero: 'a rumble from the lake', grade: 'data', elements: [{type: 'label', text: 'About **9:30 pm**', center: [10.333, 6.438], at: 'साढ़े', size: 100}, {type: 'radar', center: LAKE, color: KEY, at: 'गड़गड़ाहट'}, {type: 'label', text: 'A **rumble**, 15-20 s', center: [10.298, 6.459], at: 'गड़गड़ाहट', size: 84}]},
+    {say: @14, hero: 'a rumble from the lake', grade: 'data', elements: [{type: 'label', text: 'About **9:30 pm**', center: [10.329, 6.438], at: 'साढ़े', size: 84}, {type: 'radar', center: LAKE, color: KEY, at: 'गड़गड़ाहट'}, {type: 'label', text: 'A **rumble**, 15-20 s', center: [10.298, 6.459], at: 'गड़गड़ाहट', size: 84}]},
     {
       say: @15, hero: 'people step outside', grade: 'data',
       camera: [{center: NYOS, zoom: 13.6, duration: 1.6}],
@@ -108,7 +108,7 @@ export const killerLake: VideoConfig = {
     {
       say: @22, hero: 'a motorbike through the valley',
       camera: [{center: [10.22, 6.452], zoom: 11.4, duration: 1.8}],
-      elements: [{type: 'travel', points: [SUBUM, [10.336, 6.486], [10.299, 6.47], NYOS, [10.2, 6.42], WUM], src: 'library/motorbike.png', width: 190, flip: true, duration: 6, at: 'मोटरसाइकिल'}, {type: 'label', text: 'Wum', center: [10.055, 6.36], at: 'वुम', size: 80}, {type: 'label', text: 'Nyos: **nothing** alive', center: [10.27, 6.53], at: 'एक भी', size: 90}],
+      elements: [{type: 'travel', points: [SUBUM, [10.336, 6.486], [10.299, 6.47], NYOS, [10.2, 6.42], WUM], src: 'library/motorbike.png', width: 190, flip: true, duration: 8.5, at: 'मोटरसाइकिल'}, {type: 'label', text: 'Wum', center: [10.055, 6.36], at: 'वुम', size: 80}, {type: 'label', text: 'Nyos: **nothing** alive', center: [10.27, 6.53], at: 'एक भी', size: 90}],
     },
     {
       say: @23, hero: 'the helicopter arrives',
@@ -131,7 +131,7 @@ export const killerLake: VideoConfig = {
     {say: @29, hero: 'no trace of a blast', elements: [{type: 'sticker', src: 'library/bomb.png', center: [10.295, 6.458], width: 270, at: 0, sfx: false}, {type: 'label', text: 'No **blast**', center: [10.257, 6.464], at: 'धमाके', size: 84}, {type: 'label', text: 'No **burns**', center: [10.333, 6.464], at: 'जले', size: 84}, {type: 'x', center: [10.295, 6.461], at: 'जले'}, {type: 'label', text: 'Plants almost **untouched**', center: [10.295, 6.437], at: 'पेड़-पौधे', size: 84}]},
     {say: @30, hero: 'the lake in the dark', camera: [{center: LAKE, zoom: 13.5, duration: 1.8}], elements: [{type: 'light', center: LAKE, radius: 340, at: 0.2}, {type: 'fill', area: 'lake', color: '#7FD4F0', opacity: 0.4, at: 'झील'}, {type: 'label', text: 'A **spirit** of the lake?', center: [10.298, 6.458], at: 'आत्मा', size: 96, until: '+1.3s'}]},
     {say: @31, hero: 'closer to the water', grade: 'data', camera: [{center: LAKE, zoom: 14.3, duration: 3}], elements: [{type: 'fill', area: 'lake', color: '#7FD4F0', opacity: 0.4, at: 0, flash: false, sfx: false}, {type: 'label', text: '**Inside** the lake', center: LAKE, at: 'अंदर', size: 110, until: '+0.9s'}]},
-    {chapter: 'तीन सुराग़', say: @32, hero: 'three clues', grade: 'data', camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.6}], elements: [{type: 'label', text: '**3** clues', center: [10.295, 6.466], at: 'तीन', size: 170}]},
+    {chapter: 'तीन सुराग़', say: @32, hero: 'three clues', grade: 'data', camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.6}], elements: [{type: 'label', text: '**3** clues', center: [10.295, 6.466], at: 'क़ातिल', size: 170}]},
     {say: @33+34, hero: 'the lamp goes out with oil inside', elements: card('LampClue', 'बुझे', 'बाक़ी', 'दम')},
     {say: @35, hero: 'dead below, grazing above', elements: card('CowClue', 'मरी', 'घास')},
     {say: @36+37+38, hero: 'the floor above the gas', elements: card('ClinicClue', 'दो', 'बाक़ी', 'माँएँ', 'सब के सब')},
@@ -179,10 +179,10 @@ export const killerLake: VideoConfig = {
     },
     {say: @71, hero: 'the warning is turned down', grade: 'data', elements: [{type: 'sticker', src: 'library/scientist.png', x: 480, y: 560, width: 300, at: 0, sfx: false}, {type: 'label', text: 'Sent to a **journal**', center: [10.7, 5.66], at: 'पत्रिका', size: 92}, {type: 'label', text: '**Rejected**, it is said', center: [10.7, 5.54], at: 'मना', size: 92, until: '+1.3s'}]},
     {say: @72, hero: 'Nyos', grade: 'data', camera: [{center: LAKE, zoom: 13.5, duration: 2.2}], elements: [{type: 'label', text: 'Then, **Nyos**', center: [10.298, 6.457], at: 'नीओस', size: 130, until: '+2.4s'}]},
-    {chapter: 'बोतल का ढक्कन', say: @73, hero: 'the gas is still there', elements: [{type: 'fill', area: 'lake', color: RED, opacity: 0.45, at: 'गैस'}, {type: 'label', text: 'How to **stop** it?', center: [10.332, 6.438], at: 'कैसे', size: 92}, {type: 'label', text: 'Gas **grows** every day', center: [10.298, 6.421], at: 'हर', size: 88}]},
+    {chapter: 'बोतल का ढक्कन', say: @73, hero: 'the gas is still there', elements: [{type: 'fill', area: 'lake', color: RED, opacity: 0.45, at: 'गैस'}, {type: 'label', text: 'How to **stop** it?', center: [10.328, 6.438], at: 'कैसे', size: 80}, {type: 'label', text: 'Gas **grows** every day', center: [10.298, 6.421], at: 'हर', size: 88}]},
     {say: @74+75+76, hero: 'a pipe into the deep', elements: card('PipePump', 'पाइप', 'पंप', 'बुलबुले', 'धकेला')},
     {say: @77+78, hero: 'the fountain runs alone', elements: card('PipeFountain', 'बंद', 'चालीस', 'ख़ाली')},
-    {say: @79+80, hero: 'three pipes on the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.6}], elements: [{type: 'fill', area: 'lake', color: GOOD, opacity: 0.35, at: 'सुरक्षित'}, {type: 'label', text: '2011: **3 pipes**', center: [10.329, 6.443], at: 'ग्यारह', size: 92}, {type: 'label', text: '**1** may be enough', center: [10.329, 6.436], at: 'एक पाइप', size: 80}, {type: 'label', text: 'If it **keeps running**', center: [10.329, 6.43], at: 'बशर्ते', size: 80, until: '+1.3s'}]},
+    {say: @79+80, hero: 'three pipes on the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.6}], elements: [{type: 'fill', area: 'lake', color: GOOD, opacity: 0.35, at: 'सुरक्षित'}, {type: 'label', text: '2011: **3 pipes**', center: [10.325, 6.443], at: 'ग्यारह', size: 80}, {type: 'label', text: '**1** may be enough', center: [10.325, 6.436], at: 'एक पाइप', size: 72}, {type: 'label', text: 'If it **keeps running**', center: [10.325, 6.43], at: 'बशर्ते', size: 72, until: '+1.3s'}]},
     {
       say: @81, hero: 'people come home',
       camera: [{center: NYOS, zoom: 13.4, duration: 1.8}],
@@ -210,11 +210,11 @@ export const killerLake: VideoConfig = {
     {say: @89, hero: 'a pause', camera: [{center: [29.15, -2.0], zoom: 8.6, duration: 1.5}], elements: [{type: 'fill', area: 'kivu', color: WATER, opacity: 0.6, at: 0, flash: false, sfx: false}, {type: 'label', text: '**Wait**', center: [29.8, -2.0], at: 'रुकिए', size: 150}]},
     {say: @90, hero: 'below the danger line', elements: card('GasLimit', 'नीचे', 'तुरंत', 'नज़र')},
     {say: @91, hero: 'Rwanda turns the gas into power', elements: [flag('rwa', 'rw', 'रवांडा', undefined, 0.7), {type: 'fill', area: 'kivu', color: WATER, opacity: 0.6, at: 0, flash: false, sfx: false}, {type: 'route', points: [[29.2, -2.05], [29.95, -1.95]], color: '#FFFFFF', glow: true, arrow: true, draw: 1.2, at: 'मीथेन'}, {type: 'label', text: 'Methane', center: [28.72, -1.75], at: 'मीथेन', size: 84}, {type: 'label', text: '**Electricity**', center: [29.75, -2.45], at: 'उससे', size: 100}]},
-    {say: @92+93, hero: 'one home in five is lit', elements: card('KivuPower', 'पाँचवाँ', 'रोशनी')},
-    {chapter: 'अंत', say: @94, hero: 'the first question again', camera: [{center: LAKE, zoom: 13.4, duration: 2.6}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+1.4s'}]},
+    {say: @92+93, hero: 'one home in five is lit', camera: [{at: 1.5, center: LAKE, zoom: 12.8, duration: 6}], elements: card('KivuPower', 'पाँचवाँ', 'रोशनी')},
+    {chapter: 'अंत', say: @94, hero: 'the first question again', camera: [{center: LAKE, zoom: 13.4, duration: 2.4}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+1.4s'}]},
     {say: @95, hero: 'three times no', grade: 'data', elements: [{type: 'label', text: 'No **bomb**', center: [10.268, 6.438], at: 'बम', size: 96}, {type: 'label', text: 'No **fire**', center: [10.298, 6.457], at: 'आग', size: 96}, {type: 'label', text: 'No **enemy**', center: [10.328, 6.438], at: 'दुश्मन', size: 96, until: '+0.6s'}]},
     {say: @96, hero: 'the gas in your breath', grade: 'data', elements: [gas(0, 'गैस', '+0', 0.55), {type: 'label', text: 'It is in **your breath**', center: [10.298, 6.457], at: 'साँस', size: 110, until: '+1.2s'}]},
-    {say: @97, hero: 'the lake breathes out', grade: 'data', camera: [{at: 'और', center: [10.295, 6.462], zoom: 12.3, duration: 2.2}], elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 0.2, sfx: false}, gas(0, 'बस', 'साँस छोड़'), gas(4, 'साँस छोड़'), {type: 'label', text: 'One **breath**', center: [10.295, 6.51], at: 'बस', size: 120}]},
+    {say: @97, hero: 'the lake breathes out', grade: 'data', camera: [{at: 'और', center: [10.295, 6.462], zoom: 12.3, duration: 2.2}], elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 0.2, sfx: false}, gas(0, 'बस', 'साँस छोड़'), gas(4, 'साँस छोड़'), {type: 'label', text: 'One **breath**', center: [10.260, 6.513], at: 'बस', size: 120}]},
     {say: @98+99, hero: 'the pipe lets the lake breathe', elements: [{type: 'card', component: 'PipeBreath', full: true, marks: ['धीरे-धीरे'], at: 0.1, until: 'video'}]},
   ],
 };
