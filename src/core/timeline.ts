@@ -44,6 +44,7 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
+  haul: ['whoosh', AIR * 1.3], flagPin: ['tap', CLICK], pole: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
 type Cued = {on: number; name: SfxName; volume: number; /** Plays this many seconds from `begin` on, instead of the whole file. */ lasts?: number; begin?: number; first?: boolean};
@@ -70,7 +71,7 @@ const clicks = (el: Element): number => {
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach', 'flagPin', 'pole']);
 /** Everything an element writes on screen, without markup. */
 const lettering = (el: Element) => {
   if (el.type === 'network') return {main: el.names.join(' '), sub: ''};
@@ -93,7 +94,7 @@ const NEVER = 1e9;
 /** Seconds something has to stay: the time to appear, then the time to read it once without hurry. */
 export const readingTime = (el: Element): number => {
   if (el.type === 'card') return 2.6;
-  if (el.type === 'flag') return 1.6;
+  if (el.type === 'flag' || el.type === 'pole') return 1.6;
   const {main, sub} = lettering(el);
   const words = `${main} ${sub}`.split(/[\s/]+/).filter(Boolean).length + (el.type === 'counter' ? 1 : 0);
   return appearTime(el) + Math.max(1.1, 0.45 + 0.3 * words);
@@ -205,6 +206,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'haul' ? {back: cue(el.back, k, NEVER)}
+        : el.type === 'flagPin' ? {flip: cue(el.flip, k, NEVER)}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -214,6 +217,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'haul') play('back', 'whoosh', AIR * 1.6, 0.15);
+        if (el.type === 'flagPin') play('flip', 'tap', CLICK, 0.2);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});

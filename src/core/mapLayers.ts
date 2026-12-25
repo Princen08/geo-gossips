@@ -253,13 +253,13 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       // One picture per flag and area, however often the video shows it: a long video would run out of memory otherwise.
       const same = all.filter((x) => x.el.type === 'flag' && x.el.area === el.area && x.el.iso2 === el.iso2).sort((x, y) => x.from - y.from);
       if (same[0] !== t) continue;
-      const shows = same.map((x) => ({from: x.from, to: x.to, max: (x.el as typeof el).opacity ?? 0.74}));
+      const shows = same.map((x) => ({from: x.from, to: x.to, max: (x.el as typeof el).opacity ?? 0.74, stays: x.el.until === 'video'}));
       const next = (i: number) => shows[i + 1] && shows[i + 1].from <= shows[i].to + 2 * s;
       const strength = (f: number) => shows.reduce((m, x, i) => {
         if (f < x.from || f >= Math.max(x.to, next(i) ? shows[i + 1].from : 0)) return m;
         // A flag that goes on in the next scene stays, without a dip.
         const before = i > 0 && next(i - 1) ? shows[i - 1].max : 0;
-        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) ? 1 : leaving(f, x.to, fps, 0.35)));
+        return Math.max(m, (before + (x.max - before) * ramp(f, x.from, 34 * s, 'glide')) * (next(i) || x.stays ? 1 : leaving(f, x.to, fps, 0.35)));
       }, 0);
       const seen = new Map<string, boolean>();
       const paint = (layer: string, property: 'line-opacity' | 'raster-opacity', o: number) => {

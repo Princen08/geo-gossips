@@ -127,7 +127,16 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; /** dancing: hops from leg to leg with music notes. crying: two streams of tears. */ mood?: 'happy' | 'angry' | 'shocked' | 'crying' | 'dancing'; center?: LngLat; x?: number; y?: number; width?: number})
+  /**
+   * Islands leave their place at true size and slide until their middle is at `to`; a dashed outline stays behind. wear: flag they carry, turn: flag they change to on arrival, color: without a flag.
+   * rope: a lasso is thrown from here and pulls in three heaves; on `back` they snap home and the rope flies off. pocket: they fall into a trouser pocket with this flag, standing at `to`.
+   */
+  | (Base & {type: 'haul'; area: string; to: LngLat; wear?: string; turn?: string; color?: string; duration?: number; rope?: LngLat; back?: Cue; pocket?: string})
+  /** Round flag on a stem over a place that is too small to colour. On `flip` it turns over and shows the flag in `turn`. dx, dy: where the flag stands, in pixels from the place. */
+  | (Base & {type: 'flagPin'; center: LngLat; iso2: string; turn?: string; flip?: Cue; text?: string; size?: number; width?: number; dx?: number; dy?: number})
+  /** The real flag climbs a pole standing on a place and waves. ratio: width divided by height of the official flag (default 1.5, Kiribati and the UK 2). */
+  | (Base & {type: 'pole'; center: LngLat; iso2: string; ratio?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})

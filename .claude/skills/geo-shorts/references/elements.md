@@ -55,6 +55,10 @@
 | what people say | `bubble` over a `sticker` or a place |
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
+| "goes to", "is pulled over to", an island changes its country | `haul`: the real outline slides at true size, `wear` is the flag it carries, `turn` the one it changes to on arrival. `rope` with `back`: a lasso pulls, then it snaps home. `pocket`: it falls into a trouser pocket. End the ground `flag` of that area where the haul begins |
+| tiny islands on a world map change hands | `flagPin` with `turn`, `flip` on its word |
+| "the flag flies over" | `pole`, with the official `ratio` of the flag |
+| a country cries or celebrates | `flagBuddy` with `mood: 'crying'` or `'dancing'` |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
 ## Copyable beats
@@ -119,6 +123,7 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
 - Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.
 - `until` defaults to the end of the beat. A fill that should stay needs `until: 'video'`.
+- Without internet access to remotion.media, set `REMOTION_BROWSER` to an installed chrome-headless-shell (cloud sessions: under `/opt/pw-browsers`).
 - `center` is [longitude, latitude]. Swapped values land in the sea.
 - A close-up needs a `regions` entry (free Sentinel-2, 10 m) or `imagery: 'esri'` (sharper). World imagery alone blurs above zoom 6.
 - `size` is the size where the camera comes to rest; during the move the name is bigger or smaller.

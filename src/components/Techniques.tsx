@@ -121,18 +121,32 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
 export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
-  const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
-  return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
+  const mood = el.mood ?? 'happy', dance = mood === 'dancing', cry = mood === 'crying', step = t * 8.5;
+  const wave = Math.sin(t * 9) * (dance ? 26 : 16), blink = t % 1.7 > 1.6 ? 0.1 : 1;
+  const mouth = {happy: 'M-22 0Q0 24 22 0', dancing: 'M-26 -4Q0 34 26 -4Z', angry: 'M-22 14Q0 -8 22 14', crying: 'M-24 18Q0 -12 24 18Q0 6 -24 18Z', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  // A dancer hops twice per swing and leans from side to side; a crying flag sobs.
+  const move = dance ? `translate(${Math.sin(step / 2) * 26}px,${-22 * Math.sin(step / 2) ** 2 * 1.6}px) rotate(${Math.sin(step / 2) * 11}deg)` : cry ? `translateY(${Math.sin(t * 13) * 4}px) rotate(${Math.sin(t * 2.4) * 2}deg)` : `translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`;
+  const kick = dance ? Math.sin(step / 2) * 26 : 0;
+  return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) ${move}`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
       {([['#0A0E14', 17], ['#fff', 9]] as const).map(([color, width]) => <g key={color} stroke={color} strokeWidth={width} strokeLinecap="round" fill="none">
-        <path d={`M-150 20Q-190 40 -196 ${10 - wave}`} /><path d={`M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`} />
-        <path d="M-50 104V150M50 104V150" />
+        {dance ? <><path d={`M-150 10Q-196 ${-20 + wave} -190 ${-76 + wave}`} /><path d={`M150 10Q196 ${-20 - wave} 190 ${-76 - wave}`} /></>
+          : cry ? <><path d="M-150 20Q-196 44 -178 78" /><path d="M150 20Q196 44 178 78" /></>
+          : <><path d={`M-150 20Q-190 40 -196 ${10 - wave}`} /><path d={`M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`} /></>}
+        <path d={`M-50 104L${-50 + kick} 150M50 104L${50 + kick} 150`} />
       </g>)}
-      {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
+      {cry ? [-42, 42].map((x) => <g key={x} fill="#5cc8ff" stroke="#0A0E14" strokeWidth={3}>
+        <path d={`M${x - 12} 6Q${x - 20} 60 ${x + (x < 0 ? -26 : 2)} 116H${x + (x < 0 ? -2 : 26)}Q${x + 20} 60 ${x + 12} 6Z`} />
+        {[0, 1, 2].map((i) => { const k = (t * 1.5 + i / 3) % 1; return <ellipse key={i} cx={x + (x < 0 ? -14 - 46 * k : 14 + 46 * k)} cy={112 - 70 * k + 150 * k * k} rx={7} ry={10} opacity={Math.min(1, 6 * k, 4 * (1 - k))} />; })}
+      </g>) : null}
+      {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={cry ? 0 : Math.sin(t * 2) * 8} cy={cry ? 12 : 4} r={13} fill="#0A0E14" /></g>)}
       {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
-      <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
+      {cry ? <path d="M-76-50L-20-70M76-50L20-70" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
+      <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' || dance || cry ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      {dance ? [0, 1, 2, 3].map((i) => { const k = (t * 0.8 + i / 4) % 1, side = i % 2 ? 1 : -1; return <g key={i} opacity={Math.min(1, 5 * k, 3 * (1 - k))} transform={`translate(${side * (150 + 34 * Math.sin(k * 5 + i))} ${-60 - 130 * k}) rotate(${side * 14}) scale(1.15)`}>
+        <path d="M-6 18V-26L20 -33V10" fill="none" stroke="#0A0E14" strokeWidth={13} strokeLinejoin="round" /><path d="M-6 18V-26L20 -33V10" fill="none" stroke="#FFF200" strokeWidth={7} strokeLinejoin="round" />
+        <ellipse cx={-14} cy={19} rx={11} ry={8} fill="#FFF200" stroke="#0A0E14" strokeWidth={3} /><ellipse cx={12} cy={11} rx={11} ry={8} fill="#FFF200" stroke="#0A0E14" strokeWidth={3} /></g>; }) : null}
     </svg>
   </div>;
 };

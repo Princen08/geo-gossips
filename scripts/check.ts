@@ -30,7 +30,7 @@ for (const {el, from} of t.elements) {
     if (!el.srcs?.length && !el.icon) warnings.push('crowd: no `srcs` or `icon`, people are drawn');
   }
   if ('area' in el && el.area && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
-  if (el.type === 'flag') need(`flags/${el.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
+  for (const k of ['iso2', 'wear', 'turn', 'pocket']) if (typeof (el as any)[k] === 'string') need(`flags/${(el as any)[k].toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
   if (v.opening === 'clouds' && el.type === 'border' && !el.erase && sec(from) < 2.5) warnings.push(`border "${el.area}" starts at ${sec(from).toFixed(1)}s, inside the borderless opening (2.5 s)`);
   if ('x' in el && el.x !== undefined && (el.x < SAFE.left || el.x > SAFE.right)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (${SAFE.left}-${SAFE.right})`);
   if ('y' in el && el.y !== undefined && (el.y < SAFE.top || el.y > SAFE.bottom)) warnings.push(`${el.type} at y=${el.y} is outside the safe zone (${SAFE.top}-${SAFE.bottom})`);
@@ -55,7 +55,7 @@ v.beats.forEach((b, i) => {
 
 // Something has to change on screen at least every 2.5 s.
 /** Seconds for which an element keeps changing by itself. */
-const busy = ({el}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'breakaway' ? (el.duration ?? 4) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
+const busy = ({el}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'haul' ? (el.duration ?? 1.5) + 0.3 : el.type === 'breakaway' ? (el.duration ?? 4) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
 const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, Math.min(t.frames, e.from + Math.round(busy(e) * t.fps)), ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > (wide ? 4 : 2.5)) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
