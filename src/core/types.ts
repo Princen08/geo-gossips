@@ -57,7 +57,7 @@ export type SfxName = SoundRole | (string & {});
  * hatch marks disputed, restricted or buffer zones.
  */
 export type MapElement =
-  | (Base & {type: 'fill'; area: string; color?: string; opacity?: number; hatch?: boolean; texture?: 'cracked' | 'ice'; blend?: 'normal' | 'multiply'; /** White flash before the colour settles. Default true. */ flash?: boolean; /** Thin white outline. Default true. */ edge?: boolean})
+  | (Base & {type: 'fill'; area: string; color?: string; opacity?: number; hatch?: boolean; texture?: 'cracked' | 'ice'; blend?: 'normal' | 'multiply'; /** White flash before the colour settles. Default true. */ flash?: boolean; /** Thin white outline. Default true. */ edge?: boolean; /** Mist round the shape instead of a hard rim: gas, fog, smoke. */ soft?: boolean})
   /** draw: seconds of the trace-on (or erase) animation. */
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
   | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})

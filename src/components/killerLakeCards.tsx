@@ -27,8 +27,8 @@ const Sheet: React.FC<{children: React.ReactNode; night?: boolean}> = ({children
     {children}
   </svg>
 );
-const Pic: React.FC<{src: string; x: number; y: number; w: number; k?: number; flip?: boolean; turn?: number; grey?: number}> = ({src, x, y, w, k = 1, flip, turn = 0, grey = 0}) =>
-  <Img src={staticFile(`stickers/library/${src}.png`)} style={{position: 'absolute', left: x - w / 2, top: y, width: w, transform: `translateY(-100%) translateY(${(1 - k) * 34}px) rotate(${turn}deg) scaleX(${flip ? -1 : 1})`, transformOrigin: '50% 100%', opacity: k, filter: `grayscale(${grey}) brightness(${1 - grey * 0.35}) drop-shadow(0 6px 8px rgba(0,0,0,.45))`}} />;
+const Pic: React.FC<{src: string; x: number; y: number; w: number; k?: number; flip?: boolean; turn?: number; grey?: number; /** 0-1: sunk to the ground. */ down?: number}> = ({src, x, y, w, k = 1, flip, turn = 0, grey = 0, down = 0}) =>
+  <Img src={staticFile(`stickers/library/${src}.png`)} style={{position: 'absolute', left: x - w / 2, top: y, width: w, transform: `translateY(-100%) translateY(${(1 - k) * 34}px) rotate(${turn}deg) scale(${flip ? -1 : 1}, ${1 - down * 0.52})`, transformOrigin: '50% 100%', opacity: k, filter: `grayscale(${grey}) brightness(${1 - grey * 0.35}) drop-shadow(0 6px 8px rgba(0,0,0,.45))`}} />;
 const Arrow: React.FC<{d: string; k: number; color?: string; w?: number; head: [number, number, number]}> = ({d, k, color = '#fff', w = 11, head: [x, y, r]}) => <g opacity={Math.min(1, k * 3)} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
   <path d={d} pathLength={1} strokeDasharray={`${k} 2`} /><path d="M-30 -26L4 0L-30 26" transform={`translate(${x} ${y}) rotate(${r})`} opacity={ramp(k, 0.8, 0.2)} />
 </g>;
@@ -52,6 +52,9 @@ const Lake: React.FC<{children?: React.ReactNode; rust?: number; level?: number}
   <clipPath id="kl-basin"><path d={BASIN} /></clipPath>
   <g clipPath="url(#kl-basin)"><rect x={300} y={TOP + level} width={1320} height={560} fill="url(#kl-water)" /><rect x={300} y={TOP + level} width={1320} height={560} fill="url(#kl-rust)" opacity={rust} />{children}</g>
 </>;
+
+/** A small copy of the lake in a window of its own. */
+const Window: React.FC<{id: string; children: React.ReactNode}> = ({id, children}) => <><clipPath id={id}><rect y={190} width={1920} height={800} rx={44} /></clipPath><g clipPath={`url(#${id})`}><rect y={190} width={1920} height={800} fill="#2b6aa3" />{children}</g><rect y={190} width={1920} height={800} rx={44} fill="none" stroke="#fff" strokeWidth={9} /></>;
 
 /** marks: [the depth, the tower]. Tower 72.5 m, lake 208 m, to scale. */
 export const NyosDepth: React.FC<P> = ({frame, fps, marks}) => {
@@ -80,7 +83,7 @@ export const LampClue: React.FC<P> = ({frame, fps, marks}) => {
     </g>
     <g opacity={a}><path d={`M960 ${360 + out * 120 + f}Q${1010 + f} 460 995 512Q980 545 960 545Q940 545 925 512Q${910 - f} 460 960 ${360 + out * 120 + f}Z`} fill="#ffb52e" /><path d={`M960 ${430 + out * 70}Q985 490 976 518Q968 538 960 538Q952 538 944 518Q935 490 960 ${430 + out * 70}Z`} fill="#fff3c4" /></g>
     {[0, 1, 2].map((i) => { const q = Math.min(1, Math.max(0, (frame - marks[0] - (26 + i * 22) * s) / (170 * s))); return <path key={i} d={`M960 ${520 - q * 300}q${26 + i * 7} -40 0 -80t0 -80`} fill="none" stroke="#c9d3da" strokeWidth={9 - i} strokeLinecap="round" opacity={0.55 * Math.sin(q * Math.PI)} />; })}
-    <rect y={mix(1080, 330, gas)} width={1920} height={mix(0, 530, gas)} fill="url(#kl-gas)" opacity={0.6 * gas} />
+    <rect y={mix(850, 480, gas)} width={1920} height={mix(0, 370, gas)} fill="url(#kl-gas)" opacity={0.6 * gas} />
     <T x={960} y={140} size={86} k={ramp(frame, 6 * s, 22 * s)}><Y>Clue 1:</Y> the lamp</T>
     <Arrow d="M1330 700Q1230 660 1130 716" k={oil} color={C.yellowHot} head={[1130, 716, 152]} /><T x={1350} y={722} size={74} anchor="start" k={oil}>Oil <Y>still inside</Y></T>
     <T x={570} y={560} size={74} anchor="end" k={ramp(frame, marks[2], 24 * s)}>No <Y>air</Y> to burn</T>
@@ -92,7 +95,7 @@ const HILL = 'M0 1080V430Q220 330 430 380Q620 430 760 640Q880 830 1080 850H1920V
 export const CowClue: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60, gas = ramp(frame, marks[0] - 40 * s, 90 * s, 'glide'), low = ramp(frame, marks[0], 40 * s, 'glide'), up = ramp(frame, marks[1], 26 * s);
   return <><Sheet><path d={HILL} fill="url(#kl-rock)" /><path d="M0 430Q220 330 430 380Q620 430 760 640Q880 830 1080 850H1920" fill="none" stroke="#4d8b45" strokeWidth={22} /></Sheet>
-    {[1240, 1480, 1720].map((x, i) => <Pic key={x} src="cow" x={x} y={862 + low * 6} w={215} k={ramp(frame, (4 + i * 6) * s, 22 * s)} flip={i === 1} turn={low * (i === 1 ? -84 : 84)} grey={low} />)}
+    {[1240, 1480, 1720].map((x, i) => <Pic key={x} src="cow" x={x} y={862 + low * 6} w={215} k={ramp(frame, (4 + i * 6) * s, 22 * s)} flip={i === 1} turn={low * (i === 1 ? -7 : 7)} down={low} grey={low} />)}
     {[150, 340].map((x, i) => <Pic key={x} src="cow" x={x + Math.sin(frame / (70 * s) + i) * 9} y={(i ? 372 : 404)} w={205} k={ramp(frame, (4 + i * 6) * s, 22 * s)} flip={i === 0} turn={Math.sin(frame / (34 * s) + i * 2) * 1.6} />)}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <clipPath id="kl-valley"><path d="M430 380Q620 430 760 640Q880 830 1080 850H1920V300H430Z" /></clipPath>
@@ -118,7 +121,7 @@ export const ClinicClue: React.FC<P> = ({frame, fps, marks}) => {
   </Sheet>
   {[230, 480, 1440, 1690].map((x, i) => <Pic key={x} src="hut" x={x} y={G + 22} w={230} k={ramp(frame, (4 + i * 5) * s, 24 * s)} flip={i % 2 === 1} grey={gas * 0.6} />)}
   <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-    <g opacity={gas}><rect y={mix(G, 574, gas)} width={1920} height={mix(0, G + 60 - 574, gas)} fill="url(#kl-gas)" /></g>
+    <g opacity={gas}><rect y={mix(G, 574, gas)} width={1920} height={mix(0, G - 574, gas)} fill="url(#kl-gas)" /></g>
     <T x={960} y={76} size={64} k={ramp(frame, 6 * s, 22 * s)}><Y>Clue 3:</Y> two floors</T>
     <T x={90} y={520} size={62} anchor="start" k={ramp(frame, marks[1] + 30 * s, 24 * s)}>Ground: <tspan fill={C.danger}>deadly</tspan></T>
     <T x={1335} y={330} size={62} anchor="start" k={ramp(frame, marks[2] + 10 * s, 24 * s)}>Mothers, babies</T><T x={1335} y={416} size={82} anchor="start" k={ramp(frame, marks[3], 24 * s)}><tspan fill={C.green}>All alive</tspan></T>
@@ -144,7 +147,7 @@ export const BreathReveal: React.FC<P> = ({frame, fps, marks}) => {
   return <Sheet night>
     <g transform={`translate(${mix(0, -120, name)} 0)`}>
       <path d="M190 1080Q200 900 330 850Q390 826 392 770Q250 720 250 520Q250 300 460 290Q640 286 672 450Q676 486 660 512Q696 566 716 604Q722 626 684 636Q692 664 684 684Q692 704 676 724Q684 790 610 794Q566 796 556 806Q556 850 640 880Q740 920 760 1080Z" fill="#0a1b30" stroke="#5fa8d8" strokeWidth={6} />
-      {Array.from({length: 90}, (_, i) => { const q = (frame / ((150 + random(`v${i}`) * 80) * s) + random(`p${i}`)) % 1; return <circle key={i} cx={708 + q * 560} cy={690 + (random(`y${i}`) - 0.5) * (30 + q * 330) + q * q * 120} r={4 + q * 11} fill="#e8f6fb" opacity={on * 0.7 * Math.sin(q * Math.PI)} />; })}
+      {Array.from({length: 90}, (_, i) => { const q = (frame / ((150 + random(`v${i}`) * 80) * s) + random(`p${i}`)) % 1; return <circle key={i} cx={708 + q * mix(560, 300, name)} cy={690 + (random(`y${i}`) - 0.5) * (30 + q * 330) + q * q * 120} r={4 + q * 11} fill="#e8f6fb" opacity={on * 0.7 * Math.sin(q * Math.PI)} />; })}
     </g>
     <T x={1250} y={300} size={92} k={on * (1 - name)}>In your <Y>breath</Y></T>
     <T x={1290} y={520} size={330} k={name}><Y>CO</Y><tspan fill={C.yellowHot} fontSize={190} dy={50}>2</tspan></T><T x={1290} y={690} size={90} k={ramp(frame, marks[1] + 26 * s, 24 * s)}>Carbon dioxide</T>
@@ -156,7 +159,7 @@ const Bottle: React.FC<{x: number; y: number; k?: number; open?: number; frame: 
   <path d="M-30 -470Q-40 -420 -84 -364Q-98 -342 -98 -308V-26Q-98 -6 -78 -6H78Q98 -6 98 -26V-308Q98 -342 84 -364Q40 -420 30 -470Z" fill="#c4622d" opacity={0.86} />
   {Array.from({length: 34}, (_, i) => { const q = (frame / ((90 + random(`z${i}`) * 70) * s) + random(`q${i}`)) % 1, yy = -20 - q * 430, half = yy < -370 ? 30 : 84; return <circle key={i} cx={(random(`w${i}`) * 2 - 1) * half} cy={yy} r={3 + q * 6} fill="#fff" opacity={open * 0.8 * Math.sin(q * Math.PI)} />; })}
   <rect x={-104} y={-250} width={208} height={120} fill="#f5efe6" /><text x={0} y={-168} textAnchor="middle" style={{font: `800 58px ${MAP_FONT}`, fill: '#c4622d'}}>SODA</text>
-  <g transform={`translate(${open * 60} ${-open * 170}) rotate(${open * 40})`} opacity={1 - open * 0.4}><rect x={-44} y={-604} width={88} height={50} rx={9} fill={cap} stroke="#3d0d0a" strokeWidth={5} /></g>
+  <g transform={`translate(${open * 90} ${-open * 90}) rotate(${open * 40} 0 -580)`} opacity={1 - open * 0.4}><rect x={-44} y={-604} width={88} height={50} rx={9} fill={cap} stroke="#3d0d0a" strokeWidth={5} /></g>
 </g>;
 /** marks: [soda bottle, ten percent]. The bar is to scale: normal air has about 0.04 percent. */
 export const Percent: React.FC<P> = ({frame, fps, marks}) => {
@@ -171,7 +174,7 @@ export const Percent: React.FC<P> = ({frame, fps, marks}) => {
 
 /** marks: [1.5 times, does not rise, flows down] */
 export const Heavier: React.FC<P> = ({frame, fps, marks}) => {
-  const s = fps / 60, tip = ramp(frame, marks[0], 60 * s, 'glide') * 11, flow = ramp(frame, marks[1], 40 * s, 'glide'), run = ramp(frame, marks[2] - 20 * s, 130 * s, 'glide');
+  const s = fps / 60, tip = ramp(frame, marks[0], 60 * s, 'glide') * 11, flow = ramp(frame, marks[1], 40 * s, 'glide'), run = ramp(frame, marks[1] + 10 * s, 120 * s, 'glide');
   const box = (x: number, fill: string, t: React.ReactNode, h: number) => <g transform={`translate(${x} 0) rotate(${-tip})`}><path d="M0 0L-95 190H95Z" fill="none" stroke="#c9d8e4" strokeWidth={5} /><rect x={-85} y={190 - 0} width={170} height={150} fill={fill} stroke="#fff" strokeWidth={5} /><T x={0} y={285} size={58}>{t}</T><rect x={-120} y={340} width={240} height={14} fill="#c9d8e4" opacity={h} /></g>;
   return <Sheet>
     <g opacity={1 - flow}><path d="M960 300V850M800 850H1120" stroke="#c9d8e4" strokeWidth={18} strokeLinecap="round" /><g transform={`translate(960 300) rotate(${tip})`}><path d="M-400 0H400" stroke="#fff" strokeWidth={16} strokeLinecap="round" />{box(-400, '#3f8fc0', 'Air', 1)}{box(400, '#8e9aa3', <>CO<tspan fontSize={36} dy={12}>2</tspan></>, 1)}</g><circle cx={960} cy={300} r={20} fill={C.yellowHot} />
@@ -216,7 +219,7 @@ export const SodaLake: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60, side = ramp(frame, marks[2] - 30 * s, 50 * s, 'glide'), cap = ramp(frame, marks[1], 30 * s), press = Math.sin(frame / (14 * s)) * 9, last = ramp(frame, marks[3] - 30 * s, 40 * s, 'glide');
   const down = (x: number, y: number, k: number) => <path key={x} d={`M${x} ${y + press}v90m-28 -34l28 36l28 -36`} fill="none" stroke={C.yellowHot} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" opacity={k} />;
   return <Sheet>
-    <g opacity={side} transform={`translate(${mix(700, 500, side)} 190) scale(.72)`}><Lake><rect x={300} y={660} width={1320} height={200} fill="#dff6ff" opacity={0.16} /><Dots n={side * 220} seed="soda" frame={frame} s={s} y0={665} /></Lake>{[780, 960, 1140].map((x) => down(x, 420, side * (1 - last)))}
+    <g opacity={side} transform={`translate(${mix(700, 500, side)} 190) scale(.68)`}><Window id="kl-w1"><Lake><rect x={300} y={660} width={1320} height={200} fill="#dff6ff" opacity={0.16} /><Dots n={side * 220} seed="soda" frame={frame} s={s} y0={665} /></Lake></Window>{[780, 960, 1140].map((x) => down(x, 420, side * (1 - last)))}
       <T x={960} y={600} size={78} k={ramp(frame, marks[2] + 10 * s, 24 * s) * (1 - last)}><Y>200 m</Y> of water</T></g>
     <Bottle x={mix(960, 250, side)} y={900} k={ramp(frame, marks[0] - 14 * s, 26 * s)} frame={frame} s={s} />
     <g transform={`translate(${mix(960, 250, side)} 0)`}>{down(0, 170, cap)}</g>
@@ -230,9 +233,9 @@ export const SodaLake: React.FC<P> = ({frame, fps, marks}) => {
 export const TwoLakes: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60, a = ramp(frame, marks[0], 70 * s, 'glide'), b = ramp(frame, marks[1] - 30 * s, 40 * s, 'glide'), turn = (frame / (4.2 * s)) % 360;
   return <Sheet>
-    <g transform="translate(-60 300) scale(.54)" opacity={ramp(frame, 4 * s, 26 * s) * (1 - 0.45 * b)}><Lake><g transform={`translate(960 590) scale(1.7 1)`} opacity={a}><g transform={`rotate(${turn})`} fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round"><path d="M-150 0A150 150 0 0 1 120 -90" /><path d="M150 0A150 150 0 0 1 -120 90" /><path d="M96 -128L122 -88L78 -72" /><path d="M-96 128L-122 88L-78 72" /></g></g></Lake></g>
-    <g transform="translate(940 300) scale(.54)" opacity={b}><Lake>{[0, 1, 2].map((i) => <rect key={i} x={300} y={TOP + 175 * i} width={1320} height={175} fill={['#5fc4ee', '#1b6fa6', '#071d38'][i]} opacity={0.55} />)}{[1, 2].map((i) => <path key={i} d={`M300 ${TOP + 175 * i}H1620`} stroke="#fff" strokeWidth={6} strokeDasharray="26 18" opacity={0.75} />)}<Dots n={Math.max(0, frame - marks[2]) / (0.9 * s)} seed="two" frame={frame} s={s} y0={690} /></Lake></g>
-    <T x={458} y={250} size={66} k={ramp(frame, marks[0], 24 * s)}>Many lakes <Y>mix</Y></T><T x={1458} y={250} size={66} k={ramp(frame, marks[1], 24 * s)}>Nyos stays <Y>in layers</Y></T><T x={1458} y={890} size={66} k={ramp(frame, marks[2], 24 * s)}>Gas <tspan fill={C.danger}>builds up</tspan></T><Small>Schematic</Small>
+    <g transform="translate(70 230) scale(.45)" opacity={ramp(frame, 4 * s, 26 * s) * (1 - 0.45 * b)}><Window id="kl-w2"><Lake><g transform={`translate(960 590) scale(1.7 1)`} opacity={a}><g transform={`rotate(${turn})`} fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round"><path d="M-150 0A150 150 0 0 1 120 -90" /><path d="M150 0A150 150 0 0 1 -120 90" /><path d="M96 -128L122 -88L78 -72" /><path d="M-96 128L-122 88L-78 72" /></g></g></Lake></Window></g>
+    <g transform="translate(986 230) scale(.45)" opacity={b}><Window id="kl-w3"><Lake>{[0, 1, 2].map((i) => <rect key={i} x={300} y={TOP + 175 * i} width={1320} height={175} fill={['#5fc4ee', '#1b6fa6', '#071d38'][i]} opacity={0.55} />)}{[1, 2].map((i) => <path key={i} d={`M300 ${TOP + 175 * i}H1620`} stroke="#fff" strokeWidth={6} strokeDasharray="26 18" opacity={0.75} />)}<Dots n={Math.max(0, frame - marks[2]) / (0.9 * s)} seed="two" frame={frame} s={s} y0={690} /></Lake></Window></g>
+    <T x={502} y={250} size={66} k={ramp(frame, marks[0], 24 * s)}>Many lakes <Y>mix</Y></T><T x={1418} y={250} size={66} k={ramp(frame, marks[1], 24 * s)}>Nyos stays <Y>in layers</Y></T><T x={1418} y={790} size={66} k={ramp(frame, marks[2], 24 * s)}>Gas <tspan fill={C.danger}>builds up</tspan></T><Small>Schematic</Small>
   </Sheet>;
 };
 
@@ -241,13 +244,13 @@ export const ChainReaction: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60, jolt = frame > marks[0] ? Math.sin((frame - marks[0]) / (3 * s)) * 9 * Math.exp(-(frame - marks[0]) / (26 * s)) : 0, lift = ramp(frame, marks[1], 80 * s, 'glide'), b = ramp(frame, marks[2], 60 * s, 'glide'), c = ramp(frame, marks[3], 100 * s, 'glide'), all = ramp(frame, marks[4], 90 * s, 'glide');
   const jet = 215 * all + Math.sin(frame / (6 * s)) * 8 * all;
   return <Sheet night><g transform={`translate(${jolt} 0)`}>
-    {all > 0 ? <g opacity={all}><path d={`M${960 - 210 * all} ${TOP + 30}Q${900 - 40 * all} ${TOP - jet * 0.6} ${960 - 190 * all} ${TOP - jet}Q960 ${TOP - jet - 60} ${960 + 190 * all} ${TOP - jet}Q${1020 + 40 * all} ${TOP - jet * 0.6} ${960 + 210 * all} ${TOP + 30}Z`} fill="#eaf5f8" opacity={0.82} />{Array.from({length: 46}, (_, i) => { const q = (frame / ((70 + random(`j${i}`) * 50) * s) + random(`k${i}`)) % 1, side = random(`l${i}`) * 2 - 1; return <circle key={i} cx={960 + side * (130 + q * 420)} cy={TOP - jet * 1.1 * Math.sin(q * Math.PI * 0.9) - 10} r={7 + random(`m${i}`) * 26 * (0.4 + q)} fill="#f4fafb" opacity={0.6 * Math.sin(q * Math.PI)} />; })}</g> : null}
+    {all > 0 ? <g opacity={all}><path d={`M${960 - 210 * all} ${TOP + 30}Q${900 - 40 * all} ${TOP - jet * 0.6} ${960 - 190 * all} ${TOP - jet}Q960 ${TOP - jet - 60} ${960 + 190 * all} ${TOP - jet}Q${1020 + 40 * all} ${TOP - jet * 0.6} ${960 + 210 * all} ${TOP + 30}Z`} fill="#eaf5f8" opacity={0.82} />{Array.from({length: 46}, (_, i) => { const q = (frame / ((70 + random(`j${i}`) * 50) * s) + random(`k${i}`)) % 1, side = random(`l${i}`) * 2 - 1; return <circle key={i} cx={960 + side * (110 + q * 250)} cy={TOP - jet * 1.1 * Math.sin(q * Math.PI * 0.9) - 10} r={7 + random(`m${i}`) * 26 * (0.4 + q)} fill="#f4fafb" opacity={0.6 * Math.sin(q * Math.PI)} />; })}</g> : null}
     <Lake rust={0.55 * all} level={0}><rect x={300} y={660} width={1320} height={200} fill="#dff6ff" opacity={0.14} /><Dots n={220 * (1 - 0.7 * all)} seed="ch" frame={frame} s={s} y0={670} />
       <path d={`M${960 - 130} ${FLOOR}Q${960 - 90 - 60 * c} ${mix(760, 520, lift)} 960 ${mix(790, 480, lift)}Q${960 + 90 + 60 * c} ${mix(760, 520, lift)} ${960 + 130} ${FLOOR}Z`} fill="#071d38" opacity={0.65 * lift * (1 - all)} />
       <Bubbles k={0.22 * b + 0.38 * c + 0.4 * all} frame={frame} s={s} half={120 + 130 * c + 260 * all} from={mix(560, FLOOR - 10, c)} max={190} big={13 + 13 * all} /></Lake></g>
     <Arrow d={`M740 800V${mix(790, 520, lift)}`} k={lift * (1 - c)} color={C.yellowHot} head={[740, mix(790, 520, lift), -90]} />
     <T x={mix(960, 420, all)} y={150} size={82} k={ramp(frame, marks[2], 24 * s) * (1 - ramp(frame, marks[4] - 20 * s, 20 * s))}>Less pressure, <Y>more bubbles</Y></T>
-    <T x={420} y={150} size={82} k={ramp(frame, marks[4] + 10 * s, 24 * s)}>The lake <Y>erupts</Y></T><Small>Schematic</Small>
+    <T x={90} y={150} size={76} anchor="start" k={ramp(frame, marks[4] + 10 * s, 24 * s)}>The lake <Y>erupts</Y></T><Small>Schematic</Small>
   </Sheet>;
 };
 
@@ -255,11 +258,11 @@ export const ChainReaction: React.FC<P> = ({frame, fps, marks}) => {
 export const ShoreWave: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60, k = ramp(frame, marks[0] - 20 * s, 90 * s, 'glide'), h = ramp(frame, marks[1], 34 * s), G = 880, m = 25, y = G - 25 * m * k, w = (x: number) => Math.sin(x / 90 + frame / (13 * s)) * 9;
   return <Sheet night>
+    <path d={`M0 1080V${G + w(0) - 60 * k}Q400 ${G + w(300) - 90 * k} 760 ${mix(G, y + 210, k)}Q1000 ${mix(G, y + 30, k)} ${mix(1090, 1560, k)} ${y + w(90)}L1560 1080Z`} fill="url(#kl-water)" opacity={0.93} /><path d={`M0 ${G + w(0) - 60 * k}Q400 ${G + w(300) - 90 * k} 760 ${mix(G, y + 210, k)}Q1000 ${mix(G, y + 30, k)} ${mix(1090, 1560, k)} ${y + w(90)}`} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" />
     <path d={`M700 1080V${G}L1100 ${G - 30}Q1240 ${G - 420} 1500 200L1920 90V1080Z`} fill="url(#kl-rock)" /><path d={`M1100 ${G - 30}Q1240 ${G - 420} 1500 200L1920 90`} fill="none" stroke="#4d8b45" strokeWidth={16} />
-    <path d={`M0 1080V${G + w(0) - 60 * k}Q400 ${G + w(300) - 90 * k} 760 ${mix(G, y + 210, k)}Q1000 ${mix(G, y + 30, k)} ${mix(1090, 1372, k)} ${y + w(90)}L${mix(1100, 1300, k)} 1080Z`} fill="url(#kl-water)" opacity={0.93} /><path d={`M0 ${G + w(0) - 60 * k}Q400 ${G + w(300) - 90 * k} 760 ${mix(G, y + 210, k)}Q1000 ${mix(G, y + 30, k)} ${mix(1090, 1372, k)} ${y + w(90)}`} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" />
     <g transform={`translate(400 ${G + (1 - h) * 40})`} opacity={h}><rect x={-140} y={-25 * m} width={280} height={25 * m + 40} fill="#d9c7a5" stroke="#22160d" strokeWidth={5} />{Array.from({length: 24}, (_, i) => <rect key={i} x={-108 + (i % 3) * 82} y={-25 * m + 18 + Math.floor(i / 3) * 78} width={52} height={44} fill="#2b4a66" stroke="#22160d" strokeWidth={3} />)}</g>
     <g stroke={C.yellowHot} strokeWidth={8} strokeLinecap="round" opacity={Math.min(1, k * 5)}><path d={`M660 ${G}V${y}M636 ${G}H684M636 ${y}H684`} /></g>
-    <T x={705} y={450} size={130} anchor="start" k={ramp(frame, marks[0], 24 * s)}><Y>{Math.round(25 * k)} m</Y></T><T x={400} y={170} size={70} k={h}><Y>8</Y> floors</T><Small>Heights to scale</Small>
+    <T x={705} y={800} size={130} anchor="start" k={ramp(frame, marks[0], 24 * s)}><Y>{Math.round(25 * k)} m</Y></T><T x={400} y={170} size={70} k={h}><Y>8</Y> floors</T><Small>Heights to scale</Small>
   </Sheet>;
 };
 
@@ -277,6 +280,7 @@ const Pipe: React.FC<P & {stage: 'pump' | 'fountain' | 'breath'}> = ({frame, fps
     <g opacity={pump ? ramp(frame, marks[1] - 10 * s, 24 * s) : F ? 1 : 0} transform={`translate(1130 ${TOP - 60})`}><rect x={-46} y={-34} width={92} height={68} rx={10} fill={off > 0.5 ? '#6d7780' : C.green} stroke="#22160d" strokeWidth={5} /><path d="M-46 0H-90V20" fill="none" stroke="#22160d" strokeWidth={10} /><T x={70} y={18} size={54} anchor="start">Pump <tspan fill={off > 0.5 ? C.danger : C.green}>{off > 0.5 ? 'off' : 'on'}</tspan></T></g>
     {pump ? <><T x={430} y={130} size={78} k={ramp(frame, marks[0], 24 * s)}>One <Y>pipe</Y></T><T x={1040} y={575} size={64} anchor="start" k={ramp(frame, marks[2], 24 * s)}>Bubbles <Y>lift the water</Y></T></> : null}
     {F ? <><T x={760} y={130} size={78} anchor="end" k={ramp(frame, marks[1], 24 * s)}>About <Y>40 m</Y> high</T><T x={1040} y={575} size={64} anchor="start" k={ramp(frame, marks[2], 24 * s)}>The gas <Y>empties itself</Y></T></> : null}
+    {stage === 'breath' ? <T x={960} y={965} size={96} k={ramp(frame, marks[0], 30 * s)}>Breathing, <Y>slowly</Y></T> : null}
     <Small>Schematic. Depth to scale, fountain not</Small>
   </Sheet>;
 };
@@ -334,5 +338,5 @@ export const FallenHerd: React.FC<P> = ({frame, fps, marks}) => {
   const s = fps / 60;
   return <><Sheet night><rect y={800} width={1920} height={280} fill="#26331f" /><path d="M0 800Q300 640 640 730T1290 690T1920 760V820H0Z" fill="#16241c" /><circle cx={1500} cy={560} r={420} fill="url(#kl-glow)" opacity={0.35} /></Sheet>
     {[260, 620].map((x, i) => <Pic key={x} src="hut" x={x} y={850} w={300} k={ramp(frame, i * 6 * s, 22 * s)} flip={i === 1} />)}
-    {[960, 1210, 1460, 1710].map((x, i) => { const d = ramp(frame, marks[0] + i * 7 * s, 26 * s, 'glide'); return <Pic key={x} src="cow" x={x} y={900 + (i % 2) * 50} w={225} k={ramp(frame, marks[0] - (50 - i * 6) * s, 22 * s)} flip={i % 2 === 1} turn={d * (i % 2 ? -84 : 84)} grey={d * 0.8} />; })}</>;
+    {[960, 1210, 1460, 1710].map((x, i) => { const d = ramp(frame, marks[0] + i * 7 * s, 26 * s, 'glide'); return <Pic key={x} src="cow" x={x} y={900 + (i % 2) * 50} w={225} k={ramp(frame, marks[0] - (50 - i * 6) * s, 22 * s)} flip={i % 2 === 1} turn={d * (i % 2 ? -7 : 7)} down={d} grey={d * 0.8} />; })}</>;
 };

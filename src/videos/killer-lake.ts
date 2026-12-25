@@ -4,7 +4,9 @@ import type {Element, LngLat, VideoConfig} from '../core/types.ts';
 const LAKE: LngLat = [10.298, 6.438], NYOS: LngLat = [10.283, 6.458], CHA: LngLat = [10.229, 6.478], SUBUM: LngLat = [10.361, 6.5104], WUM: LngLat = [10.0766, 6.3878], MONOUN: LngLat = [10.587, 5.58], KIVU: LngLat = [29.1, -2.0], NYIRAGONGO: LngLat = [29.25, -1.52];
 const RED = '#E62E2D', KEY = '#FFD60A', WATER = '#00E5FF', GOOD = '#32D74B';
 /** Low ground along the valleys from terrain data, five steps of the same cloud. */
-const gas = (step: 0 | 1 | 2 | 3 | 4, at: Element['at'], until?: Element['until'], opacity = 0.6): Element => ({type: 'fill', area: `gas${step}`, color: '#EAF4F7', opacity, edge: false, flash: false, at, until, sfx: false});
+const gas = (step: 0 | 1 | 2 | 3 | 4, at: Element['at'], until?: Element['until'], opacity = 0.6): Element => ({type: 'fill', area: `gas${step}`, color: '#EAF4F7', opacity, edge: false, flash: false, soft: true, at, until, sfx: false});
+/** The present satellite photo shows a pale lake; in 1986, before that night, it was deep blue. */
+const blue = (until?: Element['until'], opacity = 0.6): Element => ({type: 'fill', area: 'lake', color: '#1467B0', opacity, edge: false, flash: false, at: 0, until, sfx: false});
 const flag = (area: string, iso2: string, at: Element['at'] = 0, until?: Element['until'], opacity = 0.78): Element => ({type: 'flag', area, iso2, at, until, opacity, sfx: false});
 const card = (component: string, ...marks: string[]): Element[] => [{type: 'card', component, full: true, marks, at: 0.1}];
 
@@ -18,7 +20,7 @@ export const killerLake: VideoConfig = {
   projection: 'globe',
   accent: KEY,
   imagery: 'esri',
-  brightness: 0.86,
+  brightness: 1,
   sway: 0.45,
   tail: 2,
   wordsPerSecond: 2.5,
@@ -38,13 +40,13 @@ export const killerLake: VideoConfig = {
   ],
   beats: [
     {
-      chapter: 'वो सुबह', say: 'एक रात। एक झील। और **सत्रह सौ** से ज़्यादा मौतें।', hero: 'the lake alone in the dark', grade: 'data',
-      elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'One night', center: [10.272, 6.438], at: 0.1, size: 110}, {type: 'label', text: '**1,700+** deaths', center: [10.326, 6.438], at: 'सत्रह', size: 110}],
+      chapter: 'वो सुबह', say: 'एक रात। एक झील। और **सत्रह सौ** से ज़्यादा मौतें।', hero: 'the lake alone in the dark',
+      elements: [blue(), {type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'One night', center: [10.27, 6.438], at: 0.1, size: 110}, {type: 'label', text: '**1,700+** deaths', center: [10.33, 6.438], at: 'सत्रह', size: 110}],
     },
     {
       say: 'ना बाढ़ आई। ना आग लगी। घर वैसे के वैसे खड़े थे।', hero: 'huts in the valley, untouched',
       camera: [{center: NYOS, zoom: 13.6, duration: 1.8}],
-      elements: [{type: 'sticker', src: 'library/hut.png', center: [10.279, 6.456], width: 230, at: 0.2}, {type: 'sticker', src: 'library/hut.png', center: [10.288, 6.459], width: 200, at: 0.5}, {type: 'label', text: 'No **flood**', center: [10.268, 6.466], at: 'बाढ़', size: 96}, {type: 'label', text: 'No **fire**', center: [10.299, 6.466], at: 'आग', size: 96}],
+      elements: [blue(), {type: 'sticker', src: 'library/hut.png', center: [10.279, 6.456], width: 230, at: 0.2}, {type: 'sticker', src: 'library/hut.png', center: [10.288, 6.459], width: 200, at: 0.5}, {type: 'label', text: 'No **flood**', center: [10.268, 6.466], at: 'बाढ़', size: 96}, {type: 'label', text: 'No **fire**', center: [10.299, 6.466], at: 'आग', size: 96}],
     },
     {say: 'कई लोग अपने बिस्तर में थे, चादर ओढ़े हुए। जैसे बस सो रहे हों। और बाहर? गायों के पूरे झुंड, जहाँ खड़े थे, वहीं गिरे हुए।', hero: 'a quiet village, then the herd falls', elements: card('FallenHerd', 'गिरे')},
     {
@@ -52,32 +54,32 @@ export const killerLake: VideoConfig = {
       camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.6}],
       elements: [gas(4, 'आया', 'ग़ायब', 0.5), {type: 'label', text: 'The killer **vanished**', center: [10.295, 6.51], at: 'ग़ायब', size: 110, until: '+1s'}],
     },
-    {say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the question over the dark valley', grade: 'data', elements: [{type: 'light', center: [10.295, 6.466], radius: 420, at: 0}, {type: 'label', text: '**Who** killed them?', center: [10.295, 6.466], at: 'किसने', size: 130, until: '+1s'}, {type: 'shake', at: 'मारा'}]},
+    {say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the question over the dark valley', elements: [{type: 'light', center: [10.295, 6.466], radius: 420, at: 0}, {type: 'label', text: '**Who** killed them?', center: [10.295, 6.466], at: 'किसने', size: 130, until: '+1s'}, {type: 'shake', at: 'मारा'}]},
     {
       chapter: 'वारदात की जगह', say: 'ये है अफ़्रीका। और यहाँ, नाइजीरिया के बग़ल में, कैमरून।', hero: 'Cameroon in its flag',
-      camera: [{center: [11, 6], zoom: 3.9, duration: 2.6}],
-      elements: [flag('cmr', 'cm', 'कैमरून', '+1.2s'), {type: 'label', text: 'Nigeria', center: [8, 9.8], at: 'नाइजीरिया', size: 76}, {type: 'label', text: '**Cameroon**', center: [12.9, 4.6], at: 'कैमरून', size: 100, until: '+1.5s'}],
+      camera: [{center: [11.5, 6.5], zoom: 4.9, duration: 2.6}],
+      elements: [flag('cmr', 'cm', 'कैमरून', '+1.2s'), {type: 'label', text: 'Nigeria', center: [6.8, 9.6], at: 'नाइजीरिया', size: 76}, {type: 'label', text: '**Cameroon**', center: [14.2, 1.4], at: 'कैमरून', size: 100, until: '+1.5s'}],
     },
     {
       say: 'इसके उत्तर-पश्चिम के पहाड़ों में, एक छोटी सी झील है। नाम है, नीओस।', hero: 'the dive to a tiny lake',
       camera: [{center: LAKE, zoom: 13.4, duration: 3.4, ease: 'dive'}],
-      elements: [{type: 'label', text: 'Lake **Nyos**', center: [10.324, 6.438], at: 'नीओस', size: 120, until: '+1.1s'}],
+      elements: [blue('+1'), {type: 'label', text: 'Lake **Nyos**', center: [10.329, 6.438], at: 'नीओस', size: 120, until: '+1.1s'}],
     },
     {
       say: 'लंबाई, सिर्फ़ दो किलोमीटर के आस-पास। पैदल चलो, तो आधे घंटे में पार।', hero: 'two kilometres from end to end',
       camera: [{center: LAKE, zoom: 14, duration: 1.4}],
-      elements: [{type: 'measure', from: [10.2965, 6.4458], to: [10.3, 6.4302], text: 'about 2 km', at: 'लंबाई', size: 80}, {type: 'label', text: '**30 min** on foot', center: [10.317, 6.438], at: 'पैदल', size: 84}],
+      elements: [{type: 'measure', from: [10.2965, 6.4458], to: [10.3, 6.4302], text: 'about 2 km', at: 'लंबाई', size: 80}, {type: 'label', text: '**30 min** on foot', center: [10.321, 6.438], at: 'पैदल', size: 84}],
     },
     {say: 'पर गहराई? **दो सौ आठ मीटर।** यानी क़ुतुब मीनार से, लगभग तीन गुना।', hero: 'three towers under water', elements: card('NyosDepth', 'दो', 'क़ुतुब')},
     {
       say: 'पानी, गहरा नीला। चारों तरफ़ हरी पहाड़ियाँ। नीचे घाटी में गाँव।', hero: 'blue lake, green hills, villages below',
       camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.8}],
-      elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 'नीला'}, {type: 'pin', text: 'Nyos', center: NYOS, at: 'गाँव', side: 'left', until: '+0.9s'}, {type: 'pin', text: 'Cha', center: CHA, at: 'गाँव', side: 'left', until: '+0.9s'}, {type: 'pin', text: 'Subum', center: SUBUM, at: 'गाँव', until: '+0.9s'}],
+      elements: [{type: 'fill', area: 'lake', color: '#1467B0', opacity: 0.6, at: 'नीला'}, {type: 'pin', text: 'Nyos', center: NYOS, at: 'गाँव', side: 'left', until: '+0.9s'}, {type: 'pin', text: 'Cha', center: CHA, at: 'गाँव', side: 'left', until: '+0.9s'}, {type: 'pin', text: 'Subum', center: SUBUM, at: 'गाँव', until: '+0.9s'}],
     },
-    {say: 'देखने में, ये दुनिया की सबसे शांत जगहों में से एक थी।', hero: 'the calm lake', camera: [{center: LAKE, zoom: 13.5, duration: 2.2}], elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 0, flash: false, sfx: false}, {type: 'label', text: 'So **quiet**', center: [10.324, 6.438], at: 'शांत', size: 110}]},
+    {say: 'देखने में, ये दुनिया की सबसे शांत जगहों में से एक थी।', hero: 'the calm lake', camera: [{center: LAKE, zoom: 13.5, duration: 2.2}], elements: [blue(), {type: 'label', text: 'So **quiet**', center: [10.324, 6.438], at: 'शांत', size: 110}]},
     {
       chapter: 'वो रात', say: 'इक्कीस अगस्त, उन्नीस सौ छियासी। गुरुवार की रात।', hero: 'back to 21 August 1986', grade: 'data',
-      elements: [{type: 'film', text: '1986', at: 'उन्नीस'}, {type: 'label', text: '21 August **1986**', center: [10.298, 6.46], at: 'गुरुवार', size: 110, until: '+0.6s'}],
+      elements: [blue('+3'), {type: 'film', text: '1986', at: 'उन्नीस'}, {type: 'label', text: '21 August **1986**', center: [10.298, 6.46], at: 'गुरुवार', size: 110, until: '+0.6s'}],
     },
     {say: 'शाम को तेज़ बारिश हुई थी। फिर मौसम शांत हो गया।', hero: 'rain over the lake, then calm', grade: 'data', elements: [{type: 'weather', kind: 'rain', center: LAKE, radius: 420, at: 'बारिश', until: 'फिर'}, {type: 'label', text: 'Evening **rain**', center: [10.326, 6.438], at: 'शाम', until: 'फिर', size: 92}, {type: 'label', text: 'Then **calm**', center: [10.326, 6.438], at: 'शांत', size: 92, until: '+0.4s'}]},
     {say: 'रात के क़रीब साढ़े नौ बजे, झील की तरफ़ से एक गड़गड़ाहट आई। सिर्फ़ पंद्रह-बीस सेकंड।', hero: 'a rumble from the lake', grade: 'data', elements: [{type: 'label', text: 'About **9:30 pm**', center: [10.326, 6.438], at: 'साढ़े', size: 100}, {type: 'radar', center: LAKE, color: KEY, at: 'गड़गड़ाहट'}, {type: 'label', text: 'A **rumble**, 15-20 s', center: [10.298, 6.459], at: 'गड़गड़ाहट', size: 84}]},
@@ -98,7 +100,7 @@ export const killerLake: VideoConfig = {
       elements: [{type: 'measure', from: LAKE, to: SUBUM, text: 'about 10 km', at: 'दस', size: 78}, {type: 'label', text: '**Subum**', center: [10.387, 6.5104], at: 'सुबुम', size: 96}, {type: 'label', text: 'A strange **smell**', center: [10.387, 6.488], at: 'बदबू', size: 76, until: '+1.1s'}],
     },
     {
-      say: 'उन्होंने अपनी बेटी की तरफ़ जाने की कोशिश की। और गिर पड़े। आँख खुली, तो अगली सुबह हो चुकी थी। उनकी बेटी अब इस दुनिया में नहीं थी।', hero: 'one house, the next morning', grade: 'data',
+      say: 'उन्होंने अपनी बेटी की तरफ़ जाने की कोशिश की। और गिर पड़े। आँख खुली, तो अगली सुबह हो चुकी थी। उनकी बेटी अब इस दुनिया में नहीं थी।', hero: 'one house, the next morning',
       camera: [{center: SUBUM, zoom: 13.8, duration: 1.8}],
       elements: [{type: 'light', center: SUBUM, radius: 340, at: 0}, {type: 'sticker', src: 'library/hut.png', center: SUBUM, width: 270, at: 0.3}, {type: 'label', text: '**Next** morning', center: [10.361, 6.5205], at: 'अगली', size: 100}],
     },
@@ -127,7 +129,7 @@ export const killerLake: VideoConfig = {
     },
     {say: 'तीसरा शक, कोई हथियार। एक रिपोर्टर को ये मंज़र, न्यूट्रॉन बम के बाद जैसा लगा।', hero: 'suspect three', elements: [{type: 'sticker', src: 'library/bomb.png', center: [10.295, 6.458], width: 270, at: 'हथियार'}, {type: 'label', text: 'Suspect 3: **a weapon**', center: [10.295, 6.489], at: 'हथियार', size: 96}]},
     {say: 'पर ना धमाके का निशान था, ना जले हुए कपड़े। और पेड़-पौधे? लगभग वैसे के वैसे।', hero: 'no trace of a blast', elements: [{type: 'sticker', src: 'library/bomb.png', center: [10.295, 6.458], width: 270, at: 0, sfx: false}, {type: 'label', text: 'No **blast**', center: [10.257, 6.464], at: 'धमाके', size: 84}, {type: 'label', text: 'No **burns**', center: [10.333, 6.464], at: 'जले', size: 84}, {type: 'x', center: [10.295, 6.461], at: 'जले'}, {type: 'label', text: 'Plants almost **untouched**', center: [10.295, 6.437], at: 'पेड़-पौधे', size: 84}]},
-    {say: 'वहाँ के कई लोगों का मानना था, कि ये झील में रहने वाली एक आत्मा का ग़ुस्सा है।', hero: 'the lake in the dark', grade: 'data', camera: [{center: LAKE, zoom: 13.5, duration: 1.8}], elements: [{type: 'light', center: LAKE, radius: 340, at: 0.2}, {type: 'fill', area: 'lake', color: '#7FD4F0', opacity: 0.4, at: 'झील'}, {type: 'label', text: 'A **spirit** of the lake?', center: [10.298, 6.458], at: 'आत्मा', size: 96, until: '+1.3s'}]},
+    {say: 'वहाँ के कई लोगों का मानना था, कि ये झील में रहने वाली एक आत्मा का ग़ुस्सा है।', hero: 'the lake in the dark', camera: [{center: LAKE, zoom: 13.5, duration: 1.8}], elements: [{type: 'light', center: LAKE, radius: 340, at: 0.2}, {type: 'fill', area: 'lake', color: '#7FD4F0', opacity: 0.4, at: 'झील'}, {type: 'label', text: 'A **spirit** of the lake?', center: [10.298, 6.458], at: 'आत्मा', size: 96, until: '+1.3s'}]},
     {say: 'और सच कहें, तो एक बात में वो सही थे। जवाब झील के अंदर ही था।', hero: 'closer to the water', grade: 'data', camera: [{center: LAKE, zoom: 14.3, duration: 3}], elements: [{type: 'fill', area: 'lake', color: '#7FD4F0', opacity: 0.4, at: 0, flash: false, sfx: false}, {type: 'label', text: '**Inside** the lake', center: LAKE, at: 'अंदर', size: 110, until: '+0.9s'}]},
     {chapter: 'तीन सुराग़', say: 'क्योंकि क़ातिल ने, **तीन सुराग़** छोड़े थे।', hero: 'three clues', grade: 'data', camera: [{center: [10.295, 6.466], zoom: 12.2, duration: 1.6}], elements: [{type: 'label', text: '**3** clues', center: [10.295, 6.466], at: 'तीन', size: 170}]},
     {say: 'पहला सुराग़, एक लैंप। कई घरों में तेल के लैंप बुझे हुए मिले। पर उनमें **तेल बाक़ी** था। यानी तेल ख़त्म नहीं हुआ था। हवा में कुछ ऐसा था, जिसने आग का दम घोंट दिया।', hero: 'the lamp goes out with oil inside', elements: card('LampClue', 'बुझे', 'बाक़ी', 'दम')},
@@ -144,7 +146,7 @@ export const killerLake: VideoConfig = {
       elements: [gas(0, 'कटोरा', 'छलकी'), {type: 'label', text: 'The bowl **fills**', center: [10.335, 6.432], at: 'कटोरा', until: 'छलकी', size: 84}, gas(1, 'छलकी', 'घाटियों'), gas(2, 'घाटियों', 'उतर'), gas(3, 'उतर'), {type: 'label', text: 'Down the **valleys**', center: [10.295, 6.51], at: 'घाटियों', size: 100, until: '+0.4s'}],
     },
     {say: 'सामने थे गाँव। और उनमें, सोते हुए लोग।', hero: 'the villages under the cloud', grade: 'data', elements: [gas(4, 0), {type: 'label', text: 'Cha', center: [10.212, 6.478], at: 'गाँव', size: 84}, {type: 'label', text: 'Nyos', center: [10.27, 6.468], at: 'गाँव', size: 84}, {type: 'label', text: 'Subum', center: [10.38, 6.5104], at: 'गाँव', size: 84}, {type: 'label', text: '**Asleep**', center: [10.33, 6.45], at: 'सोते', size: 110, until: '+0.3s'}]},
-    {say: 'पर इतनी सारी गैस, एक झील के अंदर आई कहाँ से?', hero: 'back to the lake', grade: 'data', camera: [{center: LAKE, zoom: 13.8, duration: 1.4}], elements: [{type: 'light', center: LAKE, radius: 360, at: 0}, {type: 'label', text: 'From **where?**', center: LAKE, at: 'झील', size: 130}]},
+    {say: 'पर इतनी सारी गैस, एक झील के अंदर आई कहाँ से?', hero: 'back to the lake', camera: [{center: LAKE, zoom: 13.8, duration: 1.4}], elements: [{type: 'light', center: LAKE, radius: 360, at: 0}, {type: 'label', text: 'From **where?**', center: LAKE, at: 'झील', size: 130}]},
     {chapter: 'सोडा की बोतल', say: 'ज़मीन के बहुत नीचे, मैग्मा है। उससे धीरे-धीरे गैस रिसती है। वो भूमिगत पानी में घुलती है, और उसी के साथ झील की तली में पहुँच जाती है।', hero: 'gas climbs from the magma', elements: card('GasSource', 'मैग्मा', 'गैस', 'भूमिगत', 'तली')},
     {say: 'अब सोडा की बंद बोतल सोचिए। गैस अंदर है, पर दिखती नहीं। क्योंकि ढक्कन का दबाव उसे रोके रखता है। नीओस में ढक्कन का काम, ऊपर का दो सौ मीटर पानी कर रहा था। इतने दबाव में, एक लीटर पानी अपने अंदर **पंद्रह लीटर** तक गैस छुपा सकता है।', hero: 'the bottle and its cap', elements: card('SodaLake', 'सोडा', 'ढक्कन', 'नीओस', 'पंद्रह')},
     {say: 'ठंडे देशों में, कई झीलों का पानी मौसम के साथ ऊपर-नीचे होता रहता है। गैस निकल जाती है। पर नीओस का पानी, परतों में बँटा रहा। नीचे की परत, नीचे ही रही। और गैस, जमा होती रही।', hero: 'one lake mixes, one does not', elements: card('TwoLakes', 'ऊपर-नीचे', 'परतों', 'जमा')},
@@ -160,7 +162,7 @@ export const killerLake: VideoConfig = {
       camera: [{center: LAKE, zoom: 13.4, duration: 1.4}],
       elements: [{type: 'label', text: 'Landslide?', center: [10.268, 6.446], at: 'मिट्टी', size: 84}, {type: 'label', text: 'Cold rain?', center: [10.298, 6.459], at: 'बारिश', size: 84}, {type: 'label', text: 'Wind?', center: [10.327, 6.446], at: 'हवा', size: 84}, {type: 'label', text: '**Nobody** knows', center: [10.298, 6.428], at: 'कोई', size: 104}],
     },
-    {chapter: 'वो चेतावनी', say: 'पर इस कहानी का सबसे दर्दनाक हिस्सा, ये नहीं है। ये पहली बार नहीं हुआ था।', hero: 'the dark lake again', grade: 'data', elements: [{type: 'light', center: LAKE, radius: 340, at: 0}, {type: 'label', text: 'Not the **first** time', center: [10.298, 6.458], at: 'पहली', size: 120, until: '+0.5s'}]},
+    {chapter: 'वो चेतावनी', say: 'पर इस कहानी का सबसे दर्दनाक हिस्सा, ये नहीं है। ये पहली बार नहीं हुआ था।', hero: 'the dark lake again', elements: [{type: 'light', center: LAKE, radius: 340, at: 0}, {type: 'label', text: 'Not the **first** time', center: [10.298, 6.458], at: 'पहली', size: 120, until: '+0.5s'}]},
     {
       say: 'नीओस से सिर्फ़ **पंचानवे किलोमीटर** दूर, एक और झील है। मोनून।', hero: 'a second lake to the south',
       camera: [{center: [10.5, 6.0], zoom: 8.7, duration: 2}],
@@ -209,7 +211,7 @@ export const killerLake: VideoConfig = {
     {say: 'वैज्ञानिकों ने गैस नापी है। वो अभी उस हद से नीचे है, जहाँ झील ख़ुद फट पड़े। उनके मुताबिक़, फ़िलहाल कोई तुरंत ख़तरा नहीं है। बस नज़र रखना ज़रूरी है।', hero: 'below the danger line', elements: card('GasLimit', 'नीचे', 'तुरंत', 'नज़र')},
     {say: 'और रवांडा ने तो कमाल ही कर दिया। वो इसी झील से मीथेन निकालता है, और उससे बिजली बनाता है।', hero: 'Rwanda turns the gas into power', elements: [flag('rwa', 'rw', 'रवांडा', undefined, 0.7), {type: 'fill', area: 'kivu', color: WATER, opacity: 0.6, at: 0, flash: false, sfx: false}, {type: 'route', points: [[29.2, -2.05], [29.95, -1.95]], color: KEY, glow: true, arrow: true, draw: 1.2, at: 'मीथेन'}, {type: 'label', text: 'Methane', center: [28.72, -1.75], at: 'मीथेन', size: 84}, {type: 'label', text: '**Electricity**', center: [30.0, -2.2], at: 'उससे', size: 100}]},
     {say: 'दो हज़ार पच्चीस में, देश की बिजली का क़रीब **पाँचवाँ हिस्सा,** इसी झील की गैस से आया। जिस गैस से डर है, उसी से घरों में रोशनी है।', hero: 'one home in five is lit', elements: card('KivuPower', 'पाँचवाँ', 'रोशनी')},
-    {chapter: 'अंत', say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the first question again', grade: 'data', camera: [{center: LAKE, zoom: 13.4, duration: 2.6}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+0.9s'}]},
+    {chapter: 'अंत', say: 'तो उस रात, इन लोगों को **किसने मारा?**', hero: 'the first question again', camera: [{center: LAKE, zoom: 13.4, duration: 2.6}], elements: [{type: 'light', center: LAKE, radius: 330, at: 0}, {type: 'label', text: 'So, **who** killed them?', center: [10.298, 6.457], at: 'किसने', size: 110, until: '+0.9s'}]},
     {say: 'ना किसी बम ने। ना आग ने। ना किसी दुश्मन ने।', hero: 'three times no', grade: 'data', elements: [{type: 'label', text: 'No **bomb**', center: [10.268, 6.438], at: 'बम', size: 96}, {type: 'label', text: 'No **fire**', center: [10.298, 6.457], at: 'आग', size: 96}, {type: 'label', text: 'No **enemy**', center: [10.328, 6.438], at: 'दुश्मन', size: 96, until: '+0.6s'}]},
     {say: 'एक ऐसी गैस ने, जो इस वक़्त भी आपकी साँस में है।', hero: 'the gas in your breath', grade: 'data', elements: [gas(0, 'गैस', '+0', 0.55), {type: 'label', text: 'It is in **your breath**', center: [10.298, 6.457], at: 'साँस', size: 110, until: '+1.2s'}]},
     {say: 'नीओस बरसों से, अपनी साँस रोके बैठी थी। और उस रात, उसने बस एक बार, **साँस छोड़** दी।', hero: 'the lake breathes out', grade: 'data', camera: [{at: 'और', center: [10.295, 6.462], zoom: 12.3, duration: 2.2}], elements: [{type: 'fill', area: 'lake', color: '#1E7FC4', opacity: 0.55, at: 0.2, sfx: false}, gas(0, 'बस', 'साँस छोड़'), gas(4, 'साँस छोड़'), {type: 'label', text: 'One **breath**', center: [10.295, 6.51], at: 'बस', size: 120}]},

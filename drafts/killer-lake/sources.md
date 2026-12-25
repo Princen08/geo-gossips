@@ -37,3 +37,10 @@ USGS = Open-File Report 87-97, the American field team of 1986, read in full whe
 | About a fifth (21% in 2025) of Rwanda's electricity | New Times / allAfrica, 7 May 2026, Rwanda Development Board, search summary. Older reports say 25 to 30% |
 
 Left out: how far the gas stayed deadly (USGS: deaths up to 10 km; others: 23 to 25 km), the speed of the cloud (USGS could not determine it).
+
+## Pictures and shapes
+- Photo of the red-brown lake: Jack Lockwood, US Geological Survey, 1986, public domain (Wikimedia Commons, Nyos_Lake.jpg).
+- Lake outline and the places Cha, Subum, Wum: OpenStreetMap contributors (ODbL). Lake Kivu and borders: Natural Earth.
+- Gas cloud: `scripts/shapes/killer-lake.py`, low ground along the valleys from the open Terrarium elevation tiles, 26 square km. The USGS report estimates 29. An illustration, not a survey.
+- Nyos village of 1986: in the valley north of the lake after the USGS report. OpenStreetMap shows today's Nyos south-west of it. Label approximate.
+- All other pictures are drawings: `src/components/killerLakeCards.tsx`.

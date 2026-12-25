@@ -227,6 +227,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         map.addLayer({id: `${id}-m`, type: 'fill', source: id, paint: {'fill-color': color, 'fill-opacity': 0, 'fill-antialias': false}});
         enableMultiply(map, `${id}-m`);
       }
+      if (el.soft) for (const [i, w] of [26, 60].entries()) map.addLayer({id: `${id}-s${i}`, type: 'line', source: id, layout: {'line-join': 'round'}, paint: {'line-color': color, 'line-width': w, 'line-blur': w * 0.9, 'line-opacity': 0}});
       map.addLayer({id, type: 'fill', source: id, paint: {'fill-color': color, 'fill-opacity': 0}});
       if (el.edge !== false) map.addLayer({id: `${id}-e`, type: 'line', source: id, layout: {'line-join': 'round'}, paint: {'line-color': '#fff', 'line-width': 2.2, 'line-blur': 0.6, 'line-opacity': 0}});
       const pattern = el.hatch || el.texture;
@@ -245,6 +246,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
         // Multiply carries the colour; a thin normal tint keeps dark terrain from swallowing it.
         if (deep) map.setPaintProperty(`${id}-m`, 'fill-opacity', Math.min(0.99, max * 1.9) * o);
         map.setPaintProperty(id, 'fill-opacity', Math.max(max * (deep ? 0.3 : el.hatch ? 0.5 : 1), 0.86 * flash) * o);
+        if (el.soft) for (const i of [0, 1]) map.setPaintProperty(`${id}-s${i}`, 'line-opacity', max * o * (i ? 0.5 : 0.8));
         if (pattern) map.setPaintProperty(`${id}-h`, 'fill-opacity', (el.texture ? 0.8 : 0.35) * o);
       });
     }
