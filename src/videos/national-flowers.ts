@@ -1,10 +1,10 @@
 import type {Element, LngLat, VideoConfig} from '../core/types.ts';
 
-const flag = (area: string, iso2: string, at: Element['at'], until?: Element['until'], opacity = 0.78): Element => ({type: 'flag', area, iso2, at, until, opacity, mainland: area === 'sct', sfx: false});
+const flag = (area: string, iso2: string, at: Element['at'], until?: Element['until'], opacity = 0.78): Element => ({type: 'flag', area, iso2, at, until, opacity, mainland: ['sct', 'usa', 'fra'].includes(area), sfx: false});
 /** Red, yellow, pink and violet tulips from one cut-out. */
 const HUES = [0, 48, 330, 280];
 const F = (name: string) => `library/${name}.png`;
-const small = (name: string, center: LngLat, at: number, width = 170): Element => ({type: 'sticker', src: F(name), center, width, at, until: 'नेशनल', sfx: at > 0.3 ? 'tap' : false});
+const small = (name: string, center: LngLat, at: number, width = 170, until?: Element['until']): Element => ({type: 'sticker', src: F(name), center, width, at, until, sfx: at > 0.3 ? 'tap' : false});
 
 export const nationalFlowers: VideoConfig = {
   id: 'national-flowers',
@@ -42,9 +42,9 @@ export const nationalFlowers: VideoConfig = {
       say: 'सोचो अगर हर देश अपना **नेशनल फ्लावर** बन जाए—',
       hero: 'the whole world in bloom, a flower on every country',
       elements: [
-        small('lotus', [79, 21], 0, 300), small('iris', [6, 46], 0.35, 190), small('rafflesia', [115, -2], 0.55, 230), small('cherry-blossom', [136, 38], 0.75, 190),
+        small('lotus', [79, 21], 0, 300), small('iris', [6, 46], 0.35, 190), small('rafflesia', [115, -2], 0.55, 230, '+1'), small('cherry-blossom', [136, 38], 0.75, 190, '+1'),
         {type: 'hook', text: 'If countries\nwere flowers', y: 330},
-      ].map((e) => ('until' in e ? {...e, until: undefined} : e)) as Element[],
+      ],
     },
     {
       say: 'इंडिया **कमल** बनेगा, पर स्कॉटलैंड सबको **कांटे** चुभोएगा!',
@@ -73,20 +73,20 @@ export const nationalFlowers: VideoConfig = {
       camera: [{center: [139, 40], zoom: 4.45, pitch: 0, bearing: 0, duration: 1.2}],
       elements: [
         flag('jpn', 'jp', 0, undefined, 0.88),
-        {type: 'bloom', area: 'jpn', src: F('cherry-blossom'), stay: true, at: 'ब्लॉसम'},
-        {type: 'petals', src: F('cherry-blossom'), area: 'jpn', to: [153, 45], count: 90, at: 'गुलाबी'},
+        {type: 'bloom', area: 'jpn', src: F('cherry-blossom'), stay: true, at: 'गुलाबी'},
+        {type: 'petals', src: F('cherry-blossom'), area: 'jpn', to: [153, 45], count: 90, at: 'पंखुड़ियों'},
         {type: 'label', text: 'Japan\n**Cherry blossom**', center: [138, 50.2], at: 'जापान', size: 88},
       ],
     },
     {
       say: 'और **नीदरलैंड्स** एक रंग-बिरंगा **ट्यूलिप** गार्डन बनकर पूरे यूरोप को महका देता है।',
       hero: 'the Netherlands becomes a tulip garden that scents all Europe',
-      camera: [{center: [5.4, 52.75], zoom: 6.4, pitch: 0, bearing: 0, duration: 1.9}, {at: 'पूरे', center: [11, 51.5], zoom: 4.5, duration: 1.4}],
+      camera: [{center: [5.4, 52.75], zoom: 6.4, pitch: 0, bearing: 0, duration: 1.9}, {at: 'यूरोप', center: [11, 51.5], zoom: 4.5, duration: 1.4}],
       elements: [
         flag('nld', 'nl', 'नीदरलैंड्स', undefined, 0.85),
-        {type: 'bloom', area: 'nld', src: F('tulip'), hues: HUES, stay: true, at: 'रंग-बिरंगा'},
-        {type: 'garden', area: 'nld', src: F('tulip'), hues: HUES, count: 11, width: 150, at: 'ट्यूलिप'},
-        {type: 'petals', src: F('tulip'), hues: HUES, center: [5.4, 52.2], to: [21, 47], count: 110, size: 44, at: 'पूरे'},
+        {type: 'bloom', area: 'nld', src: F('tulip'), hues: HUES, stay: true, at: 'ट्यूलिप'},
+        {type: 'garden', area: 'nld', src: F('tulip'), hues: HUES, count: 11, width: 150, at: 'गार्डन'},
+        {type: 'petals', src: F('tulip'), hues: HUES, center: [5.4, 52.2], to: [21, 47], count: 110, size: 44, at: 'यूरोप'},
         {type: 'label', text: 'Netherlands\n**Tulip**', center: [5.0, 54.85], at: 'एक', until: 'यूरोप', size: 96, dy: -20},
       ],
     },
@@ -95,8 +95,8 @@ export const nationalFlowers: VideoConfig = {
       hero: 'the USA closes into one huge red rose',
       camera: [{center: [-97, 44], zoom: 3.25, pitch: 0, bearing: 0, duration: 1.25}],
       elements: [
-        flag('usa', 'us', 0, 'में'),
-        {type: 'bloom', area: 'usa', src: F('rose'), width: 620, center: [-97, 38], at: 'लाल', open: 'में', until: '+1', glow: '#c01228'},
+        flag('usa', 'us', 0, 'बदल'),
+        {type: 'bloom', area: 'usa', src: F('rose'), width: 620, center: [-97, 38], at: 'गुलाब', open: 'बदल', until: '+1', glow: '#c01228'},
         {type: 'label', text: 'USA\n**Rose**', center: [-97, 62], at: 'बड़े', size: 104},
       ],
     },

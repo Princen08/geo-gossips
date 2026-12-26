@@ -56,11 +56,11 @@
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
-| "the country turns into a flower" (or any one thing) | `flag` until the word, then `bloom`: copies of the cut-out cover the land inside its border, on `open` the outline bends into the big flower. `motion` float, strut or jab. `stay: true` keeps the land covered instead. Start `at` one word after the name so the flag is seen first. See `national-flowers.ts` |
+| "the country turns into a flower" (or any one thing) | `flag` until the word, then `bloom`: copies of the cut-out cover the land inside its border, on `open` the outline bends into the big flower. `motion` float, strut or jab. `stay: true` keeps the land covered instead. Start `at` only after the camera has arrived, or nobody sees the flag: stills hide this, look at frames every 0.5 s of the draft. See `national-flowers.ts` |
 | "a garden", "it blows away in petals" | `garden` (cut-outs grow all over an area, `hues` for several colours), `petals` |
 | "it stinks", neighbours hold their noses | `stink` from the source to the neighbours, `flagBuddy` with `then: {mood: 'stink', at}` (clothes peg) |
 | "it jumps with pain" | `flag`, then `hop`: the piece of map itself jumps with a face. Together with `shake` |
-| Scotland, England, Wales | area `{unit: 'SCT'}`, flags `gb-sct`, `gb-eng`; `mainland: true` on a flag whose far islands would blow it up |
+| Scotland, England, Wales | area `{unit: 'SCT'}`, flags `gb-sct`, `gb-eng`; `mainland: true` on a flag whose far parts would blow it up (Scotland, the USA with Alaska: without it no stars, France) |
 
 ## Copyable beats
 
