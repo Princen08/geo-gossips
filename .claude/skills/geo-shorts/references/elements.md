@@ -31,6 +31,10 @@
 | "it is splitting apart", "it will drift away", land that becomes an island | `breakaway`: a GeoJSON piece of the real satellite ground turns clockwise around `pole` and sea fills the gap. Cut the shape from published plate or coast data and say it is not to scale. Example: `africa-rift.ts` |
 | "volcanoes are active" | `eruption`: the library volcano on the real place with real simulated fire, smoke and sparks, and glowing streams. Put `shake` on the same word |
 | "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
+| "it became an empire", "it got its land back" | `grow`: the real flag swells from the country over the exact old boundary (`empires-return.ts`) |
+| "it turned into a monster", "it is shocked" | `face` (`angry`, `shocked`) on the territory, 2-3 s, a joke once or twice in a video |
+| "five empires on one piece of land" | `pile`: real flags drop onto one place, a name beside each |
+| "the map crashes" (last line only) | `crash` with `text`, plus `shake` on the same word |
 | "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |
 | "seven families", "all connected" | `network`, lines on the word in `link` |
 | "in 1815", a jump into the past or back | `film` with the year, at the start of the new time. The map stays satellite |
@@ -125,3 +129,4 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 - A move that ends after the video ends never shows its payoff. The last pull-back takes about 2 s: start it that much before the last word, or raise `tail`.
 - Labels stay to the end of their beat. If the camera zooms on inside the beat, end them with `until`, or they get cut by the frame.
 - At zoom 1-1.5 most of the frame is blue table. Use it for a second, for scale, not as a resting place.
+- Lettering that starts while the camera still flies appears off screen or at the edge: cue it on the word nearest to the landing. Look at the moving draft for this, stills hide it.

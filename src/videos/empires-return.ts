@@ -77,7 +77,7 @@ export const empiresReturn: VideoConfig = {
         {type: 'flag', area: 'ita', iso2: 'it', at: 'इटली', until: 'बनकर', opacity: 0.9, sfx: false},
         {type: 'grow', area: 'rome', iso2: 'it', center: [12.5, 42], at: 'रोमन', duration: 1.7, opacity: 0.74},
         {type: 'label', sfx: 'typing', text: 'Roman Empire', center: [15, 56.5], at: 'रोमन', size: 100, dy: -30},
-        {type: 'groundLabel', text: 'Mediterranean', kind: 'water', glow: '#1E9BFF', center: [18, 34.6], widthKm: 2300, at: 'पूरे'},
+        {type: 'groundLabel', text: 'Mediterranean', kind: 'water', glow: '#1E9BFF', center: [22.2, 34.1], widthKm: 1750, at: 'पूरे'},
       ],
     },
     {
@@ -86,7 +86,7 @@ export const empiresReturn: VideoConfig = {
       camera: [{center: [-62, -19], zoom: 2.72, pitch: 0, bearing: 0, duration: 1.3}],
       elements: [
         ...flags('es', ['spainAmerica'], 'पूरा', 0.8), {type: 'border', area: 'spainAmerica', color: ES, draw: 1, at: 'पूरा', sfx: false},
-        {type: 'label', sfx: 'typing', text: 'Spain', center: [-72, 17], at: 'पूरा', size: 110, dx: 160, dy: -10},
+        {type: 'label', sfx: 'typing', text: 'Spain', center: [-72, 17], at: 'साउथ', size: 110, dx: 160, dy: -10},
         {type: 'fill', area: 'bra', color: ES, hatch: true, opacity: 0.6, at: 'साउथ'},
         {type: 'label', text: 'Brazil', sub: '1580–1640', center: [-52, -10], at: 'साउथ', size: 84},
       ],
@@ -101,7 +101,7 @@ export const empiresReturn: VideoConfig = {
         {type: 'border', area: 'chola', color: '#00E5FF', draw: 0.8, at: 'चोल', until: 'नक्शा', sfx: false}, {type: 'label', text: '**Chola**', center: [80, 10], at: 'चोल', until: 'नक्शा', size: 100, dy: 60},
         {type: 'grow', area: 'indiaBoth', iso2: 'in', center: [79, 22], at: 'लौट', duration: 1.6, opacity: 0.8},
         {type: 'label', sfx: 'typing', text: 'Afghanistan', center: [67, 38], at: 'अफ़गानिस्तान', size: 78, dy: -50, dx: 60},
-        {type: 'travel', src: 'library/sailing-ship.png', points: [[80.2, 10.6], [86, 8], [93.5, 6.4], [98.8, 5.6]], at: 'साउथ-ईस्ट', duration: 1.7, width: 190, color: IN},
+        {type: 'travel', src: 'library/sailing-ship.png', points: [[86.5, 8.6], [92, 6.8], [98.8, 5.6]], at: 'साउथ-ईस्ट', duration: 1.7, width: 165, color: IN},
         {type: 'fill', area: 'srivijaya', color: IN, hatch: true, opacity: 0.7, at: 'समंदर'},
         {type: 'label', text: 'Chola raid', sub: '1025', center: [103, -6], at: 'समंदर', size: 84, dx: -60, dy: 90},
       ],
@@ -109,11 +109,11 @@ export const empiresReturn: VideoConfig = {
     {
       say: 'तभी **ब्रिटेन** एक-चौथाई दुनिया पर अपना झंडा गाड़ देता है,',
       hero: 'the Union Jack lands on one country after another',
-      camera: [{...WORLD, pitch: 0, bearing: 0, duration: 1.4}],
+      camera: [{...WORLD, pitch: 0, bearing: 0, duration: 1.1}],
       elements: [
         ...flags('gb', ['gbr'], 'ब्रिटेन', 0.95), ...flags('gb', ['can'], 'एक-चौथाई', 0.85), ...flags('gb', ['ind', 'aus'], 'दुनिया', 0.85), ...flags('gb', ['zaf', 'nga', 'egy'], 'अपना', 0.85),
         {type: 'fill', area: 'britain', color: GB, opacity: 0.6, at: 'झंडा'},
-        {type: 'label', text: '**¼** of the world', center: [20, 78], at: 'ब्रिटेन', size: 104, dy: -170},
+        {type: 'label', text: '**¼** of the world', center: [20, 78], at: 'एक-चौथाई', size: 104, dy: -170},
       ],
     },
     {

@@ -114,7 +114,8 @@ export const Crash: React.FC<{el: Of<'crash'>; c: Ctx}> = ({el, c: {frame, fps, 
     g.lineWidth = 2;
     for (let x = 0; x <= W; x += W / cols) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (let y = 0; y <= H; y += H / rows) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    const strength = Math.min(1, t / 0.12), step = Math.floor(t * 14), wide = W / cols, high = H / rows;
+    // Five steps a second and pale tints: a faster red and blue flicker can harm viewers with photosensitive epilepsy.
+    const strength = Math.min(1, t / 0.12), step = Math.floor(t * 5), wide = W / cols, high = H / rows;
     const slip = (row: number) => (random(`slip${step}-${row}`) < 0.45 ? (random(`far${step}-${row}`) - 0.5) * 190 * strength : 0) * Math.max(0, 1 - Math.max(0, t - hold) / 0.5);
     for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
       // Squares near the top hold on longest, so the picture drains downwards.
@@ -129,7 +130,7 @@ export const Crash: React.FC<{el: Of<'crash'>; c: Ctx}> = ({el, c: {frame, fps, 
       g.drawImage(map, k * wide * d, r * high * d, wide * d, high * d, -wide / 2 - pad, -high / 2 - pad, wide + 2 * pad, high + 2 * pad);
       if (Math.abs(slip(r)) > 8) {
         g.globalCompositeOperation = 'screen';
-        g.globalAlpha = 0.45;
+        g.globalAlpha = 0.26;
         g.fillStyle = slip(r) > 0 ? '#e62e2d' : '#00b7ff';
         g.fillRect(-wide / 2, -high / 2, wide, high);
       }
