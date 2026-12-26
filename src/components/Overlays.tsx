@@ -14,6 +14,7 @@ import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
 import {Depth, Film, Scene} from './Stages.tsx';
+import {Crash, Face, Grow, Pile} from './Empires.tsx';
 import {custom} from './custom.tsx';
 
 const abs = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
@@ -52,6 +53,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'grow': return <Grow el={el} c={c} end={end} />;
+    case 'face': return <Face el={el} c={c} {...onMap()} />;
+    case 'pile': return <Pile el={el} c={c} end={end} />;
+    case 'crash': return <Crash el={el} c={c} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;

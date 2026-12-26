@@ -44,6 +44,7 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
+  grow: ['whoosh', AIR * 1.3], face: ['tap', CLICK], pile: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
 type Cued = {on: number; name: SfxName; volume: number; /** Plays this many seconds from `begin` on, instead of the whole file. */ lasts?: number; begin?: number; first?: boolean};
@@ -70,11 +71,12 @@ const clicks = (el: Element): number => {
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach', 'pile', 'crash']);
 /** Everything an element writes on screen, without markup. */
 const lettering = (el: Element) => {
   if (el.type === 'network') return {main: el.names.join(' '), sub: ''};
   if (el.type === 'sum') return {main: el.result, sub: ''};
+  if (el.type === 'pile') return {main: el.items.map((x) => x.text).join(' '), sub: ''};
   if (el.type === 'spec') return {main: `${el.text} ${el.value}`, sub: el.sub ?? ''};
   if (el.type === 'reach') return {main: el.text ?? 'km', sub: ''};
   const e = el as {text?: string; caption?: string; sub?: string};
@@ -86,6 +88,9 @@ export const appearTime = (el: Element): number => {
   if (el.type === 'network') return el.names.length * 0.07 + 0.4;
   if (el.type === 'sum') return el.icons.length * 0.2 + 0.4;
   if (el.type === 'gather') return el.count * 0.1 + 0.4;
+  // Each name is read while the next flag falls.
+  if (el.type === 'pile') return 0.4;
+  if (el.type === 'crash') return 1;
   return el.type === 'hook' ? 0.2 : el.type === 'counter' ? COUNT_FRAMES_60 / 60 : Math.max(main.length, sub ? 6 + sub.length : 0) * 0.035 + 0.15;
 };
 /** A value for cues that never come. */
@@ -201,6 +206,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const from = on;
       const to = el.until === 'video' ? frames : cue(el.until, k, beats[k].to);
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
+      if (el.type === 'pile' && el.sfx !== false) for (let i = 1; i < el.items.length; i++) sfx.push({on: on + f(i * (el.every ?? 0.3) + 0.25), name: 'tap', volume: CLICK});
       const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}

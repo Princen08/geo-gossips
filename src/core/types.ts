@@ -87,6 +87,17 @@ export type ScreenElement =
   | (Base & {type: 'pin'; text: string; sub?: string; center: LngLat; color?: string; side?: 'left' | 'right'})
   /** The same lettering with a thick curved arrow swinging down to the place. dx, dy: label offset in pixels. */
   | (Base & {type: 'callout'; text: string; sub?: string; center: LngLat; dx?: number; dy?: number; bend?: number; size?: number; italic?: boolean; color?: string})
+  /**
+   * A country swells into a bigger area: its real flag spreads from `center` in `duration` seconds (default 1.8), inside the exact boundary of `area`.
+   * For empires and lost territory. Keep the small country's own `flag` lit until the front has passed it. List it before the lettering of its beat.
+   */
+  | (Base & {type: 'grow'; area: string; iso2: string; center: LngLat; duration?: number; opacity?: number})
+  /** Eyes and mouth on a territory: a joke of two or three seconds. width in pixels where the camera rests. */
+  | (Base & {type: 'face'; center: LngLat; mood: 'angry' | 'shocked'; width?: number})
+  /** Real flags drop onto one place and pile up, with a name beside each. The first lies at the bottom. every: seconds between two. size: height of a row in pixels. */
+  | (Base & {type: 'pile'; center: LngLat; items: {iso2: string; text: string}[]; every?: number; size?: number})
+  /** The whole map breaks: strips slip, squares fall off, the dark table is left with `text` on it. Last picture of a video. End all lettering before it and put `shake` on the same word. */
+  | (Base & {type: 'crash'; text?: string; sub?: string; size?: number})
   | (Base & {type: 'radar'; center: LngLat; color?: string})
   /** Hand-drawn double ellipse around a place. width, height in pixels where the camera rests. */
   | (Base & {type: 'ring'; center: LngLat; width: number; height: number; rotate?: number; color?: string})

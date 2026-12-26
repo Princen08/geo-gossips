@@ -59,7 +59,7 @@ for (const f of countries.features) for (const p of polygons(f.geometry)) for (c
 fs.writeFileSync(path.join(out, 'borders.json'), JSON.stringify({type: 'MultiLineString', coordinates: lines}));
 
 // These flag files keep each country's official proportions (unlike 4:3 icon sets).
-const flags = new Set(video.beats.flatMap((b) => b.elements ?? []).flatMap((el) => (el.type === 'flag' ? [el.iso2.toLowerCase()] : [])));
+const flags = new Set(video.beats.flatMap((b) => b.elements ?? []).flatMap((el) => (el.type === 'flag' || el.type === 'grow' ? [el.iso2.toLowerCase()] : el.type === 'pile' ? el.items.map((x) => x.iso2) : [])));
 for (const code of flags) {
   const svg = await cached(`flags/${code}.svg`, `https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/${code}.svg`);
   fs.mkdirSync(path.join(PUBLIC, 'flags'), {recursive: true});
