@@ -263,9 +263,9 @@ export type VideoConfig = {
   music?: string | false;
   /**
    * Pictures to ask the user for, by file name (the `src` of sticker, swap and footage).
-   * what: plain description for the request. prompt: for an image generator. real: a real photo is required (a person, an event, a place shown as proof).
+   * what: plain description for the request. prompt: for an image generator. real: a real photo is required (a person, an event, a place shown as proof). credit: the line its licence asks for, written to credits.txt.
    */
-  images?: Record<string, {what: string; prompt?: string; real?: boolean}>;
+  images?: Record<string, {what: string; prompt?: string; real?: boolean; credit?: string}>;
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
   beats: Beat[];

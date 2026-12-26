@@ -35,7 +35,7 @@ export const nationalFlowers: VideoConfig = {
   images: {
     ...Object.fromEntries(['lotus', 'cherry-blossom', 'rose', 'iris', 'rafflesia'].map((n) => [F(n), {what: `${n} (sheet "National flowers")`}])),
     ...Object.fromEntries(['thistle', 'tulip'].map((n) => [F(n), {what: `${n} (sheet "Flowers with stem")`}])),
-    'rafflesia-real.jpg': {what: 'a real, open Rafflesia arnoldii in the forest, the whole flower in the picture', real: true},
+    'rafflesia-real.jpg': {what: 'a real, open Rafflesia arnoldii in the forest, the whole flower in the picture', real: true, credit: 'Photo: "Rafflesia arnoldii Bengkulu 01" by SofianRafflesia, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped.'},
   },
   beats: [
     {
@@ -118,7 +118,7 @@ export const nationalFlowers: VideoConfig = {
         flag('idn', 'id', 0.2, '+1'),
         {type: 'bloom', area: 'idn', src: F('rafflesia'), width: 430, center: [113.5, -2], at: 'खिलता', open: 'खिलता', until: '+1'},
         {type: 'footage', src: 'rafflesia-real.jpg', shape: 'full', slide: 'right', at: 'सबसे'},
-        {type: 'label', text: 'About **1 m** wide', center: [117, 14], at: 'सबसे', size: 96},
+        {type: 'label', text: 'About **1 m** wide', center: [117, -11], at: 'सबसे', size: 96},
       ],
     },
     {

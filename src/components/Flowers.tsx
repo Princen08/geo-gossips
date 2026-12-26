@@ -65,6 +65,26 @@ const reach = (o: number[], angle: number) => { const f = ((angle / TAU) * 180 +
 /** Turning red into yellow leaves it brown: such copies are made lighter. */
 const tint = (deg: number) => `hue-rotate(${deg}deg)${deg > 25 && deg < 100 ? ' brightness(1.5) saturate(1.25)' : ''}`;
 
+/** The cut-out in another colour. Its leaves stay green. */
+const coloured = new Map<string, HTMLCanvasElement>();
+const recolour = (img: HTMLImageElement, deg: number) => {
+  const key = `${img.src}|${deg}`, old = coloured.get(key);
+  if (old) return old;
+  const c = document.createElement('canvas'), w = (c.width = img.naturalWidth), h = (c.height = img.naturalHeight), g = c.getContext('2d', {willReadFrequently: true})!;
+  g.drawImage(img, 0, 0);
+  if (deg) {
+    const plain = g.getImageData(0, 0, w, h).data;
+    g.clearRect(0, 0, w, h); g.filter = tint(deg); g.drawImage(img, 0, 0);
+    const now = g.getImageData(0, 0, w, h);
+    for (let i = 0; i < plain.length; i += 4) if (plain[i + 1] > plain[i]) for (let j = 0; j < 4; j++) now.data[i + j] = plain[i + j];
+    g.putImageData(now, 0, 0);
+  }
+  coloured.set(key, c);
+  return c;
+};
+const urls = new Map<string, string>();
+const recolouredUrl = (img: HTMLImageElement, deg: number) => { const key = `${img.src}|${deg}`; if (!urls.has(key)) urls.set(key, recolour(img, deg).toDataURL()); return urls.get(key)!; };
+
 /** The land seen as a field of the flower: many overlapping copies, turned at random, the same in every render worker. */
 const carpets = new Map<string, HTMLCanvasElement>();
 const carpet = (img: HTMLImageElement, hues: number[] = [0]) => {
@@ -80,9 +100,9 @@ const carpet = (img: HTMLImageElement, hues: number[] = [0]) => {
     g.save();
     g.translate((x + 0.5 + layer * 0.5 + (r('x') - 0.5) * 0.5) * step, (y + 0.5 + layer * 0.5 + (r('y') - 0.5) * 0.5) * step);
     // Rows of one colour, like a real field, when there are several.
-    g.filter = `brightness(${layer ? 1.04 : 0.8}) ${tint(hues[(y + cells) % hues.length])}`;
+    g.filter = `brightness(${layer ? 1.04 : 0.8})`;
     g.rotate((r('t') - 0.5) * (hues.length > 1 ? 0.5 : 2.4)); const k = 0.8 + 0.4 * r('s');
-    g.drawImage(img, (-w * k) / 2, (-h * k) / 2, w * k, h * k);
+    g.drawImage(recolour(img, hues[(y + cells) % hues.length]), (-w * k) / 2, (-h * k) / 2, w * k, h * k);
     g.restore();
   }
   carpets.set(key, c);
@@ -222,11 +242,13 @@ export const Petals: React.FC<{el: Of<'petals'>; c: Ctx; id: string; area?: Mult
 
 /** Flowers grow out of the ground, the ones at the back first. */
 export const Garden: React.FC<{el: Of<'garden'>; c: Ctx; id: string; area: MultiPolygon} & Size> = ({el, c: {frame, fps, from, to, at}, id, area, k}) => {
+  const {pictures, done} = usePictures([`stickers/${el.src}`]);
+  useLayoutEffect(done);
   const spots = useMemo(() => pointsInside(area, el.count, id).sort((a, b) => b[1] - a[1]), [area, el.count, id]);
   return <>{spots.map((p, i) => {
     const q = at(p), up = pop(frame, from + (i / el.count) * 0.9 * fps, to, fps), t = frame / fps, w = el.width * k * (0.8 + 0.4 * random(`${id}w${i}`));
-    return q.visible ? <Img key={i} src={staticFile(`stickers/${el.src}`)} style={{position: 'absolute', left: q.x, top: q.y, width: w, opacity: up.opacity, transformOrigin: '50% 100%',
-      transform: `translate(-50%,-94%) scale(${up.scale}) rotate(${Math.sin(t * 2.2 + i * 1.7) * 4}deg)`, filter: `${tint(el.hues?.[i % el.hues.length] ?? 0)} drop-shadow(0 7px 7px rgba(0,0,0,.45))`}} /> : null;
+    return q.visible && pictures ? <Img key={i} src={recolouredUrl(pictures[0], el.hues?.[i % el.hues.length] ?? 0)} style={{position: 'absolute', left: q.x, top: q.y, width: w, opacity: up.opacity, transformOrigin: '50% 100%',
+      transform: `translate(-50%,-94%) scale(${up.scale}) rotate(${Math.sin(t * 2.2 + i * 1.7) * 4}deg)`, filter: 'drop-shadow(0 7px 7px rgba(0,0,0,.45))'}} /> : null;
   })}</>;
 };
 
