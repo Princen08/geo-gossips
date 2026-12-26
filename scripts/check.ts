@@ -64,7 +64,7 @@ for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
 }
 t.moves.forEach((m) => { if ((m.pitch ?? 0) > 45) warnings.push(`camera pitch ${m.pitch} is above 45 degrees`); });
 // The hook has to be readable at once, and a video needs more than one kind of scene.
-const texts = t.elements.filter((e) => ['label', 'hook', 'callout', 'pin', 'counter', 'crowd', 'measure', 'groundLabel'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
+const texts = t.elements.filter((e) => ['label', 'hook', 'callout', 'pin', 'counter', 'roll', 'crowd', 'measure', 'groundLabel'].includes(e.el.type) && !('quiet' in e.el && e.el.quiet));
 const ready = Math.min(...texts.map((e) => sec(e.from) + appearTime(e.el)));
 if (ready > 1.2) warnings.push(`the first lettering is complete at ${Number.isFinite(ready) ? `${ready.toFixed(1)}s` : 'no time'}, a hook should be readable by about 1 s`);
 const stage = t.elements.some(({el}) => ['board', 'page', 'profile', 'depth', 'scene', 'card', 'blur'].includes(el.type) || (el.type === 'footage' && el.shape === 'full'));

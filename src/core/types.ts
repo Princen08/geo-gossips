@@ -117,6 +117,8 @@ export type ScreenElement =
   /** Scene change: the picture is completely hidden at `at` (default: start of the beat) and clears over the new scene. Put it in the beat that begins the new scene. */
   | (Base & {type: 'smoke'; color?: string})
   | (Base & {type: 'counter'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: string; caption?: string; color?: string; x?: number; y?: number; /** Pins the number to the map; dx, dy in pixels. */ center?: LngLat; dx?: number; dy?: number})
+  /** A year on turning reels, from `start` to `text`: a calendar jumping ahead or back. Yellow lettering fixed to the map. duration: seconds until it stands (0.9). */
+  | (Base & {type: 'roll'; text: string; start: number; center: LngLat; duration?: number; sub?: string; size?: number; color?: string; dx?: number; dy?: number})
   | (Base & {type: 'hook'; text: string; accent?: string; y?: number})
   | (Base & {type: 'year'; text: string; y?: number})
   | (Base & {type: 'x'; center: LngLat})

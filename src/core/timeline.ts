@@ -40,7 +40,7 @@ export const scriptWords = (v: VideoConfig) => v.beats.flatMap((b) => parseSay(b
 const CLICK = 0.32, AIR = 0.12;
 const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   groundLabel: ['tap', CLICK], label: ['tap', CLICK], pin: ['tap', CLICK], callout: ['tap', CLICK], hook: ['tap', CLICK], year: ['tap', CLICK],
-  flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
+  flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], roll: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
@@ -63,14 +63,14 @@ const clicks = (el: Element): number => {
   if (el.type === 'gather') return Math.min(5, el.count);
   if (el.type === 'network') return Math.min(5, el.names.length);
   if (el.type === 'sum') return el.icons.length + 1;
-  if (el.type === 'counter') return 5;
+  if (el.type === 'counter' || el.type === 'roll') return 5;
   if (el.type === 'x' || el.type === 'year') return 2;
   const text = 'text' in el && typeof el.text === 'string' ? el.text.replace(/\*\*/g, '') : '';
   return Math.min(4, 1 + Math.floor(text.length / 7));
 };
 export const COUNT_FRAMES_60 = 40;
 
-const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach']);
+const READABLE = new Set<Element['type']>(['groundLabel', 'label', 'callout', 'pin', 'hook', 'measure', 'counter', 'roll', 'year', 'card', 'flag', 'split', 'icons', 'bubble', 'crowd', 'stack', 'profile', 'spec', 'network', 'sum', 'gather', 'depth', 'reach']);
 /** Everything an element writes on screen, without markup. */
 const lettering = (el: Element) => {
   if (el.type === 'network') return {main: el.names.join(' '), sub: ''};
@@ -86,6 +86,7 @@ export const appearTime = (el: Element): number => {
   if (el.type === 'network') return el.names.length * 0.07 + 0.4;
   if (el.type === 'sum') return el.icons.length * 0.2 + 0.4;
   if (el.type === 'gather') return el.count * 0.1 + 0.4;
+  if (el.type === 'roll') return el.duration ?? 0.9;
   return el.type === 'hook' ? 0.2 : el.type === 'counter' ? COUNT_FRAMES_60 / 60 : Math.max(main.length, sub ? 6 + sub.length : 0) * 0.035 + 0.15;
 };
 /** A value for cues that never come. */

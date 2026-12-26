@@ -13,6 +13,7 @@ import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
+import {YearRoll, rollAt} from './YearRoll.tsx';
 import {Depth, Film, Scene} from './Stages.tsx';
 import {custom} from './custom.tsx';
 
@@ -202,6 +203,15 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
           {el.prefix}{v}<span style={{fontSize: 84, letterSpacing: 0, color: el.suffix === '%' ? undefined : '#fff'}}>{el.suffix}</span>
         </div>
         {el.caption ? <div style={{...mapText(54)}}><Letters text={el.caption} frame={frame} from={from + 14 * s} s={s} /></div> : null}
+      </div>;
+    }
+    case 'roll': {
+      const q = at(el.center);
+      if (!q.visible) return null;
+      const {k, tilt} = onMap(), size = el.size ?? 130, last = el.duration ?? 0.9;
+      return <div style={abs(q.x + (el.dx ?? 0) * k, q.y + (el.dy ?? 0) * k, {textAlign: 'center', opacity: ramp(frame, from, 12 * s, 'soft') * out, transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(${k * (0.86 + 0.14 * ramp(frame, from, 20 * s))})`})}>
+        <YearRoll text={el.text} start={el.start} size={size} p={rollAt(frame, from, fps, last - 0.1)} color={el.color} />
+        {el.sub ? <div style={mapText(size * 0.46)}><Letters text={el.sub} frame={frame} from={from + (last - 0.15) * fps} s={s} to={end} /></div> : null}
       </div>;
     }
     case 'hook': {
