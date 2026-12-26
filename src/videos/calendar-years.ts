@@ -133,7 +133,7 @@ export const calendarYears: VideoConfig = {
       elements: [
         ...FIVE.map(([a, i]) => flag(a, i, 0)),
         {type: 'label', text: '**5787**', center: [37, 45], at: 'सबको', until: 'ये', size: 96}, {type: 'label', text: '**1948**', center: [80, 0.5], at: 'देखकर', until: 'video', size: 96}, {type: 'label', text: '**2569**', center: [105, 27.5], at: 'पूछता', until: 'video', size: 96},
-        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, at: 0, until: 'पूछता', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [43, 3], width: 330, at: 'पूछता'},
+        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, at: 0, until: 'है', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [43, 3], width: 330, at: 'पूछता'},
         {type: 'bubble', text: "What's a\nlockdown?", center: [43, 28], at: 'ये', size: 72},
       ],
     },
