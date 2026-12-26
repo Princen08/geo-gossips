@@ -55,6 +55,10 @@
 | what people say | `bubble` over a `sticker` or a place |
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
+| a country "becomes" a thing (joke videos) | `drink` with `area`: its outline lifts off in its flag and bends into a cup or bottle with a face; `pour` fills the land left behind, `foam` boils over the border. Example: `country-drinks.ts`. New things: add a body and a drawing to `components/DrinkArt.tsx` |
+| steam or smell spreads over a region | `vapour`: simulated steam (`scripts/fx/steam.py`), `angles` for the plumes |
+| "wakes everybody up" | `eyes`: asleep until the word in `open` |
+| the sea or ground shakes | `tremor` with `shake` on the word: the satellite picture itself waves |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
 ## Copyable beats
@@ -116,6 +120,8 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 
 ## Things that go wrong
 
+- An effect that copies the map picture (`breakaway`, `tremor`) must read it after the real drawing. `MapStage.tsx` reports a frame as ready only then; keep that order.
+- A negative number in `at` starts a camera move in the silence before the sentence, so the view rests earlier.
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
 - Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.
 - `until` defaults to the end of the beat. A fill that should stay needs `until: 'video'`.

@@ -214,12 +214,14 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       loading.current = null;
     }
     const onIdle = () => setSettled((p) => ({frame, tick: p.tick + 1}));
+    // The map can say "idle" at the end of the very round that opened the gate, before the picture is drawn. Effects that copy the picture would get the old one.
+    const onDrawn = () => { map.off('render', onDrawn); map.once('idle', onIdle); };
     // Not "idle": the globe asks for redraws until a real drawing has measured its curvature.
     const onReady = () => {
       if (!map.style.loaded() || (map as unknown as {_sourcesDirty: boolean})._sourcesDirty) return map.triggerRepaint();
       map.off('render', onReady);
       gate.draw = true;
-      map.once('idle', onIdle);
+      map.on('render', onDrawn); // not once(): that would still run in this round
       map.triggerRepaint();
     };
     gate.draw = false;
@@ -235,7 +237,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       console.log(`map waits ${waited} s at frame ${frame}: ${stuck.map(([id]) => id).join(', ') || 'no tiles missing'}`);
       map.triggerRepaint();
     }, 40000);
-    return () => { clearInterval(watchdog); map.off('render', onReady); map.off('idle', onIdle); continueRender(handle); };
+    return () => { clearInterval(watchdog); map.off('render', onReady); map.off('render', onDrawn); map.off('idle', onIdle); continueRender(handle); };
   }, [frame, stage, timeline, video, rendering]);
 
   // Labels were re-projected with the final terrain height; only now may the frame be captured.

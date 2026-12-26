@@ -173,6 +173,20 @@ export type ScreenElement =
       compare?: {metres: number; text: string; sub?: string; at: Cue; tunnel?: boolean}; slide?: Slide})
   /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
   | (Base & {type: 'film'; text?: string; color?: string})
+  /**
+   * A country becomes its drink (example: country-drinks.ts). area: its outline lifts off in its flag and bends into the drink; without it the drink pops up.
+   * center: middle of the drink, dx, dy in pixels, height in pixels where the camera rests. Words: sip (teacup), act (sunglasses, wide eyes, spill), shiver (vibrates from then on).
+   * spill: place where the tea lands on `act`. steam: 0-1, or false.
+   */
+  | (Base & {type: 'drink'; kind: 'kulhad' | 'teacup' | 'beer' | 'wine' | 'vodka' | 'coffee' | 'espresso'; iso2: string; area?: string; center: LngLat; dx?: number; dy?: number; height: number; steam?: number | false; sip?: Cue; act?: Cue; shiver?: Cue; spill?: LngLat})
+  /** The land fills with a drink up to its exact borders. foam: word on which froth boils over the borders. */
+  | (Base & {type: 'pour'; area: string; kind: 'kulhad' | 'teacup' | 'beer' | 'wine' | 'vodka' | 'coffee' | 'espresso'; foam?: Cue})
+  /** Simulated steam from one place spreads over a region. angles: direction of each plume in degrees, 0 = up. width in pixels. */
+  | (Base & {type: 'vapour'; center: LngLat; dy?: number; width: number; angles: number[]})
+  /** Sleeping eyes on places, wide awake on `open`. */
+  | (Base & {type: 'eyes'; points: LngLat[]; open: Cue; size?: number})
+  /** The map picture itself waves in rings around a place. Put `shake` on the same word. */
+  | (Base & {type: 'tremor'; center: LngLat; strength?: number})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
 

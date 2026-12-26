@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Drink, Eyes, Pour, Tremor, Vapour} from './Drinks.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -43,7 +44,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     const pose = cameraAt(frame, video, timeline), k = 2 ** (pose.zoom - restZoom(from, video, timeline));
     return {k: Math.min(6, Math.max(0.35, k)), tilt: Math.max(-9, Math.min(9, -pose.bearing))};
   };
-  const c = {frame, fps, from, to, at};
+  const c = {frame, fps, from, to, at}, last = {...c, to: end ?? 1e9};
   switch (el.type) {
     case 'swarm': return <Swarm el={el} c={c} />;
     case 'icons': return <Icons el={el} c={c} />;
@@ -52,6 +53,11 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'drink': return <Drink el={el} c={last} id={id} k={onMap().k} cues={cues!} />;
+    case 'pour': return <Pour el={el} c={last} id={id} k={onMap().k} foam={cues!.foam} />;
+    case 'vapour': return <Vapour el={el} c={c} k={onMap().k} />;
+    case 'eyes': return <Eyes el={el} c={c} k={onMap().k} open={cues!.open} />;
+    case 'tremor': return <Tremor el={el} c={last} k={onMap().k} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;
@@ -262,6 +268,8 @@ export const STAGES = ['board', 'page', 'profile', 'depth', 'scene', 'footage'];
 const isStage = ({el}: TElement) => STAGES.includes(el.type) && (el.type !== 'footage' || el.shape === 'full');
 /** Scene changes lie above everything. */
 const covers = ({el}: TElement) => el.type === 'smoke' || el.type === 'film';
+/** The shaking ground is a copy of the map, so everything else lies above it. */
+const rank = (t: TElement) => (covers(t) ? 1 : t.el.type === 'tremor' ? -1 : 0);
 const slideOf = (t: TElement) => ('slide' in t.el ? t.el.slide : undefined);
 const SLIDE = 40; // frames at 60 fps
 /** Sideways offset of a sliding stage and the last frame it is needed. */
@@ -278,7 +286,7 @@ export const blurAt = (frame: number, elements: TElement[], fps: number) => Math
 export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), s = fps / 60, frames = rest.timeline.frames;
   const stages = elements.filter((t) => isStage(t) && slideOf(t)), soft = blurAt(frame, elements, fps), sharpFrom = Math.max(-1, ...elements.filter((t) => t.el.type === 'blur' && t.from <= frame && frame < t.to).map((t) => t.from));
-  const order = [...elements].sort((a, b) => Number(covers(a)) - Number(covers(b)));
+  const order = [...elements].sort((a, b) => rank(a) - rank(b));
   return <>{order.map((t) => {
     const stage = stages.find((x) => x === t) ?? stages.find((x) => t.from >= x.from && t.to <= x.to && elements.indexOf(t) > elements.indexOf(x) && !isStage(t) && !covers(t));
     let el = <One key={t.id} t={t} {...rest} />;

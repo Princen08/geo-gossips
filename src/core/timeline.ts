@@ -44,6 +44,7 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
+  drink: ['whoosh', AIR], vapour: ['whoosh', AIR], eyes: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
 type Cued = {on: number; name: SfxName; volume: number; /** Plays this many seconds from `begin` on, instead of the whole file. */ lasts?: number; begin?: number; first?: boolean};
@@ -64,6 +65,7 @@ const clicks = (el: Element): number => {
   if (el.type === 'network') return Math.min(5, el.names.length);
   if (el.type === 'sum') return el.icons.length + 1;
   if (el.type === 'counter') return 5;
+  if (el.type === 'eyes') return 1;
   if (el.type === 'x' || el.type === 'year') return 2;
   const text = 'text' in el && typeof el.text === 'string' ? el.text.replace(/\*\*/g, '') : '';
   return Math.min(4, 1 + Math.floor(text.length / 7));
@@ -205,6 +207,9 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'drink' ? {sip: cue(el.sip, k, NEVER), act: cue(el.act, k, NEVER), shiver: cue(el.shiver, k, NEVER)}
+        : el.type === 'pour' ? {foam: cue(el.foam, k, NEVER)}
+        : el.type === 'eyes' ? {open: cue(el.open, k, NEVER)}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -214,6 +219,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'drink') play('act', 'tap', CLICK);
+        if (el.type === 'eyes') for (let i = 0; i < 4; i++) play('open', 'tap', CLICK, i * RUN);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});
