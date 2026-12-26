@@ -4,7 +4,7 @@ import {peakOf} from './motion.ts';
 import {pickSound} from './soundRoles.ts';
 
 export type TWord = {text: string; from: number; to: number; emph: boolean};
-export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
+export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number; /** Ends without fading, another picture takes its place. */ cut?: boolean};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
 export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
@@ -226,7 +226,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
         if (el.mark !== undefined) for (let i = 0; i < 3; i++) sfx.push({on: cue(el.mark, k, 0) + f(i * RUN), name: 'tap', volume: CLICK * (i ? 0.8 : 1)});
         if (el.fly !== undefined) sfx.push({on: cue(el.fly, k, 0) + f(0.4), name: 'whoosh', volume: AIR});
       }
-      if (el.type === 'sticker' && el.enter && el.enter !== 'pop' && el.sfx !== false) sfx.push({on: from + f(0.2), name: 'whoosh', volume: AIR});
+      if (el.type === 'sticker' && el.enter && el.enter !== 'pop' && el.enter !== 'swap' && el.sfx !== false) sfx.push({on: from + f(0.2), name: 'whoosh', volume: AIR});
       if (page && el.sfx !== false) {
         page.views.slice(1).forEach((on) => sfx.push({on: on + f(0.35), name: 'whoosh', volume: AIR}));
         page.marks.forEach((on) => sfx.push({on, name: 'scrub', volume: 0.2}));
@@ -273,6 +273,11 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       : x.type === 'sticker' && x.src === el.src && x.width === el.width && `${x.center}` === `${el.center}`;
     const last = elements.slice(0, n).find((x) => same(x.el) && Math.abs(next.from - x.to) <= f(0.5));
     if (last) { last.to = next.to; elements.splice(n--, 1); }
+  }
+  // A figure that changes its pose: the old one stands until the new one is there, without fading.
+  for (const {el, from} of elements) if (el.type === 'sticker' && el.enter === 'swap') {
+    const old = elements.find((x) => x.el.type === 'sticker' && x.from < from && Math.abs(x.to - from) <= f(0.5) && `${x.el.center}` === `${el.center}`);
+    if (old) { old.to = from; old.cut = true; }
   }
   return {wanted, voice: takes, fps, frames, draft: !voice, audio: voice?.audio ?? null, beats, elements, moves, sfx: placeSounds(sfx, fps, frames)};
 };

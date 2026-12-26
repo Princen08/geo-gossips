@@ -124,7 +124,7 @@ export const calendarYears: VideoConfig = {
       elements: [
         flag('eth', 'et', 'ज़ूम'), name('Ethiopia', [39.6, 1.6], 'इथियोपिया', 100, {until: 'आराम'}),
         {type: 'roll', text: '2019', start: 2026, center: [39.6, 18.6], at: 'भी', size: 220, duration: 1, sub: '7 years behind'},
-        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, enter: 'rise', at: 'आराम'},
+        {type: 'sticker', src: 'ethiopia-coffee.png', center: [45, 0.5], width: 310, outline: false, enter: 'rise', at: 'आराम'},
       ],
     },
     {
@@ -134,7 +134,7 @@ export const calendarYears: VideoConfig = {
       elements: [
         ...FIVE.map(([a, i]) => flag(a, i, 0)),
         {type: 'label', text: '**5787**', center: [42, 45], at: 'सबको', until: 'ये', size: 96}, {type: 'label', text: '**1948**', center: [80, 0.5], at: 'देखकर', until: 'video', size: 96}, {type: 'label', text: '**2569**', center: [105, 27.5], at: 'पूछता', until: 'video', size: 96},
-        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, at: 0, until: 'है', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [43, 3], width: 330, at: 'पूछता'},
+        {type: 'sticker', src: 'ethiopia-coffee.png', center: [45, 0.5], width: 310, outline: false, at: 0, until: 'पूछता', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [45, 0.5], width: 310, outline: false, enter: 'swap', at: 'पूछता'},
         {type: 'bubble', text: "What's a\nlockdown?", center: [43, 28], at: 'ये', size: 72},
       ],
     },

@@ -106,7 +106,8 @@ export type ScreenElement =
   /** The library volcano on a real place, erupting: simulated fire and smoke, glowing streams. width in pixels, default 430. */
   | (Base & {type: 'eruption'; center: LngLat; width?: number})
   /** enter: pop (default), rise = comes up from below into a close-up, past = starts in front of the lens and shrinks into place. */
-  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past'})
+  /** outline: false for drawn figures with their own dark edge (library figures never get one). enter 'swap': stands there at once, for a figure that changes its pose; give both pictures the same canvas. */
+  | (Base & {type: 'sticker'; src: string; center?: LngLat; x?: number; y?: number; width: number; enter?: 'pop' | 'rise' | 'past' | 'swap'; outline?: false})
   /**
    * An amount shown one by one: `count` discs in a grid. On `mark`, `marked` of them turn red; on `fly` those land inside `area` and the others leave.
    * srcs: cut-outs from public/stickers, used in turn; or a built-in icon. enter 'past': the crowd flies past the lens first. landed: final size in pixels.

@@ -25,7 +25,7 @@ const Svg: React.FC<{children: React.ReactNode; opacity?: number}> = ({children,
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity, overflow: 'visible'}}>{children}</svg>
 );
 
-const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {id, el, from, to, page, cues, full}, accent, video, timeline}) => {
+const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: Timeline}> = ({t: {id, el, from, to, page, cues, full, cut}, accent, video, timeline}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const project = useProject();
@@ -35,7 +35,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const p = pop(frame, from, to, fps);
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
-  const end = to >= timeline.frames ? undefined : to;
+  const end = cut || to >= timeline.frames ? undefined : to;
   const out = end === undefined ? 1 : leaving(frame, to, fps);
   const at = (c: LngLat) => project(c);
 
@@ -187,10 +187,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
       const q = el.center ? at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? H * 0.4, visible: true};
       if (!q.visible) return null;
       // Library figures have their own dark outline and no white border; photos cut out by hand keep one.
-      const line = el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
+      const line = el.outline === false || el.src.startsWith('library/') ? [] : [[5, 0], [-5, 0], [0, 5], [0, -5]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`);
       const near = el.enter === 'rise' || el.enter === 'past' ? 1 - ramp(frame, from, (el.enter === 'rise' ? 34 : 42) * s) : 0;
-      const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : null;
-      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * ramp(frame, from, 5 * s, 'linear') : popStyle.opacity,
+      const enter = el.enter === 'rise' ? `translate(-50%,calc(-50% + ${near * 1500}px)) rotate(${near * 7}deg)` : el.enter === 'past' ? `translate(-50%,-50%) scale(${1 + near * 7}) rotate(${near * 14}deg)` : el.enter === 'swap' ? 'translate(-50%,-50%)' : null;
+      return <Img src={staticFile(`stickers/${el.src}`)} style={abs(q.x, q.y, {...popStyle, width: el.width, opacity: enter ? out * (el.enter === 'swap' ? 1 : ramp(frame, from, 5 * s, 'linear')) : popStyle.opacity,
         transform: enter ?? `${popStyle.transform} rotate(${-6 * (1 - ramp(frame, from, 18 * s))}deg)`, filter: `${near > 0.04 ? `blur(${near * 7}px) ` : ''}${line.join(' ')} drop-shadow(0 8px 18px rgba(0,0,0,.45))`})} />;
     }
     case 'counter': {
