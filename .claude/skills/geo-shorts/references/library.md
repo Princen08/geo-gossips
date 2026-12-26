@@ -20,3 +20,5 @@ The user attaches `out/library/style-reference.png` (made by `--prompts`) so new
 
 Look at each sheet before naming it: the user may send them in another order than the list (it happened with tools and treasure). The names go with what is in the picture, not with the file number.
 Everything faces right; mirror a picture that came out facing left.
+
+App icons: `library/app-*.png` (YouTube, Instagram, WhatsApp, Google, WeChat, TikTok, Spotify, Jio, Zomato, Canva) are the real logos from the Iconify sets on a rounded tile, never redrawn. They are trademarks of their owners: use them only to name the app. `app-upi.png` is plain lettering, not the UPI logo. `smartphone-off.png` is the library phone with a black screen, `poster-missing.png` a joke poster made here.
