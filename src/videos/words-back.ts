@@ -56,7 +56,7 @@ export const wordsBack: VideoConfig = {
         flag('in', 'in', 'पहले'), flag('gb', 'gb', 0),
         name('India', [80, 36], 'इंडिया', 110, {until: 'और', dy: -60}),
         {type: 'flagBuddy', iso2: 'in', mood: 'happy', center: [80, 21], width: 330, at: 'मुस्कुराता', until: 'इंग्लिश'},
-        {type: 'loan', words: [{text: 'Shampoo', at: 'शैंपू'}, {text: 'Pajamas', at: 'पजामा'}, {text: 'Jungle', at: 'जंगल'}, {text: 'Guru', at: 'गुरु'}, {text: 'Bungalow', at: 'बंगला'}], from: UK, to: [79, 22], pull: 'वापस', size: 74, dx: 110, dy: -430, tdx: -90, tdy: -480, at: 'शैंपू'},
+        {type: 'loan', words: [{text: 'Shampoo', at: 'शैंपू'}, {text: 'Pajamas', at: 'पजामा'}, {text: 'Jungle', at: 'जंगल'}, {text: 'Guru', at: 'गुरु'}, {text: 'Bungalow', at: 'बंगला'}], from: UK, to: [79, 22], pull: 'वापस', size: 74, dx: 110, dy: -430, tdx: -90, tdy: -480, flight: 0.6, at: 'शैंपू'},
       ],
     },
     {
@@ -71,7 +71,7 @@ export const wordsBack: VideoConfig = {
       elements: [
         flag('fr', 'fr', 0.2), flag('gb', 'gb', 0),
         name('France', [2.5, 46.8], 'फ्रांस', 84, {until: 'वापस'}),
-        {type: 'loan', words: [{text: 'Restaurant', at: 'रेस्टोरेंट'}, {text: 'Menu', at: 'मेनू'}, {text: 'Ballet', at: 'बैले'}], from: UK, to: [2.5, 46.8], pull: 'वापस', size: 88, dx: 40, dy: -370, tdx: 0, tdy: 160, at: 'रेस्टोरेंट'},
+        {type: 'loan', words: [{text: 'Restaurant', at: 'रेस्टोरेंट'}, {text: 'Menu', at: 'मेनू'}, {text: 'Ballet', at: 'बैले'}], from: UK, to: [2.5, 46.8], pull: 'वापस', size: 88, dx: 40, dy: -370, tdx: 0, tdy: 160, flight: 0.6, at: 'रेस्टोरेंट'},
       ],
     },
     {
@@ -92,7 +92,7 @@ export const wordsBack: VideoConfig = {
       elements: [
         flag('gb', 'gb', 'देश'), ...ARAB.map((c) => flag(c, c, 'अरब', undefined, 0.8)),
         name('Arab world', [24, 4], 'अरब', 84, {until: 'खींच'}),
-        {type: 'loan', words: [{text: 'Coffee', at: 'कॉफी'}, {text: 'Sofa', at: 'सोफा'}, {text: 'Algebra', at: 'अलजेब्रा'}], from: UK, to: [52, 14], pull: 'वापस', size: 88, dx: 60, dy: -290, tdx: -20, tdy: 50, at: 'कॉफी'},
+        {type: 'loan', words: [{text: 'Coffee', at: 'कॉफी'}, {text: 'Sofa', at: 'सोफा'}, {text: 'Algebra', at: 'अलजेब्रा'}], from: UK, to: [52, 14], pull: 'वापस', size: 88, dx: 60, dy: -290, tdx: -20, tdy: 50, flight: 0.6, at: 'कॉफी'},
       ],
     },
     {
