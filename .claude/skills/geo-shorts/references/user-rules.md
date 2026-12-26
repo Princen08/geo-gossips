@@ -97,6 +97,7 @@ The user found drafts too fast: labels vanished before they could be read and sc
 ## Fire and smoke
 - Drawn drops looked "like pills": fire, lava and smoke use the simulated frames in `public/fx/fire` (`eruption`, made by `scripts/fx/fire.py`), never drawn shapes.
 - Library figures get no white border from the engine either.
+- National flowers (lotus, cherry-blossom, rose, iris, rafflesia, thistle, tulip) are drawn in code; the user chose to keep them. Better ones can replace them later with `npm run library -- --replace`.
 
 ## Flags with sacred text
 - Saudi Arabia, Iraq, Iran, Afghanistan: no arrow, label or crack across the writing on the flag. Bring callouts in from the side.
