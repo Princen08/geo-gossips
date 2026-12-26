@@ -119,7 +119,7 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
 
 /** Each mood as numbers, so one can turn into the next. open: mouth, lid: closed eyes, squeeze: eyes pressed shut, arm: hand from the lower corner, sit: legs folded, notes: music in the air, look: eyes to the side. */
 const SINGERS: Record<BuddyMood, (t: number) => {open: number; lid: number; squeeze: number; hand: [number, number]; sit: number; notes: number; look: number; sweat: number}> = {
-  sing: (t) => ({open: 0.42 + 0.34 * Math.sin(t * 8) + 0.2 * Math.sin(t * 13.7), lid: 0, squeeze: 0, hand: [212, -52 + Math.sin(t * 5) * 14], sit: 0, notes: 1, look: Math.sin(t * 2) * 6, sweat: 0}),
+  sing: (t) => ({open: 0.54 + 0.26 * Math.sin(t * 8) + 0.14 * Math.sin(t * 13.7), lid: 0, squeeze: 0, hand: [212, -52 + Math.sin(t * 5) * 14], sit: 0, notes: 1, look: Math.sin(t * 2) * 6, sweat: 0}),
   quiet: () => ({open: 0, lid: 1, squeeze: 0, hand: [128, 82], sit: 1, notes: 0, look: 0, sweat: 0}),
   ears: (t) => ({open: 0.12, lid: 0, squeeze: 1, hand: [142 + Math.sin(t * 16) * 2, -46], sit: 0, notes: 0, look: 0, sweat: 0}),
   mute: (t) => ({open: 1 + 0.03 * Math.sin(t * 5), lid: 0, squeeze: 0, hand: [212, -52], sit: 0, notes: 0, look: Math.sin(t * 2.4) * 15, sweat: 1}),
@@ -131,7 +131,7 @@ const Singer: React.FC<{el: Of<'flagBuddy'>; c: Ctx; change?: number}> = ({el, c
   if (!at.visible) return null;
   const a = SINGERS[el.mood as BuddyMood](t), b = el.then ? SINGERS[el.then.mood](t) : a, k = change === undefined ? 0 : ramp(c.frame, change, 22 * s, 'soft');
   const m = (x: number, y: number) => x + (y - x) * k, open = m(a.open, b.open), lid = m(a.lid, b.lid), squeeze = m(a.squeeze, b.squeeze), sit = m(a.sit, b.sit), notes = m(a.notes, b.notes), look = m(a.look, b.look), sweat = m(a.sweat, b.sweat);
-  const [hx, hy] = [m(a.hand[0], b.hand[0]), m(a.hand[1], b.hand[1])], blink = t % 2.3 > 2.2 ? 0.12 : 1, eye = Math.max(0.02, (1 - lid) * (1 - squeeze) * blink);
+  const [hx, hy] = [m(a.hand[0], b.hand[0]), m(a.hand[1], b.hand[1])], shut = Math.min(1, Math.abs((t % 2.3) - 2.2) / 0.1), blink = 0.1 + 0.9 * shut, eye = Math.max(0.02, (1 - lid) * (1 - squeeze) * blink);
   const line = {stroke: '#0A0E14', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none'};
   return <div style={{position: 'absolute', left: at.x + (el.dx ?? 0), top: at.y + (el.dy ?? 0) + sit * w * 0.09, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 6 * (1 - sit)}px) rotate(${Math.sin(t * 3) * 3 * (1 - sit * 0.7)}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: `${w / 60}px solid #fff`, boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
@@ -144,7 +144,7 @@ const Singer: React.FC<{el: Of<'flagBuddy'>; c: Ctx; change?: number}> = ({el, c
       </g>)}
       {[-1, 1].map((d) => <circle key={d} cx={d * hx} cy={hy} r={13 + 7 * squeeze} fill="#fff" stroke="#0A0E14" strokeWidth={5} />)}
       {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18)`}>
-        {eye > 0.15 ? <g transform={`scale(1 ${eye})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={look} cy={4} r={13} fill="#0A0E14" /></g> : null}
+        {eye > 0.03 ? <g transform={`scale(1 ${eye})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={look} cy={4} r={13} fill="#0A0E14" /></g> : null}
         {lid > 0.5 ? <g {...line} opacity={(lid - 0.5) * 2}><path d="M-24 0Q0 22 24 0" stroke="#fff" strokeWidth={17} /><path d="M-24 0Q0 22 24 0" strokeWidth={9} /></g> : null}
         {squeeze > 0.5 ? <g {...line} opacity={(squeeze - 0.5) * 2}>{[17, 9].map((q) => <path key={q} d={x < 0 ? 'M-18 -20L16 0L-18 20' : 'M18 -20L-16 0L18 20'} stroke={q > 9 ? '#fff' : '#0A0E14'} strokeWidth={q} />)}</g> : null}
       </g>)}

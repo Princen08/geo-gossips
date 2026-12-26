@@ -104,7 +104,7 @@ export const anthemVolume: VideoConfig = {
       elements: [
         flag('rus', 'ru', 'रशिया'), {type: 'shake', at: 'दमदार'}, sound([MOSCOW], 3000, 'दमदार', RED),
         singer('ru', MOSCOW, 'रशिया', 290, {dx: 40, dy: 30}), {type: 'label', text: 'Russia', center: MOSCOW, at: 'रशिया', dx: 60, dy: 240, size: 92},
-        {type: 'icons', icon: 'warning', points: [[-3.7, 40.4], [2.3, 48.8], [12.5, 42], [13.4, 52.5], [18, 59.3], [21, 48]], at: 'यूरोप', size: 1.3},
+        {type: 'icons', icon: 'warning', points: [[-3.7, 40.4], [2.3, 48.8], [12.5, 42], [13.4, 52.5], [18, 59.3], [21, 48]], at: 'सुनकर', size: 1.3},
         {type: 'label', text: 'Europe **alert!**', center: [27, 53], at: 'पूरा', dy: -430, size: 92},
       ],
     },
