@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Join} from './Join.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -31,7 +32,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
   const areas = useAreas();
   if (frame < from || frame >= to) return null;
   const s = fps / 60;
-  const p = pop(frame, from, to, fps);
+  const p = pop(frame, from, to >= timeline.frames ? 1e9 : to, fps);
   const popStyle = {opacity: p.opacity, transform: `translate(-50%,-50%) scale(${p.scale})`};
   // What stays to the last frame of the video stays whole, so the ending is a clean picture.
   const end = to >= timeline.frames ? undefined : to;
@@ -52,6 +53,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'join': return <Join el={el} c={c} cues={cues!} end={end} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;

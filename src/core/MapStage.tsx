@@ -16,6 +16,9 @@ export const useProject = () => useContext(ProjectContext);
 
 const AreasContext = createContext<Areas>({});
 export const useAreas = () => useContext(AreasContext);
+const FlagsContext = createContext<Record<string, HTMLImageElement>>({});
+/** Decoded flag pictures, by lower-case code. */
+export const useFlags = () => useContext(FlagsContext);
 /** The finished map picture of this frame, for effects that move pieces of it. */
 const CanvasContext = createContext<HTMLCanvasElement | null>(null);
 export const useMapCanvas = () => useContext(CanvasContext);
@@ -40,11 +43,11 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     Promise.all((v.regions ?? []).map(async (r) => ({...r, ...(await json(`basemap/regions/${r.id}/meta.json`))}))),
   ]);
   const flags: Record<string, HTMLImageElement> = {};
-  for (const {el} of t.elements) if (el.type === 'flag') {
+  for (const iso2 of new Set(t.elements.flatMap(({el}) => (el.type === 'flag' ? [el.iso2] : el.type === 'join' ? el.pieces.map((p) => p.iso2) : [])))) {
     const img = new Image();
-    img.src = staticFile(`flags/${el.iso2.toLowerCase()}.svg`);
+    img.src = staticFile(`flags/${iso2.toLowerCase()}.svg`);
     await img.decode();
-    flags[el.iso2.toLowerCase()] = img;
+    flags[iso2.toLowerCase()] = img;
   }
 
   const sources: Record<string, SourceSpecification> = {
@@ -109,7 +112,7 @@ const load = async (container: HTMLElement, v: VideoConfig, t: Timeline, esriTil
     for (const m of Object.values(tileManagers)) if (m.used) m.prepare(map.painter.context);
   };
   const update = createMapElements(map, t.elements, areas, flags, t.fps, v.accent ?? C.focus);
-  return {map, gate, update, areas, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
+  return {map, gate, update, areas, flags, rasters: ['world', ...(esri ? ['esri', 'esri-fine'] : metas.map((m) => `r-${m.id}`))], demFrom: dem?.minZoom as number | undefined};
 };
 
 /** 0 = flat sheet, 1 = globe. Between two beats with different shapes the sheet bends into a ball, or unrolls. */
@@ -278,7 +281,7 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
       <div style={{width: W, height: H, position: 'absolute', filter: soft > 0.3 ? `blur(${soft}px) brightness(${1 - soft * 0.012})` : blur[0] + blur[1] > 1 ? 'url(#whip)' : undefined, transform: soft > 0.3 ? `scale(${1 + soft * 0.004})` : undefined}}>
         <div ref={box} style={{width: W, height: H, position: 'absolute'}} />
       </div>
-      {stage ? <CanvasContext.Provider value={stage.map.getCanvas()}><AreasContext.Provider value={stage.areas}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></AreasContext.Provider></CanvasContext.Provider> : null}
+      {stage ? <CanvasContext.Provider value={stage.map.getCanvas()}><AreasContext.Provider value={stage.areas}><FlagsContext.Provider value={stage.flags}><ProjectContext.Provider value={project}>{children}</ProjectContext.Provider></FlagsContext.Provider></AreasContext.Provider></CanvasContext.Provider> : null}
     </AbsoluteFill>
   );
 };

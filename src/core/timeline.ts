@@ -205,6 +205,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'join' ? {go: cue(el.go, k, NEVER), ...Object.fromEntries(el.pieces.map((p, i) => [`piece${i}`, cue(p.at, k, from)]))}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -215,6 +216,10 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
+        if (el.type === 'join' && !el.rest) {
+          el.pieces.forEach((_, i) => play(`piece${i}`, 'tap', CLICK));
+          if (el.pieces.some((p) => p.to)) { play('go', 'dive', AIR * 1.3, 0.35); for (let i = 0; i < 3; i++) play('go', 'tap', CLICK, (el.duration ?? 1.3) + i * RUN); } else play('go', 'whoosh', AIR);
+        }
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});
           play('currents', 'whoosh', AIR); play('drill', 'whoosh', AIR * 1.3); play('compare', 'whoosh', AIR); play('compare', 'tap', CLICK, 0.5);

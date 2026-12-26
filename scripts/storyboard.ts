@@ -26,7 +26,7 @@ const img = async (s: number) => `data:image/jpeg;base64,${(await sharp(still(s)
 const cards = await Promise.all(v.beats.map(async (b, i) => {
   const beat = t.beats[i], own = t.elements.filter((e) => e.from >= beat.from && e.from < beat.to);
   const text = own.flatMap(({el}) => ('text' in el && el.text ? [`${bold(el.text)}${'sub' in el && el.sub ? ` <i>(${bold(el.sub)})</i>` : ''}`] : el.type === 'counter' ? [`<b>${el.value.toLocaleString('en-US')}${el.suffix ?? ''}</b>`] : []));
-  const shows = [...new Set(own.filter(({el}) => !('text' in el) && el.type !== 'counter').map(({el}) => el.type === 'flag' ? `flag of ${el.area}` : 'area' in el ? `${el.area}: ${el.type}` : el.type))];
+  const shows = [...new Set(own.filter(({el}) => !('text' in el) && el.type !== 'counter').map(({el}) => el.type === 'flag' ? `flag of ${el.area}` : el.type === 'join' ? `flags of ${el.pieces.map((p) => p.area).join(', ')}` : 'area' in el ? `${el.area}: ${el.type}` : el.type))];
   const sounds = [...new Set(t.sfx.filter((s) => s.at >= beat.from && s.at < beat.to && s.name !== 'tick').map((s) => path.parse(s.file).name.replace(/-/g, ' ')))];
   const [a, z] = await Promise.all(times[i].map(img));
   const chapter = b.chapter ? `<h2>${esc(b.chapter)}</h2>` : '';

@@ -129,6 +129,12 @@ export type ScreenElement =
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
   | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
+  /**
+   * Countries that unite: each piece lights up in its flag, on its exact borders, at its own `at`. On `go` it flies to `to` as a true-size copy; without `to` it stays.
+   * Then one halo in `color` runs round all of them. until works as everywhere. rest: the pieces are already together when it starts (for the next beat).
+   * whole: one flag over all islands. stripes: only for flags of plain stripes: they run on to the edges of the country instead of being cut off, so every colour shows. Coordinates past 180 degrees are allowed, that part only shows once it flies.
+   */
+  | (Base & {type: 'join'; pieces: {area: string; iso2: string; at?: Cue; to?: LngLat; whole?: boolean; stripes?: boolean}[]; go?: Cue; duration?: number; color?: string; rest?: boolean})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
   | (Base & {type: 'shake'; strength?: number})

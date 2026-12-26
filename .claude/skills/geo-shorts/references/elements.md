@@ -53,6 +53,7 @@
 | "but that is wrong" | `icons` with `cross`, size 3, on the wrong place, map dimmed with `grade: 'data'` |
 | an animal, object or tool, "twice the height of" | `board`, then `sticker`s on it (one, or two side by side), name and arrow |
 | what people say | `bubble` over a `sticker` or a place |
+| "these countries unite", "together they would be" | `join`: every country lights up in its flag on its own word, on `go` they fly together as true-size copies and get one halo. Neighbours stay where they are (no `to`). `scripts/shapes/same-ending.py` finds the places where the shapes touch. Example: `same-ending.ts` |
 | one country, then another, then a third | `fill` one colour each, name inside or below, camera pulls out to make room |
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |

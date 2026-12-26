@@ -31,6 +31,10 @@ for (const {el, from} of t.elements) {
   }
   if ('area' in el && el.area && !v.areas?.[el.area]) errors.push(`${el.type}: area "${el.area}" is not declared in areas`);
   if (el.type === 'flag') need(`flags/${el.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
+  if (el.type === 'join') for (const p of el.pieces) {
+    need(`flags/${p.iso2.toLowerCase()}.svg`, `npm run geo -- ${v.id}`);
+    if (!v.areas?.[p.area]) errors.push(`join: area "${p.area}" is not declared in areas`);
+  }
   if (v.opening === 'clouds' && el.type === 'border' && !el.erase && sec(from) < 2.5) warnings.push(`border "${el.area}" starts at ${sec(from).toFixed(1)}s, inside the borderless opening (2.5 s)`);
   if ('x' in el && el.x !== undefined && (el.x < SAFE.left || el.x > SAFE.right)) warnings.push(`${el.type} at x=${el.x} is outside the safe zone (${SAFE.left}-${SAFE.right})`);
   if ('y' in el && el.y !== undefined && (el.y < SAFE.top || el.y > SAFE.bottom)) warnings.push(`${el.type} at y=${el.y} is outside the safe zone (${SAFE.top}-${SAFE.bottom})`);
@@ -40,7 +44,7 @@ for (const x of imagesOf(v)) {
   if (x.state === 'placeholder') warnings.push(`${x.name} is still a placeholder: ask the user for it (out/${v.id}/images-needed.md)`);
   if (x.state !== 'ready' && !x.what) warnings.push(`${x.name} has no description in images, so the user cannot know what to send`);
 }
-if (t.elements.filter((e) => e.el.type === 'flag').length === 0) warnings.push('no flag highlight, the signature element of the channel');
+if (t.elements.filter((e) => e.el.type === 'flag' || e.el.type === 'join').length === 0) warnings.push('no flag highlight, the signature element of the channel');
 
 const words = t.beats.reduce((n, b) => n + b.words.length, 0), length = sec(t.frames);
 if (!wide && (length < 40 || length > 60)) warnings.push(`runtime ${length.toFixed(1)}s, target is 45-60 s`);

@@ -1,0 +1,656 @@
+{
+ "audio": "voiceover/same-ending.mix.wav",
+ "durationMs": 48578,
+ "words": [
+  {
+   "text": "अगर",
+   "startMs": 40,
+   "endMs": 190
+  },
+  {
+   "text": "एक",
+   "startMs": 190,
+   "endMs": 360
+  },
+  {
+   "text": "जैसे",
+   "startMs": 360,
+   "endMs": 590
+  },
+  {
+   "text": "नाम",
+   "startMs": 590,
+   "endMs": 790
+  },
+  {
+   "text": "के",
+   "startMs": 790,
+   "endMs": 930
+  },
+  {
+   "text": "एंडिंग",
+   "startMs": 930,
+   "endMs": 1320
+  },
+  {
+   "text": "वाले",
+   "startMs": 1320,
+   "endMs": 1590
+  },
+  {
+   "text": "सारे",
+   "startMs": 1590,
+   "endMs": 1870
+  },
+  {
+   "text": "देश",
+   "startMs": 1870,
+   "endMs": 2060
+  },
+  {
+   "text": "जुड़",
+   "startMs": 2060,
+   "endMs": 2300
+  },
+  {
+   "text": "जाएं,",
+   "startMs": 2300,
+   "endMs": 2760
+  },
+  {
+   "text": "तो",
+   "startMs": 2760,
+   "endMs": 2920
+  },
+  {
+   "text": "लैंड",
+   "startMs": 2920,
+   "endMs": 3100
+  },
+  {
+   "text": "टीम",
+   "startMs": 3100,
+   "endMs": 3270
+  },
+  {
+   "text": "पूरी",
+   "startMs": 3270,
+   "endMs": 3500
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 3500,
+   "endMs": 3880
+  },
+  {
+   "text": "में",
+   "startMs": 3880,
+   "endMs": 4080
+  },
+  {
+   "text": "फैल",
+   "startMs": 4080,
+   "endMs": 4330
+  },
+  {
+   "text": "जाएगी!",
+   "startMs": 4330,
+   "endMs": 5150
+  },
+  {
+   "text": "सबसे",
+   "startMs": 5270,
+   "endMs": 5620
+  },
+  {
+   "text": "पहले",
+   "startMs": 5620,
+   "endMs": 6050
+  },
+  {
+   "text": "आइसलैंड,",
+   "startMs": 6050,
+   "endMs": 6740
+  },
+  {
+   "text": "आयरलैंड,",
+   "startMs": 6740,
+   "endMs": 7460
+  },
+  {
+   "text": "फिनलैंड,",
+   "startMs": 7460,
+   "endMs": 8210
+  },
+  {
+   "text": "पोलैंड,",
+   "startMs": 8210,
+   "endMs": 8780
+  },
+  {
+   "text": "स्विट्जरलैंड,",
+   "startMs": 8780,
+   "endMs": 9620
+  },
+  {
+   "text": "थाईलैंड",
+   "startMs": 9620,
+   "endMs": 10250
+  },
+  {
+   "text": "और",
+   "startMs": 10250,
+   "endMs": 10450
+  },
+  {
+   "text": "न्यूज़ीलैंड",
+   "startMs": 10450,
+   "endMs": 11120
+  },
+  {
+   "text": "जुड़कर",
+   "startMs": 11120,
+   "endMs": 11360
+  },
+  {
+   "text": "एक",
+   "startMs": 11360,
+   "endMs": 11480
+  },
+  {
+   "text": "सुपर-रिच",
+   "startMs": 11480,
+   "endMs": 12380
+  },
+  {
+   "text": "लैंड",
+   "startMs": 12380,
+   "endMs": 12650
+  },
+  {
+   "text": "एम्पायर",
+   "startMs": 12650,
+   "endMs": 13000
+  },
+  {
+   "text": "बना",
+   "startMs": 13000,
+   "endMs": 13160
+  },
+  {
+   "text": "लेते",
+   "startMs": 13160,
+   "endMs": 13400
+  },
+  {
+   "text": "हैं।",
+   "startMs": 13400,
+   "endMs": 14030
+  },
+  {
+   "text": "इधर",
+   "startMs": 14090,
+   "endMs": 14360
+  },
+  {
+   "text": "एशिया",
+   "startMs": 14360,
+   "endMs": 14660
+  },
+  {
+   "text": "में",
+   "startMs": 14660,
+   "endMs": 14840
+  },
+  {
+   "text": "कज़ाकिस्तान,",
+   "startMs": 14840,
+   "endMs": 15620
+  },
+  {
+   "text": "उज़्बेकिस्तान,",
+   "startMs": 15620,
+   "endMs": 16370
+  },
+  {
+   "text": "अफ़गानिस्तान",
+   "startMs": 16370,
+   "endMs": 16980
+  },
+  {
+   "text": "और",
+   "startMs": 16980,
+   "endMs": 17090
+  },
+  {
+   "text": "पाकिस्तान",
+   "startMs": 17090,
+   "endMs": 17890
+  },
+  {
+   "text": "मिलकर",
+   "startMs": 17890,
+   "endMs": 18130
+  },
+  {
+   "text": "एक",
+   "startMs": 18130,
+   "endMs": 18250
+  },
+  {
+   "text": "विशाल",
+   "startMs": 18250,
+   "endMs": 18700
+  },
+  {
+   "text": "मेगा-स्तान",
+   "startMs": 18700,
+   "endMs": 19240
+  },
+  {
+   "text": "तैयार",
+   "startMs": 19240,
+   "endMs": 19600
+  },
+  {
+   "text": "करते",
+   "startMs": 19600,
+   "endMs": 19880
+  },
+  {
+   "text": "हैं।",
+   "startMs": 19880,
+   "endMs": 20510
+  },
+  {
+   "text": "उधर",
+   "startMs": 20710,
+   "endMs": 21000
+  },
+  {
+   "text": "नाम",
+   "startMs": 21000,
+   "endMs": 21170
+  },
+  {
+   "text": "में",
+   "startMs": 21170,
+   "endMs": 21300
+  },
+  {
+   "text": "यूनाइटेड",
+   "startMs": 21300,
+   "endMs": 21920
+  },
+  {
+   "text": "होने",
+   "startMs": 21920,
+   "endMs": 22280
+  },
+  {
+   "text": "की",
+   "startMs": 22280,
+   "endMs": 22520
+  },
+  {
+   "text": "वजह",
+   "startMs": 22520,
+   "endMs": 22920
+  },
+  {
+   "text": "से",
+   "startMs": 22920,
+   "endMs": 23050
+  },
+  {
+   "text": "अमेरिका,",
+   "startMs": 23050,
+   "endMs": 23590
+  },
+  {
+   "text": "यूके",
+   "startMs": 23590,
+   "endMs": 24100
+  },
+  {
+   "text": "और",
+   "startMs": 24100,
+   "endMs": 24430
+  },
+  {
+   "text": "यूएई",
+   "startMs": 24430,
+   "endMs": 25060
+  },
+  {
+   "text": "एक",
+   "startMs": 25510,
+   "endMs": 25720
+  },
+  {
+   "text": "साथ",
+   "startMs": 25720,
+   "endMs": 25980
+  },
+  {
+   "text": "मिलकर",
+   "startMs": 25980,
+   "endMs": 26320
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 26320,
+   "endMs": 26800
+  },
+  {
+   "text": "का",
+   "startMs": 26800,
+   "endMs": 27040
+  },
+  {
+   "text": "सबसे",
+   "startMs": 27040,
+   "endMs": 27450
+  },
+  {
+   "text": "अमीर",
+   "startMs": 27450,
+   "endMs": 27980
+  },
+  {
+   "text": "क्लब",
+   "startMs": 27980,
+   "endMs": 28250
+  },
+  {
+   "text": "खोल",
+   "startMs": 28250,
+   "endMs": 28480
+  },
+  {
+   "text": "लेते",
+   "startMs": 28480,
+   "endMs": 28750
+  },
+  {
+   "text": "हैं।",
+   "startMs": 28750,
+   "endMs": 29360
+  },
+  {
+   "text": "बीच",
+   "startMs": 29360,
+   "endMs": 29700
+  },
+  {
+   "text": "में",
+   "startMs": 29700,
+   "endMs": 29900
+  },
+  {
+   "text": "गिनी",
+   "startMs": 29900,
+   "endMs": 30250
+  },
+  {
+   "text": "नाम",
+   "startMs": 30250,
+   "endMs": 30620
+  },
+  {
+   "text": "के",
+   "startMs": 30620,
+   "endMs": 30900
+  },
+  {
+   "text": "चार",
+   "startMs": 30900,
+   "endMs": 31200
+  },
+  {
+   "text": "देश,",
+   "startMs": 31200,
+   "endMs": 31760
+  },
+  {
+   "text": "जो",
+   "startMs": 31760,
+   "endMs": 31880
+  },
+  {
+   "text": "अलग-अलग",
+   "startMs": 31880,
+   "endMs": 32400
+  },
+  {
+   "text": "महाद्वीपों",
+   "startMs": 32400,
+   "endMs": 33020
+  },
+  {
+   "text": "में",
+   "startMs": 33020,
+   "endMs": 33250
+  },
+  {
+   "text": "फैले",
+   "startMs": 33250,
+   "endMs": 33420
+  },
+  {
+   "text": "हैं,",
+   "startMs": 33420,
+   "endMs": 33800
+  },
+  {
+   "text": "बस",
+   "startMs": 33800,
+   "endMs": 34160
+  },
+  {
+   "text": "कन्फ्यूज़",
+   "startMs": 34160,
+   "endMs": 34720
+  },
+  {
+   "text": "रहते",
+   "startMs": 34720,
+   "endMs": 34880
+  },
+  {
+   "text": "हैं",
+   "startMs": 34880,
+   "endMs": 34980
+  },
+  {
+   "text": "कि",
+   "startMs": 34980,
+   "endMs": 35060
+  },
+  {
+   "text": "आखिर",
+   "startMs": 35060,
+   "endMs": 35360
+  },
+  {
+   "text": "बॉस",
+   "startMs": 35360,
+   "endMs": 35750
+  },
+  {
+   "text": "कौन",
+   "startMs": 35750,
+   "endMs": 35980
+  },
+  {
+   "text": "है!",
+   "startMs": 35980,
+   "endMs": 36515
+  },
+  {
+   "text": "और",
+   "startMs": 36620,
+   "endMs": 36800
+  },
+  {
+   "text": "आखिर",
+   "startMs": 36800,
+   "endMs": 37020
+  },
+  {
+   "text": "में",
+   "startMs": 37020,
+   "endMs": 37555
+  },
+  {
+   "text": "असली",
+   "startMs": 37800,
+   "endMs": 38200
+  },
+  {
+   "text": "गेम",
+   "startMs": 38200,
+   "endMs": 38450
+  },
+  {
+   "text": "पलटती",
+   "startMs": 38450,
+   "endMs": 39020
+  },
+  {
+   "text": "है",
+   "startMs": 39020,
+   "endMs": 39460
+  },
+  {
+   "text": "इया",
+   "startMs": 39640,
+   "endMs": 40160
+  },
+  {
+   "text": "टीम।",
+   "startMs": 40160,
+   "endMs": 40540
+  },
+  {
+   "text": "इंडिया,",
+   "startMs": 40540,
+   "endMs": 41130
+  },
+  {
+   "text": "रशिया,",
+   "startMs": 41130,
+   "endMs": 41680
+  },
+  {
+   "text": "ऑस्ट्रेलिया,",
+   "startMs": 41680,
+   "endMs": 42360
+  },
+  {
+   "text": "इंडोनेशिया",
+   "startMs": 42360,
+   "endMs": 43050
+  },
+  {
+   "text": "और",
+   "startMs": 43050,
+   "endMs": 43180
+  },
+  {
+   "text": "नाइजीरिया",
+   "startMs": 43180,
+   "endMs": 43790
+  },
+  {
+   "text": "एक",
+   "startMs": 43790,
+   "endMs": 43950
+  },
+  {
+   "text": "साथ",
+   "startMs": 43950,
+   "endMs": 44280
+  },
+  {
+   "text": "जुड़ते",
+   "startMs": 44280,
+   "endMs": 44520
+  },
+  {
+   "text": "हैं,",
+   "startMs": 44520,
+   "endMs": 45050
+  },
+  {
+   "text": "और",
+   "startMs": 45050,
+   "endMs": 45180
+  },
+  {
+   "text": "एक",
+   "startMs": 45180,
+   "endMs": 45290
+  },
+  {
+   "text": "झटके",
+   "startMs": 45290,
+   "endMs": 45550
+  },
+  {
+   "text": "में",
+   "startMs": 45550,
+   "endMs": 45750
+  },
+  {
+   "text": "दुनिया",
+   "startMs": 45750,
+   "endMs": 46150
+  },
+  {
+   "text": "का",
+   "startMs": 46150,
+   "endMs": 46440
+  },
+  {
+   "text": "सबसे",
+   "startMs": 46440,
+   "endMs": 46720
+  },
+  {
+   "text": "बड़ा",
+   "startMs": 46720,
+   "endMs": 46940
+  },
+  {
+   "text": "और",
+   "startMs": 46940,
+   "endMs": 47200
+  },
+  {
+   "text": "पावरफुल",
+   "startMs": 47200,
+   "endMs": 47530
+  },
+  {
+   "text": "एम्पायर",
+   "startMs": 47530,
+   "endMs": 47860
+  },
+  {
+   "text": "बन",
+   "startMs": 47860,
+   "endMs": 48020
+  },
+  {
+   "text": "जाते",
+   "startMs": 48020,
+   "endMs": 48240
+  },
+  {
+   "text": "हैं!",
+   "startMs": 48240,
+   "endMs": 48450
+  }
+ ]
+}
