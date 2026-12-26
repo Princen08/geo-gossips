@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Bloom, Garden, Hop, Petals, Stink} from './Flowers.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -52,6 +53,11 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'reach': return <Reach el={el} c={c} {...onMap()} end={end} />;
     case 'eruption': return <Eruption el={el} c={c} />;
     case 'breakaway': return <Breakaway el={el} c={c} end={end} />;
+    case 'bloom': return <Bloom el={el} c={c} area={areas[el.area]} cues={{open: cues!.open, strike: cues!.strike, drift: cues!.drift}} {...onMap()} end={end} />;
+    case 'petals': return <Petals el={el} c={c} id={id} area={el.area ? areas[el.area] : undefined} end={end} />;
+    case 'garden': return <Garden el={el} c={c} id={id} area={areas[el.area]} {...onMap()} />;
+    case 'stink': return <Stink el={el} c={c} id={id} end={end} />;
+    case 'hop': return <Hop el={el} cues={{jump: cues!.jump, ouch: cues!.ouch}} end={end} c={c} area={areas[el.area]} {...onMap()} />;
     case 'quake': return <Quake el={el} c={c} />;
     case 'flows': return <Flows el={el} c={c} />;
     case 'light': return <Light el={el} c={c} {...onMap()} />;
@@ -64,7 +70,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'scene': return <Scene el={el} c={c} cues={cues!} />;
     case 'depth': return <Depth el={el} c={c} cues={cues!} />;
     case 'film': return <Film el={el} c={c} full={full!} />;
-    case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
+    case 'flagBuddy': return <FlagBuddy el={el} c={c} turn={cues?.then} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>

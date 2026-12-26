@@ -35,6 +35,7 @@ export type Region = {
 export type AreaRef =
   | {country: string} // ISO alpha-3 as used by Natural Earth, e.g. "IND"
   | {state: string} // ISO 3166-2, e.g. "IN-MH"
+  | {unit: string} // part of a country, Natural Earth map unit: "SCT", "ENG", "WLS", "NIR"
   | {disputed: string} // Natural Earth disputed area by name, e.g. "Bir Tawil", "Halayib Triangle"
   | {file: string}; // GeoJSON polygon feature inside /public
 
@@ -60,7 +61,7 @@ export type MapElement =
   | (Base & {type: 'fill'; area: string; color?: string; opacity?: number; hatch?: boolean; texture?: 'cracked' | 'ice'; blend?: 'normal' | 'multiply'; /** White flash before the colour settles. Default true. */ flash?: boolean; /** Thin white outline. Default true. */ edge?: boolean})
   /** draw: seconds of the trace-on (or erase) animation. */
   | (Base & {type: 'border'; area: string; color?: string; draw?: number; erase?: boolean})
-  | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number})
+  | (Base & {type: 'flag'; area: string; iso2: string; opacity?: number; /** Size the flag to the mainland alone, where far islands would blow it up beyond recognition (Scotland's cross with Shetland). */ mainland?: boolean})
   | (Base & {type: 'spotlight'; area: string; strength?: number})
   /** glow: a road, tunnel or cable that shines like neon. */
   | (Base & {type: 'route'; glow?: boolean; points: LngLat[]; color?: string; dashed?: boolean; arrow?: boolean; draw?: number})
@@ -77,6 +78,9 @@ export type MapElement =
    * curve: degrees the baseline bends (positive arches upwards). quiet: context label, dimmer and silent.
    */
   | (Base & {type: 'groundLabel'; text: string; center: LngLat; widthKm: number; rotate?: number; color?: string; kind?: 'land' | 'water' | 'mountain'; curve?: number; /** Neon halo in this colour, for a strait, river or sea the story is about. */ glow?: string; quiet?: boolean; italic?: boolean});
+
+/** stink: eyes squeezed shut, a clothes peg on the nose. */
+export type Mood = 'happy' | 'angry' | 'shocked' | 'stink';
 
 export type ScreenElement =
   /**
@@ -127,7 +131,7 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; mood?: Mood; /** Another face from this word on. */ then?: {mood: Mood; at: Cue}; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
@@ -141,6 +145,20 @@ export type ScreenElement =
    * For continents splitting or land drifting apart. List it first in its beat. What it shows is imagined: say on screen or in `facts` that it is not to scale.
    */
   | (Base & {type: 'breakaway'; area: string; pole: LngLat; degrees: number; duration?: number; color?: string})
+  /**
+   * A country turns into its flower `src` (a transparent cut-out): copies of it cover the land inside the exact border, then on the word in `open` (default 0.7 s after `at`) the outline itself bends into the one big flower.
+   * stay: the land stays covered, no big flower. hues: degrees by which copies are recoloured, for a field of many colours. width in pixels where the camera rests. center: where the flower ends up (default: the middle of the area).
+   * motion: float = bobs on water with ripples, strut = turns proudly, jab = lunges to `to` again and again from the word in `strike` on.
+   */
+  | (Base & {type: 'bloom'; area: string; src: string; stay?: boolean; hues?: number[]; width?: number; center?: LngLat; open?: Cue; /** Word on which the open flower glides to `center`. Default: while it opens. */ drift?: Cue; motion?: 'sway' | 'float' | 'strut' | 'jab'; to?: LngLat; strike?: Cue; glow?: string})
+  /** Petals in the colours of the cut-out `src` blow off an area (or `center`) towards `to`. count: petals in the air. */
+  | (Base & {type: 'petals'; src: string; hues?: number[]; area?: string; center?: LngLat; to: LngLat; count?: number; size?: number})
+  /** Cut-outs grow out of the ground all over an area, back to front. */
+  | (Base & {type: 'garden'; area: string; src: string; hues?: number[]; count: number; width: number})
+  /** A foul smell: the simulated smoke in sick green drifts from `from` to every point of `to`. */
+  | (Base & {type: 'stink'; from: LngLat; to: LngLat[]; width?: number})
+  /** The real piece of map (with the flag on it) jumps up and lands again, with a face. count: jumps. */
+  | (Base & {type: 'hop'; area: string; mood?: Mood; face?: LngLat; faceWidth?: number; height?: number; count?: number; /** Word of the first jump. Until `ouch` the face is happy. */ jump?: Cue; ouch?: Cue})
   /** Red shock rings that keep spreading from real epicentres. km: how far they spread. */
   | (Base & {type: 'quake'; points: LngLat[]; km?: number; color?: string})
   /** Many streams run through one place: from every point to `via`. Best with grade 'data'. */

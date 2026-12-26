@@ -50,7 +50,7 @@ const addImage = (map: GLMap, id: string, canvas: HTMLCanvasElement, quad: Quad)
 };
 
 /** The real flag, never stretched, clipped to the exact boundary in map coordinates. */
-const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasElement, Quad] => {
+const flagCanvas = (flag: HTMLImageElement, polys: Position[][][], mainland = false): [HTMLCanvasElement, Quad] => {
   const [w, s, e, n] = boxOf(polys.map((p) => p[0]));
   const spanX = e - w, spanY = mercY(n) - mercY(s);
   const k = 1800 / Math.max(spanX, spanY);
@@ -58,17 +58,28 @@ const flagCanvas = (flag: HTMLImageElement, polys: Position[][][]): [HTMLCanvasE
   canvas.width = Math.max(2, Math.round(spanX * k));
   canvas.height = Math.max(2, Math.round(spanY * k));
   const ctx = canvas.getContext('2d')!;
-  for (const p of polys) for (const r of p) {
-    r.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x - w) * k, (mercY(n) - mercY(y)) * k));
-    ctx.closePath();
-  }
-  ctx.clip('evenodd');
+  const trace = (list: Position[][][]) => {
+    ctx.beginPath();
+    for (const p of list) for (const r of p) {
+      r.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x - w) * k, (mercY(n) - mercY(y)) * k));
+      ctx.closePath();
+    }
+    ctx.clip('evenodd');
+  };
+  trace(polys);
   const cover = Math.max(canvas.width / flag.naturalWidth, canvas.height / flag.naturalHeight);
   const [fw, fh] = [flag.naturalWidth * cover, flag.naturalHeight * cover];
   // Emblems sit on the mainland's visual centre, not on the centre of a box widened by islands.
   const [cx, cy] = centroid(polys[0][0]);
   const place = (centre: number, size: number, full: number) => Math.min(0, Math.max(full - size, centre - size / 2));
   ctx.drawImage(flag, place((cx - w) * k, fw, canvas.width), place((mercY(n) - mercY(cy)) * k, fh, canvas.height), fw, fh);
+  if (mainland) {
+    const [x0, y0, x1, y1] = boxOf([polys[0][0]]), [left, top] = [(x0 - w) * k, (mercY(n) - mercY(y1)) * k], [bw, bh] = [(x1 - x0) * k, (mercY(y1) - mercY(y0)) * k];
+    const fit = Math.max(bw / flag.naturalWidth, bh / flag.naturalHeight), [mw, mh] = [flag.naturalWidth * fit, flag.naturalHeight * fit];
+    trace([polys[0]]);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(flag, left + place((cx - w) * k - left, mw, bw), top + place((mercY(n) - mercY(cy)) * k - top, mh, bh), mw, mh);
+  }
   return [canvas, [[w, n], [e, n], [e, s], [w, s]]];
 };
 
@@ -269,7 +280,7 @@ export const createMapElements = (map: GLMap, all: TElement[], areas: Areas, fla
       map.addSource(`${id}-s`, {type: 'geojson', tolerance: 3, data: {type: 'Feature', properties: {}, geometry: areas[el.area]}});
       map.addLayer({id: `${id}-s`, type: 'line', source: `${id}-s`, paint: {'line-color': '#000', 'line-width': 26, 'line-blur': 18, 'line-translate': [0, 8], 'line-opacity': 0}});
       const ids = groupParts(areas[el.area]).map((polys, i) => {
-        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys);
+        const [canvas, quad] = flagCanvas(flags[el.iso2.toLowerCase()], polys, el.mainland);
         addImage(map, `${id}-${i}`, canvas, quad);
         return `${id}-${i}`;
       });

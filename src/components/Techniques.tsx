@@ -3,6 +3,7 @@ import {Img, OffthreadVideo, random, staticFile} from 'remotion';
 import {leaving, pop, ramp} from '../core/motion.ts';
 import {C, FONT, H, MAP_FONT, SAFE, W, textShadow} from '../core/theme.ts';
 import type {Element, LngLat} from '../core/types.ts';
+import {Face} from './Flowers.tsx';
 
 export type Ctx = {frame: number; fps: number; from: number; to: number; at: (c: LngLat) => {x: number; y: number; visible: boolean}};
 type Of<T extends Element['type']> = Extract<Element, {type: T}>;
@@ -118,11 +119,10 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
 };
 
 /** FLAG_SKIT_BEAT: a flag with eyes and stick arms, for 2-3 s of comedy. */
-export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
+export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx; turn?: number}> = ({el, c, turn}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
-  const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  const turned = turn !== undefined && c.frame >= turn, mood = (turned && el.then?.mood) || (el.mood ?? 'happy'), wave = Math.sin(t * 9) * 16;
   return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
@@ -130,9 +130,7 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
         <path d={`M-150 20Q-190 40 -196 ${10 - wave}`} /><path d={`M150 20Q190 ${mood === 'angry' ? 40 : 10} 204 ${-24 + wave}`} />
         <path d="M-50 104V150M50 104V150" />
       </g>)}
-      {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
-      {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
-      <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
+      <Face mood={mood} t={turned ? (c.frame - turn!) / c.fps : t} />
     </svg>
   </div>;
 };

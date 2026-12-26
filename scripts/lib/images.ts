@@ -14,6 +14,9 @@ const sticker = (src: string | undefined, minWidth: number): Picture[] => (src ?
 const picturesOf = (el: Element): Picture[] => {
   switch (el.type) {
     case 'sticker': case 'swap': return sticker(el.src, el.width * 1.2);
+    case 'bloom': return sticker(el.src, el.stay ? 400 : (el.width ?? 500) * 1.1);
+    case 'petals': return sticker(el.src, 400);
+    case 'garden': return sticker(el.src, el.width * 1.2);
     case 'crowd': return (el.srcs ?? []).flatMap((x) => sticker(x, 400));
     case 'stack': return sticker(el.src, 600);
     case 'travel': return sticker(el.src, (el.width ?? 190) * 2);

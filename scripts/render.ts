@@ -3,6 +3,7 @@
  *   npm run render -- <id> [--draft] [--frames=0-299] [--concurrency=2] [--shards=4]
  *     --draft: 540x960 at 30 fps, same timing, several times faster
  *     --4k: 2160x3840 at 60 fps, several times slower. The sharpest file for YouTube
+ *     --sound-sample: only the sound, as an MP3 beside the storyboard. Works with placeholders and draws no picture
  *     --sound-only: keeps the picture of the finished file and replaces only its sound
  *     --resume: goes on after a crash with the finished pieces
  *     --shards: separate browsers, for machines without a GPU
@@ -21,11 +22,12 @@ import {imagesOf} from './lib/images.ts';
 
 const video = await getVideo();
 const stills = process.env.npm_lifecycle_event === "stills" || process.argv.includes("--stills");
+const sample = process.argv.includes('--sound-sample');
 const draft = process.argv.includes('--draft'), uhd = process.argv.includes('--4k');
 if (draft && uhd) throw new Error('Choose --draft or --4k');
 const flag = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
 const list = process.argv.slice(3).find((a) => /^[\d.,]+$/.test(a));
-const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft));
+const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft && !sample));
 if (waiting.length) { console.error(`Pictures still needed: ${waiting.map((x) => x.name).join(', ')}. Run: npm run images -- ${video.id}`); process.exit(1); }
 const out = path.join(ROOT, 'out', video.id);
 fs.mkdirSync(out, {recursive: true});
@@ -56,6 +58,12 @@ if (stills) {
   const file = path.join(out, `stills${process.env.TAGX ?? ''}.jpg`);
   await sharp({create: {width: cols * w, height: Math.ceil(frames.length / cols) * h, channels: 3, background: '#000'}}).composite(shots).jpeg({quality: 90}).toFile(file);
   console.log(file);
+} else if (sample) {
+  const wav = path.join(out, 'sound-sample.wav'), mp3 = path.join(out, 'sound-sample.mp3');
+  await renderMedia({serveUrl, chromiumOptions, browserExecutable, puppeteerInstance, composition: {...composition, props: {...composition.props, soundOnly: true}}, inputProps: {...inputProps, soundOnly: true}, outputLocation: wav, codec: 'wav'});
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', '-b:a', '192k', mp3]);
+  fs.rmSync(wav);
+  console.log(mp3);
 } else {
   const raw = path.join(out, 'raw.mkv'), file = path.join(out, `${video.id}${draft ? '-draft' : uhd ? '-4k' : ''}.mp4`);
   const range = flag('frames')?.split('-').map(Number) as [number, number] | undefined;

@@ -46,6 +46,7 @@ for (const [name, ref] of Object.entries(video.areas ?? {})) {
     states ??= await load('ne_10m_admin_1_states_provinces');
     feature = states.features.find((f: any) => f.properties.iso_3166_2 === ref.state);
   }
+  if ('unit' in ref) feature = (await load('ne_10m_admin_0_map_units')).features.find((f: any) => f.properties.GU_A3 === ref.unit);
   if ('disputed' in ref) feature = (await load('ne_10m_admin_0_disputed_areas')).features.find((f: any) => f.properties.BRK_NAME === ref.disputed);
   if ('file' in ref) feature = JSON.parse(fs.readFileSync(path.join(PUBLIC, ref.file), 'utf8'));
   if (!feature) throw new Error(`Area "${name}" not found: ${JSON.stringify(ref)}`);
@@ -59,7 +60,7 @@ for (const f of countries.features) for (const p of polygons(f.geometry)) for (c
 fs.writeFileSync(path.join(out, 'borders.json'), JSON.stringify({type: 'MultiLineString', coordinates: lines}));
 
 // These flag files keep each country's official proportions (unlike 4:3 icon sets).
-const flags = new Set(video.beats.flatMap((b) => b.elements ?? []).flatMap((el) => (el.type === 'flag' ? [el.iso2.toLowerCase()] : [])));
+const flags = new Set(video.beats.flatMap((b) => b.elements ?? []).flatMap((el) => (el.type === 'flag' || el.type === 'flagBuddy' ? [el.iso2.toLowerCase()] : [])));
 for (const code of flags) {
   const svg = await cached(`flags/${code}.svg`, `https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/${code}.svg`);
   fs.mkdirSync(path.join(PUBLIC, 'flags'), {recursive: true});

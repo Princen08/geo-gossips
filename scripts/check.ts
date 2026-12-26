@@ -55,7 +55,7 @@ v.beats.forEach((b, i) => {
 
 // Something has to change on screen at least every 2.5 s.
 /** Seconds for which an element keeps changing by itself. */
-const busy = ({el}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'breakaway' ? (el.duration ?? 4) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
+const busy = ({el, from, to}: (typeof t.elements)[number]) => (el.type === 'travel' ? (el.duration ?? 2) : el.type === 'petals' || el.type === 'stink' ? sec(to - from) : el.type === 'breakaway' ? (el.duration ?? 4) : el.type === 'gather' ? el.count * 0.13 + 0.4 : el.type === 'sum' ? el.icons.length * 0.2 + 0.3 : el.type === 'bloom' || el.type === 'garden' || el.type === 'hop' || el.type === 'reach' || el.type === 'flows' || el.type === 'depth' ? 1.6 : 0);
 const events = [...new Set([0, ...t.elements.flatMap((e) => [e.from, Math.min(t.frames, e.from + Math.round(busy(e) * t.fps)), ...(e.page ? [...e.page.views, ...e.page.marks] : []), ...Object.values(e.cues ?? {}).filter((f) => f < t.frames)]), ...t.moves.flatMap((m) => [m.from, m.to]), t.frames])].sort((a, b) => a - b);
 events.slice(1).forEach((e, i) => { if (sec(e - events[i]) > (wide ? 4 : 2.5)) warnings.push(`no visual change from ${sec(events[i]).toFixed(1)}s to ${sec(e).toFixed(1)}s`); });
 for (let f = 0; f < t.frames; f += Math.round(t.fps / 4)) {
