@@ -4,6 +4,7 @@ export type LngLat = [number, number];
 /**
  * When something happens inside a beat.
  *  - number: seconds after the beat starts
+ *  - "+1 word": that word in the next beat ("+2 word" in the one after)
  *  - string: the moment that word (or phrase) is spoken, e.g. "crater". Follows the voiceover automatically.
  */
 export type Cue = number | string;
@@ -127,7 +128,7 @@ export type ScreenElement =
   | (Base & {type: 'footage'; src: string; /** pin: round photo in a map pin whose tip stands on `center`. */ shape?: 'hex' | 'card' | 'full' | 'pin'; center?: LngLat; x?: number; y?: number; width?: number; /** With center: the picture stands this far from the place, joined to it by a line. */ dx?: number; dy?: number; slide?: Slide})
   /** A real report or web page (public/footage) lying tilted on the table. The camera travels over it and a marker swipes the words that matter. */
   | (Base & {type: 'page'; src: string; slide?: Slide; views?: PageView[]; marks?: PageMark[]})
-  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked'; center?: LngLat; x?: number; y?: number; width?: number})
+  | (Base & {type: 'flagBuddy'; iso2: string; mood?: 'happy' | 'angry' | 'shocked' | 'asleep'; /** asleep: the word that wakes it with a shock. */ wake?: Cue; center?: LngLat; x?: number; y?: number; width?: number})
   | (Base & {type: 'weather'; kind: 'wind' | 'snow' | 'rain' | 'storm'; path?: LngLat[]; center?: LngLat; radius?: number; color?: string})
   /** Lookalike sticker melts away while `before` turns into `after` (same length). Put a fill under it. */
   | (Base & {type: 'swap'; src: string; center: LngLat; width: number; before: string; after: string; hold?: number})
@@ -173,9 +174,21 @@ export type ScreenElement =
       compare?: {metres: number; text: string; sub?: string; at: Cue; tunnel?: boolean}; slide?: Slide})
   /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
   | (Base & {type: 'film'; text?: string; color?: string})
+  /**
+   * A country lifts off in its flag (`iso2`, the same as the `flag` on the map, which should end when this starts) and bends into the cut-out `src`.
+   * enter 'pop': the figure simply appears. dx, dy, width: pixels where the camera rests. fixed: keeps its size on screen while the map zooms. flies: throws a shadow on the ground.
+   * look: 'ghost' glows pale and see-through, 'shadow' is a black silhouette. One of each act per figure.
+   */
+  | (Base & {type: 'morph'; area: string; src: string; width: number; iso2?: string; center?: LngLat; dx?: number; dy?: number; flip?: boolean; enter?: 'pop'; duration?: number; fixed?: boolean; flies?: boolean; look?: 'ghost' | 'shadow'; acts?: MorphAct[]})
+  /** Bands of colour run over a sea (`area`, a GeoJSON file) outwards from `center`. */
+  | (Base & {type: 'tide'; area: string; center: LngLat; colors: string[]; /** Pixels where the camera rests, default 1200. */ radius?: number; duration?: number})
+  /** Loud sound: arcs run from `center` (dx, dy in pixels, to hit the beak) to `to`. */
+  | (Base & {type: 'shout'; center: LngLat; to: LngLat; dx?: number; dy?: number; color?: string})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
   | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
 
+/** What a figure does after its morph. grow: gets `by` times as large. roam: flies a loop. hop: tries to take off and lands again. flee: runs off, `by` in pixels a second squared, after `wait` seconds. become: opens into another cut-out (same feet). vanish: turns grey and dissolves. */
+export type MorphAct = {at: Cue} & ({do: 'grow'; by: number; seconds?: number} | {do: 'roam'; radius: number; seconds?: number} | {do: 'hop'; height: number; times?: number} | {do: 'flee'; by: [number, number]; wait?: number} | {do: 'become'; src: string; width: number} | {do: 'vanish'});
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};
 /** A full-screen stage pushes in from this side while the map camera keeps moving, and leaves on the other. The next stage slides over it. */
@@ -199,6 +212,8 @@ export type Beat = {
   grade?: 'standard' | 'data';
   /** Shape of the world from this beat on, instead of the video's. The flat sheet bends into a ball (or unrolls) in the first 1.6 s of the beat. On the globe camera zoom means the size of the planet: 2.5 fills the height of a wide picture. */
   projection?: 'globe' | 'mercator';
+  /** The flat map goes on past 180 degrees instead of ending in its white edge, for places beside it (New Zealand, Fiji). It switches in one frame: begin and end it while no edge is in the picture. */
+  seamless?: boolean;
   /** Long videos: this beat opens a chapter. Printed as a YouTube chapter in out/<id>/chapters.txt. */
   chapter?: string;
 };

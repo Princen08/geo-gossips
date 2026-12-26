@@ -10,6 +10,7 @@ import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weat
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
+import {Morph, Shout, Tide} from './Morph.tsx';
 import {Profile} from './Profile.tsx';
 import {Bridge, Flows, Gather, Light, Network, PhotoPin, Quake, Reach, Spec, Sum, Travel} from './Explain.tsx';
 import {Letters, halo, mapText} from './Lettering.tsx';
@@ -64,7 +65,10 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'scene': return <Scene el={el} c={c} cues={cues!} />;
     case 'depth': return <Depth el={el} c={c} cues={cues!} />;
     case 'film': return <Film el={el} c={c} full={full!} />;
-    case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
+    case 'flagBuddy': return <FlagBuddy el={el} c={c} wake={cues!.wake} />;
+    case 'morph': return <Morph el={el} c={c} k={onMap().k} cues={cues ?? {}} end={end} />;
+    case 'tide': return <Tide el={el} c={c} id={id} k={onMap().k} />;
+    case 'shout': return <Shout el={el} c={c} k={onMap().k} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>

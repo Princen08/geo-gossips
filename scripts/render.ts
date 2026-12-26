@@ -4,6 +4,7 @@
  *     --draft: 540x960 at 30 fps, same timing, several times faster
  *     --4k: 2160x3840 at 60 fps, several times slower. The sharpest file for YouTube
  *     --sound-only: keeps the picture of the finished file and replaces only its sound
+ *     --sound-sample: only the sound, as out/<id>/sound-sample.mp3, to send with the storyboard
  *     --resume: goes on after a crash with the finished pieces
  *     --shards: separate browsers, for machines without a GPU
  * The finished file is loudness-normalised to -14 LUFS / -1 dBTP.
@@ -25,7 +26,7 @@ const draft = process.argv.includes('--draft'), uhd = process.argv.includes('--4
 if (draft && uhd) throw new Error('Choose --draft or --4k');
 const flag = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
 const list = process.argv.slice(3).find((a) => /^[\d.,]+$/.test(a));
-const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft));
+const waiting = imagesOf(video).filter((x) => x.state === 'missing' || (x.state === 'placeholder' && !stills && !draft && !process.argv.includes('--sound-sample')));
 if (waiting.length) { console.error(`Pictures still needed: ${waiting.map((x) => x.name).join(', ')}. Run: npm run images -- ${video.id}`); process.exit(1); }
 const out = path.join(ROOT, 'out', video.id);
 fs.mkdirSync(out, {recursive: true});
@@ -74,6 +75,14 @@ if (stills) {
   };
   // Pieces of two seconds. A finished piece is kept: a failed one is tried again, and --resume continues after a crash (only if nothing in the video changed).
   const size = Math.round(fps * 2), count = Math.max(1, Math.ceil(total / size)), pieces = path.join(out, `pieces${draft ? '-draft' : uhd ? '-4k' : ''}`);
+  if (process.argv.includes('--sound-sample')) {
+    const wav = path.join(out, 'sound-sample.wav'), sample = path.join(out, 'sound-sample.mp3');
+    await renderMedia({...common, composition: {...composition, props: {...composition.props, soundOnly: true}}, inputProps: {...inputProps, soundOnly: true}, puppeteerInstance, outputLocation: wav, codec: 'wav'});
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', '-b:a', '192k', sample]);
+    fs.rmSync(wav);
+    console.log(sample);
+    process.exit(0);
+  }
   const keep = process.argv.includes('--sound-only');
   if (keep && !fs.existsSync(file)) throw new Error(`--sound-only needs a finished ${file}`);
   if (!keep && !process.argv.includes('--resume')) fs.rmSync(pieces, {recursive: true, force: true});

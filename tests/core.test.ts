@@ -178,7 +178,8 @@ test('a sheet is cut into its figures in reading order, on green as well as tran
 test('library list: unique names, full sheets, plants never on green', () => {
   assert.equal(new Set(allNames).size, allNames.length);
   for (const g of GROUPS) {
-    assert.ok([6, 8, 9].includes(Object.keys(g.items).length), g.title);
+    // 1: a picture that needs the whole image for itself, asked for with its single prompt.
+    assert.ok([1, 6, 8, 9].includes(Object.keys(g.items).length), g.title);
     for (const [name, what] of Object.entries(g.items)) { assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/); assert.ok(g.pink || !/green|leaf|palm/.test(what), `${name} would lose its green`); assert.ok(single(g, name).includes(what)); }
   }
 });
@@ -208,4 +209,20 @@ test('a flag that goes on in the next scene stays lit', () => {
   assert.equal(flags.length, 1);
   assert.equal(flags[0].to, same.beats[1].to);
   assert.equal(at({iso2: 'fr'}).elements.filter((e) => e.el.type === 'flag').length, 2);
+});
+
+test('morph: its flag stays lit into it, acts follow their words, a cue may be a word of the next beat', () => {
+  const base = {...videos[0], images: undefined, areas: {x: {country: 'DEU'}}};
+  const t = buildTimeline({...base, beats: [
+    {say: 'one two three four five.', hero: 'a', elements: [
+      {type: 'flag', area: 'x', iso2: 'de', at: 0, until: 'three'},
+      {type: 'morph', area: 'x', iso2: 'de', src: 'a.png', width: 300, at: 'three', until: '+1', acts: [{at: '+1 eight', do: 'become', src: 'b.png'}]}]},
+    {say: 'six seven eight nine ten.', hero: 'b', elements: [], seamless: true}]}, null);
+  const flag = t.elements.find((e) => e.el.type === 'flag')!, morph = t.elements.find((e) => e.el.type === 'morph')!;
+  assert.ok(flag.to > morph.from, 'no frame without the flag before the outline lifts off');
+  assert.equal(morph.cues!.act0, t.beats[1].words[2].from);
+  assert.equal(morph.to, t.beats[1].to);
+  assert.deepEqual(t.beats.map((b) => b.seamless), [false, true]);
+  const v = {...base, beats: [{say: 'x', hero: 'x', elements: [morph.el]}]};
+  assert.deepEqual(imagesOf(v).map((x) => x.name), ['a.png', 'b.png']);
 });

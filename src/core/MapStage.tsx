@@ -177,7 +177,9 @@ export const MapStage: React.FC<{/** Pixels out of focus. */ soft?: number; vide
     }
     // The air belongs to the finished ball only; round a half-open sheet it would hang there as a loose arc.
     if (timeline.beats.some((b) => b.projection !== 'globe')) map.setSky({'atmosphere-blend': Math.min(1, Math.max(0, 3.6 - zoom)) * Math.min(1, Math.max(0, (round - 0.85) / 0.15))});
-    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', Math.max(0, 1 - 3 * round));
+    const seamless = timeline.beats.find((b) => frame < b.to)?.seamless ?? false;
+    if (map.getRenderWorldCopies() !== seamless) map.setRenderWorldCopies(seamless);
+    if (map.getLayer('sheet')) map.setPaintProperty('sheet', 'line-opacity', seamless ? 0 : Math.max(0, 1 - 3 * round));
     // On the globe `zoom` sets the size of the planet, whatever the latitude, so flights towards a pole do not swell it.
     map.jumpTo({...pose, zoom});
     // MapLibre would choose this frame's tiles with the ground height of the frame before, which leaves holes at

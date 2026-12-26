@@ -20,7 +20,7 @@ with the video's title, e.g. "Why is Egypt 95% empty? (long)". Add "(long)" for 
    Each beat has one idea, one `hero`, and cues that are words from its own `say`. Put every claim and its source in `facts`.
 2. `npm run setup-video -- <id>` then `npm run check -- <id>`. Fix the warnings. **Gate:** user approves `out/<id>/blueprint.md` (script, style sheet, frame table, asset list).
    If the video uses photos, objects or footage: `npm run images -- <id>` and send the user the list with the blueprint. Ask, do not wait to be offered. The final render refuses placeholders.
-3. `npm run storyboard -- <id>`. Look at every frame, fix, repeat. **Gate:** user approves `out/<id>/storyboard.pdf`, with a sound sample once the voice exists.
+3. `npm run storyboard -- <id>`. Look at every frame, fix, repeat. **Gate:** user approves `out/<id>/storyboard.pdf`, with a sound sample once the voice exists (`npm run render -- <id> --sound-sample`).
 4. The user records the script. `npm run transcribe -- <id> <file>`. Everything re-times itself. Run check and stills again.
 5. `npm run render -- <id> --draft`, **gate**, then `npm run render -- <id>` (`--4k` for 2160x3840).
 

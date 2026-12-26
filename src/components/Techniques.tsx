@@ -118,12 +118,13 @@ export const Page: React.FC<{el: Of<'page'>; c: Ctx; cues: {views: number[]; mar
 };
 
 /** FLAG_SKIT_BEAT: a flag with eyes and stick arms, for 2-3 s of comedy. */
-export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
+export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx; wake?: number}> = ({el, c, wake = 1e9}) => {
   const p = pop(c.frame, c.from, c.to, c.fps), t = (c.frame - c.from) / c.fps, w = el.width ?? 300;
   const q = el.center ? c.at(el.center) : {x: el.x ?? SAFE.cx, y: el.y ?? 800};
-  const mood = el.mood ?? 'happy', wave = Math.sin(t * 9) * 16, blink = t % 1.7 > 1.6 ? 0.1 : 1;
-  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
-  return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * 6) * 7}px) rotate(${Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
+  const awake = c.frame >= wake, start = awake ? Math.sin(Math.PI * ramp(c.frame, wake, c.fps * 0.4, 'soft')) : 0;
+  const mood = el.mood === 'asleep' && awake ? 'shocked' : el.mood ?? 'happy', asleep = mood === 'asleep', wave = asleep ? 30 : Math.sin(t * 9) * 16, blink = asleep ? 0.07 : awake ? 0.07 + 0.93 * ramp(c.frame, wake, c.fps * 0.14) : t % 1.7 > 1.6 ? 0.1 : 1;
+  const mouth = {happy: 'M-22 0Q0 24 22 0', angry: 'M-22 14Q0 -8 22 14', asleep: 'M-9 4Q0 10 9 4', shocked: 'M-10 6A10 13 0 1 0 10 6A10 13 0 1 0 -10 6'}[mood];
+  return <div style={{position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,-50%) scale(${p.scale}) translateY(${Math.sin(t * (asleep ? 2.4 : 6)) * 7 - start * 70}px) rotate(${asleep ? -9 : Math.sin(t * 3) * 3}deg)`, opacity: p.opacity}}>
     <Img src={staticFile(`flags/${el.iso2.toLowerCase()}.svg`)} style={{width: w, display: 'block', outline: '5px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.5)'}} />
     <svg viewBox="-150 -100 300 200" style={{position: 'absolute', left: 0, top: '50%', width: w, transform: 'translateY(-50%)', overflow: 'visible'}}>
       {([['#0A0E14', 17], ['#fff', 9]] as const).map(([color, width]) => <g key={color} stroke={color} strokeWidth={width} strokeLinecap="round" fill="none">
@@ -132,6 +133,7 @@ export const FlagBuddy: React.FC<{el: Of<'flagBuddy'>; c: Ctx}> = ({el, c}) => {
       </g>)}
       {[-42, 42].map((x) => <g key={x} transform={`translate(${x} -18) scale(1 ${blink})`}><ellipse rx={29} ry={34} fill="#fff" stroke="#0A0E14" strokeWidth={5} /><circle cx={Math.sin(t * 2) * 8} cy={4} r={13} fill="#0A0E14" /></g>)}
       {mood === 'angry' ? <path d="M-74-66L-18-48M74-66L18-48" stroke="#0A0E14" strokeWidth={10} strokeLinecap="round" /> : null}
+      {asleep ? [0, 1, 2].map((i) => { const u = (t * 0.7 + i / 3) % 1; return <text key={i} x={95 + 70 * u} y={-70 - 120 * u} opacity={Math.sin(Math.PI * u)} fill="#fff" stroke="#0A0E14" strokeWidth={3} paintOrder="stroke" style={{font: `900 ${44 + 34 * u}px ${MAP_FONT}`}}>Z</text>; }) : null}
       <path d={mouth} transform="translate(0 42)" fill={mood === 'shocked' ? '#0A0E14' : 'none'} stroke="#0A0E14" strokeWidth={8} strokeLinecap="round" />
     </svg>
   </div>;

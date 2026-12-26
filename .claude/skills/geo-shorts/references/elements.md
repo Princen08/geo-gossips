@@ -57,6 +57,10 @@
 | "look at it the other way round" | `bearing: 180`: the map upside down, once, as a hook |
 | two countries quarrel | `flagBuddy`, two to three seconds, once |
 
+| a country turns into an animal or object | `flag` that ends on the word, then `morph` with the same `iso2`: the land lifts off in its flag and its outline bends into the cut-out. Then `acts`: `grow`, `roam` (flies a loop), `hop`, `become` (second picture), `vanish`, `flee`. `look: 'ghost'` or `'shadow'`. Example: `national-birds.ts` |
+| colour or something else spreads over a sea | `tide`, area from a GeoJSON file of the sea |
+| someone shouts, crows, wakes a neighbour | `shout` towards a `flagBuddy` with `mood: 'asleep'` and `wake` on the word |
+
 ## Copyable beats
 
 Count, mark, send home (real numbers only, with their source in `facts`):
@@ -118,6 +122,8 @@ In a `scene` the dialogue is a joke unless a source has it: no invented quotes f
 
 - A label that ends in the middle of a phrase cannot be given more time. Write "wide, and about 150 metres deep" and end it at `until: 'and about'`.
 - Cues must be words of the same beat, in the same spelling. `check` names the ones that are not.
+- A place beside 180 degrees (New Zealand) shows the white edge of the sheet and the blue table. `seamless: true` on that beat and on the next one, if the camera leaves late, lets the sea go on.
+- `at: '+1 word'` is a word of the next beat, for an element that lives across two.
 - `until` defaults to the end of the beat. A fill that should stay needs `until: 'video'`.
 - `center` is [longitude, latitude]. Swapped values land in the sea.
 - A close-up needs a `regions` entry (free Sentinel-2, 10 m) or `imagery: 'esri'` (sharper). World imagery alone blurs above zoom 6.

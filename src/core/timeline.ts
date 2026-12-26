@@ -6,7 +6,7 @@ import {pickSound} from './soundRoles.ts';
 export type TWord = {text: string; from: number; to: number; emph: boolean};
 export type TElement = {id: string; el: Element; from: number; to: number; /** Frames of a page's views and marks. */ page?: {views: number[]; marks: number[]}; /** Frames of the words that change an element while it is shown. */ cues?: Record<string, number>; /** Frame at which smoke or film hides everything. */ full?: number};
 export type TMove = {from: number; to: number; center?: [number, number]; zoom?: number; pitch?: number; bearing?: number; ease: string};
-export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'};
+export type TBeat = {from: number; to: number; words: TWord[]; grade: 'standard' | 'data'; projection: 'globe' | 'mercator'; seamless: boolean};
 /** at: frame where it starts. skip: frames cut from its start, when it would begin before the video. */
 export type TSound = {at: number; name: SfxName; file: string; volume: number; pitch: number; skip: number; length: number};
 /** One uncut stretch of the recording. */
@@ -43,6 +43,7 @@ const DEFAULT_SFX: Partial<Record<Element['type'], [SfxName, number]>> = {
   flag: ['tap', CLICK], fill: ['tap', CLICK], icons: ['tap', CLICK], swarm: ['tap', CLICK], crowd: ['tap', CLICK], stack: ['tap', CLICK], sticker: ['tap', CLICK], flagBuddy: ['tap', CLICK], swap: ['tap', CLICK], x: ['tap', CLICK], heatmap: ['tap', CLICK], bubble: ['tap', CLICK],
   border: ['whoosh', AIR], route: ['whoosh', AIR], circle: ['whoosh', AIR], ring: ['whoosh', AIR], board: ['whoosh', AIR], blur: ['whoosh', AIR * 0.7], profile: ['whoosh', AIR], page: ['whoosh', AIR], measure: ['whoosh', AIR], lift: ['whoosh', AIR], split: ['whoosh', AIR], card: ['whoosh', AIR], footage: ['whoosh', AIR], laser: ['whoosh', AIR],
   reach: ['whoosh', AIR], quake: ['whoosh', AIR], breakaway: ['crumple', 0.34], flows: ['whoosh', AIR], light: ['whoosh', AIR * 0.7], travel: ['whoosh', AIR], bridge: ['whoosh', AIR], depth: ['whoosh', AIR], scene: ['whoosh', AIR],
+  morph: ['whoosh', AIR * 1.3], tide: ['whoosh', AIR * 1.3], shout: ['tap', CLICK],
   network: ['tap', CLICK], gather: ['tap', CLICK], sum: ['tap', CLICK], spec: ['tap', CLICK],
   shake: ['impact', 0.9],
 };
@@ -65,6 +66,7 @@ const clicks = (el: Element): number => {
   if (el.type === 'sum') return el.icons.length + 1;
   if (el.type === 'counter') return 5;
   if (el.type === 'x' || el.type === 'year') return 2;
+  if (el.type === 'shout') return 3;
   const text = 'text' in el && typeof el.text === 'string' ? el.text.replace(/\*\*/g, '') : '';
   return Math.min(4, 1 + Math.floor(text.length / 7));
 };
@@ -165,14 +167,17 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   const beats: TBeat[] = words.map((w, k) => ({
     // Cut slightly ahead of the voice, so the picture is moving when the sentence starts.
     from: k === 0 ? 0 : Math.max(0, w[0].from - f(0.12)),
-    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator',
+    to: 0, words: w, grade: v.beats[k].grade ?? 'standard', projection: v.beats.slice(0, k + 1).findLast((b) => b.projection)?.projection ?? v.projection ?? 'mercator', seamless: !!v.beats[k].seamless,
   }));
   beats.forEach((b, k) => (b.to = beats[k + 1]?.from ?? frames));
 
-  const cue = (c: Cue | undefined, k: number, fallback: number) => {
+  const cue = (c: Cue | undefined, k: number, fallback: number): number => {
     if (c === undefined) return fallback;
     if (typeof c === 'number') return beats[k].from + f(c);
     if (/^\+\d+$/.test(c)) return beats[Math.min(beats.length - 1, k + Number(c))].to;
+    // "+1 word": a word of the next beat, for something that goes on across beats.
+    const later = c.match(/^\+(\d+)\s+(.+)$/);
+    if (later) return cue(later[2], Math.min(beats.length - 1, k + Number(later[1])), fallback);
     const want = c.split(/\s+/).map(key);
     const at = words[k].findIndex((_, s) => want.every((q, d) => words[k][s + d] && key(words[k][s + d].text) === q));
     if (at < 0) throw new Error(`Beat ${k + 1} of "${v.id}": cue "${c}" is not in the narration "${v.beats[k].say}"`);
@@ -203,6 +208,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (to <= from) throw new Error(`Beat ${k + 1} of "${v.id}": ${el.type} ends before it starts`);
       const page = el.type === 'page' ? {views: (el.views ?? []).map((x) => cue(x.at, k, from)), marks: (el.marks ?? []).map((x) => cue(x.at, k, from + f(0.7)))} : undefined;
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
+        : el.type === 'morph' && el.acts ? Object.fromEntries(el.acts.map((a, i) => [`act${i}`, cue(a.at, k, from)]))
+        : el.type === 'flagBuddy' ? {wake: cue(el.wake, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
@@ -213,6 +220,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       elements.push({id: `b${k}e${n}`, el, from, to, page, cues});
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
+        if (el.type === 'morph') el.acts!.forEach((a, i) => play(`act${i}`, a.do === 'hop' ? 'tap' : 'whoosh', a.do === 'hop' ? CLICK : AIR));
+        if (el.type === 'flagBuddy') play('wake', 'tap', CLICK);
         if (el.type === 'network') play('link', 'whoosh', AIR);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
@@ -242,6 +251,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (d) for (let n = d[0] === 'tap' ? clicks(el) : 1, i = 0; i < n; i++) sfx.push({on: from + f(i * RUN), name: d[0], volume: d[1] * (i ? 0.8 : 1)});
     });
   });
+  // A flag that turns into a figure stays lit until the figure, drawn in the same flag, covers it.
+  for (const m of elements) if (m.el.type === 'morph' && m.el.iso2) for (const x of elements) if (x.el.type === 'flag' && x.el.area === m.el.area && Math.abs(x.to - m.from) <= 2) x.to = Math.min(frames, m.from + f(0.45));
   moves.sort((a, b) => a.from - b.from);
   // What is too short, and the word in front of which a breath would help.
   const wanted: Wanted[] = [];

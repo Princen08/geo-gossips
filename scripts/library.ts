@@ -40,7 +40,7 @@ console.log(`\nIn the library (${have.length}): ${have.join(', ') || 'nothing ye
 if (args.includes('--prompts')) {
   const esc = (t: string) => t.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`), out = path.join(PUBLIC, '../out/library');
   const card = (title: string, text: string, done: boolean) => `<details${done ? ' class="done"' : ''}><summary><b>${title}</b>${done ? ' <i>in the library</i>' : ''}<button type="button">Copy</button></summary><pre>${esc(text)}</pre></details>`;
-  const body = GROUPS.map((g, i) => { const names = Object.keys(g.items); return `<section><h2>${i + 1}. ${g.title}</h2>${card(`All ${names.length} on one sheet`, sheet(g), names.every((n) => have.includes(n)))}<p>Or one by one:</p>${names.map((n) => card(n, single(g, n), have.includes(n))).join('')}</section>`; }).join('');
+  const body = GROUPS.map((g, i) => { const names = Object.keys(g.items); return `<section><h2>${i + 1}. ${g.title}</h2>${names.length > 1 ? `${card(`All ${names.length} on one sheet`, sheet(g), names.every((n) => have.includes(n)))}<p>Or one by one:</p>` : ''}${names.map((n) => card(n, single(g, n), have.includes(n))).join('')}</section>`; }).join('');
   fs.mkdirSync(out, {recursive: true});
   fs.writeFileSync(path.join(out, 'prompts.html'), `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picture library prompts</title><style>
 :root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 60px;background:light-dark(#fff,#0f1822);color:light-dark(#14202b,#e8eef3)}h1{font-size:26px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:34px 0 8px}p{margin:8px 0}
