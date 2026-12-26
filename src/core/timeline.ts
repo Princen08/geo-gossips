@@ -265,11 +265,13 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   for (const {el, to, cues} of elements) if (el.type === 'scene') el.lines?.forEach((l, i) =>
     want(`"${l.text.replace(/\n/g, ' ')}"`, cues![`line${i}`], cues![`line${i + 1}`] ?? to, readingTime({type: 'label', text: l.text, center: [0, 0]})));
   moves.forEach((m, n) => want('the view after a camera move', m.to, moves[n + 1]?.from ?? frames, REST));
-  // A flag that goes on in the next scene stays lit instead of going out and coming back. This comes last, so it never changes the timing.
+  // A flag or cut-out that goes on in the next scene stays instead of going out and coming back. This comes last, so it never changes the timing.
   for (let n = 0; n < elements.length; n++) {
     const next = elements[n], {el} = next;
-    if (el.type !== 'flag') continue;
-    const last = elements.slice(0, n).find((x) => x.el.type === 'flag' && x.el.area === el.area && x.el.iso2 === el.iso2 && x.el.opacity === el.opacity && Math.abs(next.from - x.to) <= f(0.5));
+    if (el.type !== 'flag' && !(el.type === 'sticker' && el.center)) continue;
+    const same = (x: Element) => el.type === 'flag' ? x.type === 'flag' && x.area === el.area && x.iso2 === el.iso2 && x.opacity === el.opacity
+      : x.type === 'sticker' && x.src === el.src && x.width === el.width && `${x.center}` === `${el.center}`;
+    const last = elements.slice(0, n).find((x) => same(x.el) && Math.abs(next.from - x.to) <= f(0.5));
     if (last) { last.to = next.to; elements.splice(n--, 1); }
   }
   return {wanted, voice: takes, fps, frames, draft: !voice, audio: voice?.audio ?? null, beats, elements, moves, sfx: placeSounds(sfx, fps, frames)};

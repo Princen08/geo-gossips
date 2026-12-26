@@ -62,7 +62,7 @@ export const OldStreet: React.FC<CardProps> = ({frame, fps}) => {
 export const FlyingCars: React.FC<CardProps> = ({frame, fps}) => {
   const t = frame / fps;
   const rows = [{n: 8, w: 180, base: 1340, dim: 0.34, move: 9, blur: 2}, {n: 5, w: 290, base: 1690, dim: 0.5, move: 20, blur: 0.6}, {n: 3, w: 470, base: 2240, dim: 0.72, move: 40, blur: 0}];
-  const cars = [{y: 600, w: 170, v: 210, x: 60, l: false, hue: 200, row: 0}, {y: 720, w: 190, v: 230, x: 1130, l: true, hue: 90, row: 0}, {y: 940, w: 280, v: 300, x: 140, l: false, hue: 40, row: 1}, {y: 790, w: 300, v: 330, x: 760, l: true, hue: 265, row: 1}, {y: 1090, w: 480, v: 400, x: -260, l: false, hue: 0, row: 2}, {y: 560, w: 230, v: 270, x: 1240, l: true, hue: 150, row: 1}];
+  const cars = [{y: 670, w: 170, v: 210, x: 60, l: false, hue: 200, row: 0}, {y: 720, w: 190, v: 230, x: 1130, l: true, hue: 90, row: 0}, {y: 940, w: 280, v: 300, x: 140, l: false, hue: 40, row: 1}, {y: 790, w: 300, v: 330, x: 760, l: true, hue: 265, row: 1}, {y: 1090, w: 480, v: 400, x: -260, l: false, hue: 0, row: 2}, {y: 650, w: 230, v: 270, x: 1240, l: true, hue: 150, row: 1}];
   return <div style={{...fill, overflow: 'hidden', background: 'linear-gradient(#071526 0%,#12305a 38%,#3a4f8c 58%,#c9688a 74%,#f4a76a 86%)'}}>
     <svg width={1080} height={1920} style={fill}>{Array.from({length: 70}, (_, i) => <circle key={i} cx={random(`sx${i}`) * 1080} cy={random(`sy${i}`) * 760} r={1 + random(`sr${i}`) * 2} fill="#fff" opacity={0.35 + 0.35 * Math.sin(t * 2 + i)} />)}</svg>
     {rows.map((r, row) => <React.Fragment key={row}>
@@ -79,7 +79,7 @@ export const FlyingCars: React.FC<CardProps> = ({frame, fps}) => {
         </div>;
       })}
     </React.Fragment>)}
-    <div style={{position: 'absolute', left: CX, top: 330, transform: 'translate(-50%,-50%)', font: `900 190px/1 ${MAP_FONT}`, letterSpacing: 2, color: '#eafcff', textShadow: '0 0 16px #42C7D9, 0 0 44px #42C7D9, 0 0 90px #1E6BFF'}}>2569</div>
-    <div style={{position: 'absolute', left: CX, top: 460, transform: 'translate(-50%,-50%)', opacity: ramp(frame, 24 * fps / 60, 26 * fps / 60), font: `800 66px/1 ${MAP_FONT}`, letterSpacing: -1, color: '#fff', whiteSpace: 'nowrap', textShadow: '2px 4px 5px rgba(0,0,0,.6)'}}>543 years ahead</div>
+    <div style={{position: 'absolute', left: CX, top: 446, transform: 'translate(-50%,-50%)', font: `900 190px/1 ${MAP_FONT}`, letterSpacing: 2, color: '#eafcff', textShadow: '0 0 16px #42C7D9, 0 0 44px #42C7D9, 0 0 90px #1E6BFF'}}>2569</div>
+    <div style={{position: 'absolute', left: CX, top: 574, transform: 'translate(-50%,-50%)', opacity: ramp(frame, 24 * fps / 60, 26 * fps / 60), font: `800 66px/1 ${MAP_FONT}`, letterSpacing: -1, color: '#fff', whiteSpace: 'nowrap', textShadow: '2px 4px 5px rgba(0,0,0,.6)'}}>543 years ahead</div>
   </div>;
 };

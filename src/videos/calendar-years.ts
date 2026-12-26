@@ -97,8 +97,8 @@ export const calendarYears: VideoConfig = {
       hero: 'the year rolls 543 years ahead over Thailand',
       camera: [{center: [101, 13.4], zoom: 4.6, duration: 1.3}],
       elements: [
-        flag('tha', 'th', 0.4), name('Buddhist calendar', [101, 3.6], 'अपने', 92),
-        {type: 'roll', text: '2569', start: 2026, center: [101, 22.6], at: 'से', size: 220, duration: 1.1},
+        flag('tha', 'th', 0.4, '+1'), name('Buddhist calendar', [101, 3.6], 'अपने', 92, {until: '+1'}),
+        {type: 'roll', text: '2569', start: 2026, center: [101, 22.6], at: 'से', until: '+1', size: 220, duration: 1.1},
       ],
     },
     {
@@ -123,7 +123,7 @@ export const calendarYears: VideoConfig = {
       elements: [
         flag('eth', 'et', 'ज़ूम'), name('Ethiopia', [39.6, 1.6], 'इथियोपिया', 100, {until: 'आराम'}),
         {type: 'roll', text: '2019', start: 2026, center: [39.6, 18.6], at: 'भी', size: 220, duration: 1, sub: '7 years behind'},
-        {type: 'sticker', src: 'ethiopia-coffee.png', center: [39.6, 7.2], width: 330, enter: 'rise', at: 'आराम'},
+        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, enter: 'rise', at: 'आराम'},
       ],
     },
     {
@@ -133,8 +133,8 @@ export const calendarYears: VideoConfig = {
       elements: [
         ...FIVE.map(([a, i]) => flag(a, i, 0)),
         {type: 'label', text: '**5787**', center: [37, 45], at: 'सबको', until: 'ये', size: 96}, {type: 'label', text: '**1948**', center: [80, 0.5], at: 'देखकर', until: 'video', size: 96}, {type: 'label', text: '**2569**', center: [105, 27.5], at: 'पूछता', until: 'video', size: 96},
-        {type: 'sticker', src: 'ethiopia-puzzled.png', center: [40, -9], width: 330, at: 0.1, sfx: false},
-        {type: 'bubble', text: "What's a\nlockdown?", center: [41, 21], at: 'ये', size: 72},
+        {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, at: 0, until: 'पूछता', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [43, 3], width: 330, at: 'पूछता'},
+        {type: 'bubble', text: "What's a\nlockdown?", center: [43, 28], at: 'ये', size: 72},
       ],
     },
   ],
