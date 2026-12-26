@@ -8,6 +8,7 @@ import {COUNT_FRAMES_60, type TElement, type Timeline} from '../core/timeline.ts
 import type {LngLat, VideoConfig} from '../core/types.ts';
 import {Board, Bubble, FlagBuddy, Footage, Icons, Laser, Ring, Swap, Swarm, Weather, Page} from './Techniques.tsx';
 import {Crowd, Smoke, Stack} from './Crowd.tsx';
+import {Loan} from './Loan.tsx';
 import {Eruption} from './Eruption.tsx';
 import {Breakaway} from './Breakaway.tsx';
 import {Profile} from './Profile.tsx';
@@ -58,6 +59,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'travel': return <Travel el={el} c={c} {...onMap()} />;
     case 'network': return <Network el={el} c={c} {...onMap()} link={cues!.link} />;
     case 'gather': return <Gather el={el} c={c} {...onMap()} end={end} />;
+    case 'loan': return <Loan el={el} c={c} {...onMap()} cues={cues!} end={end} kTo={Math.min(6, Math.max(0.15, 2 ** (cameraAt(frame, video, timeline).zoom - restZoom(cues!.pull + s, video, timeline))))} />;
     case 'sum': return <Sum el={el} c={c} {...onMap()} />;
     case 'spec': return <Spec el={el} c={c} end={end} />;
     case 'bridge': return <Bridge el={el} c={c} fall={cues!.collapse} />;

@@ -52,6 +52,8 @@ const LASTING: Record<string, {volume: number; loop: number; starts: number[]}> 
   typing: {volume: 0.75, loop: 1.4, starts: [0, 0.69, 1.42]},
   ratchet: {volume: 0.26, loop: 0.78, starts: [0]},
 };
+/** Seconds a borrowed word needs to fly home, and between two of them. */
+export const LOAN_FLIGHT = 0.55, LOAN_GAP = 0.05;
 /** Seconds between the clicks of a run. */
 const RUN = 0.135;
 /** Longer lettering and groups click several times while they appear. */
@@ -205,6 +207,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       const cues: Record<string, number> | undefined = el.type === 'crowd' ? {mark: cue(el.mark, k, NEVER), fly: cue(el.fly, k, NEVER)}
         : el.type === 'network' ? {link: cue(el.link, k, NEVER)}
         : el.type === 'card' && el.marks ? Object.fromEntries(el.marks.map((m, i) => [`mark${i}`, cue(m, k, NEVER)]))
+        : el.type === 'loan' ? {pull: cue(el.pull, k, NEVER), ...Object.fromEntries(el.words.map((w, i) => [`word${i}`, cue(w.at, k, from)]))}
         : el.type === 'bridge' ? {collapse: cue(el.collapse, k, NEVER)}
         : el.type === 'depth' ? {currents: cue(el.currents, k, NEVER), drill: cue(el.drill, k, NEVER), compare: cue(el.compare?.at, k, NEVER)}
         : el.type === 'scene' ? Object.fromEntries([
@@ -214,6 +217,8 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
       if (cues && el.sfx !== false) {
         const play = (key: string, name: SfxName, volume: number, late = 0) => { if (cues[key] < NEVER) sfx.push({on: cues[key] + f(late), name, volume}); };
         if (el.type === 'network') play('link', 'whoosh', AIR);
+        if (el.type === 'loan') { el.words.forEach((_, i) => { play(`word${i}`, 'tap', CLICK); play('pull', 'tap', CLICK * 0.7, (el.flight ?? LOAN_FLIGHT) + i * LOAN_GAP); }); play('pull', 'whoosh', AIR * 1.3, 0.25); }
+        if (el.type === 'card' && el.ticks) for (const key of Object.keys(cues)) for (let i = 0; i < 3; i++) play(key, 'tap', CLICK * (i ? 0.8 : 1), i * RUN);
         if (el.type === 'bridge') play('collapse', 'thud', 0.5, 0.1);
         if (el.type === 'depth') {
           if (el.bridge) for (let i = 0; i < 3; i++) sfx.push({on: from + f(0.5 + i * RUN), name: 'tap', volume: CLICK});
@@ -263,6 +268,7 @@ const build = (v: VideoConfig, voice: VoiceFile | null, holds: Record<number, nu
   }
   for (const {el, to, cues} of elements) if (el.type === 'scene') el.lines?.forEach((l, i) =>
     want(`"${l.text.replace(/\n/g, ' ')}"`, cues![`line${i}`], cues![`line${i + 1}`] ?? to, readingTime({type: 'label', text: l.text, center: [0, 0]})));
+  for (const {el, to, cues} of elements) if (el.type === 'loan') el.words.forEach((w, i) => want(`"${w.text}"`, cues![`word${i}`], to, readingTime({type: 'label', text: w.text, center: [0, 0]})));
   moves.forEach((m, n) => want('the view after a camera move', m.to, moves[n + 1]?.from ?? frames, REST));
   // A flag that goes on in the next scene stays lit instead of going out and coming back. This comes last, so it never changes the timing.
   for (let n = 0; n < elements.length; n++) {

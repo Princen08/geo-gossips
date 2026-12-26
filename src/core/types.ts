@@ -153,6 +153,11 @@ export type ScreenElement =
   | (Base & {type: 'network'; center: LngLat; names: string[]; radius?: number; link?: Cue; color?: string})
   /** Things fall onto a place one by one and pile up. count: how many are drawn (up to 12). total: the real number, counted up below them. */
   | (Base & {type: 'gather'; center: LngLat; count: number; src?: string; icon?: IconName; total?: number; sub?: string; size?: number})
+  /**
+   * Borrowed things going home: words pop up over `from` one by one on their cues, on `pull` they fly to `to` (or their own `to`), turn yellow and stand there. A dashed gap stays behind.
+   * dx, dy: first row beside `from`; tdx, tdy: first row beside the target. Pixels where the camera rests. At most 5 words.
+   */
+  | (Base & {type: 'loan'; words: {text: string; at?: Cue; to?: LngLat}[]; from: LngLat; to: LngLat; pull: Cue; size?: number; dx?: number; dy?: number; tdx?: number; tdy?: number; /** Seconds one word flies, default 0.55. Longer when the camera follows. */ flight?: number})
   /** The reasons in a row, then what they add up to: icon + icon + icon = result. */
   | (Base & {type: 'sum'; icons: IconName[]; result: string; color?: string; center?: LngLat; y?: number})
   /** Technical label: thin bent line, name on the line, value in yellow below. For tunnels, roads, dams, buildings. */
@@ -174,7 +179,7 @@ export type ScreenElement =
   /** Jump in time: the picture runs through an old film strip, a flash hides the cut exactly at `at`, `text` (the year) stands in the frame. Put it in the beat that begins the new time. */
   | (Base & {type: 'film'; text?: string; color?: string})
   /** Any React component registered in src/components/custom.tsx, shown in a dark-glass card. full: it draws the whole 1080x1920 picture, without a frame. marks: words on which its steps begin. */
-  | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]});
+  | (Base & {type: 'card'; component: string; title?: string; y?: number; height?: number; full?: boolean; marks?: Cue[]; /** Each mark clicks three times, for things that vanish or land on it. */ ticks?: boolean});
 
 export type SceneActor = {src?: string; /** Coat of a drawn doll. */ color?: string; x: number; y?: number; height?: number; name?: string; at?: Cue; from?: 'left' | 'right' | 'up'; flip?: boolean};
 export type SceneLine = {/** Number of the actor, from 0. */ actor: number; text: string; at: Cue};

@@ -32,6 +32,7 @@
 | "volcanoes are active" | `eruption`: the library volcano on the real place with real simulated fire, smoke and sparks, and glowing streams. Put `shake` on the same word |
 | "they sailed", "it was shipped" | `travel`: cut-out or `icon: 'ship'` along the course with a dashed trail; give way-points at sea, a great circle can cross land |
 | "N people live here", "for each of them a sack of" | `gather`: up to 12 fall and pile up, the real number in `total` |
+| "X takes its words back", things returned to where they came from | `loan`: words pop over one place on their cues, on `pull` they fly home, turn yellow and leave a dashed gap. Example: `words-back.ts` |
 | "seven families", "all connected" | `network`, lines on the word in `link` |
 | "in 1815", a jump into the past or back | `film` with the year, at the start of the new time. The map stays satellite |
 | a portrait or old painting of a place | `footage`, `shape: 'pin'`, `center` |
