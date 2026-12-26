@@ -232,6 +232,8 @@ export type VideoConfig = {
    * "esri": Esri World Imagery streamed during preview and render, much sharper close up. Needs internet, credit goes in the video description (out/<id>/credits.txt).
    */
   imagery?: 'local' | 'esri';
+  /** Extra lines for out/<id>/credits.txt: sources of borders or pictures whose licence asks to be named. */
+  credits?: string[];
   /** Shape of the zoomed-out world: 'mercator' (default) is a flat satellite sheet with a white edge on a blue table, 'globe' a sphere. */
   projection?: 'globe' | 'mercator';
   /** Constant slow sway of the camera. 1 = reference look, 0 = locked. */

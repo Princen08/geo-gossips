@@ -16,6 +16,9 @@ export const empiresReturn: VideoConfig = {
   accent: ES,
   imagery: 'esri',
   brightness: 0.8,
+  credits: [
+    'Historical borders: Ancient World Mapping Center (AWMC geodata, ODbL 1.0) for Rome and Persia; historical-basemaps by A. Ourednik (GPL-3.0) for the other old empires. Adapted and simplified; ancient borders are approximate.',
+  ],
   tail: 1.9,
   start: {center: [16, 62], zoom: 1.6, pitch: 0, bearing: 0},
   areas: {
