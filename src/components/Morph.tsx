@@ -70,6 +70,8 @@ const useShape = (src: string) => {
   }, [src]);
   return shape;
 };
+/** Like ramp, for a progress from 0 to 1: ramp itself never takes less than one frame, which here is the whole way. */
+const part = (v: number, from: number, len: number, ease: Parameters<typeof ramp>[3]) => ramp(v * 1000, from * 1000, len * 1000, ease);
 const mainRing = (g: MultiPolygon) => groupParts(g)[0][0][0];
 
 const GHOST = 'grayscale(1) brightness(1.55) contrast(.9) sepia(1) hue-rotate(135deg) saturate(2.1)';
@@ -142,27 +144,29 @@ export const Morph: React.FC<{el: Of<'morph'>; c: Ctx; k: number; cues: Record<s
     const [cx, cy] = centroid(ring), ar = el.iso2 ? flagRatio[el.iso2] ?? 1.5 : 1.5, fw = Math.max(sw, sh * ar), fh = fw / ar, place = (centre: number, s: number, full: number) => Math.min(0, Math.max(full - s, centre - s / 2));
     const u = 1000 / fw, fx = place(cx - west, fw, sw), fy = place(mercY(north) - mercY(cy), fh, sh), e = [(B.x - A.x) / sw, (B.y - A.y) / sw, (D.x - A.x) / sh, (D.y - A.y) / sh];
     // The flag keeps its size and proportions, so no emblem is ever stretched; the figure already waits underneath.
-    const melt = ramp(m, 0.16, 0.5, 'soft');
+    const melt = part(m, 0.3, 0.66, 'soft');
     return <>
       {halo}
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible', opacity: 0.4 * Math.min(1, m * 5)}}><path d={d} transform="translate(8 26)" style={{filter: 'blur(14px)'}} /></svg>
       <div style={{position: 'absolute', inset: 0, clipPath: `path("${d}")`, opacity: ramp(frame, from, fps * 0.1, 'soft')}}>
-        <div style={{position: 'absolute', inset: 0, background: ghost ? '#8ff5ee' : '#e9eef0'}} />
+        <div style={{position: 'absolute', inset: 0, background: ghost ? '#8ff5ee' : '#e9eef0', opacity: 1 - melt}} />
         <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {top: y - h / 2 - rise, filter: ghost ? GHOST : shadowOnly ? 'brightness(0)' : undefined, transform: `scaleX(${face})`})} />
         {el.iso2 ? <Img src={staticFile(`flags/${el.iso2}.svg`)} onLoad={(q) => { const i = q.currentTarget as HTMLImageElement; if (i.naturalWidth) flagRatio[el.iso2!] = i.naturalWidth / i.naturalHeight; }} style={{position: 'absolute', left: 0, top: 0, width: 1000, height: 1000 / ar, maxWidth: 'none', transformOrigin: '0 0', opacity: 1 - melt,
           transform: `matrix(${e[0] / u},${e[1] / u},${e[2] / u},${e[3] / u},${A.x + e[0] * fx + e[2] * fy},${A.y + e[1] * fx + e[3] * fy})`}} /> : null}
       </div>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-        <path d={d} fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round" opacity={(1 - ramp(m, 0.7, 0.3, 'soft')) * ramp(frame, from, fps * 0.2, 'soft')} style={{filter: `drop-shadow(0 0 12px ${ghost ? '#6ff' : '#fff'})`}} />
+        <path d={d} fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round" opacity={(1 - part(m, 0.7, 0.3, 'soft')) * ramp(frame, from, fps * 0.2, 'soft')} style={{filter: `drop-shadow(0 0 12px ${ghost ? '#6ff' : '#fff'})`}} />
       </svg>
     </>;
   }
   const next = turn ? ramp(frame, turn.on, 0.85 * fps, 'glide') : 0, open = turn ? turn.a.width * k * size : 0;
+  // It turns on the spot: the old picture closes to its edge, the new one opens from there. The two are never seen side by side.
+  const shut = part(next, 0, 0.36, 'soft'), wide = Math.max(0, (next - 0.3) / 0.7);
   return <>
     {halo}
     {el.flies ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {left: x - w / 2 + 34 * k, top: y - h / 2 + 105 * k, opacity: 0.34 * opacity * alive, transform: `${pose} scale(.82)`, filter: 'brightness(0) blur(9px)'})} /> : null}
-    {next < 1 ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {opacity: opacity * (1 - ramp(next, 0.35, 0.5, 'soft')), transform: pose, filter: look, transformOrigin: el.acts?.some((a) => a.do === 'hop') ? '50% 100%' : undefined, ...veil})} /> : null}
-    {turn && next > 0 ? <Img src={staticFile(`stickers/${turn.a.src}`)} style={{position: 'absolute', left: x - open / 2, bottom: H - (y + h / 2), width: open, opacity: opacity * ramp(next, 0.05, 0.4, 'soft'), transformOrigin: '50% 100%', transform: `scale(${(0.3 + 0.7 * next) * face},${0.45 + 0.55 * next}) rotate(${tilt}deg)`, filter: look}} /> : null}
+    {next < 0.4 ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {opacity: opacity * (1 - part(next, 0.3, 0.1, 'soft')), transform: shut ? `scaleX(${1 - 0.84 * shut}) ${pose}` : pose, filter: look, transformOrigin: el.acts?.some((a) => a.do === 'hop') ? '50% 100%' : undefined, ...veil})} /> : null}
+    {turn && next > 0.3 ? <Img src={staticFile(`stickers/${turn.a.src}`)} style={{position: 'absolute', left: x - open / 2, bottom: H - (y + h / 2), width: open, opacity: opacity * part(next, 0.3, 0.08, 'soft'), transformOrigin: '50% 100%', transform: `scale(${(0.12 + 0.88 * wide) * face},${0.6 + 0.4 * wide}) rotate(${tilt}deg)`, filter: look}} /> : null}
   </>;
 };
 /** Width by height of each flag, measured when it loads. */

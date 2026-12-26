@@ -282,7 +282,8 @@ export const blurAt = (frame: number, elements: TElement[], fps: number) => Math
 export const Overlays: React.FC<{elements: TElement[]; accent: string; video: VideoConfig; timeline: Timeline}> = ({elements, ...rest}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), s = fps / 60, frames = rest.timeline.frames;
   const stages = elements.filter((t) => isStage(t) && slideOf(t)), soft = blurAt(frame, elements, fps), sharpFrom = Math.max(-1, ...elements.filter((t) => t.el.type === 'blur' && t.from <= frame && frame < t.to).map((t) => t.from));
-  const order = [...elements].sort((a, b) => Number(covers(a)) - Number(covers(b)));
+  // Colour on a sea lies under everything that stands on the map.
+  const layer = (t: TElement) => (t.el.type === 'tide' ? -1 : Number(covers(t))), order = [...elements].sort((a, b) => layer(a) - layer(b));
   return <>{order.map((t) => {
     const stage = stages.find((x) => x === t) ?? stages.find((x) => t.from >= x.from && t.to <= x.to && elements.indexOf(t) > elements.indexOf(x) && !isStage(t) && !covers(t));
     let el = <One key={t.id} t={t} {...rest} />;
