@@ -11,6 +11,9 @@ When the user corrects something, add it to `user-rules.md`.
 If `node_modules` is missing: `npm install && npm run setup` (packages, world imagery, sounds, music). `out/` is not in git: send finished videos to the user.
 Commit and push new videos, voices and skill changes when the user agrees, so the next session has them.
 
+Name the session after its video topic: as soon as the topic is known, call `set_session_title` (claude-code-remote) on this session
+with the video's title, e.g. "Why is Egypt 95% empty? (long)". Add "(long)" for long videos. Never leave "Storyboard" or "New session". Rename it if the topic changes.
+
 ## Workflow (stop for approval at each gate)
 
 1. `npm run new -- <id>`, then write `src/videos/<id>.ts`. See `src/videos/lonar.ts` (a full story), `src/videos/style-demo.ts` (the reference look), `src/videos/gallery.ts` and `techniques.ts` (every technique) and `src/core/types.ts` for every option.
