@@ -102,8 +102,9 @@ export const Morph: React.FC<{el: Of<'morph'>; c: Ctx; k: number; cues: Record<s
     face *= Math.max(-1, Math.min(1, Math.cos(a) * 3.2));
   }
   if (hop) {
-    const each = 0.46, n = Math.floor(hop.t / each), u = (hop.t % each) / each;
-    if (n < (hop.a.times ?? 2)) { const up = Math.sin(Math.PI * u); y -= up * hop.a.height * k * (1 - n * 0.3); sy = 1 + 0.1 * up - 0.16 * Math.max(0, 1 - Math.min(u, 1 - u) * 7); sx = 2 - sy; tilt += Math.sin(u * 4 * Math.PI) * 7; }
+    const each = 0.46, n = Math.floor(hop.t / each), u = (hop.t % each) / each, times = hop.a.times ?? 2;
+    if (n === times) { sy = 1 - 0.16 * Math.max(0, 1 - u * 7); sx = 2 - sy; } // springs back from the last landing
+    if (n < times) { const up = Math.sin(Math.PI * u); y -= up * hop.a.height * k * (1 - n * 0.3); sy = 1 + 0.1 * up - 0.16 * Math.max(0, 1 - (n ? Math.min(u, 1 - u) : 1 - u) * 7); sx = 2 - sy; tilt += Math.sin(u * 4 * Math.PI) * 7; }
   }
   if (flee) {
     const f = Math.max(0, flee.t - (flee.a.wait ?? 0)), jump = Math.sin(Math.PI * Math.min(1, f / 0.3)), run = Math.max(0, f - 0.12);
@@ -118,7 +119,9 @@ export const Morph: React.FC<{el: Of<'morph'>; c: Ctx; k: number; cues: Record<s
   const opacity = p.opacity * (1 - fade) * (ghost ? 0.84 + 0.06 * Math.sin(t * 7) : 1);
   const box = (width: number, height: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x - width / 2, top: y - height / 2, width, height, ...extra});
   const pose = `scale(${p.scale * face * sx},${p.scale * sy}) rotate(${tilt}deg)`;
-  const veil = ghost ? {maskImage: 'linear-gradient(#000 74%, transparent 99%)', WebkitMaskImage: 'linear-gradient(#000 74%, transparent 99%)'} : {};
+  // The feet fade away. A mask also cuts off whatever is outside its box, so the box gets room for the glow.
+  const room = 130, fadeOut = `linear-gradient(#000 ${room + h * 0.74}px, transparent ${room + h * 0.99}px)`;
+  const veil: React.CSSProperties = ghost ? {boxSizing: 'content-box', maxWidth: 'none', padding: room, left: x - w / 2 - room, top: y - h / 2 - room, maskImage: fadeOut, WebkitMaskImage: fadeOut} : {};
   const halo = ghost ? <div style={box(w * 1.9, w * 1.9, {opacity: opacity * m * (0.75 + 0.12 * Math.sin(t * 3.1)), background: 'radial-gradient(circle, rgba(70,240,228,.55), rgba(40,190,200,.2) 40%, transparent 68%)'})} /> : null;
 
   if (m < 1) {
@@ -158,7 +161,7 @@ export const Morph: React.FC<{el: Of<'morph'>; c: Ctx; k: number; cues: Record<s
   return <>
     {halo}
     {el.flies ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {left: x - w / 2 + 34 * k, top: y - h / 2 + 105 * k, opacity: 0.34 * opacity * alive, transform: `${pose} scale(.82)`, filter: 'brightness(0) blur(9px)'})} /> : null}
-    {next < 1 ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {opacity: opacity * (1 - ramp(next, 0.35, 0.5, 'soft')), transform: pose, filter: look, transformOrigin: hop ? '50% 100%' : undefined, ...veil})} /> : null}
+    {next < 1 ? <Img src={staticFile(`stickers/${el.src}`)} style={box(w, h, {opacity: opacity * (1 - ramp(next, 0.35, 0.5, 'soft')), transform: pose, filter: look, transformOrigin: el.acts?.some((a) => a.do === 'hop') ? '50% 100%' : undefined, ...veil})} /> : null}
     {turn && next > 0 ? <Img src={staticFile(`stickers/${turn.a.src}`)} style={{position: 'absolute', left: x - open / 2, bottom: H - (y + h / 2), width: open, opacity: opacity * ramp(next, 0.05, 0.4, 'soft'), transformOrigin: '50% 100%', transform: `scale(${(0.3 + 0.7 * next) * face},${0.45 + 0.55 * next}) rotate(${tilt}deg)`, filter: look}} /> : null}
   </>;
 };

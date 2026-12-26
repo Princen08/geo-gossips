@@ -74,7 +74,7 @@ export const nationalBirds: VideoConfig = {
       camera: [{center: [82, 21.5], zoom: 3.95, pitch: 0, bearing: 0, duration: 1.3}],
       elements: [
         flag('ind', 'in', 0.5, 'बदल', 0.9),
-        {type: 'morph', area: 'ind', iso2: 'in', src: bird('peacock'), width: 760, dx: 10, dy: -20, at: 'मोर', duration: 1.1, until: '+1', acts: [{do: 'become', src: bird('peacock-fan'), width: 1120, at: '+1 पंख'}]},
+        {type: 'morph', area: 'ind', iso2: 'in', src: bird('peacock'), width: 760, dx: 10, dy: -20, at: 'मोर', duration: 1.1, until: '+1', acts: [{do: 'hop', height: 45, times: 2, at: '+1 जैसे'}, {do: 'become', src: bird('peacock-fan'), width: 1120, at: '+1 पंख'}]},
         name('India', [82, 21.5], 'इंडिया', {dy: -430, size: 100, until: 'मोर'}), name('**Peacock**', [82, 21.5], 'मोर', {dy: -430, size: 110}),
       ],
     },
@@ -152,7 +152,7 @@ export const nationalBirds: VideoConfig = {
       hero: 'tiny Mauritius, and its dodo turning grey and dissolving',
       camera: [{center: [57.57, -20.27], zoom: 8.75, pitch: 0, bearing: 0, duration: 2.1, ease: 'dive'}],
       elements: [
-        flag('mus', 'mu', 'छोटे-से', '+1', 0.8),
+        flag('mus', 'mu', 'छोटे-से', '+1 चमकते', 0.8),
         name('Mauritius', [57.57, -20.27], 'मॉरीशस', {dy: -400, size: 104, until: 'डोडो'}),
         {type: 'morph', enter: 'pop', area: 'mus', src: bird('dodo'), width: 430, at: 'डोडो', acts: [{do: 'vanish', at: 'विलुप्त'}]},
         name('Extinct since\nthe **1600s**', [57.57, -20.27], 'डोडो', {dy: -400, size: 92, until: '+1 चमकते'}),
