@@ -127,7 +127,7 @@ if (stills) {
   fs.writeFileSync(path.join(out, 'credits.txt'), [
     video.imagery === 'esri' ? 'Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community. NASA Blue Marble.'
       : 'Imagery: NASA Blue Marble. ESA WorldCover 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0.',
-    'Terrain: Mapzen/Tilezen terrain tiles (SRTM, GMTED2010, ETOPO1). Boundaries: Natural Earth.', ''].join('\n'));
+    'Terrain: Mapzen/Tilezen terrain tiles (SRTM, GMTED2010, ETOPO1). Boundaries: Natural Earth.', ...(video.credits ?? []), ''].join('\n'));
   const length = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', file], {encoding: 'utf8'}));
   if (Math.abs(length - total / fps) > 0.1) console.error(`WARNING: the picture lasts ${length} s instead of ${(total / fps).toFixed(2)} s`);
   console.log(`rendered in ${Math.round((Date.now() - began) / 1000)} s`);

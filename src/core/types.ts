@@ -250,6 +250,8 @@ export type VideoConfig = {
    * what: plain description for the request. prompt: for an image generator. real: a real photo is required (a person, an event, a place shown as proof).
    */
   images?: Record<string, {what: string; prompt?: string; real?: boolean}>;
+  /** Extra lines for out/<id>/credits.txt, such as the source of an archive photo. */
+  credits?: string[];
   /** One line per claim, with its source. Printed in the beat table for review. */
   facts: string[];
   beats: Beat[];

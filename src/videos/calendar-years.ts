@@ -28,6 +28,7 @@ export const calendarYears: VideoConfig = {
     'ethiopia-puzzled.png': {what: 'The same man, holding the cup, puzzled, one eyebrow up',
       prompt: 'The same character as in the previous picture, same clothes, same size, full body, facing right: he lowers the coffee cup and looks up puzzled, head tilted, one eyebrow raised, mouth slightly open, free hand turned up as if asking a question. Same style: clean dark-brown outline, soft cel shading. No white border around the figure, no text, no shadow, plain bright pink background (#FF00FF).'},
   },
+  credits: ['Photo: "Old Court House Street, Calcutta in 1945" by Clyde Waddell, public domain, via Wikimedia Commons.'],
   facts: [
     'All five years are right on 26 December 2026, checked with the Unicode calendar library (ICU): Saka 1948, Buddhist Era 2569, Hebrew 5787, Ethiopian 2019',
     'DATED: on 1 January 2027 the West is in 2027, Thailand in 2570 and Ethiopia is 8 years behind until September. Nepal (April), India (March), Israel (October) stay right longer',
@@ -132,7 +133,7 @@ export const calendarYears: VideoConfig = {
       camera: [{center: [69, 23], zoom: 2.75, duration: 1.4}],
       elements: [
         ...FIVE.map(([a, i]) => flag(a, i, 0)),
-        {type: 'label', text: '**5787**', center: [37, 45], at: 'सबको', until: 'ये', size: 96}, {type: 'label', text: '**1948**', center: [80, 0.5], at: 'देखकर', until: 'video', size: 96}, {type: 'label', text: '**2569**', center: [105, 27.5], at: 'पूछता', until: 'video', size: 96},
+        {type: 'label', text: '**5787**', center: [42, 45], at: 'सबको', until: 'ये', size: 96}, {type: 'label', text: '**1948**', center: [80, 0.5], at: 'देखकर', until: 'video', size: 96}, {type: 'label', text: '**2569**', center: [105, 27.5], at: 'पूछता', until: 'video', size: 96},
         {type: 'sticker', src: 'ethiopia-coffee.png', center: [43, 3], width: 330, at: 0, until: 'है', sfx: false}, {type: 'sticker', src: 'ethiopia-puzzled.png', center: [43, 3], width: 330, at: 'पूछता'},
         {type: 'bubble', text: "What's a\nlockdown?", center: [43, 28], at: 'ये', size: 72},
       ],
