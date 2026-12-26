@@ -42,7 +42,7 @@ export const wordsBack: VideoConfig = {
       elements: [
         {type: 'hook', text: 'Give our words\nback!', y: 330, until: 'तो'},
         flag('gb', 'gb', 0), flag('in', 'in', 'वापस', 'तो'), flag('jp', 'jp', 'वापस', 'तो'), flag('ye', 'ye', 'वापस', 'तो'),
-        {type: 'loan', words: [{text: 'Shampoo', at: 0, to: [86, -6]}, {text: 'Coffee', at: 0.15, to: [33, -13]}, {text: 'Emoji', at: 0.3, to: [113, 47]}], from: UK, to: UK, pull: 'वापस', size: 72, dx: 130, dy: 90, until: 'तो'},
+        {type: 'loan', words: [{text: 'Emoji', at: 0, to: [113, 47]}, {text: 'Shampoo', at: 0.15, to: [86, -6]}, {text: 'Coffee', at: 0.3, to: [33, -13]}], from: UK, to: UK, pull: 'वापस', size: 72, dx: 130, dy: 90, until: 'तो'},
         ...['us', 'ca', 'au', 'nz', 'ie'].map((c) => flag(c, c, 'इंग्लिश')),
         {type: 'label', text: '**Speechless**', center: [13, 78], at: 'गूंगे', size: 110, dy: -215},
         {type: 'bubble', text: '…', center: [-100, 42], at: 'गूंगे', size: 64}, {type: 'bubble', text: '…', center: [0, 54], at: 'हो', size: 64, sfx: false}, {type: 'bubble', text: '…', center: [134, -24], at: 'जाएंगे', size: 64, sfx: false},
@@ -90,7 +90,7 @@ export const wordsBack: VideoConfig = {
       hero: 'sixteen Arab flags, three words',
       camera: [{center: [22, 40], zoom: 3.0, duration: 1.6}],
       elements: [
-        flag('gb', 'gb', 0), ...ARAB.map((c) => flag(c, c, 'अरब', undefined, 0.8)),
+        flag('gb', 'gb', 'देश'), ...ARAB.map((c) => flag(c, c, 'अरब', undefined, 0.8)),
         name('Arab world', [24, 4], 'अरब', 84, {until: 'खींच'}),
         {type: 'loan', words: [{text: 'Coffee', at: 'कॉफी'}, {text: 'Sofa', at: 'सोफा'}, {text: 'Algebra', at: 'अलजेब्रा'}], from: UK, to: [52, 14], pull: 'वापस', size: 88, dx: 60, dy: -290, tdx: -20, tdy: 50, at: 'कॉफी'},
       ],
