@@ -64,7 +64,7 @@ const One: React.FC<{t: TElement; accent: string; video: VideoConfig; timeline: 
     case 'scene': return <Scene el={el} c={c} cues={cues!} />;
     case 'depth': return <Depth el={el} c={c} cues={cues!} />;
     case 'film': return <Film el={el} c={c} full={full!} />;
-    case 'flagBuddy': return <FlagBuddy el={el} c={c} />;
+    case 'flagBuddy': return <FlagBuddy el={el} c={c} change={cues?.mood} />;
     case 'weather': return <Weather el={el} c={c} />;
     case 'ring': return <Ring el={el} c={c} {...onMap()} />;
     case 'crowd': return <>
