@@ -74,7 +74,7 @@ export const nationalBirds: VideoConfig = {
       camera: [{center: [82, 21.5], zoom: 3.95, pitch: 0, bearing: 0, duration: 1.3}],
       elements: [
         flag('ind', 'in', 0.5, 'बदल', 0.9),
-        {type: 'morph', area: 'ind', iso2: 'in', src: bird('peacock'), width: 760, dx: 10, dy: -20, at: 'मोर', duration: 1.1, until: '+1', acts: [{do: 'hop', height: 45, times: 2, at: '+1 जैसे'}, {do: 'become', src: bird('peacock-fan'), width: 1120, at: '+1 पंख'}]},
+        {type: 'morph', area: 'ind', iso2: 'in', src: bird('peacock'), width: 650, dx: 10, dy: 40, at: 'मोर', duration: 1.1, until: '+1', acts: [{do: 'hop', height: 45, times: 2, at: '+1 जैसे'}, {do: 'become', src: bird('peacock-fan'), width: 1120, at: '+1 पंख'}]},
         name('India', [82, 21.5], 'इंडिया', {dy: -430, size: 100, until: 'मोर'}), name('**Peacock**', [82, 21.5], 'मोर', {dy: -430, size: 110}),
       ],
     },
@@ -116,10 +116,10 @@ export const nationalBirds: VideoConfig = {
       camera: [{at: 'घेर', center: [52, -22], zoom: 1.75, pitch: 0, bearing: 0, duration: 1.1}],
       elements: [
         flag('col', 'co', 'कोलंबिया', 'विशाल', 0.9), flag('chl', 'cl', 'कोलंबिया', 'विशाल', 0.9),
-        {type: 'morph', area: 'col', iso2: 'co', src: bird('condor'), width: 520, flies: true, at: 'विशाल', duration: 0.95, acts: [{do: 'grow', by: 1.45, seconds: 0.9, at: 'आसमान'}]},
-        {type: 'morph', area: 'chl', iso2: 'cl', src: bird('condor'), width: 520, flies: true, sfx: false, at: 'विशाल', duration: 1.05, acts: [{do: 'grow', by: 1.45, seconds: 0.9, at: 'आसमान'}]},
+        {type: 'morph', area: 'col', iso2: 'co', src: bird('condor'), width: 390, flies: true, at: 'विशाल', duration: 0.95, acts: [{do: 'grow', by: 1.28, seconds: 0.9, at: 'आसमान'}]},
+        {type: 'morph', area: 'chl', iso2: 'cl', src: bird('condor'), width: 390, flies: true, sfx: false, at: 'विशाल', duration: 1.05, acts: [{do: 'grow', by: 1.28, seconds: 0.9, at: 'आसमान'}]},
         name('Colombia', [-97, -6], 'कोलंबिया', {size: 68}), name('Chile', [-92, -45], 'चिली', {size: 68}),
-        name('Andean **condor**', [-68, -16], 'विशाल', {size: 92, dy: -430}),
+        name('Andean **condor**', [-68, -16], 'विशाल', {size: 92, dy: -500}),
       ],
     },
     {
@@ -143,8 +143,8 @@ export const nationalBirds: VideoConfig = {
         {type: 'morph', area: 'jpn', iso2: 'jp', src: bird('pheasant'), width: 640, at: 'तीतर', until: 'से', duration: 0.95},
         name('Japan', [138, 37], 'जापान', {dy: -390, size: 100, until: 'से'}),
         {type: 'blur', strength: 16, at: 'से'},
-        {type: 'sticker', src: bird('pheasant'), width: 940, enter: 'rise', x: 500, y: 860, at: 'से'},
-        {type: 'hook', text: 'Green\npheasant', y: 380, accent: KEY, at: 'से'},
+        {type: 'sticker', src: bird('pheasant'), width: 800, enter: 'rise', x: 490, y: 910, at: 'से'},
+        {type: 'hook', text: 'Green\npheasant', y: 340, accent: KEY, at: 'से'},
       ],
     },
     {
@@ -174,7 +174,7 @@ export const nationalBirds: VideoConfig = {
       camera: [{...WORLD, center: [24, 12], pitch: 0, bearing: 0, duration: 1.5}],
       elements: [
         ...ALL.map((b): Element => ({type: 'morph', enter: 'pop', area: b.area, src: bird(b.src), width: b.width, dx: b.dx, dy: b.dy, flies: b.flies, sfx: false, at: 'बाकी', acts: [{do: 'flee', by: b.run, wait: b.wait, at: 'भाग'}]})),
-        {type: 'bubble', text: 'Boo!', x: 640, y: 560, size: 88, at: 'खड़े', until: 'video'},
+        {type: 'bubble', text: 'Boo!', x: 640, y: 390, size: 88, at: 'खड़े', until: 'video'},
       ],
     },
   ],
